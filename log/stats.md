@@ -5,3 +5,9 @@
 - Brain Weather: animierte Selbsttest-/Listen-Titel (#1 "Only 1% Of Men Can Do This" 1.2K, #3 "Signs You're In The 1%" 1.1K) liefen deutlich besser als #8–#14 (60–235 Aufrufe).
 
 ## Einträge
+
+## Entscheid 08.12.2026
+- Postiz-Plan erlaubt unbegrenzte Posts. Limit setzt nur YouTube (neue Kanäle, Spam-Regeln, Richtlinie zu repetitiven Inhalten).
+- Ab Wochenproduktion 13.12.: JarWorld, Two Paths, Pick A Kingdom, Which Is More? auf 2 Shorts/Tag (zweiter Slot ca. 11:00–12:00 UTC), nur wenn Inhalte klar unterschiedlich sind (andere Biome/Szenarien/Kategorien, keine Doppel).
+- Brain Weather bleibt bei 1/Tag, bis Views wieder steigen (#8–#14 nur 60–235 Views).
+- Nach 2 Wochen Statistik prüfen: wo 2/Tag die Views pro Video halbiert, zurück auf 1.
