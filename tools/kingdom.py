@@ -159,7 +159,10 @@ def make(ep, out, preview=None):
     v = Video(ep["n"])
     C.render(v.frame, DUR, out, "epic", ep["n"], preview)
     k = v.w.k
-    title = f"{k} Kingdoms Fight For 1,000 Years – Pick A Color! 👑 #shorts"
+    T = [f"{k} Kingdoms Fight For 1,000 Years – Pick A Color! 👑", f"Pick A Color – Who Rules After 1,000 Years? 👑",
+         f"{k} Kingdoms, 1 Island, 1,000 Years ⚔️ Pick Yours!", f"Which Kingdom Survives 1,000 Years? Pick A Color 🏰",
+         f"I Simulated {k} Kingdoms For 1,000 Years 👑", f"Pick A Kingdom – Only One Can Win ⚔️", f"1,000 Years Of War In 30 Seconds – Pick A Color 🗺️"]
+    title = T[ep["n"] % len(T)] + " #shorts"
     desc = (f"{k} fictional kingdoms, one island, 1,000 years of wars, plagues and golden ages. Pick your color in the first 3 seconds – did your kingdom win? Comment your color! 👇\n\n"
             "All worlds and kingdoms are fictional and simulated by Pick A Kingdom.\n\n#shorts #simulation #mapsimulation #kingdoms #pickacolor")
     return {"title": title[:100], "description": desc, "tags": ["kingdom simulation", "map simulation", "pick a color", "fantasy map", "1000 years", "simulation"], "kids": "no"}
