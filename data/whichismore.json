@@ -1,62 +1,784 @@
 [
-{"cat":"Countries & People","src":"UN World Population Prospects 2024, Stats NZ, Wikipedia","rounds":[
- ["Population of India",1440000000,"1.44 billion","Population of China",1410000000,"1.41 billion"],
- ["People in Texas",31000000,"31 million","People in Australia",27000000,"27 million"],
- ["Sheep in New Zealand",23000000,"~23 million","People in New Zealand",5300000,"5.3 million"],
- ["Countries in Africa",54,"54","Countries in Europe",44,"44"],
- ["People in Japan",124000000,"124 million","People in Germany",84000000,"84 million"]]},
-{"cat":"Size","src":"CIA World Factbook, NASA","rounds":[
- ["Greenland (km²)",2166000,"2.17 million km²","Mexico (km²)",1964000,"1.96 million km²"],
- ["Russia (km²)",17100000,"17.1 million km²","Surface of Pluto (km²)",16700000,"16.7 million km²"],
- ["Brazil (km²)",8516000,"8.5 million km²","Contiguous USA (km²)",8080000,"8.1 million km²"],
- ["Alaska (km²)",1718000,"1.72 million km²","Texas (km²)",696000,"0.70 million km²"],
- ["Africa (km²)",30370000,"30.4 million km²","Russia (km²)",17100000,"17.1 million km²"]]},
-{"cat":"Animals","src":"FAO, PNAS 2022 (Schultheiss et al.), National Geographic, Boeing","rounds":[
- ["Chickens on Earth",26000000000,"~26 billion","Humans on Earth",8100000000,"8.1 billion"],
- ["Ants on Earth",20000000000000000,"~20 quadrillion","Humans on Earth",8100000000,"8.1 billion"],
- ["Cheetah top speed",110,"~110 km/h","Racehorse top speed",70,"~70 km/h"],
- ["Boeing 737-800 length",39.5,"39.5 m","Blue whale length",30,"up to ~30 m"],
- ["Sheep in Mongolia",25000000,"~25 million","People in Mongolia",3500000,"3.5 million"]]},
-{"cat":"Space","src":"NASA, Nature 2015 (Crowther et al.), NOAA","rounds":[
- ["Trees on Earth",3000000000000,"~3 trillion","Stars in the Milky Way",400000000000,"100–400 billion"],
- ["Distance Earth → Moon",384400,"384,400 km","Earth's circumference",40075,"40,075 km"],
- ["One day on Venus",243,"243 Earth days","One year on Venus",225,"225 Earth days"],
- ["Mariana Trench depth",10935,"10,935 m","Mount Everest height",8849,"8,849 m"],
- ["Moons of Saturn",274,"274","Moons of Jupiter",97,"97"]]},
-{"cat":"Time & Numbers","src":"Basic math, anatomy textbooks","rounds":[
- ["Minutes in a year",525600,"525,600","Seconds in a day",86400,"86,400"],
- ["Days in 2 years",730,"730","Hours in 30 days",720,"720"],
- ["Bones in a newborn",300,"~300","Bones in an adult",206,"206"],
- ["Bones in one hand",27,"27","Letters in the alphabet",26,"26"],
- ["Marathon distance",42.2,"42.2 km","Height of Everest",8.8,"8.8 km"]]},
-{"cat":"Companies","src":"Company annual reports 2024","rounds":[
- ["McDonald's restaurants",43000,"~43,000","Starbucks stores",40000,"~40,000"],
- ["Walmart employees",2100000,"~2.1 million","Apple employees",164000,"~164,000"],
- ["Amazon employees",1500000,"~1.5 million","Microsoft employees",228000,"~228,000"],
- ["Subway restaurants",37000,"~37,000","Burger King restaurants",19000,"~19,000"],
- ["Toyota cars sold (2024)",10800000,"~10.8 million","Tesla cars sold (2024)",1790000,"~1.8 million"]]},
-{"cat":"Buildings","src":"CTBUH, official landmark data","rounds":[
- ["Burj Khalifa height",828,"828 m","Eiffel Tower height",330,"330 m"],
- ["Empire State Building",443,"443 m","Eiffel Tower",330,"330 m"],
- ["Great Pyramid of Giza",139,"~139 m","Statue of Liberty (with base)",93,"93 m"],
- ["Tokyo Skytree",634,"634 m","Shanghai Tower",632,"632 m"],
- ["Golden Gate Bridge length",2737,"2,737 m","Burj Khalifa height",828,"828 m"]]},
-{"cat":"Food","src":"USDA FoodData Central, Water Footprint Network","rounds":[
- ["Calories in a Big Mac",590,"~590 kcal","Calories in a Snickers bar",250,"~250 kcal"],
- ["Calories in an avocado",240,"~240 kcal","Calories in a banana",105,"~105 kcal"],
- ["Sugar in a can of Coke",35,"~35 g","Sugar in a banana",14,"~14 g"],
- ["Water to make 1 kg chocolate",17000,"~17,000 L","Water to make 1 kg beef",15400,"~15,400 L"],
- ["Caffeine: cup of coffee",95,"~95 mg","Caffeine: espresso shot",63,"~63 mg"]]},
-{"cat":"Switzerland","src":"Swiss Federal Statistical Office, AlpTransit, Wikipedia","rounds":[
- ["US states",50,"50","Swiss cantons",26,"26"],
- ["Mont Blanc height",4806,"4,806 m","Matterhorn height",4478,"4,478 m"],
- ["Gotthard Base Tunnel",57,"57 km","Channel Tunnel",50,"50 km"],
- ["Official languages: Switzerland",4,"4","Official languages: Canada",2,"2"],
- ["Rhine length",1230,"~1,230 km","Rhône length",813,"~813 km"]]},
-{"cat":"Human Body","src":"Anatomy textbooks, Scientific American","rounds":[
- ["Stars in the Milky Way",100000000000,"100+ billion","Neurons in your brain",86000000000,"~86 billion"],
- ["Length of your blood vessels",100000,"~100,000 km","Earth's circumference",40075,"40,075 km"],
- ["Muscles in your body",600,"~600","Bones in your body",206,"206"],
- ["Heartbeats per day",100000,"~100,000","Breaths per day",22000,"~22,000"],
- ["DNA in one cell (stretched)",2,"~2 m","Average human height",1.7,"~1.7 m"]]}
+ {
+  "cat": "Countries & People",
+  "src": "UN World Population Prospects 2024, Stats NZ, Wikipedia",
+  "rounds": [
+   [
+    "Population of India",
+    1440000000,
+    "1.44 billion",
+    "Population of China",
+    1410000000,
+    "1.41 billion"
+   ],
+   [
+    "People in Texas",
+    31000000,
+    "31 million",
+    "People in Australia",
+    27000000,
+    "27 million"
+   ],
+   [
+    "Sheep in New Zealand",
+    23000000,
+    "~23 million",
+    "People in New Zealand",
+    5300000,
+    "5.3 million"
+   ],
+   [
+    "Countries in Africa",
+    54,
+    "54",
+    "Countries in Europe",
+    44,
+    "44"
+   ],
+   [
+    "People in Japan",
+    124000000,
+    "124 million",
+    "People in Germany",
+    84000000,
+    "84 million"
+   ]
+  ]
+ },
+ {
+  "cat": "Size",
+  "src": "CIA World Factbook, NASA",
+  "rounds": [
+   [
+    "Greenland (km²)",
+    2166000,
+    "2.17 million km²",
+    "Mexico (km²)",
+    1964000,
+    "1.96 million km²"
+   ],
+   [
+    "Russia (km²)",
+    17100000,
+    "17.1 million km²",
+    "Surface of Pluto (km²)",
+    16700000,
+    "16.7 million km²"
+   ],
+   [
+    "Brazil (km²)",
+    8516000,
+    "8.5 million km²",
+    "Contiguous USA (km²)",
+    8080000,
+    "8.1 million km²"
+   ],
+   [
+    "Alaska (km²)",
+    1718000,
+    "1.72 million km²",
+    "Texas (km²)",
+    696000,
+    "0.70 million km²"
+   ],
+   [
+    "Africa (km²)",
+    30370000,
+    "30.4 million km²",
+    "Russia (km²)",
+    17100000,
+    "17.1 million km²"
+   ]
+  ]
+ },
+ {
+  "cat": "Animals",
+  "src": "FAO, PNAS 2022 (Schultheiss et al.), National Geographic, Boeing",
+  "rounds": [
+   [
+    "Chickens on Earth",
+    26000000000,
+    "~26 billion",
+    "Humans on Earth",
+    8100000000,
+    "8.1 billion"
+   ],
+   [
+    "Ants on Earth",
+    20000000000000000,
+    "~20 quadrillion",
+    "Humans on Earth",
+    8100000000,
+    "8.1 billion"
+   ],
+   [
+    "Cheetah top speed",
+    110,
+    "~110 km/h",
+    "Racehorse top speed",
+    70,
+    "~70 km/h"
+   ],
+   [
+    "Boeing 737-800 length",
+    39.5,
+    "39.5 m",
+    "Blue whale length",
+    30,
+    "up to ~30 m"
+   ],
+   [
+    "Sheep in Mongolia",
+    25000000,
+    "~25 million",
+    "People in Mongolia",
+    3500000,
+    "3.5 million"
+   ]
+  ]
+ },
+ {
+  "cat": "Space",
+  "src": "NASA, Nature 2015 (Crowther et al.), NOAA",
+  "rounds": [
+   [
+    "Trees on Earth",
+    3000000000000,
+    "~3 trillion",
+    "Stars in the Milky Way",
+    400000000000,
+    "100–400 billion"
+   ],
+   [
+    "Distance Earth → Moon",
+    384400,
+    "384,400 km",
+    "Earth's circumference",
+    40075,
+    "40,075 km"
+   ],
+   [
+    "One day on Venus",
+    243,
+    "243 Earth days",
+    "One year on Venus",
+    225,
+    "225 Earth days"
+   ],
+   [
+    "Mariana Trench depth",
+    10935,
+    "10,935 m",
+    "Mount Everest height",
+    8849,
+    "8,849 m"
+   ],
+   [
+    "Moons of Saturn",
+    274,
+    "274",
+    "Moons of Jupiter",
+    97,
+    "97"
+   ]
+  ]
+ },
+ {
+  "cat": "Time & Numbers",
+  "src": "Basic math, anatomy textbooks",
+  "rounds": [
+   [
+    "Minutes in a year",
+    525600,
+    "525,600",
+    "Seconds in a day",
+    86400,
+    "86,400"
+   ],
+   [
+    "Days in 2 years",
+    730,
+    "730",
+    "Hours in 30 days",
+    720,
+    "720"
+   ],
+   [
+    "Bones in a newborn",
+    300,
+    "~300",
+    "Bones in an adult",
+    206,
+    "206"
+   ],
+   [
+    "Bones in one hand",
+    27,
+    "27",
+    "Letters in the alphabet",
+    26,
+    "26"
+   ],
+   [
+    "Marathon distance",
+    42.2,
+    "42.2 km",
+    "Height of Everest",
+    8.8,
+    "8.8 km"
+   ]
+  ]
+ },
+ {
+  "cat": "Companies",
+  "src": "Company annual reports 2024",
+  "rounds": [
+   [
+    "McDonald's restaurants",
+    43000,
+    "~43,000",
+    "Starbucks stores",
+    40000,
+    "~40,000"
+   ],
+   [
+    "Walmart employees",
+    2100000,
+    "~2.1 million",
+    "Apple employees",
+    164000,
+    "~164,000"
+   ],
+   [
+    "Amazon employees",
+    1500000,
+    "~1.5 million",
+    "Microsoft employees",
+    228000,
+    "~228,000"
+   ],
+   [
+    "Subway restaurants",
+    37000,
+    "~37,000",
+    "Burger King restaurants",
+    19000,
+    "~19,000"
+   ],
+   [
+    "Toyota cars sold (2024)",
+    10800000,
+    "~10.8 million",
+    "Tesla cars sold (2024)",
+    1790000,
+    "~1.8 million"
+   ]
+  ]
+ },
+ {
+  "cat": "Buildings",
+  "src": "CTBUH, official landmark data",
+  "rounds": [
+   [
+    "Burj Khalifa height",
+    828,
+    "828 m",
+    "Eiffel Tower height",
+    330,
+    "330 m"
+   ],
+   [
+    "Empire State Building",
+    443,
+    "443 m",
+    "Eiffel Tower",
+    330,
+    "330 m"
+   ],
+   [
+    "Great Pyramid of Giza",
+    139,
+    "~139 m",
+    "Statue of Liberty (with base)",
+    93,
+    "93 m"
+   ],
+   [
+    "Tokyo Skytree",
+    634,
+    "634 m",
+    "Shanghai Tower",
+    632,
+    "632 m"
+   ],
+   [
+    "Golden Gate Bridge length",
+    2737,
+    "2,737 m",
+    "Burj Khalifa height",
+    828,
+    "828 m"
+   ]
+  ]
+ },
+ {
+  "cat": "Food",
+  "src": "USDA FoodData Central, Water Footprint Network",
+  "rounds": [
+   [
+    "Calories in a Big Mac",
+    590,
+    "~590 kcal",
+    "Calories in a Snickers bar",
+    250,
+    "~250 kcal"
+   ],
+   [
+    "Calories in an avocado",
+    240,
+    "~240 kcal",
+    "Calories in a banana",
+    105,
+    "~105 kcal"
+   ],
+   [
+    "Sugar in a can of Coke",
+    35,
+    "~35 g",
+    "Sugar in a banana",
+    14,
+    "~14 g"
+   ],
+   [
+    "Water to make 1 kg chocolate",
+    17000,
+    "~17,000 L",
+    "Water to make 1 kg beef",
+    15400,
+    "~15,400 L"
+   ],
+   [
+    "Caffeine: cup of coffee",
+    95,
+    "~95 mg",
+    "Caffeine: espresso shot",
+    63,
+    "~63 mg"
+   ]
+  ]
+ },
+ {
+  "cat": "Switzerland",
+  "src": "Swiss Federal Statistical Office, AlpTransit, Wikipedia",
+  "rounds": [
+   [
+    "US states",
+    50,
+    "50",
+    "Swiss cantons",
+    26,
+    "26"
+   ],
+   [
+    "Mont Blanc height",
+    4806,
+    "4,806 m",
+    "Matterhorn height",
+    4478,
+    "4,478 m"
+   ],
+   [
+    "Gotthard Base Tunnel",
+    57,
+    "57 km",
+    "Channel Tunnel",
+    50,
+    "50 km"
+   ],
+   [
+    "Official languages: Switzerland",
+    4,
+    "4",
+    "Official languages: Canada",
+    2,
+    "2"
+   ],
+   [
+    "Rhine length",
+    1230,
+    "~1,230 km",
+    "Rhône length",
+    813,
+    "~813 km"
+   ]
+  ]
+ },
+ {
+  "cat": "Human Body",
+  "src": "Anatomy textbooks, Scientific American",
+  "rounds": [
+   [
+    "Stars in the Milky Way",
+    100000000000,
+    "100+ billion",
+    "Neurons in your brain",
+    86000000000,
+    "~86 billion"
+   ],
+   [
+    "Length of your blood vessels",
+    100000,
+    "~100,000 km",
+    "Earth's circumference",
+    40075,
+    "40,075 km"
+   ],
+   [
+    "Muscles in your body",
+    600,
+    "~600",
+    "Bones in your body",
+    206,
+    "206"
+   ],
+   [
+    "Heartbeats per day",
+    100000,
+    "~100,000",
+    "Breaths per day",
+    22000,
+    "~22,000"
+   ],
+   [
+    "DNA in one cell (stretched)",
+    2,
+    "~2 m",
+    "Average human height",
+    1.7,
+    "~1.7 m"
+   ]
+  ]
+ },
+ {
+  "cat": "Oceans & Lakes",
+  "src": "NOAA, USGS, Encyclopaedia Britannica",
+  "rounds": [
+   [
+    "Pacific Ocean area",
+    165,
+    "~165M km²",
+    "Atlantic Ocean area",
+    106,
+    "~106M km²"
+   ],
+   [
+    "Mariana Trench depth",
+    10935,
+    "10,935 m",
+    "Mount Everest height",
+    8849,
+    "8,849 m"
+   ],
+   [
+    "Caspian Sea area",
+    371000,
+    "~371,000 km²",
+    "Lake Superior area",
+    82100,
+    "~82,100 km²"
+   ],
+   [
+    "Lake Baikal depth",
+    1642,
+    "1,642 m",
+    "Lake Geneva depth",
+    310,
+    "310 m"
+   ],
+   [
+    "Earth covered by water",
+    71,
+    "~71%",
+    "Earth covered by land",
+    29,
+    "~29%"
+   ]
+  ]
+ },
+ {
+  "cat": "Speed",
+  "src": "National Geographic, FIA, NASA. Numbers are approximate.",
+  "rounds": [
+   [
+    "Cheetah top speed",
+    110,
+    "~110 km/h",
+    "Racehorse top speed",
+    70,
+    "~70 km/h"
+   ],
+   [
+    "House cat sprint",
+    48,
+    "~48 km/h",
+    "Usain Bolt top speed",
+    45,
+    "~45 km/h"
+   ],
+   [
+    "Peregrine falcon dive",
+    390,
+    "~390 km/h",
+    "Formula 1 top speed",
+    372,
+    "~372 km/h"
+   ],
+   [
+    "Concorde cruise",
+    2180,
+    "~2,180 km/h",
+    "Speed of sound",
+    1235,
+    "~1,235 km/h"
+   ],
+   [
+    "ISS orbit speed",
+    28000,
+    "~28,000 km/h",
+    "Rifle bullet",
+    3000,
+    "~3,000 km/h"
+   ]
+  ]
+ },
+ {
+  "cat": "Games & Sports",
+  "src": "Official rules (FIFA, World Rugby, FIBA, FIVB), Mattel",
+  "rounds": [
+   [
+    "Rugby union team",
+    15,
+    "15 players",
+    "Football team",
+    11,
+    "11 players"
+   ],
+   [
+    "Uno deck",
+    108,
+    "108 cards",
+    "Standard card deck",
+    52,
+    "52 cards"
+   ],
+   [
+    "Go board points",
+    361,
+    "361",
+    "Chess board squares",
+    64,
+    "64"
+   ],
+   [
+    "Basketball hoop height",
+    305,
+    "3.05 m",
+    "Volleyball net (men)",
+    243,
+    "2.43 m"
+   ],
+   [
+    "Marathon",
+    42.195,
+    "42.195 km",
+    "Ironman bike leg",
+    180,
+    "180 km"
+   ]
+  ]
+ },
+ {
+  "cat": "History",
+  "src": "UNESCO, Encyclopaedia Britannica. Ages rounded.",
+  "rounds": [
+   [
+    "Stonehenge age",
+    5000,
+    "~5,000 years",
+    "Great Pyramid age",
+    4500,
+    "~4,500 years"
+   ],
+   [
+    "Switzerland founded",
+    735,
+    "1291 → ~735 yrs",
+    "USA founded",
+    250,
+    "1776 → ~250 yrs"
+   ],
+   [
+    "Statue of Liberty",
+    140,
+    "1886",
+    "Eiffel Tower",
+    137,
+    "1889"
+   ],
+   [
+    "Colosseum age",
+    1950,
+    "~1,950 years",
+    "Machu Picchu age",
+    575,
+    "~575 years"
+   ],
+   [
+    "Machu Picchu age",
+    575,
+    "~575 years",
+    "Taj Mahal age",
+    370,
+    "~370 years"
+   ]
+  ]
+ },
+ {
+  "cat": "Weight",
+  "src": "NOAA, Boeing, Société d'Exploitation de la Tour Eiffel, NPS. Approximate.",
+  "rounds": [
+   [
+    "Blue whale",
+    150,
+    "~150 t",
+    "Boeing 737 (empty)",
+    41,
+    "~41 t"
+   ],
+   [
+    "Eiffel Tower",
+    10100,
+    "~10,100 t",
+    "Statue of Liberty",
+    225,
+    "~225 t"
+   ],
+   [
+    "African elephant",
+    6000,
+    "~6,000 kg",
+    "Average car",
+    1500,
+    "~1,500 kg"
+   ],
+   [
+    "Gold bar (standard)",
+    12.4,
+    "~12.4 kg",
+    "Bowling ball (max)",
+    7.26,
+    "7.26 kg"
+   ],
+   [
+    "Polar bear (male)",
+    450,
+    "~450 kg",
+    "Grizzly bear (male)",
+    270,
+    "~270 kg"
+   ]
+  ]
+ },
+ {
+  "cat": "Music",
+  "src": "Encyclopaedia Britannica, instrument makers' specs",
+  "rounds": [
+   [
+    "Piano keys",
+    88,
+    "88",
+    "Concert harp strings",
+    47,
+    "47"
+   ],
+   [
+    "Mozart symphonies",
+    41,
+    "~41",
+    "Beethoven symphonies",
+    9,
+    "9"
+   ],
+   [
+    "Guitar strings",
+    6,
+    "6",
+    "Violin strings",
+    4,
+    "4"
+   ],
+   [
+    "Notes in an octave (chromatic)",
+    12,
+    "12",
+    "Lines on a music staff",
+    5,
+    "5"
+   ],
+   [
+    "Full orchestra musicians",
+    100,
+    "~100",
+    "String quartet",
+    4,
+    "4"
+   ]
+  ]
+ },
+ {
+  "cat": "Planet Earth",
+  "src": "CIA World Factbook, NASA. Numbers are rounded.",
+  "rounds": [
+   [
+    "Russia area",
+    17.1,
+    "17.1M km²",
+    "Canada area",
+    9.98,
+    "9.98M km²"
+   ],
+   [
+    "USA area",
+    9.83,
+    "9.83M km²",
+    "Sahara Desert",
+    9.2,
+    "~9.2M km²"
+   ],
+   [
+    "Indonesia islands",
+    17000,
+    "~17,000",
+    "Philippines islands",
+    7600,
+    "~7,600"
+   ],
+   [
+    "Kilimanjaro",
+    5895,
+    "5,895 m",
+    "Mount Elbrus",
+    5642,
+    "5,642 m"
+   ],
+   [
+    "Countries in Africa",
+    54,
+    "54",
+    "Countries in South America",
+    12,
+    "12"
+   ]
+  ]
+ }
 ]
