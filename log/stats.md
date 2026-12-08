@@ -12,3 +12,9 @@
 - Brain Weather bleibt bei 1/Tag, bis Views wieder steigen (#8–#14 nur 60–235 Views).
 - Nach 2 Wochen Statistik prüfen: wo 2/Tag die Views pro Video halbiert, zurück auf 1.
 - 08.12: Slot2 bereits geplant: twopaths 9.–15., whichismore 9.–15., jarworld+kingdom 9.–13. Wochenproduktion 13.12. muss slot2 ab 14.12. für jarworld+kingdom liefern, für twopaths+whichismore ab 16.12. Kingdom/JarWorld slot2 Titel variieren (keine Doppel-Titel mit slot1).
+
+## Tool-Ideen (nur vorschlagen, wenn Zahlen es rechtfertigen – Nutzer entscheidet)
+- YouTube-Analytics-Connector (Retention/Wegwisch-Rate) – wenn Views stagnieren und Ursache unklar.
+- Rendern via GitHub Actions – wenn Produktion zu viel Nutzungslimit/Zeit braucht.
+- Gratis-Voiceover (Kokoro/Piper) – wenn Simulationskanäle schwache Watchtime zeigen.
+- Canva – erst bei langen Videos (Thumbnails).
