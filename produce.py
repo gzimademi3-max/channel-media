@@ -1,0 +1,65 @@
+"""Render the next N days of Shorts for all channels and write media/manifest.json.
+
+Usage: python3 produce.py --start 2026-12-10 --days 7 [--only jarworld,...] [--per-day 1]
+Then: git add media && push; schedule each manifest entry via Postiz (uploadFromUrl + schedule); delete media; commit state.
+"""
+import argparse, datetime as dt, json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "tools"))
+import brainweather, jarworld, twopaths, kingdom, whichismore
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+RAW = "https://raw.githubusercontent.com/gzimademi3-max/channel-media/main/"
+CH = {  # postiz integration id, publish time (UTC), module, data loader
+  "brainweather": ("cmxernv7z01hsmn07ft7ewlz9", "18:00", brainweather),
+  "jarworld":     ("cmxerkq6n06oelv07xrl51hig", "17:30", jarworld),
+  "twopaths":     ("cmxerl7ts06oolv07dhankovw", "16:30", twopaths),
+  "kingdom":      ("cmxermbo906p7lv07gfq769hq", "17:00", kingdom),
+  "whichismore":  ("cmxerlrte06p0lv07afe3b0dw", "16:00", whichismore),
+}
+
+def load(p, default):
+    try: return json.load(open(os.path.join(ROOT, p)))
+    except FileNotFoundError: return default
+
+def episode(ch, i):
+    if ch == "brainweather":
+        eps = load("data/brainweather.json", [])
+        return eps[i] if i < len(eps) else None
+    if ch == "twopaths":
+        sc = load("data/twopaths.json", [])
+        return {"n": i, "scenario": sc[i]} if i < len(sc) else None
+    if ch == "whichismore":
+        s = load("data/whichismore.json", [])
+        return {"n": i, "set": s[i]} if i < len(s) else None
+    return {"n": i}  # procedural: unlimited
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--start", required=True); ap.add_argument("--days", type=int, default=7)
+    ap.add_argument("--only", default=""); ap.add_argument("--per-day", type=int, default=1)
+    a = ap.parse_args()
+    state = load("state.json", {c: 0 for c in CH})
+    only = [x for x in a.only.split(",") if x] or list(CH)
+    start = dt.date.fromisoformat(a.start)
+    man = load("media/manifest.json", [])
+    os.makedirs(os.path.join(ROOT, "media"), exist_ok=True)
+    for d in range(a.days):
+        day = start + dt.timedelta(days=d)
+        for ch in only:
+            pid, hhmm, mod = CH[ch]
+            for k in range(a.per_day):
+                i = state.get(ch, 0); ep = episode(ch, i)
+                if ep is None:
+                    print(f"[{ch}] backlog empty at index {i} – skipped"); break
+                fn = f"media/{ch}_{i:04d}.mp4"
+                meta = mod.make(ep, os.path.join(ROOT, fn))
+                h, m = map(int, hhmm.split(":")); m += 47 * k
+                when = dt.datetime(day.year, day.month, day.day, h, 0) + dt.timedelta(minutes=m + 120 * k)
+                man.append(dict(channel=ch, integration=pid, file=fn, url=RAW + fn, date=when.strftime("%Y-%m-%dT%H:%M:00Z"), **meta))
+                state[ch] = i + 1
+                print("rendered", fn, meta["title"])
+                json.dump(man, open(os.path.join(ROOT, "media/manifest.json"), "w"), ensure_ascii=False, indent=1)
+                json.dump(state, open(os.path.join(ROOT, "state.json"), "w"), indent=1)
+
+if __name__ == "__main__":
+    main()
