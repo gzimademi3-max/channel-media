@@ -209,7 +209,7 @@ def make(ep, out, preview=None):
     j = Jar(idx)
     C.render(j.frame, DUR, out, "nature", idx, preview)
     b = j.b
-    title = ep.get("title") or f"I Sealed A {b['name']} In A Jar For 100 Days 🫙 #shorts"
+    title = ep.get("title") or f"I Sealed {'An' if b['name'][0] in 'AEIOU' else 'A'} {b['name']} In A Jar For 100 Days 🫙 #shorts"
     desc = (f"{b['prod']}, {b['herb'].lower()} and {b['pred'].lower()} – sealed in one jar for 100 days. Who survives? 👇\n"
             f"Which ecosystem should I seal next?\n\nComputer simulation made by JarWorld.\n\n#shorts #simulation #ecosystem #terrarium #jarworld")
     return {"title": title[:100], "description": desc, "tags": ["simulation", "ecosystem", "terrarium", "jar", "100 days", b["name"].lower()], "kids": "no"}
