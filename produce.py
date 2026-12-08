@@ -17,6 +17,8 @@ CH = {  # postiz integration id, publish time (UTC), module, data loader
   "whichismore":  ("cmxerlrte06p0lv07afe3b0dw", "16:00", whichismore),
 }
 
+SLOT2 = {"whichismore": "11:00", "twopaths": "11:20", "kingdom": "11:40", "jarworld": "12:00", "brainweather": "12:20"}  # UTC, second daily slot
+
 def load(p, default):
     try: return json.load(open(os.path.join(ROOT, p)))
     except FileNotFoundError: return default
@@ -37,6 +39,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--start", required=True); ap.add_argument("--days", type=int, default=7)
     ap.add_argument("--only", default=""); ap.add_argument("--per-day", type=int, default=1)
+    ap.add_argument("--slot2", action="store_true", help="render only the second daily slot (SLOT2 times)")
     a = ap.parse_args()
     state = load("state.json", {c: 0 for c in CH})
     only = [x for x in a.only.split(",") if x] or list(CH)
@@ -47,6 +50,7 @@ def main():
         day = start + dt.timedelta(days=d)
         for ch in only:
             pid, hhmm, mod = CH[ch]
+            if a.slot2: hhmm = SLOT2[ch]
             for k in range(a.per_day):
                 i = state.get(ch, 0); ep = episode(ch, i)
                 if ep is None:
