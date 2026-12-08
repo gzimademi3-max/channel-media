@@ -11,3 +11,4 @@
 - Ab Wochenproduktion 13.12.: JarWorld, Two Paths, Pick A Kingdom, Which Is More? auf 2 Shorts/Tag (zweiter Slot ca. 11:00–12:00 UTC), nur wenn Inhalte klar unterschiedlich sind (andere Biome/Szenarien/Kategorien, keine Doppel).
 - Brain Weather bleibt bei 1/Tag, bis Views wieder steigen (#8–#14 nur 60–235 Views).
 - Nach 2 Wochen Statistik prüfen: wo 2/Tag die Views pro Video halbiert, zurück auf 1.
+- 08.12: Slot2 bereits geplant: twopaths 9.–15., whichismore 9.–15., jarworld+kingdom 9.–13. Wochenproduktion 13.12. muss slot2 ab 14.12. für jarworld+kingdom liefern, für twopaths+whichismore ab 16.12. Kingdom/JarWorld slot2 Titel variieren (keine Doppel-Titel mit slot1).
