@@ -1,10 +1,20 @@
 # Statistik-Log (wird täglich vom Statistik-Check ergänzt)
 
 ## Aktuelle Erkenntnisse
-- Start 09.12.2026: alle 5 Kanäle mit je 1 Short/Tag.
+- Start 08./09.12.2026: Simulationskanäle + Which Is More? mit 2 Shorts/Tag, Brain Weather 1/Tag.
 - Brain Weather: animierte Selbsttest-/Listen-Titel (#1 "Only 1% Of Men Can Do This" 1.2K, #3 "Signs You're In The 1%" 1.1K) liefen deutlich besser als #8–#14 (60–235 Aufrufe).
+- Erster Tag neue Kanäle (08.12.): Pick A Kingdom stärkster Start (269), Two Paths 140, JarWorld/Which Is More? je 36.
+- Kanal-Analytics (YouTube Analytics) hinkt 2–3 Tage nach und zeigt noch 0 – Post-Views sind vorerst die verlässliche Quelle.
+- JarWorld: bei 2/Tag wiederholten sich Biome alle 3 Tage → ab sofort 10 Biome (Rotation 5 Tage).
 
 ## Einträge
+
+### 08.12.2026 (Check)
+- Kanal-Analytics 7 Tage: alle 5 Kanäle 0 Aufrufe/0 Abos gemeldet (Datenstand bis 06.12., Verzögerung – Verbindungen OK).
+- Post-Views 08.12. (wenige Stunden alt): Pick A Kingdom "7 Kingdoms Fight For 1,000 Years – Pick A Color!" 269 (beste), Two Paths "Stops at 35 vs Never Starts" 140, JarWorld "Pond In A Jar: Who Survives 100 Days?" 36, Which Is More? "Food Edition" 36, Brain Weather "The 1% Evening Routine" 2 (erst kurz online, schwächste).
+- Erkenntnis: Pick-A-Color-Interaktion startet am stärksten; Einzelwerte – noch kein Frequenzwechsel.
+- Planung 09.–11.12.: vollständig (BW 1/Tag, übrige 2/Tag). Nichts nachproduziert.
+- Anpassung: JarWorld +4 Biome (Swamp, Cave, Savanna, Bamboo Grove), weil Pond/Desert innerhalb von 2 Tagen doppelt liefen.
 
 ## Entscheid 08.12.2026
 - Postiz-Plan erlaubt unbegrenzte Posts. Limit setzt nur YouTube (neue Kanäle, Spam-Regeln, Richtlinie zu repetitiven Inhalten).
