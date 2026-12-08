@@ -18,3 +18,11 @@
 - Rendern via GitHub Actions – wenn Produktion zu viel Nutzungslimit/Zeit braucht.
 - Gratis-Voiceover (Kokoro/Piper) – wenn Simulationskanäle schwache Watchtime zeigen.
 - Canva – erst bei langen Videos (Thumbnails).
+
+## REGEL (Nutzer, 08.12.2026): Jedes Video eigenständig
+Prinzip/Format eines Kanals bleibt, aber die Vorlage muss variieren, damit kein Video wie eine Kopie des vorherigen wirkt (Schutz vor "inauthentic/repetitive content").
+Umsetzung:
+- Pro Kanal mehrere Vorlagen (Farbschema, Layout, Schrift, Hintergrund, Intro/Hook, Outro, Musikstimmung, Kamerabewegung) – nie zweimal hintereinander dieselbe Kombination.
+- Titel, Beschreibungen und Hook-Texte rotieren; Beschreibungen nicht als identischer Textbaustein.
+- Wochenproduktion: pro Woche mindestens 1 neue Vorlagen-Variante pro Kanal in tools/*.py einbauen (in log/changes.md notieren).
+- Inhalte selbst immer neu (keine wiederholten Szenarien/Quizfragen/Episoden).
