@@ -9,6 +9,13 @@
 
 ## Einträge
 
+### Entscheid 08.12.2026: Top-Kanäle gezielt beobachten (Nutzer: "entscheide selbst")
+- Pick A Kingdom (269) und Two Paths (140) liegen nach Tag 1 klar vorne.
+- Prüfung am 11.12.: Haben beide über mindestens 4 Videos im Schnitt mindestens 2x so viele Aufrufe pro Video wie JarWorld/Which Is More?, dann ab der nächsten Produktion 3 Shorts/Tag für diese(n) Kanal/Kanäle. Dritter Slot ca. 20:00–21:00 UTC (US-Nachmittag), produce.py dafür um --slot3 erweitern.
+- Nur wenn genug verschiedene Inhalte da sind (keine Doppel-Szenarien, Regel "jedes Video eigenständig").
+- Rückweg: halbieren sich bei 3/Tag die Aufrufe pro Video über eine Woche → zurück auf 2/Tag.
+- Übrige Kanäle bleiben bei 2/Tag (Brain Weather 1/Tag); kein Abbau wegen eines einzelnen Tages.
+
 ### 08.12.2026 (Check)
 - Kanal-Analytics 7 Tage: alle 5 Kanäle 0 Aufrufe/0 Abos gemeldet (Datenstand bis 06.12., Verzögerung – Verbindungen OK).
 - Post-Views 08.12. (wenige Stunden alt): Pick A Kingdom "7 Kingdoms Fight For 1,000 Years – Pick A Color!" 269 (beste), Two Paths "Stops at 35 vs Never Starts" 140, JarWorld "Pond In A Jar: Who Survives 100 Days?" 36, Which Is More? "Food Edition" 36, Brain Weather "The 1% Evening Routine" 2 (erst kurz online, schwächste).
