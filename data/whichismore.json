@@ -507,7 +507,7 @@
  },
  {
   "cat": "Speed",
-  "src": "National Geographic, FIA, NASA. Numbers are approximate.",
+  "src": "National Geographic, FIA, NASA",
   "rounds": [
    [
     "Cheetah top speed",
@@ -599,7 +599,7 @@
  },
  {
   "cat": "History",
-  "src": "UNESCO, Encyclopaedia Britannica. Ages rounded.",
+  "src": "UNESCO, Encyclopaedia Britannica",
   "rounds": [
    [
     "Stonehenge age",
@@ -645,7 +645,7 @@
  },
  {
   "cat": "Weight",
-  "src": "NOAA, Boeing, Société d'Exploitation de la Tour Eiffel, NPS. Approximate.",
+  "src": "NOAA, Boeing, Société d'Exploitation de la Tour Eiffel, NPS",
   "rounds": [
    [
     "Blue whale",
