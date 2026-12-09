@@ -180,7 +180,9 @@ def make(ep, out, preview=None):
     C.render(v.frame, DUR, out, ["playful", "tension", "epic"][ep["n"] % 3], ep["n"], preview, sfx=None if preview else v.sfx)
     k = v.r.k
     T = [f"Pick A Marble – Who Wins This Race? 🏁", f"{k} Marbles, 1 Track – Pick Your Color! 🔴🔵", f"Which Marble Wins? Pick Fast! 🏁",
-         f"Marble Race: Boosts, Traps & A Photo Finish 😮", f"Choose Your Marble Before The Race Starts 🏁", f"Only 1 Marble Can Win – Pick Yours! 🟡"]
+         f"Marble Race: Boosts, Traps & A Photo Finish 😮", f"Choose Your Marble Before The Race Starts 🏁", f"Only 1 Marble Can Win – Pick Yours! 🟡",
+         "1 Track, 1 Winner – Pick Your Marble! 🏁", f"{k} Marbles Race To The Finish – Pick Fast! 🏁", "Which Color Crosses The Line First? 🏁",
+         "Boost Or Trap? Pick Your Marble! 🔴", "Marble Race – Comment Your Color! 🟢"]
     title = T[ep["n"] % len(T)] + " #shorts"
     desc = (f"{k} marbles, one winding track full of boosts and traps. Pick your color in the first 3 seconds – did your marble win? Comment your color! 👇\n\n"
             "All races are computer simulations made by Pick A Marble.\n\n#shorts #marblerace #marblerun #pickacolor #simulation")

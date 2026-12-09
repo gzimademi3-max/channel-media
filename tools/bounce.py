@@ -172,10 +172,10 @@ def make(ep, out, preview=None):
     if s.mode == "escape":
         T = [f"Can The Ball Escape {s.k} Spinning Rings? 🟡", f"{s.k} Rings, 1 Ball – Will It Escape? 😮", f"Oddly Satisfying: Ball vs {s.k} Rings 🌀",
              f"The Ball Has To Break {s.k} Rings 🔊", f"Wait For The Last Ring… 🟡"]
-        desc = f"One ball, {s.k} spinning rings, one gap in each. Can it break out? Watch till the end 👇\n\nComputer physics simulation made by Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
+        desc = f"One ball, {s.k} spinning rings, one gap in each. Can it break out? Watch till the end 👇\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
     else:
         T = ["Every Bounce Makes The Ball Bigger 🟡", "It Grows With Every Bounce… 😮", "Oddly Satisfying: Growing Ball 🌀", "Will It Fill The Circle? 🔊"]
-        desc = "Every bounce makes the ball grow. How many bounces until it fills the circle? Guess in the comments 👇\n\nComputer physics simulation made by Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
+        desc = "Every bounce makes the ball grow. How many bounces until it fills the circle? Guess in the comments 👇\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
     title = T[ep["n"] % len(T)] + " #shorts"
     return {"title": title[:100], "description": desc,
             "tags": ["satisfying", "oddly satisfying", "physics simulation", "bouncing ball", "ball escape", "simulation"], "kids": "no"}

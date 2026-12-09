@@ -201,7 +201,9 @@ def make(ep, out, preview=None):
     v = Video(ep["n"]); b = v.b
     C.render(v.frame, DUR, out, ["epic", "tension", "playful"][ep["n"] % 3], ep["n"], preview, sfx=None if preview else b.sfx)
     T = [f"{b.k} Countries, 1 Arena – Pick Yours! 🌍", "Pick A Country – Last One Standing Wins 🏆", f"{b.k} Flags Battle Royale – Who Survives? 🌍",
-         "Which Country Wins This Battle? Pick Fast! ⚔️", "Choose Your Country Before It Starts 🌍", "Country Ball Battle Royale 🏆 Pick Yours!"]
+         "Which Country Wins This Battle? Pick Fast! ⚔️", "Choose Your Country Before It Starts 🌍", "Country Ball Battle Royale 🏆 Pick Yours!",
+         "Last Flag Standing – Pick Your Country 🌍", f"{b.k} Countries Enter, 1 Leaves 🏆", "Pick A Flag – Will It Survive? ⚔️",
+         "Which Flag Wins The Arena? 🌍", "Country Battle Royale – Comment Your Country! 🏆"]
     title = T[ep["n"] % len(T)] + " #shorts"
     names = ", ".join(x[0].title() for x in b.f)
     desc = (f"{b.k} countries enter the arena – only one survives. Pick your country in the first 3 seconds and comment where it finished! 👇\n\n"
