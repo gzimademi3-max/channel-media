@@ -166,10 +166,11 @@ def music(path, duration, mood="dark", seed=0, sr=44100):
 
 class Writer:
     """Pipe RGB frames to ffmpeg with an audio track; atomic rename on success."""
-    def __init__(self, out, duration, mood, seed):
+    def __init__(self, out, duration, mood, seed, sfx=None):
         self.out, self.tmp = out, out + ".tmp.mp4"
         self.wav = out + ".wav"
         music(self.wav, duration + 0.5, mood, seed)
+        if sfx: add_sfx(self.wav, sfx)
         self.p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
             "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", self.wav, "-shortest",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
@@ -182,14 +183,29 @@ class Writer:
         if ok: os.replace(self.tmp, self.out)
         return ok
 
-def render(frame_fn, duration, out, mood, seed, preview_times=None):
+def add_sfx(path, events, sr=44100):
+    """Mix short tones into a wav. events: list of (time_s, freq_hz, volume 0..1)."""
+    with wave.open(path, "rb") as wf:
+        data = np.frombuffer(wf.readframes(wf.getnframes()), np.int16).reshape(-1, 2).astype(np.float64) / 32767
+    data *= 0.6
+    tt = np.arange(int(0.35 * sr)) / sr
+    for t0, f, v in events:
+        st = int(t0 * sr)
+        if st >= len(data): continue
+        w = (np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(4 * np.pi * f * tt) + 0.15 * np.sin(6 * np.pi * f * tt)) * np.exp(-tt * 11) * np.minimum(1, tt / 0.003) * v * 0.5
+        m = min(len(w), len(data) - st); data[st:st + m] += w[:m, None]
+    data /= max(1.0, np.abs(data).max() / 0.95)
+    with wave.open(path, "wb") as wf:
+        wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes((data * 32767).astype(np.int16).tobytes())
+
+def render(frame_fn, duration, out, mood, seed, preview_times=None, sfx=None):
     """frame_fn(t)->RGBA image. If preview_times given, save PNGs instead of a video."""
     if preview_times is not None:
         paths = []
         for t in preview_times:
             p = f"{out}_{t:05.1f}.png"; frame_fn(t).convert("RGB").save(p); paths.append(p)
         return paths
-    w = Writer(out, duration, mood, seed)
+    w = Writer(out, duration, mood, seed, sfx)
     for k in range(int(duration * FPS)):
         w.write(frame_fn(k / FPS))
     return w.close()

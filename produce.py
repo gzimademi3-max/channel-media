@@ -5,7 +5,7 @@ Then: git add media && push; schedule each manifest entry via Postiz (uploadFrom
 """
 import argparse, datetime as dt, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "tools"))
-import brainweather, jarworld, twopaths, kingdom, whichismore
+import brainweather, jarworld, twopaths, kingdom, whichismore, marble, country, bounce
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RAW = "https://raw.githubusercontent.com/gzimademi3-max/channel-media/main/"
@@ -15,9 +15,14 @@ CH = {  # postiz integration id, publish time (UTC), module, data loader
   "twopaths":     ("cmxerl7ts06oolv07dhankovw", "16:30", twopaths),
   "kingdom":      ("cmxermbo906p7lv07gfq769hq", "17:00", kingdom),
   "whichismore":  ("cmxerlrte06p0lv07afe3b0dw", "16:00", whichismore),
+  # new channels: set the Postiz integration id once connected (None = skipped)
+  "marble":       (None, "18:30", marble),
+  "country":      (None, "19:00", country),
+  "bounce":       (None, "15:30", bounce),
 }
 
-SLOT2 = {"whichismore": "11:00", "twopaths": "11:20", "kingdom": "11:40", "jarworld": "12:00", "brainweather": "12:20"}  # UTC, second daily slot
+SLOT2 = {"whichismore": "11:00", "twopaths": "11:20", "kingdom": "11:40", "jarworld": "12:00", "brainweather": "12:20",
+         "marble": "12:40", "country": "13:00", "bounce": "13:20"}  # UTC, second daily slot
 
 def load(p, default):
     try: return json.load(open(os.path.join(ROOT, p)))
@@ -37,12 +42,17 @@ def episode(ch, i):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--start", required=True); ap.add_argument("--days", type=int, default=7)
+    ap.add_argument("--start", default="2000-01-01"); ap.add_argument("--days", type=int, default=7)
     ap.add_argument("--only", default=""); ap.add_argument("--per-day", type=int, default=1)
     ap.add_argument("--slot2", action="store_true", help="render only the second daily slot (SLOT2 times)")
+    ap.add_argument("--test", action="store_true", help="render episode 0 of --only channels to media/test_<ch>.mp4 (no manifest/state)")
     a = ap.parse_args()
     state = load("state.json", {c: 0 for c in CH})
     only = [x for x in a.only.split(",") if x] or list(CH)
+    if a.test:
+        for ch in only:
+            print("test", ch, CH[ch][2].make({"n": 0}, os.path.join(ROOT, f"media/test_{ch}.mp4"))["title"])
+        return
     start = dt.date.fromisoformat(a.start)
     man = load("media/manifest.json", [])
     os.makedirs(os.path.join(ROOT, "media"), exist_ok=True)
@@ -50,6 +60,9 @@ def main():
         day = start + dt.timedelta(days=d)
         for ch in only:
             pid, hhmm, mod = CH[ch]
+            if pid is None:
+                if d == 0: print(f"[{ch}] no Postiz integration id yet – skipped")
+                continue
             if a.slot2: hhmm = SLOT2[ch]
             for k in range(a.per_day):
                 i = state.get(ch, 0); ep = episode(ch, i)

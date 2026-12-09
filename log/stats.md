@@ -66,3 +66,4 @@ Umsetzung:
 - Bounce Lab (@BounceLab): oddly satisfying Physik (Ball in rotierenden Ringen, Kettenreaktionen).
 - Nutzer erstellt Kanäle + verbindet Postiz; danach Generatoren bauen (tools/marble.py, tools/country.py, tools/bounce.py) und in produce.py CH-Map aufnehmen (Integration-IDs aus integrationList). 1 Short/Tag zum Start.
 - Entscheid am 14.12.: reicht das Limit für 8 Kanäle? Sonst Postiz vor 15.12. auf 5 zurück.
+- 09.12.: Generatoren tools/marble.py, tools/country.py, tools/bounce.py gebaut + getestet (31 s, mit Sound-Effekten via C.render(sfx=...)). In produce.py CH-Map mit Integration-ID None (= übersprungen). Sobald Nutzer die Kanäle in Postiz verbindet: integrationList → IDs in produce.py eintragen, ab dann 1 Short/Tag (Abend-Slot). Test-Render: `python3 produce.py --test --only marble,country,bounce`.

@@ -1,0 +1,181 @@
+"""Bounce Lab: oddly satisfying ball physics. Modes: 'escape' (ball breaks out of spinning rings) and 'grow' (ball grows on every bounce)."""
+import math, random
+import numpy as np
+from PIL import Image, ImageDraw
+import common as C
+
+W, H, FPS = C.W, C.H, C.FPS
+DUR = 31.0
+CX, CY = W // 2, 1010
+THEMES = [  # bg top, bg bottom, palette
+    ((8, 8, 16), (20, 14, 38), [(255, 71, 87), (255, 193, 7), (46, 213, 115), (30, 144, 255), (165, 94, 234), (255, 127, 180)]),
+    ((4, 12, 20), (8, 34, 48), [(0, 245, 212), (0, 187, 249), (155, 93, 229), (241, 91, 181), (254, 228, 64)]),
+    ((18, 10, 6), (40, 18, 10), [(255, 190, 11), (251, 86, 7), (255, 0, 110), (131, 56, 236), (58, 134, 255)]),
+    ((10, 10, 10), (28, 28, 28), [(240, 240, 240), (180, 180, 180), (120, 220, 255), (255, 120, 120)]),
+    ((6, 16, 10), (12, 40, 22), [(170, 255, 0), (0, 255, 135), (0, 200, 255), (255, 230, 0)]),
+]
+PENTA = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3, 784.0, 880.0]
+
+
+class Sim:
+    def __init__(self, n):
+        rng = random.Random(9000 + n)
+        self.rng = rng
+        self.mode = "grow" if n % 3 == 2 else "escape"
+        self.theme = THEMES[n % len(THEMES)]
+        self.trail = n % 2 == 0
+        self.g = rng.uniform(900, 1500)
+        dt = 1 / (FPS * 8)
+        self.frames = []  # per video frame: (balls[(x,y,r)], rings_alive list, escaped count)
+        self.sfx = []
+        T0, T1 = 2.4, DUR - 4.0
+        if self.mode == "escape":
+            k = rng.choice([10, 12, 14, 16])
+            self.k = k
+            rmin, rmax = 120, 480
+            self.rings = [dict(r=rmin + (rmax - rmin) * i / (k - 1), gap=math.radians(rng.uniform(34, 48)),
+                               a0=rng.uniform(0, 2 * math.pi), w=rng.choice([-1, 1]) * rng.uniform(0.8, 1.8) * (1 + i * 0.03),
+                               alive=True, col=self.theme[2][i % len(self.theme[2])], t_break=None) for i in range(k)]
+            x, y, r = CX, CY, 18
+            vx, vy = rng.uniform(-260, 260), rng.uniform(-120, 120)
+        else:
+            self.k = 0; self.rings = []
+            self.R = 430
+            x, y, r = CX + rng.uniform(-60, 60), CY - 150, 14
+            vx, vy = rng.uniform(-420, 420), 0
+        t = 0.0; bounce_i = 0; done_t = None; last_esc = T0
+        target = (T1 - 1.5 - T0) / max(1, self.k)
+        steps = int(DUR * FPS * 8)
+        for s in range(steps):
+            if T0 <= t <= T1 and done_t is None:
+                vy += self.g * dt
+                x += vx * dt; y += vy * dt
+                dx, dy = x - CX, y - CY; d = math.hypot(dx, dy) or 1e-6
+                if self.mode == "escape":
+                    inner = next((R for R in self.rings if R["alive"]), None)
+                    if inner is None:
+                        done_t = t
+                    elif d + r >= inner["r"] - 6:
+                        ang = math.atan2(dy, dx) % (2 * math.pi)
+                        a = (inner["a0"] + inner["w"] * (t - T0)) % (2 * math.pi)
+                        rel = (ang - a) % (2 * math.pi)
+                        if rel < inner["gap"] and d + r < inner["r"] + 30:
+                            if d > inner["r"]:
+                                inner["alive"] = False; inner["t_break"] = t; last_esc = t
+                                self.sfx.append((t, PENTA[min(9, sum(not q["alive"] for q in self.rings) % 10)] * 2, 0.9))
+                        else:
+                            nx, ny = dx / d, dy / d
+                            vn = vx * nx + vy * ny
+                            if vn > 0:
+                                vx -= 2 * vn * nx; vy -= 2 * vn * ny
+                                sp = math.hypot(vx, vy); boost = max(1.0, 650 / max(sp, 1))
+                                vx *= 1.01 * min(boost, 1.25); vy *= 1.01 * min(boost, 1.25)
+                                self.sfx.append((t, PENTA[bounce_i % 10], 0.55)); bounce_i += 1
+                                if t - last_esc > target * 0.5: inner["gap"] = min(math.radians(200), inner["gap"] + math.radians(16))
+                            x, y = CX + nx * (inner["r"] - 6 - r), CY + ny * (inner["r"] - 6 - r)
+                else:
+                    if d + r >= self.R:
+                        nx, ny = dx / d, dy / d
+                        vn = vx * nx + vy * ny
+                        if vn > 0:
+                            vx -= 2 * vn * nx; vy -= 2 * vn * ny
+                            r = min(self.R - 2, r + rng.uniform(5, 9))
+                            sp = math.hypot(vx, vy)
+                            if sp < 700: vx, vy = vx * 700 / sp, vy * 700 / sp
+                            self.sfx.append((t, PENTA[bounce_i % 10], 0.6)); bounce_i += 1
+                        x, y = CX + nx * (self.R - r - 0.5), CY + ny * (self.R - r - 0.5)
+                        if r >= self.R - 40: done_t = t
+            if s % 8 == 0:
+                self.frames.append((x, y, r, [q["alive"] for q in self.rings], sum(not q["alive"] for q in self.rings), done_t))
+            t += dt
+        self.done_t = done_t
+        self.bounces = bounce_i
+
+
+class Video:
+    def __init__(self, n):
+        self.n = n
+        self.s = Sim(n)
+        th = self.s.theme
+        bg = Image.new("RGB", (W, H))
+        d = ImageDraw.Draw(bg)
+        for y in range(H):
+            k = y / H
+            d.line([(0, y), (W, y)], fill=tuple(int(th[0][i] + (th[1][i] - th[0][i]) * k) for i in range(3)))
+        self.bg = bg.convert("RGBA")
+        self.trail = []
+
+    def frame(self, t):
+        s = self.s
+        i = min(len(s.frames) - 1, int(t * FPS))
+        x, y, r, alive, esc, done = s.frames[i]
+        f = self.bg.copy()
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+        T0 = 2.4
+        if s.mode == "escape":
+            for q, a in zip(s.rings, alive):
+                rr = q["r"]
+                if a:
+                    ang = math.degrees(q["a0"] + q["w"] * max(0, t - T0))
+                    gap = math.degrees(q["gap"])
+                    d.arc([CX - rr, CY - rr, CX + rr, CY + rr], ang + gap, ang + 360, fill=q["col"], width=9)
+                elif q["t_break"] is not None and t - q["t_break"] < 0.6:
+                    k = (t - q["t_break"]) / 0.6
+                    rr2 = rr * (1 + 0.25 * k)
+                    col = q["col"] + (int(255 * (1 - k)),)
+                    d.ellipse([CX - rr2, CY - rr2, CX + rr2, CY + rr2], outline=col, width=max(1, int(9 * (1 - k))))
+        else:
+            R = s.R
+            col = s.theme[2][0]
+            d.ellipse([CX - R, CY - R, CX + R, CY + R], outline=col, width=10)
+        # trail
+        if s.trail:
+            for j in range(1, 10):
+                ii = max(0, i - j * 2)
+                tx, ty, tr = s.frames[ii][:3]
+                a = int(110 * (1 - j / 10))
+                d.ellipse([tx - tr, ty - tr, tx + tr, ty + tr], fill=(255, 255, 255, a))
+        bcol = (255, 255, 255) if s.mode == "escape" else s.theme[2][1 % len(s.theme[2])]
+        d.ellipse([x - r, y - r, x + r, y + r], fill=bcol + (255,))
+        f.alpha_composite(ov)
+        # HUD
+        if s.mode == "escape":
+            hook = f"Can the ball escape all {s.k} rings?"
+            counter = f"{esc} / {s.k}"
+        else:
+            hook = "Every bounce makes it bigger..."
+            counter = f"{min(100, int(100 * r / (s.R - 40)))}%"
+        if t < 4.5:
+            a = 1 - C.clamp((t - 3.8) / 0.7)
+            spr = C.block_sprite(hook, C.F_BLACK, 940, 84, 52, (255, 255, 255), 2, 3)
+            C.paste(f, spr, W // 2, 300, alpha=a, center=True)
+        cs = C.text_sprite(counter, C.F_BLACK, 120, (255, 255, 255), 4)
+        C.paste(f, cs, W // 2, 1600, center=True)
+        if done is None and s.mode == "escape" and t > DUR - 3.8:
+            k = C.ease_out((t - DUR + 3.8) / 0.6)
+            C.paste(f, C.text_sprite("SO CLOSE!", C.F_BLACK, 150, (255, 120, 120), 6), W // 2, 330, alpha=k, scale=0.7 + 0.3 * k, center=True)
+            C.paste(f, C.text_sprite("Rematch tomorrow?", C.F_BOLD, 64, (255, 255, 255)), W // 2, 470, alpha=C.clamp(t - DUR + 2.6), center=True)
+        if done is not None and t > done + 0.3:
+            k = C.ease_out((t - done - 0.3) / 0.6)
+            msg = "ESCAPED!" if s.mode == "escape" else "FULL!"
+            sp = C.text_sprite(msg, C.F_BLACK, 150, (255, 230, 80), 6)
+            C.paste(f, sp, W // 2, 330, alpha=k, scale=0.7 + 0.3 * k, center=True)
+            if t > done + 1.6:
+                C.paste(f, C.text_sprite("Did you guess it?", C.F_BOLD, 64, (255, 255, 255)), W // 2, 470, alpha=C.clamp(t - done - 1.6), center=True)
+        return f
+
+
+def make(ep, out, preview=None):
+    v = Video(ep["n"])
+    s = v.s
+    C.render(v.frame, DUR, out, ["playful", "nature", "dark"][ep["n"] % 3], ep["n"], preview, sfx=None if preview else s.sfx)
+    if s.mode == "escape":
+        T = [f"Can The Ball Escape {s.k} Spinning Rings? 🟡", f"{s.k} Rings, 1 Ball – Will It Escape? 😮", f"Oddly Satisfying: Ball vs {s.k} Rings 🌀",
+             f"The Ball Has To Break {s.k} Rings 🔊", f"Wait For The Last Ring… 🟡"]
+        desc = f"One ball, {s.k} spinning rings, one gap in each. Can it break out? Watch till the end 👇\n\nComputer physics simulation made by Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
+    else:
+        T = ["Every Bounce Makes The Ball Bigger 🟡", "It Grows With Every Bounce… 😮", "Oddly Satisfying: Growing Ball 🌀", "Will It Fill The Circle? 🔊"]
+        desc = "Every bounce makes the ball grow. How many bounces until it fills the circle? Guess in the comments 👇\n\nComputer physics simulation made by Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
+    title = T[ep["n"] % len(T)] + " #shorts"
+    return {"title": title[:100], "description": desc,
+            "tags": ["satisfying", "oddly satisfying", "physics simulation", "bouncing ball", "ball escape", "simulation"], "kids": "no"}
