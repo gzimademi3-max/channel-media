@@ -51,3 +51,8 @@ Umsetzung:
 - Stimme: gratis TTS (pip: kokoro oder piper) versuchen; falls Modell-Download blockiert → Text-Einblendungen statt Stimme.
 - Rendern im Hintergrund mit langem Timeout oder in Teilen (Segmente rendern, mit ffmpeg concat zusammenfügen).
 - Hinweis 09.12.: Eigene Thumbnails und Videos > 15 Min brauchen einen verifizierten Kanal (nur Brain Weather ist verifiziert). Bei Pick A Kingdom/Two Paths daher Thumbnail weglassen (YouTube wählt Frame) oder thumbnailTimestamp auf einen starken Frame setzen, bis der Nutzer verifiziert.
+
+## Frühe Zahlen 09.12. 14:50 CH (je 1 Video)
+- 08.12. Abend (~20 h online): Pick A Kingdom 393, JarWorld 370, Which Is More? 349, Two Paths 199 Views.
+- 09.12. Mittag (~2 h online): Pick A Kingdom 479 (!), JarWorld 32, Two Paths 0, Which Is More? 0 (evtl. Verzögerung).
+- Entscheid Verifizierung: Pick A Kingdom jetzt verifizieren (Nutzer). Zweite Verifizierung in Reserve halten, nach 1–2 Wochen Daten zwischen Two Paths / JarWorld / Which Is More? entscheiden.
