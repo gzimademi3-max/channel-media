@@ -1,11 +1,12 @@
 # Statistik-Log (wird täglich vom Statistik-Check ergänzt)
 
 ## Aktuelle Erkenntnisse
-- Start 08./09.12.2026: Simulationskanäle + Which Is More? mit 2 Shorts/Tag, Brain Weather 1/Tag.
-- Brain Weather: animierte Selbsttest-/Listen-Titel (#1 "Only 1% Of Men Can Do This" 1.2K, #3 "Signs You're In The 1%" 1.1K) liefen deutlich besser als #8–#14 (60–235 Aufrufe).
-- Erster Tag neue Kanäle (08.12.): Pick A Kingdom stärkster Start (269), Two Paths 140, JarWorld/Which Is More? je 36.
-- Kanal-Analytics (YouTube Analytics) hinkt 2–3 Tage nach und zeigt noch 0 – Post-Views sind vorerst die verlässliche Quelle.
-- JarWorld: bei 2/Tag wiederholten sich Biome alle 3 Tage → ab sofort 10 Biome (Rotation 5 Tage).
+- Pick A Kingdom ist klar stärkster Kanal: 1'093 ("Your Color Has 3 Seconds To Choose", 11:40 UTC), 408, 321 – Pick-A-Color-Hook wirkt.
+- JarWorld + Which Is More? starten solide (527 / 547 am Tag 1), Two Paths schwächer (206), Brain Weather schwach (77).
+- Neue Sim-Kanäle Tag 1: Pick A Marble 424, The Bounce Lab 203 nach ~2 h – vielversprechend.
+- Einige 09.12.-Shorts (WIM Switzerland, Two Paths Smoker) nach ~9 h bei 0–1 Views → am 10.12. prüfen, ob Zählung nur verzögert ist.
+- Kanal-Analytics (YouTube Analytics) hinkt 2–3 Tage nach und zeigt noch 0 – Post-Views sind die verlässliche Quelle.
+- Instagram Pick A Sim: erstes Reel (Desert Jar) 161 Views / 132 Reach am ersten Abend.
 
 ## Einträge
 
@@ -22,6 +23,19 @@
 - Erkenntnis: Pick-A-Color-Interaktion startet am stärksten; Einzelwerte – noch kein Frequenzwechsel.
 - Planung 09.–11.12.: vollständig (BW 1/Tag, übrige 2/Tag). Nichts nachproduziert.
 - Anpassung: JarWorld +4 Biome (Swamp, Cave, Savanna, Bamboo Grove), weil Pond/Desert innerhalb von 2 Tagen doppelt liefen.
+
+### 09.12.2026 (täglicher Check, ~20:30 UTC)
+- Kanal-Analytics 7 Tage: weiterhin alle 0 (Datenstand bis 07.12., Verzögerung). Alle 10 Verbindungen aktiv.
+- Post-Views (Summe YouTube ~4'100, Instagram 161):
+  - Pick A Kingdom 1'822: "Your Color Has 3 Seconds To Choose" 1'093 (beste), "7 Kingdoms Fight For 1,000 Years" 408, "6 Kingdoms…" 321 (~3 h).
+  - Which Is More? 548: "Food Edition" 547, "Switzerland Edition" 1 (9 h!), "Countries & People" 0.
+  - JarWorld 803: "Pond In A Jar" 527, "Desert In A Jar" 275, "Forest" 1 (~3 h).
+  - Two Paths 214: "Stops at 35 vs Never Starts" 206, "Smoker vs Non-Smoker" 0 (9 h!), "Saver vs Spender" 8.
+  - Brain Weather 81: "The 1% Evening Routine" 77, "Only 1% Wake Up Like This" 4.
+  - Pick A Marble 424 (~2 h, stark), The Bounce Lab 203, Pick A Country 0, Pixel Cut 0 (erst <1 h).
+  - Instagram: Desert-Jar-Reel 161 Views/132 Reach, Kingdom-Reel 0 (gerade online).
+- Erkenntnis: Pick-A-Color-Kingdom funktioniert auch im 11:40-Slot sehr gut; Simulationen > Quiz/Finanzen. Two Paths/WIM-Mittagsslot evtl. schwach – 1 Tag reicht nicht, morgen erneut prüfen.
+- Planung: YouTube 10.–12.12. vollständig (alle Kanäle), Instagram 10.12. 18:00+19:00 geplant. Nichts nachproduziert, keine Anpassung (Daten noch zu dünn; Entscheid 3/Tag am 11.12. bleibt).
 
 ## Entscheid 08.12.2026
 - Postiz-Plan erlaubt unbegrenzte Posts. Limit setzt nur YouTube (neue Kanäle, Spam-Regeln, Richtlinie zu repetitiven Inhalten).
