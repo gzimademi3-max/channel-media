@@ -58,3 +58,4 @@ Umsetzung:
 - Entscheid Verifizierung: Pick A Kingdom jetzt verifizieren (Nutzer). Zweite Verifizierung in Reserve halten, nach 1–2 Wochen Daten zwischen Two Paths / JarWorld / Which Is More? entscheiden.
 - 09.12. 14:55 Abos (Screenshot Nutzer): Brain Weather 3, JarWorld 2, Which Is More? 1, Pick A Kingdom 1, Two Paths 0. Handles: @BrainWeather-k3h, @JarWorld-h7g, @TwoPathsSim, @WhichIsMoreQuiz, @PickAKingdom.
 - Entscheid geändert: Verifizieren = Pick A Kingdom + JarWorld (JarWorld 2. bei Views+Abos und hat Langform-Potenzial; Two Paths schwächster Start).
+- 09.12. 15:00: Pick A Kingdom + JarWorld sind VERIFIZIERT (zusätzlich zu Brain Weather). → Eigene Thumbnails (1280x720, per uploadFromUrlTool als attachment.thumbnail) und Videos > 15 Min dort erlaubt. Two Paths / Which Is More? weiter ohne eigenes Thumbnail.
