@@ -59,3 +59,10 @@ Umsetzung:
 - 09.12. 14:55 Abos (Screenshot Nutzer): Brain Weather 3, JarWorld 2, Which Is More? 1, Pick A Kingdom 1, Two Paths 0. Handles: @BrainWeather-k3h, @JarWorld-h7g, @TwoPathsSim, @WhichIsMoreQuiz, @PickAKingdom.
 - Entscheid geändert: Verifizieren = Pick A Kingdom + JarWorld (JarWorld 2. bei Views+Abos und hat Langform-Potenzial; Two Paths schwächster Start).
 - 09.12. 15:00: Pick A Kingdom + JarWorld sind VERIFIZIERT (zusätzlich zu Brain Weather). → Eigene Thumbnails (1280x720, per uploadFromUrlTool als attachment.thumbnail) und Videos > 15 Min dort erlaubt. Two Paths / Which Is More? weiter ohne eigenes Thumbnail.
+
+## Neue Kanäle geplant (09.12.2026, Postiz-Test auf 10 Kanäle, kostenlos bis 15.12.)
+- Pick A Marble (@PickAMarble): Murmelrennen, Farbe wählen.
+- Pick A Country (@PickACountry): Flaggen-Kugeln Battle Royale, rein zufällig, keine echten Kriege/Politik.
+- Bounce Lab (@BounceLab): oddly satisfying Physik (Ball in rotierenden Ringen, Kettenreaktionen).
+- Nutzer erstellt Kanäle + verbindet Postiz; danach Generatoren bauen (tools/marble.py, tools/country.py, tools/bounce.py) und in produce.py CH-Map aufnehmen (Integration-IDs aus integrationList). 1 Short/Tag zum Start.
+- Entscheid am 14.12.: reicht das Limit für 8 Kanäle? Sonst Postiz vor 15.12. auf 5 zurück.
