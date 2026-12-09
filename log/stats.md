@@ -77,3 +77,4 @@ Umsetzung:
 - Pause (keine neuen Videos, Postiz-Platz frei), wenn nach dem Umbau weitere 2 Wochen keine Besserung.
 - Kanal NIE löschen (Shorts können spät viral gehen). Entscheid "Pause" immer zuerst dem Nutzer melden.
 - Gegenregel: Ein Kanal mit klar steigender Tendenz oder einem Ausreisser > 10'000 Views bekommt mehr Videos/Tag.
+- 09.12.: Instagram-Sammelkanal "Pick A Sim" geplant (Nutzer baut privates Konto um). Inhalt: nur Simulationen (Pick A Kingdom, Pick A Marble, Pick A Country, The Bounce Lab, JarWorld), 1–2 Reels/Tag, nur die besten YouTube-Shorts (nach Views) wiederverwenden. Caption verweist auf YouTube-Handle. Kein Brain Weather / Two Paths / Which Is More?.
