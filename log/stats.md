@@ -50,3 +50,4 @@ Umsetzung:
 - Datei < 95 MB halten (GitHub-Limit 100 MB): flache Grafik mit `-b:v 1M -maxrate 1.2M -bufsize 2M` o. ä.
 - Stimme: gratis TTS (pip: kokoro oder piper) versuchen; falls Modell-Download blockiert → Text-Einblendungen statt Stimme.
 - Rendern im Hintergrund mit langem Timeout oder in Teilen (Segmente rendern, mit ffmpeg concat zusammenfügen).
+- Hinweis 09.12.: Eigene Thumbnails und Videos > 15 Min brauchen einen verifizierten Kanal (nur Brain Weather ist verifiziert). Bei Pick A Kingdom/Two Paths daher Thumbnail weglassen (YouTube wählt Frame) oder thumbnailTimestamp auf einen starken Frame setzen, bis der Nutzer verifiziert.
