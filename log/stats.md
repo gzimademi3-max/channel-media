@@ -69,3 +69,11 @@ Umsetzung:
 - 09.12.: Generatoren tools/marble.py, tools/country.py, tools/bounce.py gebaut + getestet (31 s, mit Sound-Effekten via C.render(sfx=...)). In produce.py CH-Map mit Integration-ID None (= übersprungen). Sobald Nutzer die Kanäle in Postiz verbindet: integrationList → IDs in produce.py eintragen, ab dann 1 Short/Tag (Abend-Slot). Test-Render: `python3 produce.py --test --only marble,country,bounce`.
 - 09.12. YouTube ergänzt (Beschreibung, Keywords, Land CH, nicht für Kinder): Pick A Marble @PickAMarbleSims, Pick A Country @PickACountrySims, The Bounce Lab @TheBounceLabSims (Name von "The-Bounce-Lab" korrigiert). Profilbilder/Banner hat Nutzer selbst hochgeladen.
 - 09.12. 16:45: Neue Kanäle verbunden + live. Postiz-IDs: Pick A Marble cmxg9t0jj04mcme07jxoqeofr (18:30 UTC), Pick A Country cmxg9trzh04ldk407sh6lf3el (19:00 UTC), The Bounce Lab cmxg9tcx904kzk407uuw60pqu (19:30 UTC). 1 Short/Tag, geplant 9.–15.12. Wochenproduktion ab 16.12. für alle 8 Kanäle (produce.py ohne --only rendert alle).
+
+## Abbruch-Regel pro Kanal (09.12.2026, mit Nutzer abgesprochen)
+- Frühestens nach 4 Wochen / ~30 Shorts bewerten, nie früher.
+- Warnstufe (→ Format umbauen: neuer Hook, neue Vorlage, andere Titel, 2 Wochen testen), wenn ALLE zutreffen:
+  Median-Views pro Short < 200, durchschnittlich angesehen < 50 %, kein einziger Short > 2'000 Views, Abos < 30.
+- Pause (keine neuen Videos, Postiz-Platz frei), wenn nach dem Umbau weitere 2 Wochen keine Besserung.
+- Kanal NIE löschen (Shorts können spät viral gehen). Entscheid "Pause" immer zuerst dem Nutzer melden.
+- Gegenregel: Ein Kanal mit klar steigender Tendenz oder einem Ausreisser > 10'000 Views bekommt mehr Videos/Tag.
