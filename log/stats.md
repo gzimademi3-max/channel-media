@@ -56,3 +56,5 @@ Umsetzung:
 - 08.12. Abend (~20 h online): Pick A Kingdom 393, JarWorld 370, Which Is More? 349, Two Paths 199 Views.
 - 09.12. Mittag (~2 h online): Pick A Kingdom 479 (!), JarWorld 32, Two Paths 0, Which Is More? 0 (evtl. Verzögerung).
 - Entscheid Verifizierung: Pick A Kingdom jetzt verifizieren (Nutzer). Zweite Verifizierung in Reserve halten, nach 1–2 Wochen Daten zwischen Two Paths / JarWorld / Which Is More? entscheiden.
+- 09.12. 14:55 Abos (Screenshot Nutzer): Brain Weather 3, JarWorld 2, Which Is More? 1, Pick A Kingdom 1, Two Paths 0. Handles: @BrainWeather-k3h, @JarWorld-h7g, @TwoPathsSim, @WhichIsMoreQuiz, @PickAKingdom.
+- Entscheid geändert: Verifizieren = Pick A Kingdom + JarWorld (JarWorld 2. bei Views+Abos und hat Langform-Potenzial; Two Paths schwächster Start).
