@@ -5,7 +5,7 @@ Then: git add media && push; schedule each manifest entry via Postiz (uploadFrom
 """
 import argparse, datetime as dt, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "tools"))
-import brainweather, jarworld, twopaths, kingdom, whichismore, marble, country, bounce
+import brainweather, jarworld, twopaths, kingdom, whichismore, marble, country, bounce, pixelcut
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RAW = "https://raw.githubusercontent.com/gzimademi3-max/channel-media/main/"
@@ -19,10 +19,11 @@ CH = {  # postiz integration id, publish time (UTC), module, data loader
   "marble":       ("cmxg9t0jj04mcme07jxoqeofr", "18:30", marble),
   "country":      ("cmxg9trzh04ldk407sh6lf3el", "19:00", country),
   "bounce":       ("cmxg9tcx904kzk407uuw60pqu", "19:30", bounce),
+  "pixelcut":     (None, "20:00", pixelcut),
 }
 
 SLOT2 = {"whichismore": "11:00", "twopaths": "11:20", "kingdom": "11:40", "jarworld": "12:00", "brainweather": "12:20",
-         "marble": "12:40", "country": "13:00", "bounce": "13:20"}  # UTC, second daily slot
+         "marble": "12:40", "country": "13:00", "bounce": "13:20", "pixelcut": "13:40"}  # UTC, second daily slot
 
 def load(p, default):
     try: return json.load(open(os.path.join(ROOT, p)))
