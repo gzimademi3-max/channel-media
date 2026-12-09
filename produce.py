@@ -16,9 +16,9 @@ CH = {  # postiz integration id, publish time (UTC), module, data loader
   "kingdom":      ("cmxermbo906p7lv07gfq769hq", "17:00", kingdom),
   "whichismore":  ("cmxerlrte06p0lv07afe3b0dw", "16:00", whichismore),
   # new channels: set the Postiz integration id once connected (None = skipped)
-  "marble":       (None, "18:30", marble),
-  "country":      (None, "19:00", country),
-  "bounce":       (None, "15:30", bounce),
+  "marble":       ("cmxg9t0jj04mcme07jxoqeofr", "18:30", marble),
+  "country":      ("cmxg9trzh04ldk407sh6lf3el", "19:00", country),
+  "bounce":       ("cmxg9tcx904kzk407uuw60pqu", "19:30", bounce),
 }
 
 SLOT2 = {"whichismore": "11:00", "twopaths": "11:20", "kingdom": "11:40", "jarworld": "12:00", "brainweather": "12:20",
