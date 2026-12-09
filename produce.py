@@ -19,7 +19,7 @@ CH = {  # postiz integration id, publish time (UTC), module, data loader
   "marble":       ("cmxg9t0jj04mcme07jxoqeofr", "18:30", marble),
   "country":      ("cmxg9trzh04ldk407sh6lf3el", "19:00", country),
   "bounce":       ("cmxg9tcx904kzk407uuw60pqu", "19:30", bounce),
-  "pixelcut":     (None, "20:00", pixelcut),
+  "pixelcut":     ("cmxgj1k030az2me07touzexpf", "20:00", pixelcut),
 }
 
 SLOT2 = {"whichismore": "11:00", "twopaths": "11:20", "kingdom": "11:40", "jarworld": "12:00", "brainweather": "12:20",
