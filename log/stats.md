@@ -163,3 +163,8 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 - 10.12. 19:00 Pick A Kingdom: 119 Views (1 h alt)
 - Reichweite zu 100 % Nicht-Follower → Instagram verteilt die Reels aktiv. 0 Kommentare/Shares/Saves.
 - Entscheid: Bei der Reel-Auswahl Pick-A-Color-Formate (Kingdom, Country, Marble) und Bounce Lab bevorzugen; JarWorld nur noch, wenn ein Jar-Short auf YouTube klar heraussticht.
+
+## WARTELISTE neuer Kanal (Entscheid Nutzer 10.12.)
+- Sobald ein Kanal nach der Abbruch-Regel rausfällt (Postiz-Platz frei): Kanal im Stil "Ernte in Höchstgeschwindigkeit" (Torben Platzer) einrichten = Maschinen/Landwirtschaft/Industrie in Aktion, ~20 s, 6–8 Clips à 1–3 s, roter Titelbalken am Anfang, Wort-für-Wort-Untertitel mit Farbakzenten, Voiceover (Hook → Erklärung → Wendung → Loop-Satz), Fakten geprüft.
+- Voraussetzung: nur lizenzfreie (Pexels/Pixabay – Nutzer muss Domains in claude.ai freigeben) oder eigene Clips, keine fremden Creator-Clips. Stimme: gratis TTS testen oder Nutzer spricht ein.
+- Vorher 3 Test-Shorts zur Freigabe durch den Nutzer.
