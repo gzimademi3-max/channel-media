@@ -168,3 +168,21 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 - Sobald ein Kanal nach der Abbruch-Regel rausfällt (Postiz-Platz frei): Kanal im Stil "Ernte in Höchstgeschwindigkeit" (Torben Platzer) einrichten = Maschinen/Landwirtschaft/Industrie in Aktion, ~20 s, 6–8 Clips à 1–3 s, roter Titelbalken am Anfang, Wort-für-Wort-Untertitel mit Farbakzenten, Voiceover (Hook → Erklärung → Wendung → Loop-Satz), Fakten geprüft.
 - Voraussetzung: nur lizenzfreie (Pexels/Pixabay – Nutzer muss Domains in claude.ai freigeben) oder eigene Clips, keine fremden Creator-Clips. Stimme: gratis TTS testen oder Nutzer spricht ein.
 - Vorher 3 Test-Shorts zur Freigabe durch den Nutzer.
+
+### 10.12.2026 (täglicher Check, ~21:45 UTC)
+- Kanal-Analytics 7 Tage: Datenstand nur bis 08.12. (Verzögerung) – Kingdom 56 Min. Wiedergabe, JarWorld 1 Abo, sonst ~0. Alle 10 Verbindungen aktiv, keine Fehler.
+- Post-Views gesamt YouTube 11'747 (Shorts vom 10.12. allein ~4'550), Instagram 1'991 Views (Konto 7 T: 1'077 Views/889 Reichweite laut Kanal-Analytics, 12 Likes).
+  - Pick A Kingdom 3'483: "Your Color Has 3 Seconds To Choose" 1'134 (beste), "Only 1 Kingdom Survives…" 1'096 (11:40), "Pick A Color – Who Rules…" 236 (~5 h).
+  - Pick A Marble 2'139: "Pick A Marble – Who Wins This Race?" 996, "Who Takes The Lead?" 818 (~6 h), "5 Marbles, 1 Track" 325.
+  - JarWorld 1'862: "Desert In A Jar" 1'038, "Pond In A Jar" 699, "I Sealed A Pond…" 113, "Forest" 12, "Jungle" 0 (12:00, ~10 h).
+  - The Bounce Lab 1'825: "Can The Ball Escape 10 Spinning Rings?" 983, "Can This Ball Break Free?" 647, "14 Rings, 1 Ball" 195.
+  - Which Is More? 1'012: "Food Edition" 926, "Size Edition" 51, "Human Body" 32, "Switzerland" 1 / "Countries & People" 2 (>30 h!).
+  - Pick A Country 798: "Pick Your Flag In 3 Seconds" 682 (Postiz; Studio zeigte 906), "Last One Standing" 116, "10 Countries, 1 Arena" 0.
+  - Two Paths 377: "Stops at 35 vs Never Starts" 212, "Starts at 25 vs 35" 157, "Smoker" 0, "Eating Out vs Cooking" 0, "Saver vs Spender" 8.
+  - Brain Weather 250: 95 / 80 / 75 – schwächster aktiver Kanal.
+  - Pixel Cut 1: beide Shorts öffentlich (TubeAlfred-Check), aber 0–1 Views nach 2 / 26 h.
+  - Instagram: Kingdom-Reel 09.12. 1'548 Views/1'214 Reach/21 Likes, JarWorld Desert 219, Kingdom 10.12. 119, JarWorld Pond 105.
+- Erkenntnisse: (1) Etwa jeder 4. Short bekommt von YouTube praktisch keine Erstausspielung (0–12 Views) – betrifft Mittags- und Abend-Slot, mehrere Kanäle; Kingdom/JarWorld-Desert zeigen, dass der Mittags-Slot an sich funktioniert. Kein Slot-Wechsel wegen Einzelwerten. (2) Sim-Kanäle (Kingdom, Marble, Bounce, JarWorld) liegen bei ~650–1'000 Views pro gut ausgespieltem Short, Text-Kanäle (BW, Two Paths, WIM) bei < 250 – bestätigt Nischenanalyse.
+- Planung: YouTube 11.–13.12. alle 9 Kanäle beide Slots geplant (bis 15.12. neu gerendert), Instagram 11.–13.12. je 18:00 + 19:00 UTC geplant (Kingdom/Marble, Bounce/Country, Marble/Bounce). Nichts nachproduziert, keine Code-Änderung (neue Formate starten erst morgen – zuerst deren Zahlen abwarten).
+- Pixel Cut beobachten: bleiben die neuen Formate (ab 11.12.) ebenfalls bei ~0, am 13.12. Titel/Hook erneut prüfen (Pick A Country startete auch mit 0 und zog dann an).
+- Hinweis: TubeAlfred-Credits fast aufgebraucht (1 übrig) – nur Postiz als Datenquelle nutzen.
