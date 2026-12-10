@@ -7,7 +7,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
-DUR = 12.0
+DUR = 24.0
+REV0, REV_DT = 0.6, 3.3      # test: each statement gets 3.3 s with a timer
+T_RES = REV0 + 5 * REV_DT    # result scale
+T_LOOP = DUR - 0.6
 F = "/usr/share/fonts/opentype/inter/"
 G = "/usr/share/fonts/truetype/google-fonts/"
 F_TITLE = F + "InterDisplay-Black.otf"
@@ -170,7 +173,7 @@ class Episode:
         self.ep = ep
         self.bg = bg
         n = ep["n"]
-        self.label = text_sprite(f"THE 1% SERIES  •  #{n}", F_LABEL, 42, LIGHT, tracking=3)
+        self.label = text_sprite(f"THE 1% TEST  •  #{n}", F_LABEL, 42, LIGHT, tracking=3)
         self.title = title_sprite(ep["title"])
         self.line = glow_line()
         self.box, self.pad = box_sprite(False)
@@ -185,6 +188,14 @@ class Episode:
                     text_sprite(f"FOR #{nxt}", F_TITLE, 210, BLUE),
                     text_sprite("TOMORROW", F_TITLE, 150, WHITE)]
         self.cta_sub = text_sprite("The 1% Series  •  @BrainWeather", F_HANDLE, 48, LIGHT)
+        neg = any(w in ep["title"].lower() for w in ("never", "don't", "stop", "avoid", "keep you average"))
+        self.prompt = text_sprite("+1 point if you DON'T do this" if neg else "+1 point if this fits you", F_FACT, 50, LIGHT)
+        self.res = [text_sprite("YOUR SCORE?", F_TITLE, 150, WHITE),
+                    text_sprite("5/5  =  TOP 1%", F_TITLE, 96, BLUE),
+                    text_sprite("3–4  =  ABOVE AVERAGE", F_FACT, 64, WHITE),
+                    text_sprite("0–2  =  JUST STARTING", F_FACT, 64, (170, 185, 215)),
+                    text_sprite("Comment your score 👇".replace(" 👇", ""), F_FACT, 60, LIGHT),
+                    text_sprite("Try again ↻".replace(" ↻", "") , F_HANDLE, 48, GREY)]
 
     # -- helpers
     @staticmethod
@@ -271,8 +282,32 @@ class Episode:
         self.paste(fr, self.cta_sub, W / 2, 1290, pop, center=True)
         return fr
 
+    def test_frame(self, t):
+        reveals = [REV0 + i * REV_DT for i in range(5)]
+        if t < T_RES:
+            fr = self.list_frame(t, reveals, True)
+            i = int((t - REV0) / REV_DT) if t >= REV0 else -1
+            if 0 <= i < 5:
+                lt = t - reveals[i]; y = BOX_TOP + i * (BOX_H + BOX_GAP) + BOX_H - 14
+                d = ImageDraw.Draw(fr)
+                frac = clamp(lt / REV_DT)
+                d.rounded_rectangle((BOX_X + 30, y, BOX_X + 30 + (BOX_W - 60) * (1 - frac), y + 8), 4, fill=(80, 165, 255))
+                self.paste(fr, self.prompt, W / 2, FOOT_Y + 75, clamp(lt / 0.3), center=True)
+            return fr
+        fr = self.bg_frame(t, True); lt = t - T_RES
+        ys = [520, 760, 900, 1010, 1200, 1300]
+        for k, (spr, y) in enumerate(zip(self.res, ys)):
+            p = ease_out((lt - 0.25 * k) / 0.35)
+            self.paste(fr, spr, W / 2, y, p, 0.9 + 0.1 * p, center=True)
+        self.paste(fr, self.handle, W / 2, FOOT_Y, 1, center=True)
+        if t >= T_LOOP:  # seamless loop back to the first frame
+            return Image.blend(fr, self.list_frame(0.0, reveals, True), clamp((t - T_LOOP) / 0.6))
+        return fr
+
     def frame(self, t):
         animated = self.ep["style"] == "animated"
+        if self.ep.get("test", True):
+            return self.test_frame(t)
         if animated:
             reveals = [0.15 + i * 1.5 for i in range(5)]
             if t < 9.4:
@@ -303,7 +338,9 @@ def make(ep, out, preview=None):
     ep = dict(ep, style="animated")
     e = Episode(ep, _BG)
     common.render(e.frame, DUR, out, "dark", ep["n"], preview)
-    tags = ["self improvement", "discipline", "mindset", "the 1 percent", "men", "confidence", "habits"]
-    desc = (ep.get("question", "How many of these are true for you? 👇") + "\n\n"
+    tags = ["self improvement", "discipline", "mindset", "the 1 percent", "men", "confidence", "test"]
+    desc = ("The 1% test: give yourself 1 point for every statement that fits you. 5/5 = top 1%. What's your score? Comment it 👇\n\n"
             "#shorts #the1percent #selfimprovement #discipline #mindset #highvalueman #brainweather")
-    return {"title": f"{ep['title']} {ep.get('emoji','🔥')} #shorts", "description": desc, "tags": tags, "kids": "no"}
+    em = ep.get('emoji', '🔥'); tt = ep['title'].rstrip('.').rstrip('…')
+    T = [f"The 1% Test: {tt} {em}", f"Only 1% Of Men Score 5/5 – {tt} {em}", f"{tt} – Score Yourself /5 {em}"]
+    return {"title": (T[ep["n"] % 3] + " #shorts")[:100], "description": desc, "tags": tags, "kids": "no"}

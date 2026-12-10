@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw
 import common as C
 
 W, H, FPS = C.W, C.H, C.FPS
-DUR, T0, T_END = 24.0, 0.8, 19.5
+DUR, T0, T_END = 22.5, 0.5, 18.3
 CX, CY, AR = W // 2, 1020, 470
 RB = 58  # ball radius
 
@@ -30,6 +30,20 @@ FLAGS = [
 ]
 EXCLUDE = {"UKRAINE"}  # avoid current-conflict associations in battle content
 FLAGS = [f for f in FLAGS if f[0] not in EXCLUDE]
+EUROPE = {"FRANCE", "ITALY", "IRELAND", "BELGIUM", "GERMANY", "NETHERLANDS", "AUSTRIA", "HUNGARY", "BULGARIA", "ESTONIA", "SPAIN",
+          "POLAND", "SWITZERLAND", "SWEDEN", "DENMARK", "FINLAND", "NORWAY", "GREECE"}
+ISO = {"FRANCE": "FR", "ITALY": "IT", "IRELAND": "IE", "BELGIUM": "BE", "MEXICO": "MX", "PERU": "PE", "GERMANY": "DE", "NETHERLANDS": "NL",
+       "AUSTRIA": "AT", "HUNGARY": "HU", "BULGARIA": "BG", "ESTONIA": "EE", "COLOMBIA": "CO", "SPAIN": "ES", "POLAND": "PL", "INDONESIA": "ID",
+       "JAPAN": "JP", "BANGLADESH": "BD", "SWITZERLAND": "CH", "SWEDEN": "SE", "DENMARK": "DK", "FINLAND": "FI", "NORWAY": "NO", "NIGERIA": "NG",
+       "THAILAND": "TH", "ARGENTINA": "AR", "GREECE": "GR", "CHILE": "CL", "BRAZIL": "BR"}
+
+def emoji(name):
+    return "".join(chr(0x1F1E6 + ord(c) - 65) for c in ISO[name])
+
+def series(n):
+    """two daily series: even n = Europe Battle Royale, odd n = World Flag Cup (part numbers count up per series)"""
+    if n % 2 == 0: return "EUROPE BATTLE ROYALE", "Europe Battle Royale", max(1, (n - 6) // 2)
+    return "WORLD FLAG CUP", "World Flag Cup", max(1, (n - 5) // 2)
 
 
 def flag_img(kind, cols, s=RB * 2):
@@ -82,8 +96,10 @@ def flag_img(kind, cols, s=RB * 2):
 class Battle:
     def __init__(self, n):
         rng = random.Random(5000 + n); self.rng = rng
-        k = rng.choice([8, 10, 12, 12, 14, 16])
-        self.f = rng.sample(FLAGS, k); self.k = k
+        self.ser, self.ser_t, self.part = series(n)
+        pool = [f for f in FLAGS if f[0] in EUROPE] if n % 2 == 0 else FLAGS
+        k = rng.choice([10, 12, 12, 14])
+        self.f = rng.sample(pool, k); self.k = k
         ang = np.linspace(0, 2 * np.pi, k, endpoint=False) + rng.random()
         pos = np.stack([CX + 300 * np.cos(ang), CY + 300 * np.sin(ang)], 1).astype(float)
         va = np.array([rng.uniform(0, 2 * np.pi) for _ in range(k)])
@@ -168,8 +184,9 @@ class Video:
             d.rectangle([x - w / 2, y + RB + 8, x - w / 2 + w * frac, y + RB + 18], fill=(80, 230, 120) if frac > .4 else (255, 90, 80))
         n_alive = int(alive.sum())
         # HUD
-        C.rrect(f, (300, 110, W - 300, 220), 40, fill=(0, 0, 0, 160))
-        C.paste(f, C.text_sprite(f"{n_alive} LEFT", C.F_BLACK, 76, (255, 255, 255)), W // 2, 165, center=True)
+        C.paste(f, C.text_sprite(f"{b.ser} – PART {b.part}", C.F_BLACK, 46, (255, 220, 60), 3), W // 2, 80, center=True)
+        C.rrect(f, (300, 120, W - 300, 230), 40, fill=(0, 0, 0, 160))
+        C.paste(f, C.text_sprite(f"{n_alive} LEFT", C.F_BLACK, 76, (255, 255, 255)), W // 2, 175, center=True)
         # kill feed (last 3 eliminations)
         if T0 <= t < T_END:
             feed = [e for e in b.events if T0 + e[0] * b.scale <= t][-3:]
@@ -189,20 +206,20 @@ class Video:
             C.rrect(f, (80, 1440, W - 80, 1800), 50, fill=(0, 0, 0, int(200 * k)))
             C.paste(f, self.spr[w].resize((140, 140), Image.BICUBIC), W // 2, 1530, alpha=k, center=True)
             C.paste(f, C.block_sprite(f"{b.f[w][0]} WINS!", C.F_BLACK, 900, 100, 60, (255, 230, 80), 1, 5), W // 2, 1670, alpha=k, scale=.8 + .2 * k, center=True)
-            if t > T_END + 1.5:
-                C.paste(f, C.text_sprite("Where did your country finish?", C.F_BOLD, 48, (255, 255, 255)), W // 2, 1760, alpha=C.clamp(t - T_END - 1.5), center=True)
+            if t > T_END + 1.2:
+                C.paste(f, C.text_sprite(f"Part {b.part + 1} tomorrow – follow!", C.F_BOLD, 48, (255, 255, 255)), W // 2, 1760, alpha=C.clamp(t - T_END - 1.5), center=True)
         return f
 
 
 def make(ep, out, preview=None):
     v = Video(ep["n"]); b = v.b
     C.render(v.frame, DUR, out, ["epic", "tension", "playful"][ep["n"] % 3], ep["n"], preview, sfx=None if preview else b.sfx)
-    T = [f"{b.k} Countries, 1 Arena – Pick Yours! 🌍", "Pick A Country – Last One Standing Wins 🏆", f"{b.k} Flags Battle Royale – Who Survives? 🌍",
-         "Which Country Wins This Battle? Pick Fast! ⚔️", "Choose Your Country Before It Starts 🌍", "Country Ball Battle Royale 🏆 Pick Yours!",
-         "Last Flag Standing – Pick Your Country 🌍", f"{b.k} Countries Enter, 1 Leaves 🏆", "Pick A Flag – Will It Survive? ⚔️",
-         "Which Flag Wins The Arena? 🌍", "Country Battle Royale – Comment Your Country! 🏆"]
-    title = T[ep["n"] % len(T)] + " #shorts"
+    order = [x[0] for x in b.f]; names_sorted = sorted(order, key=lambda nm: (nm != "SWITZERLAND", order.index(nm)))
+    em = "".join(emoji(nm) for nm in names_sorted[:3])
+    T = [f"{b.ser_t} – Part {b.part} {em} Who Survives?", f"{b.ser_t} Part {b.part}: {b.k} Flags, 1 Winner {em}",
+         f"{b.ser_t} – Part {b.part} {em} Pick Your Country!", f"Who Wins {b.ser_t} Part {b.part}? {em}"]
+    title = T[(ep["n"] // 2) % len(T)] + " #shorts"
     names = ", ".join(x[0].title() for x in b.f)
-    desc = (f"{b.k} countries enter the arena – only one survives. Pick your country in the first 3 seconds and comment where it finished! 👇\n\n"
+    desc = (f"{b.ser_t} – Part {b.part}. {b.k} countries enter the arena – only one survives. Pick your country in the first 2 seconds and comment where it finished! Part {b.part + 1} tomorrow 👇\n\n"
             f"In this battle: {names}.\n\nRandom computer simulation just for fun – no political meaning. Made by Pick A Country.\n\n#shorts #countryballs #flags #battleroyale #simulation")
     return {"title": title[:100], "description": desc, "tags": ["country battle", "countryballs", "flag battle", "pick a country", "battle royale", "simulation"], "kids": "no"}

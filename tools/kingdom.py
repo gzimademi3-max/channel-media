@@ -12,7 +12,8 @@ SYL1 = ["Val","Kor","Mir","Ash","Dra","Eld","Thar","Bel","Ost","Zan","Ryn","Gal"
 SYL2 = ["oria","heim","dor","mark","vale","garde","mere","wyn","thas","oss","aria","holt","fell","rion"]
 GW, GH, PX = 54, 70, 16
 MX, MY = (W - GW * PX) // 2, 420
-DUR, T_PICK, T0, T1 = 27.4, 1.5, 1.5, 23.9
+DUR, T_PICK, T0, T1 = 24.0, 2.0, 0.0, 20.8
+PENTA = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3]
 
 def noise(rng, h, w, scale, octv=4):
     out = np.zeros((h, w), np.float32); amp = 1.0
@@ -23,8 +24,8 @@ def noise(rng, h, w, scale, octv=4):
     return out / out.max()
 
 class World:
-    def __init__(self, idx):
-        rng = np.random.default_rng(5000 + idx); self.rng = rng
+    def __init__(self, idx, seed=None):
+        rng = np.random.default_rng(5000 + idx if seed is None else seed); self.rng = rng
         k = int(rng.integers(5, 9)); self.k = k
         y, x = np.mgrid[0:GH, 0:GW].astype(np.float32)
         d = np.sqrt(((x / GW - 0.5) / 0.46) ** 2 + ((y / GH - 0.5) / 0.46) ** 2)
@@ -79,9 +80,38 @@ class World:
         sizes = [(int((own == i).sum()), i) for i in range(self.k)]
         return sorted(sizes, reverse=True)
 
+def drama(w):
+    """score a world: late lead change + close finish = good"""
+    st = w.states; n = len(st)
+    lead = [w.ranking(st[i])[0][1] for i in range(int(n * 0.55), n, 3)]
+    late_change = lead[0] != lead[-1] or len(set(lead[len(lead) // 2:])) > 1
+    r = w.ranking(st[-1]); land = max(1, w.land.sum())
+    margin = (r[0][0] - r[1][0]) / land
+    return (2 if late_change else 0) + (1 if margin < 0.10 else 0) + (1 if r[1][0] > 0 else 0), -margin
+
 class Video:
     def __init__(self, idx):
-        self.w = World(idx)
+        best = None
+        for j in range(6):
+            w = World(idx, None if j == 0 else 5000 + idx + 7919 * j)
+            sc = drama(w)
+            if best is None or sc > best[0]: best = (sc, w)
+            if sc[0] >= 4: break
+        self.w = best[1]
+        st = self.w.states
+        self.leaders = [self.w.ranking(x)[0][1] for x in st]
+        self.changes = [i for i in range(1, len(st)) if self.leaders[i] != self.leaders[i - 1] and i > len(st) * 0.25]
+        # sound: each 0.33 s the kingdom that gained most plays its own note; eliminations get a low tone
+        self.sfx = []; step = 10; prev = None; alive_prev = None
+        for i in range(0, len(st), step):
+            sizes = np.array([(st[i] == c).sum() for c in range(self.w.k)])
+            if prev is not None:
+                g = sizes - prev; c = int(np.argmax(g))
+                if g[c] > 0: self.sfx.append((T0 + i / C.FPS, PENTA[c % len(PENTA)] * (2 if i > len(st) * 0.75 else 1), 0.35))
+                for c2 in range(self.w.k):
+                    if alive_prev[c2] and sizes[c2] == 0: self.sfx.append((T0 + i / C.FPS, 130.8, 0.9))
+            prev = sizes; alive_prev = sizes > 0
+        self.sfx += [(T1 + 0.3, 784, 1.0), (T1 + 0.42, 1046, 0.9)]
         self.bg = Image.new("RGBA", (W, H), (12,16,30,255))
         g = np.zeros((H, W, 3), np.float32); yy = np.linspace(0, 1, H)[:, None]
         g[:] = (np.array(SEA2) * (1 - yy * 0.4) + np.array(SEA1) * yy * 0.4)[:, None, :] if False else 0
@@ -89,6 +119,7 @@ class Video:
         self.pal[0] = SEA2
         for i, c in enumerate(self.w.cols): self.pal[i + 1] = c
         self.pick = C.shadowed(C.text_sprite("PICK A COLOR!", C.F_BLACK, 130, WHITE))
+        self.rule = C.shadowed(C.text_sprite("Biggest kingdom at year 1000 wins", C.F_BOLD, 50, GOLD))
         self.handle = C.text_sprite("@PickAKingdom", C.F_MED, 40, (200,210,230))
         self.name_spr = [C.text_sprite(n, C.F_BOLD, 34, WHITE) for n in self.w.names]
 
@@ -116,9 +147,8 @@ class Video:
         fr.alpha_composite(self.map_img(own), (MX, MY))
         rank = self.w.ranking(own)
         if t < T_PICK:
-            C.paste(fr, self.pick, W/2, 230, 1, 1 + 0.06 * math.sin(t * 6))
-            cd = 3 - int(t / (T_PICK / 3))
-            C.paste(fr, C.shadowed(C.text_sprite(str(max(1, cd)), C.F_BLACK, 220, GOLD)), W/2, MY + GH * PX / 2, 0.85, 1 + 0.25 * (1 - C.ease_out((t % (T_PICK / 3)) / 0.3)))
+            C.paste(fr, self.pick, W/2, 200, 1, 1 + 0.06 * math.sin(t * 6))
+            C.paste(fr, self.rule, W/2, 320, 1)
         else:
             year = int(self.w.years[si])
             C.paste(fr, C.shadowed(C.text_sprite(f"YEAR {year}", C.F_BLACK, 120, WHITE)), W/2, 210)
@@ -132,6 +162,14 @@ class Video:
                 txt = f"Year {y}: {kind} in {self.w.names[tgt]}"
                 spr = C.shadowed(C.block_sprite(txt, C.F_BOLD, 900, 56, 40, self.w.cols[tgt], 2, stroke=3))
                 C.paste(fr, spr, W/2, MY + GH * PX + 58, C.clamp(age / 0.3) * C.clamp((2.5 - age) / 0.4))
+        if T0 <= t < T1:
+            for ci in self.changes:
+                age = (si - ci) / C.FPS
+                if 0 <= age < 1.2:
+                    nl = self.leaders[ci]
+                    spr = C.shadowed(C.block_sprite(f"NEW LEADER: {self.w.names[nl].upper()}!", C.F_BLACK, 940, 70, 44, self.w.cols[nl], 1, stroke=4))
+                    C.paste(fr, spr, W/2, MY - 40, C.clamp(age / 0.15) * C.clamp((1.2 - age) / 0.3), 1 + 0.15 * (1 - C.ease_out(age / 0.3)))
+                    break
         # legend / ranking
         ly = 1660; cols = 2; cw = 470
         for r, (size, i) in enumerate(rank):
@@ -157,12 +195,13 @@ class Video:
 
 def make(ep, out, preview=None):
     v = Video(ep["n"])
-    C.render(v.frame, DUR, out, "epic", ep["n"], preview)
+    C.render(v.frame, DUR, out, "epic", ep["n"], preview, sfx=None if preview else v.sfx)
     k = v.w.k
-    T = [f"{k} Kingdoms Fight For 1,000 Years – Pick A Color! 👑", f"Pick A Color – Who Rules After 1,000 Years? 👑",
-         f"{k} Kingdoms, 1 Island, 1,000 Years ⚔️ Pick Yours!", f"Which Kingdom Survives 1,000 Years? Pick A Color 🏰",
-         f"I Simulated {k} Kingdoms For 1,000 Years 👑", f"Pick A Kingdom – Only One Can Win ⚔️", f"1,000 Years Of War In 30 Seconds – Pick A Color 🗺️"]
+    T = [f"{k} Kingdoms, 1 Winner – Pick A Color! 👑", f"Pick A Color – Biggest Kingdom After 1,000 Years Wins 🗺️",
+         f"{k} Colors, 1 Island, 1 Winner ⚔️ Pick Yours!", f"Pick A Color Before The War Starts ⚔️",
+         f"Pick A Color – The Lead Changes At The End 😱", f"{k} Kingdoms Fight – Only The Biggest Wins 👑", f"Pick A Color: {k} Kingdoms, 1,000 Years, 1 Winner 🏰",
+         f"Christmas War: {k} Kingdoms, 1 Winner – Pick A Color 🎄"]
     title = T[ep["n"] % len(T)] + " #shorts"
-    desc = (f"{k} fictional kingdoms, one island, 1,000 years of wars, plagues and golden ages. Pick your color in the first 3 seconds – did your kingdom win? Comment your color! 👇\n\n"
+    desc = (f"{k} fictional kingdoms, one island, 1,000 years of wars, plagues and golden ages. The biggest kingdom at year 1000 wins. Pick your color in the first 2 seconds – did your kingdom win? Comment your color! 👇\n\n"
             "All worlds and kingdoms are fictional and simulated by Pick A Kingdom.\n\n#shorts #simulation #mapsimulation #kingdoms #pickacolor")
     return {"title": title[:100], "description": desc, "tags": ["kingdom simulation", "map simulation", "pick a color", "fantasy map", "1000 years", "simulation"], "kids": "no"}

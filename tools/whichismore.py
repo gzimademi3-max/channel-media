@@ -6,7 +6,9 @@ import common as C
 from common import W, H
 
 OR_, PU, YEL, WHITE, DARK = (255,140,60), (140,90,255), (255,222,60), (255,255,255), (20,14,40)
-INTRO, ROUND, OUTRO = 0.0, 4.8, 3.0
+INTRO, ROUND, OUTRO = 0.0, 4.3, 2.6
+NR = 4            # rounds per video (~20 s total)
+CD0, CD_END = 0.4, 2.4
 
 def bg():
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -23,7 +25,7 @@ class Quiz:
         if _BG is None: _BG = bg()
         self.ep = ep; rnd = random.Random(ep["n"])
         self.rounds = []
-        for r in ep["set"]["rounds"]:
+        for r in ep["set"]["rounds"][:NR]:
             a = (r[0], r[1], r[2]); b = (r[3], r[4], r[5])
             if rnd.random() < 0.5: a, b = b, a
             self.rounds.append((a, b))
@@ -49,19 +51,20 @@ class Quiz:
         elif t < self.dur - OUTRO:
             k = int((t - INTRO) / ROUND); lt = t - INTRO - k * ROUND
             (a, b) = self.rounds[k]
-            C.paste(fr, C.shadowed(C.text_sprite(f"ROUND {k+1}/5", C.F_BLACK, 70, WHITE)), W/2, 170)
+            C.paste(fr, C.shadowed(C.text_sprite(f"ROUND {k+1}/{NR}", C.F_BLACK, 70, WHITE)), W/2, 170)
             C.paste(fr, C.text_sprite(self.ep["set"]["cat"], C.F_BOLD, 40, (255,255,255)), W/2, 245, 0.85)
             slide = C.ease_out(lt / 0.4)
             for side, (it, cx) in enumerate(((a, 250), (b, 830))):
                 C.paste(fr, self.items[k][side], cx + (1 - slide) * (-300 if side == 0 else 300), 560, slide)
             self.vs(fr, 560, 1 + 0.25 * (1 - C.ease_out(lt / 0.3)))
-            if lt < 3.0:
-                n = 3 - int((lt - 0.5) / 0.83) if lt > 0.5 else 3
-                if lt > 0.5:
-                    C.paste(fr, C.shadowed(C.text_sprite(str(max(1, n)), C.F_BLACK, 230, WHITE)), W/2, 1050, 1, 1 + 0.3 * (1 - C.ease_out(((lt - 0.5) % 0.83) / 0.25)))
+            if lt < CD_END:
+                step = (CD_END - CD0) / 3
+                n = 3 - int((lt - CD0) / step) if lt > CD0 else 3
+                if lt > CD0:
+                    C.paste(fr, C.shadowed(C.text_sprite(str(max(1, n)), C.F_BLACK, 230, WHITE)), W/2, 1050, 1, 1 + 0.3 * (1 - C.ease_out(((lt - CD0) % step) / 0.25)))
                     C.paste(fr, C.shadowed(C.text_sprite("Guess now!", C.F_BOLD, 56, WHITE)), W/2, 1250, 0.9)
             else:
-                rt = lt - 3.0; p = C.ease_out(rt / 0.8)
+                rt = lt - CD_END; p = C.ease_out(rt / 0.6)
                 mx = max(a[1], b[1]); base_y = 1500; maxh = 520
                 win = 0 if a[1] > b[1] else 1
                 for side, (it, cx, col) in enumerate(((a, 270, OR_), (b, 810, PU))):
@@ -71,14 +74,15 @@ class Quiz:
                     if side == win and rt > 0.9:
                         C.paste(fr, C.shadowed(C.text_sprite("MORE ✓" if False else "MORE!", C.F_BLACK, 64, YEL)), cx, base_y + 70, 1, 1 + 0.15 * (1 - C.ease_out((rt - 0.9) / 0.3)))
             # streak dots
-            for i in range(5):
-                x = W/2 - 160 + i * 80; done = i < k or (i == k and lt >= 3.9)
+            C.paste(fr, C.shadowed(C.text_sprite("Can you get 4/4?", C.F_BOLD, 48, WHITE)), W/2, 1790, 0.95)
+            for i in range(NR):
+                x = W/2 - 120 + i * 80; done = i < k or (i == k and lt >= CD_END + 0.9)
                 C.rrect(fr, [x - 22, 1700 - 22, x + 22, 1700 + 22], 22, fill=(YEL if done else (255,255,255)) + (255 if done else 80,))
         else:
             lt = t - (self.dur - OUTRO)
-            C.paste(fr, C.shadowed(C.block_sprite("How many did you get right?", C.F_BLACK, 940, 110, 70, WHITE, 2)), W/2, 650, C.ease_out(lt / 0.4))
-            C.paste(fr, C.shadowed(C.text_sprite("Comment your score! 👇" if False else "Comment your score!", C.F_BLACK, 80, YEL)), W/2, 880, C.ease_out((lt - 0.5) / 0.4))
-            C.paste(fr, C.shadowed(C.text_sprite("FOLLOW FOR A NEW GAME DAILY", C.F_BLACK, 62, WHITE)), W/2, 1080, C.ease_out((lt - 1.1) / 0.4))
+            C.paste(fr, C.shadowed(C.block_sprite("What was your score?", C.F_BLACK, 940, 110, 70, WHITE, 2)), W/2, 650, C.ease_out(lt / 0.3))
+            C.paste(fr, C.shadowed(C.text_sprite(f"_ / {NR}", C.F_BLACK, 200, YEL)), W/2, 900, C.ease_out((lt - 0.3) / 0.3))
+            C.paste(fr, C.shadowed(C.text_sprite("Comment it – new game daily!", C.F_BLACK, 62, WHITE)), W/2, 1120, C.ease_out((lt - 0.8) / 0.3))
         C.paste(fr, self.handle, W/2, 1860, 0.9)
         return fr
 
@@ -86,6 +90,8 @@ def make(ep, out, preview=None):
     q = Quiz(ep)
     C.render(q.frame, q.dur, out, "playful", ep["n"], preview)
     s = ep["set"]
-    desc = (f"5 rounds: {s['cat']}. Guess which is more before the countdown ends – how many did you get right? Comment your score! 👇\n\n"
+    desc = (f"Higher or lower – {NR} rounds: {s['cat']}. Guess which is more before the countdown ends – how many did you get right? Comment your score! 👇\n\n"
             f"Sources: {s['src']}. Numbers are rounded.\n\n#shorts #quiz #trivia #higherorlower #whichismore")
-    return {"title": f"Which Is More? {s['cat']} Edition 🤔 #shorts"[:100], "description": desc, "tags": ["quiz", "trivia", "higher or lower", "which is more", "general knowledge", s["cat"].lower()], "kids": "no"}
+    T = [f"Higher Or Lower: {s['cat']} – Can You Get 4/4? 🤔", f"Which Is More? {s['cat']} – Only Few Get 4/4 🤔",
+         f"Can You Beat This Score? {s['cat']} Higher Or Lower 📈", f"Guess Which Is More: {s['cat']} (4 Rounds) 🤔"]
+    return {"title": (T[ep["n"] % len(T)] + " #shorts")[:100], "description": desc, "tags": ["quiz", "trivia", "higher or lower", "which is more", "general knowledge", s["cat"].lower()], "kids": "no"}

@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw
 import common as C
 
 W, H, FPS = C.W, C.H, C.FPS
-DUR = 27.0
+DUR = 24.0
 CX, CY = W // 2, 1010
 THEMES = [  # bg top, bg bottom, palette
     ((8, 8, 16), (20, 14, 38), [(255, 71, 87), (255, 193, 7), (46, 213, 115), (30, 144, 255), (165, 94, 234), (255, 127, 180)]),
@@ -22,15 +22,16 @@ class Sim:
         rng = random.Random(9000 + n)
         self.rng = rng
         self.mode = "grow" if n % 3 == 2 else "escape"
+        self.fail = n % 5 == 4  # some episodes end "so close" for suspense
         self.theme = THEMES[n % len(THEMES)]
         self.trail = n % 2 == 0
         self.g = rng.uniform(900, 1500)
         dt = 1 / (FPS * 8)
         self.frames = []  # per video frame: (balls[(x,y,r)], rings_alive list, escaped count)
         self.sfx = []
-        T0, T1 = 0.3, DUR - 4.0
+        T0, T1 = 0.3, DUR - 1.8
         if self.mode == "escape":
-            k = rng.choice([10, 12, 14, 16])
+            k = rng.choice([12, 14, 16, 18, 20])
             self.k = k
             rmin, rmax = 120, 480
             self.rings = [dict(r=rmin + (rmax - rmin) * i / (k - 1), gap=math.radians(rng.uniform(34, 48)),
@@ -44,7 +45,7 @@ class Sim:
             x, y, r = CX + rng.uniform(-60, 60), CY - 150, 14
             vx, vy = rng.uniform(-420, 420), 0
         t = 0.0; bounce_i = 0; done_t = None; last_esc = T0
-        target = (T1 - 1.5 - T0) / max(1, self.k)
+        target = (T1 - 1.2 - T0) / max(1, self.k)
         steps = int(DUR * FPS * 8)
         for s in range(steps):
             if T0 <= t <= T1 and done_t is None:
@@ -63,6 +64,9 @@ class Sim:
                             if d > inner["r"]:
                                 inner["alive"] = False; inner["t_break"] = t; last_esc = t
                                 self.sfx.append((t, PENTA[min(9, sum(not q["alive"] for q in self.rings) % 10)] * 2, 0.9))
+                        elif not (self.fail and sum(q["alive"] for q in self.rings) == 1) and t - last_esc > max(0.3, (T1 - 0.8 - t) / max(1, sum(q["alive"] for q in self.rings))) * 1.15 and d + r >= inner["r"] - 6:
+                            inner["alive"] = False; inner["t_break"] = t; last_esc = t
+                            self.sfx.append((t, PENTA[min(9, sum(not q["alive"] for q in self.rings) % 10)] * 2, 0.9))
                         else:
                             nx, ny = dx / d, dy / d
                             vn = vx * nx + vy * ny
@@ -71,7 +75,8 @@ class Sim:
                                 sp = math.hypot(vx, vy); boost = max(1.0, 650 / max(sp, 1))
                                 vx *= 1.01 * min(boost, 1.25); vy *= 1.01 * min(boost, 1.25)
                                 self.sfx.append((t, PENTA[bounce_i % 10], 0.55)); bounce_i += 1
-                                if t - last_esc > target * 0.5: inner["gap"] = min(math.radians(200), inner["gap"] + math.radians(16))
+                                left = sum(q["alive"] for q in self.rings); due = (T1 - 1.0 - t) / max(1, left)
+                                if t - last_esc > min(target, max(0.25, due)) * 0.45: inner["gap"] = min(math.radians(220), inner["gap"] + math.radians(22))
                             x, y = CX + nx * (inner["r"] - 6 - r), CY + ny * (inner["r"] - 6 - r)
                 else:
                     if d + r >= self.R:
@@ -79,7 +84,8 @@ class Sim:
                         vn = vx * nx + vy * ny
                         if vn > 0:
                             vx -= 2 * vn * nx; vy -= 2 * vn * ny
-                            r = min(self.R - 2, r + rng.uniform(5, 9))
+                            rate = bounce_i / max(0.5, t - T0); need = (self.R - 40 - r) / max(1.0, rate * max(0.3, T1 - 0.1 - t))
+                            r = min(self.R - 2, r + max(1.5, min(14.0, need * rng.uniform(0.65, 0.95))))
                             sp = math.hypot(vx, vy)
                             if sp < 700: vx, vy = vx * 700 / sp, vy * 700 / sp
                             self.sfx.append((t, PENTA[bounce_i % 10], 0.6)); bounce_i += 1
@@ -140,28 +146,28 @@ class Video:
         f.alpha_composite(ov)
         # HUD
         if s.mode == "escape":
-            hook = f"Can the ball escape all {s.k} rings?"
-            counter = f"{esc} / {s.k}"
+            hook = f"Can 1 ball escape {s.k} rings?"
+            counter = f"RINGS LEFT: {s.k - esc}"
         else:
-            hook = "Every bounce makes it bigger..."
-            counter = f"{min(100, int(100 * r / (s.R - 40)))}%"
-        if t < 4.5:
-            a = 1 - C.clamp((t - 3.8) / 0.7)
+            hook = "Every bounce makes it bigger – can it fill the circle?"
+            counter = f"FILLED: {min(100, int(100 * r / (s.R - 40)))}%"
+        if done is None and not (s.mode == "escape" and t > DUR - 2.2):
             spr = C.block_sprite(hook, C.F_BLACK, 940, 84, 52, (255, 255, 255), 2, 3)
-            C.paste(f, spr, W // 2, 300, alpha=a, center=True)
-        cs = C.text_sprite(counter, C.F_BLACK, 120, (255, 255, 255), 4)
+            sc = 1.0 if t < 2.5 else 0.72
+            C.paste(f, spr, W // 2, 300 if t < 2.5 else 250, alpha=1.0, scale=sc, center=True)
+        cs = C.text_sprite(counter, C.F_BLACK, 96, (255, 255, 255), 4)
         C.paste(f, cs, W // 2, 1600, center=True)
-        if done is None and s.mode == "escape" and t > DUR - 3.8:
-            k = C.ease_out((t - DUR + 3.8) / 0.6)
+        if done is None and s.mode == "escape" and t > DUR - 2.2:
+            k = C.ease_out((t - DUR + 2.2) / 0.5)
             C.paste(f, C.text_sprite("SO CLOSE!", C.F_BLACK, 150, (255, 120, 120), 6), W // 2, 330, alpha=k, scale=0.7 + 0.3 * k, center=True)
-            C.paste(f, C.text_sprite("Rematch tomorrow?", C.F_BOLD, 64, (255, 255, 255)), W // 2, 470, alpha=C.clamp(t - DUR + 2.6), center=True)
+            C.paste(f, C.text_sprite("Rematch tomorrow?", C.F_BOLD, 64, (255, 255, 255)), W // 2, 470, alpha=C.clamp((t - DUR + 1.6) * 2), center=True)
         if done is not None and t > done + 0.3:
             k = C.ease_out((t - done - 0.3) / 0.6)
             msg = "ESCAPED!" if s.mode == "escape" else "FULL!"
             sp = C.text_sprite(msg, C.F_BLACK, 150, (255, 230, 80), 6)
             C.paste(f, sp, W // 2, 330, alpha=k, scale=0.7 + 0.3 * k, center=True)
-            if t > done + 1.6:
-                C.paste(f, C.text_sprite("Did you guess it?", C.F_BOLD, 64, (255, 255, 255)), W // 2, 470, alpha=C.clamp(t - done - 1.6), center=True)
+            if t > done + 0.9:
+                C.paste(f, C.text_sprite("Did you guess it?", C.F_BOLD, 64, (255, 255, 255)), W // 2, 470, alpha=C.clamp((t - done - 0.9) * 2), center=True)
         return f
 
 
@@ -170,11 +176,11 @@ def make(ep, out, preview=None):
     s = v.s
     C.render(v.frame, DUR, out, ["playful", "nature", "dark"][ep["n"] % 3], ep["n"], preview, sfx=None if preview else s.sfx)
     if s.mode == "escape":
-        T = [f"Can The Ball Escape {s.k} Spinning Rings? 🟡", f"{s.k} Rings, 1 Ball – Will It Escape? 😮", f"Oddly Satisfying: Ball vs {s.k} Rings 🌀",
-             f"The Ball Has To Break {s.k} Rings 🔊", f"Wait For The Last Ring… 🟡"]
+        T = [f"Can 1 Ball Escape {s.k} Spinning Rings? 🟡", f"{s.k} Rings, 1 Ball – Can It Escape? 😮", f"Will The Ball Escape All {s.k} Rings? 🌀",
+             f"1 Ball vs {s.k} Rings – Escape Or Stuck? 🔊", f"Can It Break {s.k} Rings Before Time Runs Out? 🟡", f"{s.k} Rings Left… Will It Escape? 😮"]
         desc = f"One ball, {s.k} spinning rings, one gap in each. Can it break out? Watch till the end 👇\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
     else:
-        T = ["Every Bounce Makes The Ball Bigger 🟡", "It Grows With Every Bounce… 😮", "Oddly Satisfying: Growing Ball 🌀", "Will It Fill The Circle? 🔊"]
+        T = ["Every Bounce Makes It Bigger – Can It Fill The Circle? 🟡", "Can 1 Ball Fill The Whole Circle? 😮", "It Grows With Every Bounce – Will It Fill 100%? 🌀", "How Many Bounces To Fill The Circle? 🔊"]
         desc = "Every bounce makes the ball grow. How many bounces until it fills the circle? Guess in the comments 👇\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
     title = T[ep["n"] % len(T)] + " #shorts"
     return {"title": title[:100], "description": desc,

@@ -10,7 +10,7 @@ X0, Y0 = (W - S) // 2, 430   # image position
 T_START, CUT_DT = 0.35, 0.95
 N_CUTS = 14                  # 1x1 -> 128x128 (16,384 pixels)
 T_REVEAL = T_START + N_CUTS * CUT_DT + 0.3
-DUR = T_REVEAL + 4.2
+DUR = T_REVEAL + 3.4
 
 # ---------------------------------------------------------------- original artwork (flat style, drawn in code)
 def _sky(d, top, bottom, n=512):
@@ -101,6 +101,10 @@ SCENES = [
     ("whale", whale, ["Me after eating at grandma's", "Me taking a deep breath before Monday", "Me in the pool on vacation"]),
     ("cactus", cactus, ["Me pretending everything is fine", "Me when someone says 'we need to talk'", "Too cool for this heat"]),
 ]
+CATEGORY = {"cat_beach": "an animal", "dog_party": "an animal", "frog": "an animal", "whale": "an animal", "pizza": "food", "coffee": "a drink",
+            "rocket": "something in space", "snowman": "something wintery", "ghost": "something spooky", "cactus": "a plant"}
+ORDER = ["cat_beach", "pizza", "rocket", "frog", "coffee", "snowman", "whale", "cactus", "dog_party", "ghost"]
+SCENES = sorted(SCENES, key=lambda sc: ORDER.index(sc[0]))
 THEMES = [((26, 18, 48), (36, 24, 70), (255, 205, 60)), ((10, 24, 40), (16, 46, 70), (120, 220, 255)), ((32, 12, 24), (60, 20, 40), (255, 140, 170)),
           ((14, 28, 18), (22, 52, 32), (170, 255, 120)), ((30, 22, 10), (58, 40, 16), (255, 190, 90))]
 
@@ -173,20 +177,23 @@ class Video:
             k = 0 if t < T_START else min(N_CUTS, int((t - T_START) / CUT_DT) + (1 if (t - T_START) % CUT_DT > 0.36 else 0))
             k = max(0, min(N_CUTS, k))
             f.paste(self.level_img(k), (X0, Y0))
-            C.paste(f, C.block_sprite("WAIT FOR THE FINAL IMAGE...", C.F_BLACK, 720, 84, 52, self.theme[2], 2, 3), W // 2, 250, center=True)
+            C.paste(f, C.text_sprite("GUESS THE PICTURE!", C.F_BLACK, 84, self.theme[2], 3), W // 2, 230, center=True)
+            C.paste(f, C.text_sprite(f"Hint: {CATEGORY[self.name]}", C.F_BOLD, 50, (255, 255, 255), 2), W // 2, 330, center=True)
+            if 6 <= k <= 8:
+                C.paste(f, C.text_sprite("Guess now!", C.F_BLACK, 70, (255, 255, 255), 4), W // 2, Y0 + S // 2, alpha=0.9, scale=1 + 0.06 * math.sin(t * 9), center=True)
             # knife animation during each cut
             if T_START <= t < T_START + N_CUTS * CUT_DT:
                 i = int((t - T_START) / CUT_DT); ph = ((t - T_START) % CUT_DT) / 0.5
                 if ph <= 1: self.knife(f, self.axes[i], C.ease_io(ph))
             nx, ny = self.levels[k]
-            C.paste(f, C.text_sprite(f"CUTS: {k}   PIXELS: {nx * ny:,}".replace(",", "'"), C.F_BLACK, 56, (255, 255, 255)), W // 2, Y0 + S + 70, center=True)
+            C.paste(f, C.text_sprite((f"CUT {k}  →  {nx * ny:,} PIECES" if k else "1 BLURRY PIXEL").replace(",", "'"), C.F_BLACK, 56, (255, 255, 255)), W // 2, Y0 + S + 70, center=True)
         else:
             a = C.ease_out((t - T_REVEAL) / 0.4)
             f.paste(self.art, (X0, Y0))
             if a < 1:  # white flash
                 fl = Image.new("RGBA", (S, S), (255, 255, 255, int(200 * (1 - a)))); f.alpha_composite(fl, (X0, Y0))
             C.paste(f, C.text_sprite("FINAL IMAGE!", C.F_BLACK, 96, (90, 230, 120), 4), W // 2, 250, alpha=a, scale=.8 + .2 * a, center=True)
-            C.paste(f, C.text_sprite(f"CUTS: {N_CUTS}   PIXELS: 16'384", C.F_BLACK, 56, (255, 255, 255)), W // 2, Y0 + S + 70, center=True)
+            C.paste(f, C.text_sprite(f"Did you guess it before cut {N_CUTS}?", C.F_BOLD, 52, (255, 255, 255)), W // 2, Y0 + S + 70, center=True)
             if t > T_REVEAL + 0.6:
                 b = C.ease_out((t - T_REVEAL - 0.6) / 0.4)
                 C.rrect(f, (110, Y0 + S + 130, W - 110, Y0 + S + 290), 30, fill=(255, 255, 255, int(255 * b)))
@@ -198,9 +205,9 @@ class Video:
 def make(ep, out, preview=None):
     v = Video(ep["n"])
     C.render(v.frame, DUR, out, ["playful", "tension", "nature"][ep["n"] % 3], ep["n"], preview, sfx=None if preview else v.sfx)
-    T = ["Wait For The Final Image… 🔪", "Guess The Picture Before The Last Cut 🔪", "16,384 Pixels Later… 😂", "Can You Guess It After 5 Cuts? 🔪",
-         "1 Pixel → 16,384 Pixels 🔪", "Wait For It… 😂", "Don't Skip The Last Cut 🔪"]
+    T = ["Guess The Picture Before The Last Cut 🔪", "How Many Cuts Until You Know What It Is? 🔪", "Guess It Before The Knife Does 😂",
+         "Can You Guess It After 8 Cuts? 🔪", "1 Blurry Pixel… What Is It? 🔪", "Guess The Picture – Hint In The Video 😂", "Only Few Guess This Before Cut 10 🔪"]
     title = T[ep["n"] % len(T)] + " #shorts"
-    desc = ("A knife slices one blurry pixel into 16,384 – can you guess the picture before the final image? Comment your guess! 👇\n\n"
+    desc = ("A knife slices one blurry pixel again and again – can you guess the picture before the last cut? Comment after which cut you knew it! 👇\n\n"
             "Original artwork made by Pixel Cut.\n\n#shorts #satisfying #pixelart #guessthepicture #waitforit")
     return {"title": title[:100], "description": desc, "tags": ["satisfying", "pixel art", "guess the picture", "wait for it", "final image", "oddly satisfying"], "kids": "no"}

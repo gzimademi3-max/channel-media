@@ -19,7 +19,7 @@ BIOMES = [
 ]
 EVENT_TXT = {"drought":"A DROUGHT hit", "fire":"LIGHTNING. FIRE.", "flood":"The jar FLOODED", "disease":"A DISEASE spread",
              "heatwave":"A HEATWAVE hit", "freeze":"Everything FROZE", "sandstorm":"A SANDSTORM hit"}
-DUR, T0, T1 = 26.0, 0.4, 21.5   # intro until T0, days run T0..T1, outro after
+DUR, T0, T1 = 22.5, 1.3, 18.6   # day-100 teaser until T0, days run T0..T1, outro after
 
 def simulate(rng, biome):
     days = 101; P = np.zeros(days); Hh = np.zeros(days); Q = np.zeros(days)
@@ -64,8 +64,9 @@ class Jar:
         self.plant_x = rng.uniform(self.jx0 + 40, self.jx1 - 40, 60)
         self.plant_h = rng.uniform(0.5, 1.0, 60)
         self.herb_seed = rng.uniform(0, 1000, 60); self.pred_seed = rng.uniform(0, 1000, 20)
-        self.title = C.shadowed(C.block_sprite(f"I SEALED A {self.b['name'].upper()} IN A JAR", C.F_BLACK, 940, 110, 70, (245,255,248), 2))
-        self.sub = C.shadowed(C.text_sprite("...for 100 days", C.F_BOLD, 64, (150,240,180)))
+        b = self.b
+        self.title = C.shadowed(C.block_sprite(f"{b['herb']} vs {b['pred']}: who survives?", C.F_BLACK, 940, 96, 60, (245,255,248), 2))
+        self.sub = C.shadowed(C.text_sprite("This is day 100. Watch how it happened.", C.F_BOLD, 44, (150,240,180)))
         self.captions = self._captions()
         self.leg = [C.text_sprite(s, C.F_BOLD, 34, col) for s, col in ((self.b["prod"], (110,230,130)), (self.b["herb"], (255,210,120)), (self.b["pred"], (255,110,110)))]
         self.handle = C.text_sprite("@JarWorld", C.F_MED, 40, (160,230,190))
@@ -100,6 +101,7 @@ class Jar:
         return g
 
     def day_at(self, t):
+        if t < T0: return 100.0   # hook: show the end state first
         return C.clamp((t - T0) / (T1 - T0)) * 100
 
     def frame(self, t):
@@ -165,10 +167,15 @@ class Jar:
         if ev_on and ev == "fire" and abs(day - self.info["t_e"]) < 0.4:
             fr.alpha_composite(Image.new("RGBA", (W, H), (255,255,255,140)))
         # HUD
-        if t < 2.4:
-            a = 1 - C.clamp((t - 1.9) / 0.5)
-            C.paste(fr, self.title, W/2, 165, a, 1 + 0.05 * math.sin(t * 7))
-            C.paste(fr, self.sub, W/2, 300, a)
+        if t < T0:
+            C.paste(fr, C.shadowed(C.text_sprite("DAY 100", C.F_BLACK, 130, (255,230,120))), W/2, 190, 1, 1 + 0.06 * math.sin(t * 8))
+            C.paste(fr, self.sub, W/2, 305, 1)
+            if t > T0 - 0.35:  # rewind flash
+                fr.alpha_composite(Image.new("RGBA", (W, H), (255,255,255,int(200 * C.clamp((t - T0 + 0.35) / 0.35)))))
+        elif t < T0 + 2.0:
+            a = 1 - C.clamp((t - T0 - 1.6) / 0.4)
+            C.paste(fr, self.title, W/2, 160, a, 1 + 0.04 * math.sin(t * 7))
+            C.paste(fr, C.shadowed(C.text_sprite("DAY 0", C.F_BLACK, 64, (245,255,248))), W/2, 318, a)
         else:
             ds = C.shadowed(C.text_sprite(f"DAY {int(day)}", C.F_BLACK, 140, (245,255,248)))
             C.paste(fr, ds, W/2, 250)
@@ -204,16 +211,22 @@ class Jar:
         for arr, mult, col in ((self.P, 1, (110,230,130)), (self.Hh, 2, (255,210,120)), (self.Q, 4, (255,110,110))):
             pts = [(x0 + (x1 - x0) * k / 100, y1 - (y1 - y0) * C.clamp(arr[k] * mult / self.scale)) for k in range(n)]
             if len(pts) > 1: d.line(pts, fill=col, width=6, joint="curve")
-        lx = x0
-        for spr in self.leg:
-            fr.alpha_composite(spr, (int(lx), y0 - 75)); lx += spr.width + 40
+        lx = x0; di = min(100, int(day))
+        for spr, arr, mult, col in zip(self.leg, (self.P, self.Hh, self.Q), (6, 10, 4), ((110,230,130), (255,210,120), (255,110,110))):
+            fr.alpha_composite(spr, (int(lx), y0 - 75))
+            cnt = C.text_sprite(str(int(round(arr[di] * mult))), C.F_BLACK, 38, col)
+            fr.alpha_composite(cnt, (int(lx + spr.width + 10), y0 - 77)); lx += spr.width + cnt.width + 50
 
 def make(ep, out, preview=None):
     idx = ep["n"]
     j = Jar(idx)
     C.render(j.frame, DUR, out, "nature", idx, preview)
     b = j.b
-    title = ep.get("title") or f"I Sealed {'An' if b['name'][0] in 'AEIOU' else 'A'} {b['name']} In A Jar For 100 Days 🫙 #shorts"
-    desc = (f"{b['prod']}, {b['herb'].lower()} and {b['pred'].lower()} – sealed in one jar for 100 days. Who survives? 👇\n"
+    a_ = 'An' if b['name'][0] in 'AEIOU' else 'A'
+    T = [f"{b['herb']} vs {b['pred']}: Who Survives 100 Days In A Jar? 🫙", f"Day 1 vs Day 100: {a_} {b['name']} In A Jar 🫙",
+         f"3 Species, 1 Jar – Who Survives 100 Days? 🫙", f"I Simulated {a_} {b['name']} In A Jar For 100 Days 🫙",
+         f"This Is Day 100… How Did The {b['name']} Jar Get Here? 🫙", f"{b['name']} In A Jar: Only One Species Survives? 🫙"]
+    title = ep.get("title") or (T[idx % len(T)] + " #shorts")
+    desc = (f"{b['prod']}, {b['herb'].lower()} and {b['pred'].lower()} – sealed in one jar for 100 days. You saw day 100 first – did you guess who survives? 👇\n"
             f"Which ecosystem should I seal next?\n\nComputer simulation made by JarWorld.\n\n#shorts #simulation #ecosystem #terrarium #jarworld")
     return {"title": title[:100], "description": desc, "tags": ["simulation", "ecosystem", "terrarium", "jar", "100 days", b["name"].lower()], "kids": "no"}

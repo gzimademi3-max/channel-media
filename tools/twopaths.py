@@ -6,7 +6,7 @@ import common as C
 from common import W, H
 
 GREEN, RED, GOLD, WHITE, MUTED = (46,220,140), (255,92,92), (255,200,70), (242,245,250), (175,185,215)
-DUR, T0, T1 = 21.0, 0.5, 16.5
+DUR, T0, T1 = 14.0, 0.0, 9.4
 
 def series(p, years):
     vals, v = [0.0], 0.0
@@ -38,7 +38,7 @@ class Race:
         self.A = series(sc["a"], self.Y); self.B = series(sc["b"], self.Y)
         self.mx = max(self.A.max(), self.B.max(), 1)
         self.title = C.shadowed(C.block_sprite(sc["title"].upper(), C.F_BLACK, 960, 104, 64, WHITE, 2))
-        self.same = C.shadowed(C.text_sprite("Same start. Different choices.", C.F_BOLD, 52, GOLD))
+        self.same = C.shadowed(C.text_sprite(f"Guess the gap after {sc['years']} years 👇".replace(" 👇", ""), C.F_BOLD, 52, GOLD))
         self.na = C.text_sprite(sc["a"]["name"], C.F_BLACK, 58, GREEN); self.nb = C.text_sprite(sc["b"]["name"], C.F_BLACK, 58, RED)
         self.da = C.block_sprite(sc["a"]["desc"], C.F_MED, 430, 36, 26, MUTED, 2); self.db = C.block_sprite(sc["b"]["desc"], C.F_MED, 430, 36, 26, MUTED, 2)
         self.disc = C.text_sprite("Simplified simulation. Not financial advice.", C.F_MED, 30, (140,150,180))
@@ -56,9 +56,10 @@ class Race:
         y = self.yr(t); age = self.sc["start_age"] + int(y)
         intro = t < T0
         # header
-        if t < 2.2:
-            C.paste(fr, self.title, W/2, 230, 1 - C.clamp((t - 1.8) / 0.4), 1 + 0.04 * math.sin(t * 7))
-        if t >= 2.2:
+        if t < 2.0:
+            C.paste(fr, self.title, W/2, 160, 1 - C.clamp((t - 1.7) / 0.3), 1 + 0.04 * math.sin(t * 7))
+            C.paste(fr, self.same, W/2, 335, 1 - C.clamp((t - 1.7) / 0.3))
+        if t >= 2.0:
             C.paste(fr, C.shadowed(C.text_sprite(f"AGE {age}", C.F_BLACK, 120, WHITE)), W/2, 200)
             C.paste(fr, C.text_sprite(f"Year {int(y)} of {self.Y}", C.F_MED, 40, MUTED), W/2, 290)
         # two cards
@@ -92,12 +93,12 @@ class Race:
             fr.alpha_composite(Image.new("RGBA", (W, H), (0,0,0,int(185 * C.clamp(lt / 0.5)))))
             a, b = self.A[-1], self.B[-1]
             diff = abs(a - b); win = self.sc["a"]["name"] if a >= b else self.sc["b"]["name"]
-            C.paste(fr, C.shadowed(C.text_sprite(f"AGE {self.sc['start_age'] + self.Y}", C.F_BLACK, 110, WHITE)), W/2, 520, C.ease_out(lt / 0.4))
-            C.paste(fr, C.text_sprite(f"{self.sc['a']['name']}: ${C.fmt_num(a)}", C.F_BLACK, 80, GREEN), W/2, 720, C.ease_out((lt - 0.4) / 0.4))
-            C.paste(fr, C.text_sprite(f"{self.sc['b']['name']}: ${C.fmt_num(b)}", C.F_BLACK, 80, RED), W/2, 840, C.ease_out((lt - 0.8) / 0.4))
-            C.paste(fr, C.shadowed(C.text_sprite(f"Difference: ${C.fmt_num(diff)}", C.F_BLACK, 76, GOLD)), W/2, 1010, C.ease_out((lt - 1.3) / 0.4), 1 + 0.1 * math.sin(max(0, lt - 1.7) * 5) * C.clamp((lt - 1.3) / 0.3))
-            C.paste(fr, C.shadowed(C.text_sprite("Which path are you on?", C.F_BOLD, 64, WHITE)), W/2, 1200, C.ease_out((lt - 2.0) / 0.4))
-            C.paste(fr, C.shadowed(C.text_sprite("FOLLOW FOR THE NEXT RACE", C.F_BLACK, 68, GREEN)), W/2, 1350, C.ease_out((lt - 2.6) / 0.4))
+            C.paste(fr, C.shadowed(C.text_sprite(f"AGE {self.sc['start_age'] + self.Y}", C.F_BLACK, 110, WHITE)), W/2, 520, C.ease_out(lt / 0.3))
+            C.paste(fr, C.text_sprite(f"{self.sc['a']['name']}: ${C.fmt_num(a)}", C.F_BLACK, 80, GREEN), W/2, 720, C.ease_out((lt - 0.2) / 0.3))
+            C.paste(fr, C.text_sprite(f"{self.sc['b']['name']}: ${C.fmt_num(b)}", C.F_BLACK, 80, RED), W/2, 840, C.ease_out((lt - 0.4) / 0.3))
+            C.paste(fr, C.shadowed(C.text_sprite(f"Difference: ${C.fmt_num(diff)}", C.F_BLACK, 76, GOLD)), W/2, 1010, C.ease_out((lt - 0.7) / 0.3), 1 + 0.1 * math.sin(max(0, lt - 1.0) * 5) * C.clamp((lt - 0.7) / 0.3))
+            C.paste(fr, C.shadowed(C.text_sprite("Which path are you on?", C.F_BOLD, 64, WHITE)), W/2, 1200, C.ease_out((lt - 1.2) / 0.3))
+            C.paste(fr, C.shadowed(C.text_sprite("FOLLOW FOR THE NEXT RACE", C.F_BLACK, 68, GREEN)), W/2, 1350, C.ease_out((lt - 1.7) / 0.3))
         C.paste(fr, self.disc, W/2, 1610, 0.9)
         C.paste(fr, self.handle, W/2, 1860, 0.9)
         return fr
@@ -109,4 +110,6 @@ def make(ep, out, preview=None):
     desc = (f"{sc['a']['name']}: {sc['a']['desc']}. {sc['b']['name']}: {sc['b']['desc']}. After {sc['years']} years the gap is ${C.fmt_num(abs(a-b))}. Which path are you on? 👇\n\n"
             f"Simplified simulation with constant average returns ({sc['a'].get('rate',0)*100:.0f}% for {sc['a']['name']}). Real markets go up and down. Not financial advice.\n\n"
             "#shorts #personalfinance #investing #money #compoundinterest #twopaths")
-    return {"title": f"{sc['title']} 💸 #shorts"[:100], "description": desc, "tags": ["personal finance", "money", "investing", "compound interest", "simulation", "saving"], "kids": "no"}
+    T = [f"{sc['title']} – Guess The Gap 💸", f"{sc['title']}: Same Salary, Different Life 💸", f"{sc['title']} – Which Path Are You On? 💸",
+         f"{sc['title']} After {sc['years']} Years 😳"]
+    return {"title": (T[ep["n"] % len(T)] + " #shorts")[:100], "description": desc, "tags": ["personal finance", "money", "investing", "compound interest", "simulation", "saving"], "kids": "no"}
