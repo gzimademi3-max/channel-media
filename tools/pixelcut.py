@@ -7,7 +7,7 @@ import common as C
 W, H, FPS = C.W, C.H, C.FPS
 S = 880                      # image square size
 X0, Y0 = (W - S) // 2, 430   # image position
-T_START, CUT_DT = 1.4, 1.1
+T_START, CUT_DT = 0.35, 0.95
 N_CUTS = 14                  # 1x1 -> 128x128 (16,384 pixels)
 T_REVEAL = T_START + N_CUTS * CUT_DT + 0.3
 DUR = T_REVEAL + 4.2
@@ -138,7 +138,7 @@ class Video:
             else: ny *= 2
             self.levels.append((nx, ny))
         self.cache = {}
-        self.sfx = [(T_START + i * CUT_DT + 0.42, 220 + 40 * (i % 6), 0.7) for i in range(N_CUTS)] + [(T_REVEAL, 784, 1.0), (T_REVEAL + .12, 1046, .9)]
+        self.sfx = [(T_START + i * CUT_DT + 0.36, 220 + 40 * (i % 6), 0.7) for i in range(N_CUTS)] + [(T_REVEAL, 784, 1.0), (T_REVEAL + .12, 1046, .9)]
 
     def level_img(self, k):
         if k in self.cache: return self.cache[k]
@@ -170,13 +170,13 @@ class Video:
     def frame(self, t):
         f = self.bg.copy()
         if t < T_REVEAL:
-            k = 0 if t < T_START else min(N_CUTS, int((t - T_START) / CUT_DT) + (1 if (t - T_START) % CUT_DT > 0.42 else 0))
+            k = 0 if t < T_START else min(N_CUTS, int((t - T_START) / CUT_DT) + (1 if (t - T_START) % CUT_DT > 0.36 else 0))
             k = max(0, min(N_CUTS, k))
             f.paste(self.level_img(k), (X0, Y0))
             C.paste(f, C.block_sprite("WAIT FOR THE FINAL IMAGE...", C.F_BLACK, 720, 84, 52, self.theme[2], 2, 3), W // 2, 250, center=True)
             # knife animation during each cut
             if T_START <= t < T_START + N_CUTS * CUT_DT:
-                i = int((t - T_START) / CUT_DT); ph = ((t - T_START) % CUT_DT) / 0.6
+                i = int((t - T_START) / CUT_DT); ph = ((t - T_START) % CUT_DT) / 0.5
                 if ph <= 1: self.knife(f, self.axes[i], C.ease_io(ph))
             nx, ny = self.levels[k]
             C.paste(f, C.text_sprite(f"CUTS: {k}   PIXELS: {nx * ny:,}".replace(",", "'"), C.F_BLACK, 56, (255, 255, 255)), W // 2, Y0 + S + 70, center=True)

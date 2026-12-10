@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw
 import common as C
 
 W, H, FPS = C.W, C.H, C.FPS
-DUR, T_RACE, T_FINISH = 31.0, 3.6, 24.5
+DUR, T_RACE, T_FINISH = 24.0, 0.6, 19.5
 MARBLES = [("RED", (255, 71, 87)), ("GREEN", (46, 213, 115)), ("BLUE", (30, 144, 255)), ("YELLOW", (255, 205, 40)),
            ("PURPLE", (165, 94, 234)), ("ORANGE", (255, 127, 60)), ("PINK", (255, 120, 190)), ("CYAN", (0, 220, 230))]
 THEMES = [((14, 16, 34), (36, 22, 70), (88, 92, 140)), ((8, 24, 18), (16, 60, 40), (90, 130, 100)),
@@ -98,7 +98,7 @@ class Video:
         self.sfx = []
         # sfx: winner crossing + boosts
         self.sfx.append((T_FINISH, 880, 1.0)); self.sfx.append((T_FINISH + 0.12, 1318, 0.8))
-        for k3 in range(3): self.sfx.append((0.8 + k3 * 0.9, 660, 0.6))
+        pass
         self.sfx.append((T_RACE, 990, 0.9))
 
     def frame(self, t):
@@ -153,15 +153,10 @@ class Video:
             f.alpha_composite(small[i], (int(cx - 32), 128))
             d2 = ImageDraw.Draw(f); d2.text((cx, 240), str(j + 1), font=C.font(C.F_BLACK, 28), fill=(255, 255, 255), anchor="ms")
         # intro
-        if t < T_RACE:
-            spr = C.text_sprite("PICK A MARBLE!", C.F_BLACK, 104, (255, 255, 255), 5)
-            C.paste(f, spr, W // 2, 420, center=True)
-            c = 3 - int(t / 1.2) if t < 3.6 else 0
-            if c > 0:
-                k = (t % 1.2) / 1.2
-                C.paste(f, C.text_sprite(str(c), C.F_BLACK, 220, (255, 220, 60), 8), W // 2, 640, alpha=1 - k * 0.6, scale=1.3 - 0.3 * k, center=True)
-        elif t < T_RACE + 0.8:
-            C.paste(f, C.text_sprite("GO!", C.F_BLACK, 220, (60, 230, 120), 8), W // 2, 640, alpha=1 - (t - T_RACE) / 0.8, center=True)
+        if t < 2.6:  # hook: race already running, pick fast
+            a = 1 - C.clamp((t - 2.1) / 0.5)
+            C.paste(f, C.text_sprite("PICK A MARBLE!", C.F_BLACK, 104, (255, 255, 255), 5), W // 2, 420, alpha=a, scale=1 + 0.05 * math.sin(t * 8), center=True)
+            C.paste(f, C.text_sprite("Who wins?", C.F_BLACK, 80, (255, 220, 60), 5), W // 2, 540, alpha=a, center=True)
         # winner
         if t >= T_FINISH:
             w = r.order[0]; name, col = r.m[w]

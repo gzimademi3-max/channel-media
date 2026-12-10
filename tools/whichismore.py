@@ -6,7 +6,7 @@ import common as C
 from common import W, H
 
 OR_, PU, YEL, WHITE, DARK = (255,140,60), (140,90,255), (255,222,60), (255,255,255), (20,14,40)
-INTRO, ROUND, OUTRO = 2.2, 5.2, 3.6
+INTRO, ROUND, OUTRO = 0.0, 4.8, 3.0
 
 def bg():
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)

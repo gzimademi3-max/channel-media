@@ -6,7 +6,7 @@ import common as C
 from common import W, H
 
 GREEN, RED, GOLD, WHITE, MUTED = (46,220,140), (255,92,92), (255,200,70), (242,245,250), (175,185,215)
-DUR, T0, T1 = 26.0, 3.2, 20.5
+DUR, T0, T1 = 21.0, 0.5, 16.5
 
 def series(p, years):
     vals, v = [0.0], 0.0
@@ -56,16 +56,15 @@ class Race:
         y = self.yr(t); age = self.sc["start_age"] + int(y)
         intro = t < T0
         # header
-        if intro:
-            C.paste(fr, self.title, W/2, 300, 1, 1 + 0.07 * (1 - C.ease_out(t / 0.4)))
-            C.paste(fr, self.same, W/2, 470, C.ease_out((t - 0.6) / 0.4))
-        else:
+        if t < 2.2:
+            C.paste(fr, self.title, W/2, 230, 1 - C.clamp((t - 1.8) / 0.4), 1 + 0.04 * math.sin(t * 7))
+        if t >= 2.2:
             C.paste(fr, C.shadowed(C.text_sprite(f"AGE {age}", C.F_BLACK, 120, WHITE)), W/2, 200)
             C.paste(fr, C.text_sprite(f"Year {int(y)} of {self.Y}", C.F_MED, 40, MUTED), W/2, 290)
         # two cards
         for k, (nm, ds, arr, col, cx) in enumerate(((self.na, self.da, self.A, GREEN, 280), (self.nb, self.db, self.B, RED, 800))):
-            a = C.ease_out((t - 1.0 - 0.3 * k) / 0.4)
-            top = 380 if not intro else 600
+            a = C.ease_out((t + 0.2 - 0.1 * k) / 0.3)
+            top = 380
             C.rrect(fr, [cx - 245, top, cx + 245, top + 330], 30, fill=(0,0,0,int(120 * a)), outline=col + (int(200 * a),), width=4)
             C.paste(fr, nm, cx, top + 55, a); C.paste(fr, ds, cx, top + 135, a)
             if not intro:

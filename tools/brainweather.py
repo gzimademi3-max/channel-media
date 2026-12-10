@@ -274,7 +274,7 @@ class Episode:
     def frame(self, t):
         animated = self.ep["style"] == "animated"
         if animated:
-            reveals = [1.2 + i * 1.5 for i in range(5)]
+            reveals = [0.15 + i * 1.5 for i in range(5)]
             if t < 9.4:
                 return self.list_frame(t, reveals, True)
             cta = self.cta_frame(t, t - 9.4, True)

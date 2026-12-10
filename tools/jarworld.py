@@ -19,7 +19,7 @@ BIOMES = [
 ]
 EVENT_TXT = {"drought":"A DROUGHT hit", "fire":"LIGHTNING. FIRE.", "flood":"The jar FLOODED", "disease":"A DISEASE spread",
              "heatwave":"A HEATWAVE hit", "freeze":"Everything FROZE", "sandstorm":"A SANDSTORM hit"}
-DUR, T0, T1 = 31.0, 2.8, 26.5   # intro until T0, days run T0..T1, outro after
+DUR, T0, T1 = 26.0, 0.4, 21.5   # intro until T0, days run T0..T1, outro after
 
 def simulate(rng, biome):
     days = 101; P = np.zeros(days); Hh = np.zeros(days); Q = np.zeros(days)
@@ -165,10 +165,10 @@ class Jar:
         if ev_on and ev == "fire" and abs(day - self.info["t_e"]) < 0.4:
             fr.alpha_composite(Image.new("RGBA", (W, H), (255,255,255,140)))
         # HUD
-        if t < T0 + 0.2:
-            a = C.clamp(1 - (t - T0 + 0.6) / 0.6) if t > T0 - 0.6 else 1
-            C.paste(fr, self.title, W/2, 165, a, 1 + 0.08 * (1 - C.ease_out(t / 0.4)))
-            C.paste(fr, self.sub, W/2, 300, a * C.ease_out((t - 0.5) / 0.4))
+        if t < 2.4:
+            a = 1 - C.clamp((t - 1.9) / 0.5)
+            C.paste(fr, self.title, W/2, 165, a, 1 + 0.05 * math.sin(t * 7))
+            C.paste(fr, self.sub, W/2, 300, a)
         else:
             ds = C.shadowed(C.text_sprite(f"DAY {int(day)}", C.F_BLACK, 140, (245,255,248)))
             C.paste(fr, ds, W/2, 250)

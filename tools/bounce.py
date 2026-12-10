@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw
 import common as C
 
 W, H, FPS = C.W, C.H, C.FPS
-DUR = 31.0
+DUR = 27.0
 CX, CY = W // 2, 1010
 THEMES = [  # bg top, bg bottom, palette
     ((8, 8, 16), (20, 14, 38), [(255, 71, 87), (255, 193, 7), (46, 213, 115), (30, 144, 255), (165, 94, 234), (255, 127, 180)]),
@@ -28,7 +28,7 @@ class Sim:
         dt = 1 / (FPS * 8)
         self.frames = []  # per video frame: (balls[(x,y,r)], rings_alive list, escaped count)
         self.sfx = []
-        T0, T1 = 2.4, DUR - 4.0
+        T0, T1 = 0.3, DUR - 4.0
         if self.mode == "escape":
             k = rng.choice([10, 12, 14, 16])
             self.k = k
@@ -111,7 +111,7 @@ class Video:
         x, y, r, alive, esc, done = s.frames[i]
         f = self.bg.copy()
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-        T0 = 2.4
+        T0 = 0.3
         if s.mode == "escape":
             for q, a in zip(s.rings, alive):
                 rr = q["r"]

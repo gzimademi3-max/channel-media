@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw
 import common as C
 
 W, H, FPS = C.W, C.H, C.FPS
-DUR, T0, T_END = 31.0, 3.6, 24.5
+DUR, T0, T_END = 24.0, 0.8, 19.5
 CX, CY, AR = W // 2, 1020, 470
 RB = 58  # ball radius
 
@@ -129,7 +129,7 @@ class Battle:
         self.winner = int(np.nonzero(alive)[0][0])
         self.scale = (T_END - T0) / max(1e-6, self.end_t)
         self.sfx = [(T0 + a * self.scale, f, v) for a, f, v in self.sfx]
-        self.sfx += [(T_END, 784, 1.0), (T_END + .12, 1046, .9)] + [(0.8 + q * .9, 660, .6) for q in range(3)]
+        self.sfx += [(T_END, 784, 1.0), (T_END + .12, 1046, .9)] 
 
     def state(self, t):
         if t < T0: return self.hist[0]
@@ -177,16 +177,13 @@ class Video:
                 age = t - (T0 + et * b.scale)
                 a = 1 - C.clamp((age - 2.5) / 0.6)
                 C.paste(f, C.text_sprite(f"{b.f[i][0]} OUT!", C.F_BLACK, 52, (255, 110, 100), 3), W // 2, 1560 + j * 70, alpha=a, center=True)
-        if t < T0:
-            C.paste(f, C.text_sprite("PICK A COUNTRY!", C.F_BLACK, 96, (255, 255, 255), 5), W // 2, 330, center=True)
-            c = 3 - int(t / 1.2)
-            if c > 0:
-                k = (t % 1.2) / 1.2
-                C.paste(f, C.text_sprite(str(c), C.F_BLACK, 200, (255, 220, 60), 8), W // 2, 1600, alpha=1 - k * .6, scale=1.3 - .3 * k, center=True)
-            # name labels during pick phase
+        if t < 2.8:
+            a = 1 - C.clamp((t - 2.3) / 0.5)
+            C.paste(f, C.text_sprite("PICK A COUNTRY!", C.F_BLACK, 96, (255, 255, 255), 5), W // 2, 330, alpha=a, scale=1 + 0.05 * math.sin(t * 8), center=True)
+            C.paste(f, C.text_sprite("Who survives?", C.F_BLACK, 76, (255, 220, 60), 5), W // 2, 1620, alpha=a, center=True)
             for i in range(b.k):
-                x, y = pos[i]
-                C.paste(f, C.text_sprite(b.f[i][0], C.F_BLACK, 30, (255, 255, 255), 3), int(x), int(y - RB - 22), center=True)
+                if pos is not None and alive[i]:
+                    x, y = pos[i]; C.paste(f, C.text_sprite(b.f[i][0], C.F_BLACK, 30, (255, 255, 255), 3), int(x), int(y - RB - 22), alpha=1 - C.clamp((t - 2.3) / 0.5), center=True)
         if t >= T_END:
             w = b.winner; k = C.ease_out((t - T_END) / .6)
             C.rrect(f, (80, 1440, W - 80, 1800), 50, fill=(0, 0, 0, int(200 * k)))

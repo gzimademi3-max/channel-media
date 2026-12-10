@@ -12,7 +12,7 @@ SYL1 = ["Val","Kor","Mir","Ash","Dra","Eld","Thar","Bel","Ost","Zan","Ryn","Gal"
 SYL2 = ["oria","heim","dor","mark","vale","garde","mere","wyn","thas","oss","aria","holt","fell","rion"]
 GW, GH, PX = 54, 70, 16
 MX, MY = (W - GW * PX) // 2, 420
-DUR, T_PICK, T0, T1 = 31.0, 3.6, 3.6, 26.0
+DUR, T_PICK, T0, T1 = 27.4, 1.5, 1.5, 23.9
 
 def noise(rng, h, w, scale, octv=4):
     out = np.zeros((h, w), np.float32); amp = 1.0
