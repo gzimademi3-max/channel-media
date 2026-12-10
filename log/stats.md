@@ -1,5 +1,11 @@
 # Statistik-Log (wird täglich vom Statistik-Check ergänzt)
 
+## AKTUELLE FREQUENZ (gilt vor allen älteren Einträgen) – Entscheid Nutzer 10.12.2026
+- Ab 11.12.: ALLE 9 YouTube-Kanäle 2 Shorts/Tag (Abend-Slot laut CH + Mittags-Slot laut SLOT2, --slot2). Instagram unverändert 2 Reels/Tag.
+- Jeden Sonntag pro Kanal anhand der Zahlen entscheiden: bei 2 bleiben, auf 3/Tag (SLOT3 ergänzen) oder zusätzlich lange Videos. Unter 2/Tag nur nach Rückmeldung an den Nutzer.
+- Ältere Einträge mit "Brain Weather 1/Tag" oder "neue Kanäle 1/Tag" sind überholt.
+
+
 ## Aktuelle Erkenntnisse
 - Pick A Kingdom ist klar stärkster Kanal: 1'093 ("Your Color Has 3 Seconds To Choose", 11:40 UTC), 408, 321 – Pick-A-Color-Hook wirkt.
 - JarWorld + Which Is More? starten solide (527 / 547 am Tag 1), Two Paths schwächer (206), Brain Weather schwach (77).
