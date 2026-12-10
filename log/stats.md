@@ -110,3 +110,9 @@ Umsetzung:
 | Pick A Country | – | – | 0 (1. Short, nach 18 h noch 0 Aufrufe, öffentlich, keine Einschränkung) |
 | Pixel Cut | – | – | 1 |
 Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu statisch (Titelkarte, Countdown, dunkler erster Frame). → Hooks umbauen: Bewegung ab Frame 1, kein Countdown vor der Action, Frage groß im Bild, kein dunkler Startframe.
+
+## 10.12.2026 – Hook-Umbau (Retention)
+- Anlass: "Bis zum Ende angesehen" (28 Tage) alle Kanäle < 50 % (Kingdom 46 %, Bounce 25 %, Marble 23 %, WhichIsMore 22 %, BrainWeather 21 %, JarWorld 15.5 %, TwoPaths 15 %).
+- Massnahme: Action ab Frame 1 (keine statischen Intros/Countdowns), Titel als Overlay über laufender Simulation, Videos 2–6 s kürzer.
+- Alle 70 bereits geplanten YouTube-Shorts (10.–15.12.) neu gerendert und in Postiz ersetzt (Inhalt/Datum unverändert). Instagram-Posts unverändert.
+- Prüfen ab ~17.12: Watched-to-end vorher/nachher je Kanal. Ziel ≥ 40 %, langfristig > 50 %.
