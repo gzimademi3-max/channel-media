@@ -40,6 +40,17 @@ ISO = {"FRANCE": "FR", "ITALY": "IT", "IRELAND": "IE", "BELGIUM": "BE", "MEXICO"
 def emoji(name):
     return "".join(chr(0x1F1E6 + ord(c) - 65) for c in ISO[name])
 
+import datetime as _dt
+SERIES_START = _dt.date(2026, 12, 11)
+
+def series_for(ep):
+    """by date: evening slot = Europe Battle Royale, midday slot (slot2) = World Flag Cup, part = day number since 11.12."""
+    if "date" in ep:
+        part = (_dt.date.fromisoformat(ep["date"][:10]) - SERIES_START).days + 1
+        if ep.get("slot2"): return "WORLD FLAG CUP", "World Flag Cup", part, False
+        return "EUROPE BATTLE ROYALE", "Europe Battle Royale", part, True
+    ser, sert, part = series(ep["n"]); return ser, sert, part, ep["n"] % 2 == 0
+
 def series(n):
     """two daily series: even n = Europe Battle Royale, odd n = World Flag Cup (part numbers count up per series)"""
     if n % 2 == 0: return "EUROPE BATTLE ROYALE", "Europe Battle Royale", max(1, (n - 6) // 2)
@@ -94,10 +105,10 @@ def flag_img(kind, cols, s=RB * 2):
 
 
 class Battle:
-    def __init__(self, n):
+    def __init__(self, n, ep=None):
         rng = random.Random(5000 + n); self.rng = rng
-        self.ser, self.ser_t, self.part = series(n)
-        pool = [f for f in FLAGS if f[0] in EUROPE] if n % 2 == 0 else FLAGS
+        self.ser, self.ser_t, self.part, europe = series_for(ep or {"n": n})
+        pool = [f for f in FLAGS if f[0] in EUROPE] if europe else FLAGS
         k = rng.choice([10, 12, 12, 14])
         self.f = rng.sample(pool, k); self.k = k
         ang = np.linspace(0, 2 * np.pi, k, endpoint=False) + rng.random()
@@ -155,8 +166,8 @@ class Battle:
 
 
 class Video:
-    def __init__(self, n):
-        self.n = n; self.b = Battle(n)
+    def __init__(self, n, ep=None):
+        self.n = n; self.b = Battle(n, ep)
         self.spr = [flag_img(kind, cols) for _, kind, cols in self.b.f]
         pal = [((10, 26, 46), (18, 50, 80)), ((24, 12, 30), (54, 22, 60)), ((12, 28, 16), (24, 60, 32)), ((30, 20, 8), (64, 40, 14))][n % 4]
         bg = Image.new("RGB", (W, H)); d = ImageDraw.Draw(bg)
@@ -212,13 +223,13 @@ class Video:
 
 
 def make(ep, out, preview=None):
-    v = Video(ep["n"]); b = v.b
+    v = Video(ep["n"], ep); b = v.b
     C.render(v.frame, DUR, out, ["epic", "tension", "playful"][ep["n"] % 3], ep["n"], preview, sfx=None if preview else b.sfx)
     order = [x[0] for x in b.f]; names_sorted = sorted(order, key=lambda nm: (nm != "SWITZERLAND", order.index(nm)))
     em = "".join(emoji(nm) for nm in names_sorted[:3])
     T = [f"{b.ser_t} – Part {b.part} {em} Who Survives?", f"{b.ser_t} Part {b.part}: {b.k} Flags, 1 Winner {em}",
          f"{b.ser_t} – Part {b.part} {em} Pick Your Country!", f"Who Wins {b.ser_t} Part {b.part}? {em}"]
-    title = T[(ep["n"] // 2) % len(T)] + " #shorts"
+    title = T[(ep["n"] // 2 + ep.get("tshift", 0)) % len(T)] + " #shorts"
     names = ", ".join(x[0].title() for x in b.f)
     desc = (f"{b.ser_t} – Part {b.part}. {b.k} countries enter the arena – only one survives. Pick your country in the first 2 seconds and comment where it finished! Part {b.part + 1} tomorrow 👇\n\n"
             f"In this battle: {names}.\n\nRandom computer simulation just for fun – no political meaning. Made by Pick A Country.\n\n#shorts #countryballs #flags #battleroyale #simulation")

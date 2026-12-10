@@ -94,4 +94,4 @@ def make(ep, out, preview=None):
             f"Sources: {s['src']}. Numbers are rounded.\n\n#shorts #quiz #trivia #higherorlower #whichismore")
     T = [f"Higher Or Lower: {s['cat']} – Can You Get 4/4? 🤔", f"Which Is More? {s['cat']} – Only Few Get 4/4 🤔",
          f"Can You Beat This Score? {s['cat']} Higher Or Lower 📈", f"Guess Which Is More: {s['cat']} (4 Rounds) 🤔"]
-    return {"title": (T[ep["n"] % len(T)] + " #shorts")[:100], "description": desc, "tags": ["quiz", "trivia", "higher or lower", "which is more", "general knowledge", s["cat"].lower()], "kids": "no"}
+    return {"title": (T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts")[:100], "description": desc, "tags": ["quiz", "trivia", "higher or lower", "which is more", "general knowledge", s["cat"].lower()], "kids": "no"}

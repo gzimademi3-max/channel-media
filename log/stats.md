@@ -6,6 +6,19 @@
 - Ältere Einträge mit "Brain Weather 1/Tag" oder "neue Kanäle 1/Tag" sind überholt.
 
 
+## AUFTRAG NISCHENANALYSE (10.12.2026, Nutzer: "alles umsetzen, auch bei den geplanten Shorts")
+Steckbriefe im Projekt "Youtube Kanal": claude/nischen/uebersicht.md + je Kanal. Erledigt am 10.12. (log/changes.md):
+- [x] Alle 9 Generatoren umgebaut (Titelmuster, Längen, Zähler, Töne, Serien, Testformat, Pixel-Cut-Abgrenzung).
+- [x] Alle 90 geplanten YouTube-Shorts 11.–15.12. neu gerendert und in Postiz mit neuen Titeln ersetzt.
+Offen / laufend:
+- [ ] Ab ~20.12.: "bis zum Ende angesehen" je Kanal vorher/nachher vergleichen (Ziel ≥ 40 %), Formate nachschärfen.
+- [ ] Marble-A/B: ungerade Folgen 50 s vs gerade 24 s – nach 1 Woche bessere Länge behalten.
+- [ ] Bounce Lab: bei guten Zahlen 3 Shorts/Tag (Sonntagsentscheid).
+- [ ] Which Is More: neue Backlog-Themen mit Zugkraft (Länder/Bevölkerung, Preise, Rekorde).
+- [ ] Two Paths: Backlog auf kurze Alltagssituationen umstellen ("Saver vs Spender: Black Friday").
+- [ ] Pixel Cut: neue Motiv-Kategorien (Wahrzeichen, Planeten, Essen) ergänzen.
+- [ ] Langes Video: Entscheid erst mit ~2 Wochen Daten (frühestens 20.12.), Kandidaten JarWorld / Pick A Kingdom.
+
 ## Aktuelle Erkenntnisse
 - Pick A Kingdom ist klar stärkster Kanal: 1'093 ("Your Color Has 3 Seconds To Choose", 11:40 UTC), 408, 321 – Pick-A-Color-Hook wirkt.
 - JarWorld + Which Is More? starten solide (527 / 547 am Tag 1), Two Paths schwächer (206), Brain Weather schwach (77).
@@ -122,3 +135,9 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 - Massnahme: Action ab Frame 1 (keine statischen Intros/Countdowns), Titel als Overlay über laufender Simulation, Videos 2–6 s kürzer.
 - Alle 70 bereits geplanten YouTube-Shorts (10.–15.12.) neu gerendert und in Postiz ersetzt (Inhalt/Datum unverändert). Instagram-Posts unverändert.
 - Prüfen ab ~17.12: Watched-to-end vorher/nachher je Kanal. Ziel ≥ 40 %, langfristig > 50 %.
+
+## 10.12.2026 – Nischenanalyse (alle 9 Kanäle, Daten: YouTube-Suche + Kanal-Shorts)
+- Stärkste Nischen (Nachfrage + Passung): The Bounce Lab, Pick A Kingdom (Pick a color), Pixel Cut, Pick A Country (Serien). Langform-Chance: JarWorld.
+- Schwächste: Two Paths, Which Is More?, Brain Weather (Text-only).
+- Eigene Mediane 10.12.: Bounce 1'008, JarWorld 699, Marble 642, Kingdom 506, Country 497, BW 113, Two Paths 108, WIM 32, Pixel Cut 1.
+- Risiko: Pixel Cut ähnelte ChopChef ("Can you guess the animal before 16,384 pixels?") → Titel/Stil abgegrenzt.

@@ -221,7 +221,7 @@ def make(ep, out, preview=None):
          f"Marble Race: Last Place Is OUT – Pick Yours! 🔴🔵", "Pick A Marble Before The Race Starts 🏁", "The Leader Never Wins This Race… Pick One 😮",
          f"{k} Marbles, Traps & Eliminations – Who Survives? 🏁", "Marble Elimination Race – Pick Your Color! 🟡", "Can Your Marble Survive The Cut? 🏁",
          "Pick A Marble – The Ending Is Crazy 😱", "Marble Race: Only The Fast Survive 🔴"]
-    title = T[ep["n"] % len(T)] + " #shorts"
+    title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     desc = (f"{k} marbles, one winding track full of boosts and traps – and last place gets eliminated. Pick your color in the first 3 seconds – did your marble win? Comment your color! 👇\n\n"
             "All races are computer simulations made by Pick A Marble.\n\n#shorts #marblerace #marblerun #pickacolor #simulation")
     return {"title": title[:100], "description": desc, "tags": ["marble race", "marble run", "pick a color", "marble simulation", "satisfying", "race"], "kids": "no"}

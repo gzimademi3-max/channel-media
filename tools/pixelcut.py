@@ -206,8 +206,10 @@ def make(ep, out, preview=None):
     v = Video(ep["n"])
     C.render(v.frame, DUR, out, ["playful", "tension", "nature"][ep["n"] % 3], ep["n"], preview, sfx=None if preview else v.sfx)
     T = ["Guess The Picture Before The Last Cut 🔪", "How Many Cuts Until You Know What It Is? 🔪", "Guess It Before The Knife Does 😂",
-         "Can You Guess It After 8 Cuts? 🔪", "1 Blurry Pixel… What Is It? 🔪", "Guess The Picture – Hint In The Video 😂", "Only Few Guess This Before Cut 10 🔪"]
-    title = T[ep["n"] % len(T)] + " #shorts"
+         "Can You Guess It After 8 Cuts? 🔪", "1 Blurry Pixel… What Is It? 🔪", "Guess The Picture – Hint In The Video 😂", "Only Few Guess This Before Cut 10 🔪",
+         f"Hint: It's {CATEGORY[v.name]} – Guess It 🔪", "When Did You Know What It Was? 🔪", "The Knife Reveals It Slowly… Guess Fast 😂",
+         "Guess Before The Knife Finishes 🔪", f"It's {CATEGORY[v.name]}… But Which One? 🔪", "Blurry Now, Obvious Later – Guess It 😂", "Bet You Can't Guess It By Cut 6 🔪"]
+    title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     desc = ("A knife slices one blurry pixel again and again – can you guess the picture before the last cut? Comment after which cut you knew it! 👇\n\n"
             "Original artwork made by Pixel Cut.\n\n#shorts #satisfying #pixelart #guessthepicture #waitforit")
     return {"title": title[:100], "description": desc, "tags": ["satisfying", "pixel art", "guess the picture", "wait for it", "final image", "oddly satisfying"], "kids": "no"}

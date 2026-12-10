@@ -226,7 +226,7 @@ def make(ep, out, preview=None):
     T = [f"{b['herb']} vs {b['pred']}: Who Survives 100 Days In A Jar? 🫙", f"Day 1 vs Day 100: {a_} {b['name']} In A Jar 🫙",
          f"3 Species, 1 Jar – Who Survives 100 Days? 🫙", f"I Simulated {a_} {b['name']} In A Jar For 100 Days 🫙",
          f"This Is Day 100… How Did The {b['name']} Jar Get Here? 🫙", f"{b['name']} In A Jar: Only One Species Survives? 🫙"]
-    title = ep.get("title") or (T[idx % len(T)] + " #shorts")
+    title = ep.get("title") or (T[(idx + ep.get("tshift", 0)) % len(T)] + " #shorts")
     desc = (f"{b['prod']}, {b['herb'].lower()} and {b['pred'].lower()} – sealed in one jar for 100 days. You saw day 100 first – did you guess who survives? 👇\n"
             f"Which ecosystem should I seal next?\n\nComputer simulation made by JarWorld.\n\n#shorts #simulation #ecosystem #terrarium #jarworld")
     return {"title": title[:100], "description": desc, "tags": ["simulation", "ecosystem", "terrarium", "jar", "100 days", b["name"].lower()], "kids": "no"}

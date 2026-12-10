@@ -182,6 +182,6 @@ def make(ep, out, preview=None):
     else:
         T = ["Every Bounce Makes It Bigger – Can It Fill The Circle? 🟡", "Can 1 Ball Fill The Whole Circle? 😮", "It Grows With Every Bounce – Will It Fill 100%? 🌀", "How Many Bounces To Fill The Circle? 🔊"]
         desc = "Every bounce makes the ball grow. How many bounces until it fills the circle? Guess in the comments 👇\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
-    title = T[ep["n"] % len(T)] + " #shorts"
+    title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     return {"title": title[:100], "description": desc,
             "tags": ["satisfying", "oddly satisfying", "physics simulation", "bouncing ball", "ball escape", "simulation"], "kids": "no"}

@@ -343,4 +343,4 @@ def make(ep, out, preview=None):
             "#shorts #the1percent #selfimprovement #discipline #mindset #highvalueman #brainweather")
     em = ep.get('emoji', '🔥'); tt = ep['title'].rstrip('.').rstrip('…')
     T = [f"The 1% Test: {tt} {em}", f"Only 1% Of Men Score 5/5 – {tt} {em}", f"{tt} – Score Yourself /5 {em}"]
-    return {"title": (T[ep["n"] % 3] + " #shorts")[:100], "description": desc, "tags": tags, "kids": "no"}
+    return {"title": (T[(ep["n"] + ep.get("tshift", 0)) % 3] + " #shorts")[:100], "description": desc, "tags": tags, "kids": "no"}

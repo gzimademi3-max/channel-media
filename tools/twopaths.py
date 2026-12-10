@@ -112,4 +112,4 @@ def make(ep, out, preview=None):
             "#shorts #personalfinance #investing #money #compoundinterest #twopaths")
     T = [f"{sc['title']} – Guess The Gap 💸", f"{sc['title']}: Same Salary, Different Life 💸", f"{sc['title']} – Which Path Are You On? 💸",
          f"{sc['title']} After {sc['years']} Years 😳"]
-    return {"title": (T[ep["n"] % len(T)] + " #shorts")[:100], "description": desc, "tags": ["personal finance", "money", "investing", "compound interest", "simulation", "saving"], "kids": "no"}
+    return {"title": (T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts")[:100], "description": desc, "tags": ["personal finance", "money", "investing", "compound interest", "simulation", "saving"], "kids": "no"}
