@@ -155,3 +155,11 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 | Pick A Kingdom | 39.2 % (267) | 46.1 % / 49.3 % (1'110) – schlechter! |
 - Erkenntnis: schneller Start wirkt bei 6 von 8 Kanälen deutlich. Kingdom: Pick-Phase evtl. zu kurz (Pick-A-Color braucht Zeit zum Wählen) → bei weiter schlechteren Werten T_PICK wieder auf ~2.5 s.
 - Auffällig: Mittags-Shorts JarWorld (12:00 UTC) und Two Paths (11:20 UTC) heute 0 Aufrufe → Mittags-Slot beobachten.
+
+## 10.12.2026 21:25 CH – Instagram "Pick A Sim" erster Check
+- 09.12. 19:00 JarWorld Desert: 219 Views, 197 Reichweite, 2 Likes
+- 09.12. 20:15 Pick A Kingdom: 1'548 Views, 1'214 Reichweite, 21 Likes (bester Reel, mehr als die meisten YT-Shorts am ersten Tag)
+- 10.12. 18:00 JarWorld Pond: 105 Views (1–2 h alt)
+- 10.12. 19:00 Pick A Kingdom: 119 Views (1 h alt)
+- Reichweite zu 100 % Nicht-Follower → Instagram verteilt die Reels aktiv. 0 Kommentare/Shares/Saves.
+- Entscheid: Bei der Reel-Auswahl Pick-A-Color-Formate (Kingdom, Country, Marble) und Bounce Lab bevorzugen; JarWorld nur noch, wenn ein Jar-Short auf YouTube klar heraussticht.
