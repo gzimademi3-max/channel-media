@@ -141,3 +141,17 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 - Schwächste: Two Paths, Which Is More?, Brain Weather (Text-only).
 - Eigene Mediane 10.12.: Bounce 1'008, JarWorld 699, Marble 642, Kingdom 506, Country 497, BW 113, Two Paths 108, WIM 32, Pixel Cut 1.
 - Risiko: Pixel Cut ähnelte ChopChef ("Can you guess the animal before 16,384 pixels?") → Titel/Stil abgegrenzt.
+
+## 10.12.2026 21:15 CH – Erster Check neue Hooks (Studio, "bis zum Ende angesehen", seit Veröffentlichung, 1–5 h alt)
+| Kanal | Neu | Vorher (Kanal 28 T / altes Short) |
+|---|---|---|
+| Pick A Country | 38.8 % (906 Aufrufe), 26.8 % (78) | vorher 0 Aufrufe |
+| The Bounce Lab | 39.1 % (886), 31.2 % (229) | 25.2 % / 25.3 % |
+| Two Paths | 35.1 % (191) | 15.2 % |
+| Brain Weather | 30.4 % (165) | 21.0 % |
+| Pick A Marble | 25.8 % (1'081), 27.9 % (419) | 23.4 % |
+| JarWorld | 22.0 % (130) | 15.5 % |
+| Which Is More? | 20.3 % (54) | 22.2 % / 24.4 % (32) – zu wenig Daten |
+| Pick A Kingdom | 39.2 % (267) | 46.1 % / 49.3 % (1'110) – schlechter! |
+- Erkenntnis: schneller Start wirkt bei 6 von 8 Kanälen deutlich. Kingdom: Pick-Phase evtl. zu kurz (Pick-A-Color braucht Zeit zum Wählen) → bei weiter schlechteren Werten T_PICK wieder auf ~2.5 s.
+- Auffällig: Mittags-Shorts JarWorld (12:00 UTC) und Two Paths (11:20 UTC) heute 0 Aufrufe → Mittags-Slot beobachten.
