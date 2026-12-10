@@ -97,3 +97,16 @@ Umsetzung:
 - 09.12. 20:45: Kanal 9 "Pixel Cut" geplant (Nutzer erstellt + verbindet, letzter Postiz-Platz). Generator tools/pixelcut.py (Messer zerschneidet 1 Pixel → 16'384, 10 eigene Code-Illustrationen + Witz-Captions, ~21 s). In produce.py mit ID None (Slot 20:00 UTC) – ID nach Verbindung eintragen. Weitere Motive/Witze wöchentlich ergänzen (Originalitäts-Regel).
 - 09.12. 20:50: Pixel Cut live, Postiz-ID cmxgj1k030az2me07touzexpf, 1/Tag 20:00 UTC, geplant 9.–15.12.
 - 09.12.: Pixel Cut YouTube eingerichtet: @PixelCutSims, Beschreibung, Keywords, Land CH, nicht für Kinder.
+
+## 10.12.2026 – "Bis zum Ende angesehen vs. Weggewischt" (YouTube Studio, 28 Tage) – Nutzer: alles < 50 % ist schlecht
+| Kanal | Angesehen | Weggewischt | Aufrufe |
+| Pick A Kingdom | 46,1 % | 53,8 % | 2'062 (Top: "Your Color Has 3 Seconds" 1'125) |
+| The Bounce Lab | 25,2 % | 74,8 % | 982 (1 Short) |
+| Pick A Marble | 23,4 % | 76,6 % | 1'014 (1 Short) |
+| Which Is More? | 22,2 % | 77,8 % | 699 |
+| Brain Weather | 21,0 % | 79,0 % | 1'159 |
+| JarWorld | 15,5 % | 84,5 % | 1'315 |
+| Two Paths | 15,2 % | 84,8 % | 217 |
+| Pick A Country | – | – | 0 (1. Short, nach 18 h noch 0 Aufrufe, öffentlich, keine Einschränkung) |
+| Pixel Cut | – | – | 1 |
+Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu statisch (Titelkarte, Countdown, dunkler erster Frame). → Hooks umbauen: Bewegung ab Frame 1, kein Countdown vor der Action, Frage groß im Bild, kein dunkler Startframe.
