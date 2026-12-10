@@ -199,8 +199,7 @@ def make(ep, out, preview=None):
     k = v.w.k
     T = [f"{k} Kingdoms, 1 Winner – Pick A Color! 👑", f"Pick A Color – Biggest Kingdom After 1,000 Years Wins 🗺️",
          f"{k} Colors, 1 Island, 1 Winner ⚔️ Pick Yours!", f"Pick A Color Before The War Starts ⚔️",
-         f"Pick A Color – The Lead Changes At The End 😱", f"{k} Kingdoms Fight – Only The Biggest Wins 👑", f"Pick A Color: {k} Kingdoms, 1,000 Years, 1 Winner 🏰",
-         f"Christmas War: {k} Kingdoms, 1 Winner – Pick A Color 🎄"]
+         f"Pick A Color – Who Leads At Year 1000? 😱", f"{k} Kingdoms Fight – Only The Biggest Wins 👑", f"Pick A Color: {k} Kingdoms, 1,000 Years, 1 Winner 🏰"]
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     desc = (f"{k} fictional kingdoms, one island, 1,000 years of wars, plagues and golden ages. The biggest kingdom at year 1000 wins. Pick your color in the first 2 seconds – did your kingdom win? Comment your color! 👇\n\n"
             "All worlds and kingdoms are fictional and simulated by Pick A Kingdom.\n\n#shorts #simulation #mapsimulation #kingdoms #pickacolor")

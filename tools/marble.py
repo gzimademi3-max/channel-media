@@ -217,8 +217,8 @@ def make(ep, out, preview=None):
     v = Video(ep["n"])
     C.render(v.frame, v.r.dur, out, ["playful", "tension", "epic"][ep["n"] % 3], ep["n"], preview, sfx=None if preview else v.sfx)
     k = v.r.k
-    T = ["Pick A Marble – But There's A Twist 😳", f"{k} Marbles, Last Place Gets Eliminated 🏁", "Choose Your Marble – What A Comeback 😱",
-         f"Marble Race: Last Place Is OUT – Pick Yours! 🔴🔵", "Pick A Marble Before The Race Starts 🏁", "The Leader Never Wins This Race… Pick One 😮",
+    T = ["Pick A Marble – But There's A Twist 😳", f"{k} Marbles, Last Place Gets Eliminated 🏁", "Choose Your Marble – Can The Leader Hold On? 😱",
+         f"Marble Race: Last Place Is OUT – Pick Yours! 🔴🔵", "Pick A Marble Before The Race Starts 🏁", "Will The Leader Hold On? Pick A Marble 😮",
          f"{k} Marbles, Traps & Eliminations – Who Survives? 🏁", "Marble Elimination Race – Pick Your Color! 🟡", "Can Your Marble Survive The Cut? 🏁",
          "Pick A Marble – The Ending Is Crazy 😱", "Marble Race: Only The Fast Survive 🔴"]
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"

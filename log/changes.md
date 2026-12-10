@@ -14,3 +14,4 @@
   - twopaths: 14 s, Chart ab Frame 1, "Guess the gap after X years", rotierende Titel.
   - brainweather: interaktiver "1% Test" 24 s (5 Aussagen mit Timer, +1 Punkt, Ergebnis-Skala, Loop), neue Titel.
   - pixelcut: "GUESS THE PICTURE!" + Kategorie-Hinweis, "Guess now!" bei Cut 6–8, Zähler "CUT k → n PIECES", kein "16,384" mehr (Abgrenzung ChopChef), Motiv-Reihenfolge rotiert Kategorien, 17 s.
+- 2026-12-10: Alle 90 geplanten YouTube-Shorts 11.–15.12. mit den neuen Generatoren neu gerendert, mit neuen Titeln neu geplant, alte Postiz-Posts gelöscht. Pick A Country nummeriert Serienteile jetzt nach Datum (Mittag = World Flag Cup, Abend = Europe Battle Royale, Part = Tag seit 11.12.). produce.py vermeidet doppelte Titel der letzten 14 Tage (tshift).

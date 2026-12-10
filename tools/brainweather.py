@@ -342,5 +342,6 @@ def make(ep, out, preview=None):
     desc = ("The 1% test: give yourself 1 point for every statement that fits you. 5/5 = top 1%. What's your score? Comment it 👇\n\n"
             "#shorts #the1percent #selfimprovement #discipline #mindset #highvalueman #brainweather")
     em = ep.get('emoji', '🔥'); tt = ep['title'].rstrip('.').rstrip('…')
+    if tt.endswith(' If'): tt += '…'
     T = [f"The 1% Test: {tt} {em}", f"Only 1% Of Men Score 5/5 – {tt} {em}", f"{tt} – Score Yourself /5 {em}"]
     return {"title": (T[(ep["n"] + ep.get("tshift", 0)) % 3] + " #shorts")[:100], "description": desc, "tags": tags, "kids": "no"}
