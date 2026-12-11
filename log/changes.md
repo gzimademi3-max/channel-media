@@ -15,3 +15,4 @@
   - brainweather: interaktiver "1% Test" 24 s (5 Aussagen mit Timer, +1 Punkt, Ergebnis-Skala, Loop), neue Titel.
   - pixelcut: "GUESS THE PICTURE!" + Kategorie-Hinweis, "Guess now!" bei Cut 6–8, Zähler "CUT k → n PIECES", kein "16,384" mehr (Abgrenzung ChopChef), Motiv-Reihenfolge rotiert Kategorien, 17 s.
 - 2026-12-10: Alle 90 geplanten YouTube-Shorts 11.–15.12. mit den neuen Generatoren neu gerendert, mit neuen Titeln neu geplant, alte Postiz-Posts gelöscht. Pick A Country nummeriert Serienteile jetzt nach Datum (Mittag = World Flag Cup, Abend = Europe Battle Royale, Part = Tag seit 11.12.). produce.py vermeidet doppelte Titel der letzten 14 Tage (tshift).
+- 2026-12-11: payload.py --done speichert jetzt den uploads.postiz.com-Pfad je Short in log/scheduled.json ("path"), damit Instagram-Reels eindeutig aus YT-Shorts gewählt werden können (postsListTool liefert keine Anhänge).
