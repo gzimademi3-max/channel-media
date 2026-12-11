@@ -186,3 +186,20 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 - Planung: YouTube 11.–13.12. alle 9 Kanäle beide Slots geplant (bis 15.12. neu gerendert), Instagram 11.–13.12. je 18:00 + 19:00 UTC geplant (Kingdom/Marble, Bounce/Country, Marble/Bounce). Nichts nachproduziert, keine Code-Änderung (neue Formate starten erst morgen – zuerst deren Zahlen abwarten).
 - Pixel Cut beobachten: bleiben die neuen Formate (ab 11.12.) ebenfalls bei ~0, am 13.12. Titel/Hook erneut prüfen (Pick A Country startete auch mit 0 und zog dann an).
 - Hinweis: TubeAlfred-Credits fast aufgebraucht (1 übrig) – nur Postiz als Datenquelle nutzen.
+
+### 11.12.2026 (täglicher Check, ~21:40 UTC)
+- Kanal-Analytics 7 Tage: Datenstand nur bis 09.12. (Verzögerung) – Abos: Kingdom +2/−2, JarWorld +2, WIM +2, Country +1; Kingdom 374 Min. Wiedergabe. Alle 10 Verbindungen aktiv, keine Fehler.
+- Post-Views (Shorts 09.–11.12., 08.12. mit Vortageswert): YouTube ~27'100 gesamt, davon Shorts vom 10.12. 11'532, vom 11.12. 7'665 (erst 2–10 h alt). Instagram 2'440 Views.
+  - Pick A Kingdom ~5'800: "Your Color Has 3 Seconds To Choose" 1'290 (beste), "Only 1 Kingdom Survives…" 1'134, "5 Colors, 1 Island, 1 Winner" 947 (neu, ~10 h); "7 Colors…" 592.
+  - The Bounce Lab ~4'900: "14 Rings, 1 Ball" 1'203 / 1'174, "Can The Ball Escape 10 Spinning Rings?" 1'189, "12 Rings, 1 Ball" 1'058 (neu); "It Grows With Every Bounce" 292 (2 h).
+  - Pick A Marble ~4'900: 1'272 / 1'079 / 1'062 ("Marble Elimination Race", neu) / 1'055; "Can The Leader Hold On?" 415 (3 h).
+  - JarWorld ~3'500: "Desert" 1'044, "I Sealed A Pond" 1'044, "Day 100… Forest Jar" 563 (neuer Rücksprung-Hook); schwach: Jungle 6, Forest 17, Evening 11.12. 103.
+  - Pick A Country ~3'200: "Pick Your Flag In 3 Seconds" 1'084, "Last One Standing" 955, "World Flag Cup Part 1" 928; "Europe Battle Royale Part 1" 212 (2,5 h).
+  - Pixel Cut ~2'100: Durchbruch – "Guess The Picture Before The Last Cut" 1'222, "Hint: It's A Plant" 846 (neu); 20:00-Short noch 0 (1,5 h).
+  - Which Is More? ~1'150: "Food Edition" 926 (08.12.), sonst 1–88 – schwächster Kanal. Neue Higher-or-Lower-Titel 88 / 43.
+  - Brain Weather ~850: "You're Mentally Strong If…" 298, "1% Test" 198 (12:20) / 20 (18:00, 3 h).
+  - Two Paths ~750: "Starts at 25 vs 35" 232, neue Titel "$5 Coffee…" 188 / "Streaming…" 110 – besser als die alten 0er-Starts.
+  - Instagram: Kingdom 09.12. 1'554 Views/1'225 Reach/21 Likes, Marble 11.12. 258 (2 h), JarWorld Desert 220, Kingdom 11.12. 152, Kingdom 10.12. 135, JarWorld Pond 121.
+- Erkenntnisse: (1) Alle 6 Sim-Kanäle (inkl. Pixel Cut) liefern ~900–1'300 Views pro gut ausgespieltem Short; die "0-Views"-Fälle sind bei den neuen Formaten seltener geworden. (2) WIM bleibt klar zurück (Median < 50) – Kandidat für Format-Umbau, aber Abbruch-Regel erst nach 4 Wochen. (3) Kingdom ⌀ ~900/Short vs. JarWorld ⌀ ~460 → 3/Tag-Prüfung (Entscheid 08.12.) knapp unter 2x; Entscheid gemäss Nutzer am Sonntag (13.12.) – Kandidaten Kingdom, Bounce Lab, Marble.
+- Planung: YouTube 12.–14.12. alle 9 Kanäle beide Slots geplant, Instagram 12.–14.12. je 18:00 + 19:00 geplant. Nichts nachproduziert, keine Code-Änderung (neue Formate erst 1 Tag live).
+- Hinweis Prozess: postsListTool liefert keine Anhänge mehr und mediaListTool hat keine Dateinamen → Instagram-Reel aus einem bereits geposteten YT-Short lässt sich nicht mehr eindeutig zuordnen. Für künftige IG-Reels die uploads.postiz.com-Pfade beim YouTube-Upload in log/scheduled.json mitspeichern (payload.py). IG 14.12. 19:00 ist noch JarWorld Jungle (YT nur 6 Views) – ggf. ersetzen, sobald ein Pfad für Pixel Cut/Bounce verfügbar ist.
