@@ -203,3 +203,16 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 - Erkenntnisse: (1) Alle 6 Sim-Kanäle (inkl. Pixel Cut) liefern ~900–1'300 Views pro gut ausgespieltem Short; die "0-Views"-Fälle sind bei den neuen Formaten seltener geworden. (2) WIM bleibt klar zurück (Median < 50) – Kandidat für Format-Umbau, aber Abbruch-Regel erst nach 4 Wochen. (3) Kingdom ⌀ ~900/Short vs. JarWorld ⌀ ~460 → 3/Tag-Prüfung (Entscheid 08.12.) knapp unter 2x; Entscheid gemäss Nutzer am Sonntag (13.12.) – Kandidaten Kingdom, Bounce Lab, Marble.
 - Planung: YouTube 12.–14.12. alle 9 Kanäle beide Slots geplant, Instagram 12.–14.12. je 18:00 + 19:00 geplant. Nichts nachproduziert, keine Code-Änderung (neue Formate erst 1 Tag live).
 - Hinweis Prozess: postsListTool liefert keine Anhänge mehr und mediaListTool hat keine Dateinamen → Instagram-Reel aus einem bereits geposteten YT-Short lässt sich nicht mehr eindeutig zuordnen. Für künftige IG-Reels die uploads.postiz.com-Pfade beim YouTube-Upload in log/scheduled.json mitspeichern (payload.py). IG 14.12. 19:00 ist noch JarWorld Jungle (YT nur 6 Views) – ggf. ersetzen, sobald ein Pfad für Pixel Cut/Bounce verfügbar ist.
+
+## 11.12.2026 21:50 CH – Check "bis zum Ende angesehen" (Studio, je letzte 5 Shorts, seit Veröffentlichung)
+- Pixel Cut: 54.1 % (1'165), 46.5 % (1'224) → erster Kanal über 50 %
+- The Bounce Lab: 47.3 % (391), 44.2 % (1'058), 42.4 % (1'167), 38.7 % (1'203) – alt 26.7 %
+- Pick A Kingdom: ~50 % (651), ~40 % (1'060), ~44 % (792), ~49 % (1'134)
+- Pick A Country: 32.4 % (281), 34.6 % (928), 39.4 % (955), 38.9 % (1'084)
+- Two Paths: 27.4 % (190), 30.8 % (110), 38.2 % (232) – Mittags-Short 10.12. weiter 0 Aufrufe
+- Pick A Marble: 26.0 % (425), 37.6 % Elimination Race (1'065), 29.9 %, 25.2 %
+- Brain Weather: 10 % (32), 30.9 % (198), 23.4 % (164), 18.1 % (298)
+- Which Is More?: 22 %, 22 %, 20 %, 24 % – kaum Aufrufe (49–148)
+- JarWorld: 12.8 % (106), 8.0 % (583), 10.9 % (1'044) → schwächster Kanal
+- Muster: viele Shorts bleiben bei ~1'000–1'200 Aufrufen stehen (Test-Pool), einzelne bei 0. Ausbruch über 1'200 braucht höhere Bindung.
+- Nächste Schritte: JarWorld + Which Is More? Hook/Länge überarbeiten (Sonntag); Marble "Elimination Race"-Variante häufiger.
