@@ -216,3 +216,8 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 - JarWorld: 12.8 % (106), 8.0 % (583), 10.9 % (1'044) → schwächster Kanal
 - Muster: viele Shorts bleiben bei ~1'000–1'200 Aufrufen stehen (Test-Pool), einzelne bei 0. Ausbruch über 1'200 braucht höhere Bindung.
 - Nächste Schritte: JarWorld + Which Is More? Hook/Länge überarbeiten (Sonntag); Marble "Elimination Race"-Variante häufiger.
+
+## Lange Videos – Entscheid offen (Nutzer 11.12.: Sonntag anhand der Zahlen entscheiden)
+- Kandidat A: Pick A Country "World Flag Cup – 32 Countries, 1 Winner" (~10 Min, Gruppenphase 8x4 → K.o., Turnierbaum, Kapitel, "Pick your country"). Pro: Identifikation mit eigenem Land, Serien (Part 1) laufen schon, Shorts-Auskopplungen. Konfliktländer weglassen.
+- Kandidat B: Pick A Kingdom "1,000 Years, 12 Kingdoms" (bisheriger Plan).
+- Sonntag: 7-Tage-Werte vergleichen (bis zum Ende angesehen, Aufrufe/Short, Abos pro 1'000 Aufrufe, Kommentare) → Kanal mit besseren Werten bekommt das erste lange Video.
