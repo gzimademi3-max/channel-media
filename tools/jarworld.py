@@ -19,19 +19,26 @@ BIOMES = [
 ]
 EVENT_TXT = {"drought":"A DROUGHT hit", "fire":"LIGHTNING. FIRE.", "flood":"The jar FLOODED", "disease":"A DISEASE spread",
              "heatwave":"A HEATWAVE hit", "freeze":"Everything FROZE", "sandstorm":"A SANDSTORM hit"}
-DUR, T0, T1 = 22.5, 1.3, 18.6   # day-100 teaser until T0, days run T0..T1, outro after
+DUR, T0, T1 = 17.6, 0.0, 14.6   # v3 (11.12.): pick-a-species, action from frame 0, days run T0..T1, outro after
 
 def simulate(rng, biome):
     days = 101; P = np.zeros(days); Hh = np.zeros(days); Q = np.zeros(days)
     p, h, q = 8.0, 0.0, 0.0
-    t_h = int(rng.integers(8, 16)); t_q = int(rng.integers(30, 42)); t_e = int(rng.integers(55, 72))
+    t_h = int(rng.integers(3, 7)); t_q = int(rng.integers(18, 28)); t_e = int(rng.integers(50, 66))
     ev = biome["events"][int(rng.integers(0, len(biome["events"])))]
     r = 0.16 + rng.random() * 0.05; K = 100.0
     a = 0.012 + rng.random() * 0.004; b = 0.5; m = 0.08
     c = 0.010 + rng.random() * 0.004; d = 0.45; n_ = 0.06
-    ending = "balance" if rng.random() < 0.65 else "collapse"
+    sc = ["pred_dies", "herb_wiped", "balance", "plants_crash"][int(rng.choice(4, p=[0.32, 0.32, 0.24, 0.12]))]
+    kill = {}   # species -> day it starts dying out
+    if sc == "pred_dies": kill["q"] = t_e + int(rng.integers(1, 6))
+    elif sc == "herb_wiped":
+        kh = t_q + int(rng.integers(12, 22)); kill["h"] = kh; kill["q"] = kh + int(rng.integers(11, 17))
+    elif sc == "plants_crash":
+        kill["p"] = t_e; kill["h"] = t_e + int(rng.integers(6, 10)); kill["q"] = kill["h"] + int(rng.integers(9, 13))
+    ending = "balance" if sc == "balance" else "collapse"
     for t in range(days):
-        if t == t_h: h = 6.0
+        if t == t_h: h = 9.0
         if t == t_q: q = 3.0
         pr, kk, hm, qm = r, K, 1.0, 1.0
         if t_e <= t < t_e + 6:
@@ -40,15 +47,20 @@ def simulate(rng, biome):
             elif ev == "flood": hm = 0.80; pr = 0.05
             elif ev == "disease": hm = 0.78
             elif ev == "freeze": pr, hm, qm = -0.05, 0.88, 0.85
-        if ending == "collapse" and t > t_e + 6: qm = 0.93
         for _ in range(4):
             dp = pr * p * (1 - p / kk) - a * p * h
             dh = b * a * p * h - m * h - c * h * q
             dq = d * c * h * q - n_ * q
             p = max(0.0, p + dp / 4); h = max(0.0, h + dh / 4) * hm ** 0.25; q = max(0.0, q + dq / 4) * qm ** 0.25
-        if t >= t_h: h = max(h, 0.5 if ending == "balance" else 0)
+        if "p" in kill and t >= kill["p"]: p *= 0.72
+        if "h" in kill and t >= kill["h"]: h *= 0.68
+        if "q" in kill and t >= kill["q"]: q *= 0.70
+        if "h" not in kill and t >= t_h: h = max(h, 1.2)
+        if "q" not in kill and t >= t_q: q = max(q, 0.9)
+        if "p" not in kill: p = max(p, 3.0)
+        p = 0.0 if p < 0.2 else p; h = 0.0 if h < 0.2 else h; q = 0.0 if q < 0.2 else q
         P[t], Hh[t], Q[t] = p, h, q
-    return P, Hh, Q, dict(t_h=t_h, t_q=t_q, t_e=t_e, ev=ev, ending=ending)
+    return P, Hh, Q, dict(t_h=t_h, t_q=t_q, t_e=t_e, ev=ev, ending=ending, sc=sc)
 
 class Jar:
     def __init__(self, idx, cfg=None):
@@ -65,10 +77,10 @@ class Jar:
         self.plant_h = rng.uniform(0.5, 1.0, 60)
         self.herb_seed = rng.uniform(0, 1000, 60); self.pred_seed = rng.uniform(0, 1000, 20)
         b = self.b
-        self.title = C.shadowed(C.block_sprite(f"{b['herb']} vs {b['pred']}: who survives?", C.F_BLACK, 940, 96, 60, (245,255,248), 2))
-        self.sub = C.shadowed(C.text_sprite("This is day 100. Watch how it happened.", C.F_BOLD, 44, (150,240,180)))
+        self.pick = C.shadowed(C.block_sprite("PICK ONE – WHO SURVIVES 100 DAYS?", C.F_BLACK, 760, 96, 60, (255,230,120), 3))
+        self.cardn = [C.block_sprite(nm, C.F_BLACK, 270, 50, 30, col, 1) for nm, col in ((b["prod"], (110,230,130)), (b["herb"], (255,210,120)), (b["pred"], (255,110,110)))]
         self.captions = self._captions()
-        self.leg = [C.text_sprite(s, C.F_BOLD, 34, col) for s, col in ((self.b["prod"], (110,230,130)), (self.b["herb"], (255,210,120)), (self.b["pred"], (255,110,110)))]
+        self.ext = self._extinctions()
         self.handle = C.text_sprite("@JarWorld", C.F_MED, 40, (160,230,190))
 
     def _captions(self):
@@ -80,8 +92,7 @@ class Jar:
         caps.append((pk, f"Day {pk}: They ate EVERYTHING" if low < self.P.max() * 0.35 else f"Day {pk}: {b['herb']} EXPLODED"))
         caps.append((i["t_q"], f"Day {i['t_q']}: Then came the {b['pred'].lower()}"))
         caps.append((i["t_e"], f"Day {i['t_e']}: {EVENT_TXT[i['ev']]}"))
-        end = "Balance." if i["ending"] == "balance" else f"The {b['pred'].lower()} vanished..."
-        caps.append((i["t_e"] + 12, f"Day {min(99, i['t_e']+12)}: {end}"))
+        if i["ending"] == "balance": caps.append((i["t_e"] + 12, f"Day {min(99, i['t_e']+12)}: Everyone held on..."))
         caps = sorted(caps)
         return [(d, C.shadowed(C.block_sprite(txt, C.F_BOLD, 900, 64, 44, (255,255,255), 2))) for d, txt in caps]
 
@@ -138,16 +149,16 @@ class Jar:
         for i in range(n_h):
             s = self.herb_seed[i]; xx = x0 + 50 + ((s * 37 + t * (18 + i % 7)) % (x1 - x0 - 100))
             yy = sy - 8 - (i % 5) * 26 - 6 * abs(math.sin(t * 3 + s))
-            d.ellipse([xx - 13, yy - 11, xx + 13, yy + 11], fill=b["herbc"], outline=(40,30,20), width=2)
+            d.ellipse([xx - 20, yy - 16, xx + 20, yy + 16], fill=b["herbc"], outline=(40,30,20), width=3)
         # predators
         n_q = int(C.clamp(q * 4 / self.scale) * 16)
         for i in range(n_q):
             s = self.pred_seed[i]; xx = x0 + 60 + ((s * 53 + t * (40 + i % 5 * 9)) % (x1 - x0 - 120))
             yy = sy - 160 - (i % 4) * 70 + 20 * math.sin(t * 2 + s)
-            d.ellipse([xx - 18, yy - 14, xx + 18, yy + 14], fill=b["predc"], outline=(0,0,0), width=2)
+            d.ellipse([xx - 26, yy - 20, xx + 26, yy + 20], fill=b["predc"], outline=(0,0,0), width=3)
             for k in (-1, 1):
-                d.line([(xx - 10, yy), (xx - 28, yy + 14 * k)], fill=b["predc"], width=4)
-                d.line([(xx + 10, yy), (xx + 28, yy + 14 * k)], fill=b["predc"], width=4)
+                d.line([(xx - 14, yy), (xx - 40, yy + 20 * k)], fill=b["predc"], width=6)
+                d.line([(xx + 14, yy), (xx + 40, yy + 20 * k)], fill=b["predc"], width=6)
         # event overlays
         if ev_on:
             if ev == "fire":
@@ -166,56 +177,75 @@ class Jar:
         fr.alpha_composite(self.glass)
         if ev_on and ev == "fire" and abs(day - self.info["t_e"]) < 0.4:
             fr.alpha_composite(Image.new("RGBA", (W, H), (255,255,255,140)))
-        # HUD
-        if t < T0:
-            C.paste(fr, C.shadowed(C.text_sprite("DAY 100", C.F_BLACK, 130, (255,230,120))), W/2, 190, 1, 1 + 0.06 * math.sin(t * 8))
-            C.paste(fr, self.sub, W/2, 305, 1)
-            if t > T0 - 0.35:  # rewind flash
-                fr.alpha_composite(Image.new("RGBA", (W, H), (255,255,255,int(200 * C.clamp((t - T0 + 0.35) / 0.35)))))
-        elif t < T0 + 2.0:
-            a = 1 - C.clamp((t - T0 - 1.6) / 0.4)
-            C.paste(fr, self.title, W/2, 160, a, 1 + 0.04 * math.sin(t * 7))
-            C.paste(fr, C.shadowed(C.text_sprite("DAY 0", C.F_BLACK, 64, (245,255,248))), W/2, 318, a)
-        else:
-            ds = C.shadowed(C.text_sprite(f"DAY {int(day)}", C.F_BLACK, 140, (245,255,248)))
-            C.paste(fr, ds, W/2, 250)
-            bar_w = int(700 * day / 100)
-            C.rrect(fr, [190, 340, 890, 356], 8, fill=(255,255,255,50)); dr = ImageDraw.Draw(fr)
-            if bar_w > 4: dr.rounded_rectangle([190, 340, 190 + bar_w, 356], 8, fill=(110,230,140))
-        self._chart(fr, day)
-        # caption
-        if T0 <= t < T1 + 0.5:
+        # HUD: big day counter + progress
+        ds = C.shadowed(C.text_sprite(f"DAY {int(day)}", C.F_BLACK, 130, (245,255,248)))
+        C.paste(fr, ds, W/2, 250, 1, 1 + 0.05 * math.sin(t * 6) * (t < 2.6))
+        bar_w = int(700 * day / 100)
+        C.rrect(fr, [190, 335, 890, 351], 8, fill=(255,255,255,50)); dr = ImageDraw.Draw(fr)
+        if bar_w > 4: dr.rounded_rectangle([190, 335, 190 + bar_w, 351], 8, fill=(110,230,140))
+        if t < 2.6:  # pick banner over the running jar
+            a = 1 - C.clamp((t - 2.2) / 0.4)
+            C.paste(fr, self.pick, W/2, 700, a, 1 + 0.06 * math.sin(t * 9))
+        self._cards(fr, day, t)
+        # story caption
+        if t < T1 + 0.3:
             cur = None
             for dd_, spr in self.captions:
                 if day >= dd_: cur = (dd_, spr)
-            if cur:
+            if cur and cur[0] > 0:
                 age = day - cur[0]
                 C.paste(fr, cur[1], W/2, 1440, C.clamp(age / 1.2) * C.clamp((14 - age) / 2), 1 + 0.12 * (1 - C.ease_out(age / 1.5)))
-        if t >= T1 + 0.4:
-            lt = t - T1 - 0.4
-            ov = Image.new("RGBA", (W, H), (0,0,0,int(170 * C.clamp(lt / 0.5)))); fr.alpha_composite(ov)
-            alive = [nm for nm, arr in ((b["prod"], self.P), (b["herb"], self.Hh), (b["pred"], self.Q)) if arr[-1] > 0.6]
-            msg = "Still alive: " + ", ".join(alive) if alive else "Nothing survived."
-            C.paste(fr, C.shadowed(C.text_sprite("DAY 100", C.F_BLACK, 180, (245,255,248))), W/2, 700, C.ease_out(lt / 0.4))
-            C.paste(fr, C.shadowed(C.block_sprite(msg, C.F_BOLD, 900, 64, 44, (150,240,180), 2)), W/2, 900, C.ease_out((lt - 0.4) / 0.4))
-            C.paste(fr, C.shadowed(C.block_sprite("Which jar should I seal next?", C.F_BOLD, 900, 60, 40, (255,255,255), 2)), W/2, 1120, C.ease_out((lt - 1.0) / 0.4))
-            C.paste(fr, C.shadowed(C.text_sprite("FOLLOW FOR THE NEXT JAR", C.F_BLACK, 74, (110,230,140))), W/2, 1290, C.ease_out((lt - 1.6) / 0.4))
+        # extinction stamps
+        for k, (nm, dx) in enumerate(self.ext):
+            if dx is None: continue
+            tx = T0 + dx / 100 * (T1 - T0); lt = t - tx
+            if 0 <= lt < 1.6 and t < T1:
+                st = C.shadowed(C.block_sprite(f"X  {nm.upper()} EXTINCT", C.F_BLACK, 960, 96, 60, (255,80,80), 1))
+                C.paste(fr, st, W/2, 820, C.clamp((1.6 - lt) / 0.3), 1 + 0.6 * (1 - C.ease_out(lt / 0.25)))
+                if lt < 0.12: fr.alpha_composite(Image.new("RGBA", (W, H), (255,60,60,70)))
+        if t >= T1:
+            lt = t - T1
+            fr.alpha_composite(Image.new("RGBA", (W, H), (0,0,0,int(185 * C.clamp(lt / 0.4)))))
+            C.paste(fr, C.shadowed(C.text_sprite("DAY 100", C.F_BLACK, 150, (245,255,248))), W/2, 560, C.ease_out(lt / 0.3))
+            surv = [nm for nm, dx in self.ext if dx is None]
+            msg = ("SURVIVED: " + " + ".join(s_.upper() for s_ in surv)) if surv else "NOTHING SURVIVED"
+            C.paste(fr, C.shadowed(C.block_sprite(msg, C.F_BLACK, 960, 84, 52, (150,240,180), 2)), W/2, 760, C.ease_out((lt - 0.3) / 0.3), 1 + 0.2 * (1 - C.ease_out((lt - 0.3) / 0.3)))
+            C.paste(fr, C.shadowed(C.block_sprite("Did your pick survive? Comment it!", C.F_BOLD, 940, 62, 42, (255,255,255), 2)), W/2, 1010, C.ease_out((lt - 0.9) / 0.3))
         C.paste(fr, self.handle, W/2, 1860, 0.9)
         return fr
 
-    def _chart(self, fr, day):
-        x0, x1, y0, y1 = 120, 960, 1600, 1790
-        d = ImageDraw.Draw(fr)
-        C.rrect(fr, [x0 - 20, y0 - 85, x1 + 20, y1 + 20], 24, fill=(0,0,0,110)); d = ImageDraw.Draw(fr)
-        n = int(day) + 1
-        for arr, mult, col in ((self.P, 1, (110,230,130)), (self.Hh, 2, (255,210,120)), (self.Q, 4, (255,110,110))):
-            pts = [(x0 + (x1 - x0) * k / 100, y1 - (y1 - y0) * C.clamp(arr[k] * mult / self.scale)) for k in range(n)]
-            if len(pts) > 1: d.line(pts, fill=col, width=6, joint="curve")
-        lx = x0; di = min(100, int(day))
-        for spr, arr, mult, col in zip(self.leg, (self.P, self.Hh, self.Q), (6, 10, 4), ((110,230,130), (255,210,120), (255,110,110))):
-            fr.alpha_composite(spr, (int(lx), y0 - 75))
-            cnt = C.text_sprite(str(int(round(arr[di] * mult))), C.F_BLACK, 38, col)
-            fr.alpha_composite(cnt, (int(lx + spr.width + 10), y0 - 77)); lx += spr.width + cnt.width + 50
+    def _extinctions(self):
+        b = self.b; out = []
+        for nm, arr, start in ((b["prod"], self.P, 0), (b["herb"], self.Hh, self.info["t_h"]), (b["pred"], self.Q, self.info["t_q"])):
+            dx = None
+            if arr[start:].max() >= 0.6:
+                for k in range(start + 4, 101):
+                    if (arr[k:] < 0.45).all(): dx = k; break
+            out.append((nm, dx))
+        return out
+
+    def _cards(self, fr, day, t):
+        b = self.b; di = min(100, int(day))
+        cols = ((110,230,130), (255,210,120), (255,110,110))
+        arrs = (self.P, self.Hh, self.Q); mults = (6, 10, 4)
+        starts = (0, self.info["t_h"], self.info["t_q"])
+        cw, gap, y0 = 300, 30, 1560
+        x = (W - 3 * cw - 2 * gap) / 2
+        for k in range(3):
+            nm, dx = self.ext[k]
+            dead = dx is not None and day >= dx
+            waiting = day < starts[k]
+            col = cols[k]
+            fill = (40,20,20,220) if dead else (0,0,0,150)
+            C.rrect(fr, [x, y0, x + cw, y0 + 230], 28, fill=fill, outline=(col if not dead else (120,60,60)) + (255,), width=7)
+            C.paste(fr, self.cardn[k], x + cw / 2, y0 + 60, 0.5 if dead else 1)
+            if dead:
+                C.paste(fr, C.text_sprite("EXTINCT", C.F_BLACK, 46, (255,90,90)), x + cw / 2, y0 + 150)
+            elif waiting:
+                C.paste(fr, C.text_sprite(f"arrives day {starts[k]}", C.F_BOLD, 32, (220,220,220)), x + cw / 2, y0 + 150, 0.9)
+            else:
+                C.paste(fr, C.text_sprite(str(int(round(arrs[k][di] * mults[k]))), C.F_BLACK, 76, col), x + cw / 2, y0 + 150)
+            x += cw + gap
 
 def make(ep, out, preview=None):
     idx = ep["n"]
@@ -223,10 +253,10 @@ def make(ep, out, preview=None):
     C.render(j.frame, DUR, out, "nature", idx, preview)
     b = j.b
     a_ = 'An' if b['name'][0] in 'AEIOU' else 'A'
-    T = [f"{b['herb']} vs {b['pred']}: Who Survives 100 Days In A Jar? 🫙", f"Day 1 vs Day 100: {a_} {b['name']} In A Jar 🫙",
-         f"3 Species, 1 Jar – Who Survives 100 Days? 🫙", f"I Simulated {a_} {b['name']} In A Jar For 100 Days 🫙",
-         f"This Is Day 100… How Did The {b['name']} Jar Get Here? 🫙", f"{b['name']} In A Jar: Only One Species Survives? 🫙"]
+    T = [f"Pick One: {b['prod']}, {b['herb']} Or {b['pred']}? 🫙", f"Which Species Survives The {b['name']} Jar? Pick Now 🫙",
+         f"3 Species, 1 Jar, 100 Days – Pick Your Survivor 🫙", f"{b['herb']} vs {b['pred']} – Who Goes Extinct First? 🫙",
+         f"Pick A Species: {a_} {b['name']} In A Jar For 100 Days 🫙", f"Only The Strongest Survive This {b['name']} Jar 🫙"]
     title = ep.get("title") or (T[(idx + ep.get("tshift", 0)) % len(T)] + " #shorts")
-    desc = (f"{b['prod']}, {b['herb'].lower()} and {b['pred'].lower()} – sealed in one jar for 100 days. You saw day 100 first – did you guess who survives? 👇\n"
+    desc = (f"{b['prod']}, {b['herb'].lower()} and {b['pred'].lower()} – sealed in one jar for 100 days. Pick your species in the first seconds – did it survive? Comment your pick! 👇\n"
             f"Which ecosystem should I seal next?\n\nComputer simulation made by JarWorld.\n\n#shorts #simulation #ecosystem #terrarium #jarworld")
     return {"title": title[:100], "description": desc, "tags": ["simulation", "ecosystem", "terrarium", "jar", "100 days", b["name"].lower()], "kids": "no"}
