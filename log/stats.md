@@ -230,3 +230,4 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 - Instagram "Pick A Sim" ist NICHT in der eigenen Instanz (eigene Meta-App fehlt). Ab 16.12. pausiert, bis der Nutzer entscheidet (Buffer gratis oder Meta-App).
 - YouTube-Kontingent: 100 Uploads/Tag pro Google-Projekt (Bestätigung YouTube API Team 12.12.). Max. ~90/Tag planen.
 - VPS: 1 vCPU, 4 GB RAM + 4 GB Swap, 50 GB Disk. Uploads in Postiz belegen Speicher → nach jedem Sonntag Speicher prüfen lassen (Nutzer), Aufräum-Job folgt.
+- 12.12. 12:50: Alle 18 YouTube-Posts vom 15.12. aus der Cloud ins eigene Postiz umgezogen (gleiche Videos, Titel, Beschreibungen, Tags, Uhrzeiten; Medien von uploads.postiz.com übernommen) und in der Cloud gelöscht. Cloud enthält danach nur noch YouTube bis 14.12. + Instagram.
