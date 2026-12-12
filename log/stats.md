@@ -231,3 +231,4 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 - YouTube-Kontingent: 100 Uploads/Tag pro Google-Projekt (Bestätigung YouTube API Team 12.12.). Max. ~90/Tag planen.
 - VPS: 1 vCPU, 4 GB RAM + 4 GB Swap, 50 GB Disk. Uploads in Postiz belegen Speicher → nach jedem Sonntag Speicher prüfen lassen (Nutzer), Aufräum-Job folgt.
 - 12.12. 12:50: Alle 18 YouTube-Posts vom 15.12. aus der Cloud ins eigene Postiz umgezogen (gleiche Videos, Titel, Beschreibungen, Tags, Uhrzeiten; Medien von uploads.postiz.com übernommen) und in der Cloud gelöscht. Cloud enthält danach nur noch YouTube bis 14.12. + Instagram.
+- 12.12.2026 (2): Auch die übrigen 48 YouTube-Posts (12.12. 13:00 UTC bis 14.12.) ins eigene Postiz umgezogen, geprüft (alle QUEUE) und in der Cloud gelöscht. In der Cloud liegen nur noch YouTube 12.12. 12:00–12:40 UTC und die Instagram-Reels bis 14.12. Alle YouTube-Planung läuft ab jetzt nur noch über das eigene Postiz (Pickasim MCP).
