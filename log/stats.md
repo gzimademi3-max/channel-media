@@ -240,3 +240,19 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 - Lange Videos immer 15:00 UTC (16:00 Zürich), max. 1/Tag; in diesem Fenster keine Shorts (VPS-RAM).
 - VPS löscht hochgeladene .mp4 nach 16 Tagen automatisch (cron 04:17) → nie weiter als 14 Tage im Voraus planen. Stand 12.12.: 68 Videos = 148 MB (~2 MB/Short).
 - KVM 1 reicht bis ca. 15 Kanäle; ab ~20 Kanälen KVM 2; ab ~25 Kanälen zweites Google-Projekt (100 Uploads/Tag pro Projekt).
+
+### 12.12.2026 (täglicher Check, ~21:40 UTC) – nur Prüfung, keine Produktion (laut Rhythmus erst ab 14.12.)
+- Kanal-Analytics 7 Tage: Datenstand nur bis 10.12. (Verzögerung). Abos: Kingdom +5/−4, JarWorld +2, WIM +2, Marble +1, Bounce +1, Pixel Cut +1. Wiedergabe: Kingdom 757 Min, Bounce 495, Country 309, Marble 281. Alle 10 Verbindungen im eigenen Postiz aktiv (+ neuer Kanal "The Money Fork", eigene Aufgabe), keine Fehler.
+- Post-Views YouTube: Shorts vom 11.12. ~12'500 (gestern 7'665), Shorts vom 12.12. ~8'800 (2–10 h alt). 7 Tage gesamt ca. 40'000. Instagram Konto 7 T: 3'514 Views, 31 Likes.
+  - Pick A Kingdom ~3'900 (11.+12.12.): "Pick A Color Before The War Starts" 1'152 (beste), "5 Colors, 1 Island" 1'074, "7 Colors…" 981, "Who Leads At Year 1000?" 723 (12.12. Abend).
+  - The Bounce Lab: "Every Bounce Makes It Bigger…" 1'261 (12.12.), "12 Rings, 1 Ball" 1'064, "1 Ball vs 12 Rings" 400 (2 h). "It Grows With Every Bounce" (11.12. 19:30): postAnalytics leer (Postiz kennt evtl. YT-ID nicht) – am Sonntag prüfen.
+  - Pick A Marble ~3'280: "Elimination Race" 1'068, "Can The Leader Hold On?" 969, "Survive The Cut?" 909, "Last Place Is OUT" 334 (3 h).
+  - Pick A Country ~2'970: "World Flag Cup Part 1" 932, "Europe Battle Royale Part 1" 913, "Part 2" 740 / 387 (2,5 h).
+  - Which Is More? ~2'600: Durchbruch v3 – "Animals Higher Or Lower" 913, "Oceans & Lakes" 853, "Speed – 3 Seconds Each" 668; "Space" 162 (5,5 h). Vorher Median < 50.
+  - JarWorld ~2'310: "Day 100… Forest Jar" 884, "3 Species, 1 Jar" 860, "Which Species Survives The Pond Jar?" 479; schwach: "Jungle Jar" 12.12. Abend 91 (4 h).
+  - Two Paths ~1'490: "New Car Every 5 Years vs Keeping One" 834 (beste bisher), "1% Fees vs 0.1%" 268, "$5 Coffee" 242, "Streaming" 144.
+  - Pixel Cut ~1'260: "Hint: It's A Plant" 1'219; aber "Guess It Before The Knife Does" (11.12. 20:00) nur 4, "When Did You Know What It Was?" (12.12. 13:40) 0 nach 7 h, "After 8 Cuts?" 39 (1,5 h) → beobachten.
+  - Brain Weather ~720: "You're Ahead Of 99%" 254, "Can You Do This For 7 Days?" 299 (3,5 h, 2 Kommentare), Rest 70–98 – schwächster Kanal.
+  - Instagram: Kingdom 11.12. 1'329 Views/1'026 Reach/11 Likes, Marble 11.12. 1'174/1'061/7, Bounce 12.12. 120 (2,5 h), Country 12.12. 117 (1,5 h).
+- Erkenntnisse: (1) Which Is More v3 (13 s, 3 Runden, Zeitbalken) wirkt: 3 von 4 neuen Shorts 668–913 statt < 100 → Format beibehalten, Sonntag Bindung prüfen. Two Paths "Alltagskauf"-Szenario (New Car) > Abo-/Kaffee-Szenarien → Backlog weiter auf grosse Alltagsentscheide. (2) Pixel Cut hat 2 Null-Starts in Folge (je einer 20:00 / 13:40) – Einzelwerte, noch keine Änderung; Sonntag Hook/Titel prüfen. Sim-Kanäle stabil bei ~900–1'260 pro gut ausgespieltem Short.
+- Planung: Eigenes Postiz hat YouTube 13.–15.12. je 18 Posts (alle QUEUE) = Vorrat nur bis 15.12.; Sonntagsproduktion 13.12. baut bis ~21.12. auf. Instagram 13.+14.12. je 18:00/19:00 in der Cloud geplant – nichts zu tun. Keine Code-/Titeländerung (Daten nicht eindeutig genug).
