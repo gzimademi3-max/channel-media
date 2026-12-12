@@ -1,0 +1,297 @@
+[
+ [
+  "S",
+  "Same salary. Same city. Same four hundred thousand dollar house. One of us buys it, one of us rents. Thirty years later, the gap between us is almost two hundred and eighty thousand dollars.",
+  "hook"
+ ],
+ [
+  "A",
+  "And before you guess who wins, stay until the what if part. Because with a few small changes, the winner flips.",
+  "hook"
+ ],
+ [
+  "A",
+  "I'm Alex. I rent, and I invest every dollar I don't spend on housing.",
+  "hosts"
+ ],
+ [
+  "S",
+  "And I'm Sam. I bought the house. This is The Money Fork, where we take one money decision, split it into two paths, and run the real math.",
+  "hosts"
+ ],
+ [
+  "A",
+  "Ground rules first, so nobody can say we cheated. The house costs four hundred thousand dollars. Renting the same kind of place costs twenty two hundred a month.",
+  "rules"
+ ],
+ [
+  "S",
+  "My mortgage is a thirty year fixed loan at six and a half percent. The house grows in value by three and a half percent a year, which is close to the long term average in the US.",
+  "rules"
+ ],
+ [
+  "A",
+  "My rent also goes up three and a half percent a year. And whatever I invest goes into a broad index fund that earns seven percent a year on average.",
+  "rules"
+ ],
+ [
+  "S",
+  "And one more rule that matters a lot. Whoever has the cheaper month invests the difference. No spending it on vacations.",
+  "rules"
+ ],
+ [
+  "A",
+  "Okay. Day one. Sam puts twenty percent down. That's eighty thousand dollars. Plus closing costs, about twelve thousand. Ninety two thousand dollars, on day one.",
+  "day1"
+ ],
+ [
+  "S",
+  "And that money isn't gone. It's in the house.",
+  "day1"
+ ],
+ [
+  "A",
+  "Mostly. But if you had to sell on day two, the agents and fees would take around six percent of the price. So your real net worth on day one is fifty six thousand dollars.",
+  "day1b"
+ ],
+ [
+  "A",
+  "Me? I take the same ninety two thousand and put it straight into the index fund. So I start the race thirty six thousand dollars ahead.",
+  "day1b"
+ ],
+ [
+  "S",
+  "Fine, you win the first lap. Now let's talk about the monthly bill. My mortgage payment is about two thousand and twenty dollars.",
+  "monthly"
+ ],
+ [
+  "A",
+  "And that's where most online calculators stop. But owning a home comes with costs nobody puts on the brochure. Property tax, about three hundred sixty seven dollars a month. Maintenance, around one percent of the home value per year, that's three hundred thirty three a month. And insurance, about one hundred fifty.",
+  "monthly2"
+ ],
+ [
+  "S",
+  "Which puts my real cost at about twenty eight hundred seventy dollars a month.",
+  "monthly2"
+ ],
+ [
+  "A",
+  "And my rent is twenty two hundred. So every month, I invest the difference. About six hundred seventy dollars, automatically, before I can spend it.",
+  "monthly3"
+ ],
+ [
+  "S",
+  "Now let me push back on something people always say. Rent is throwing money away.",
+  "unrecov"
+ ],
+ [
+  "A",
+  "Here we go.",
+  "unrecov"
+ ],
+ [
+  "S",
+  "No, I'm on your side here. Over thirty years, I pay about four hundred and eight thousand dollars in interest. Two hundred thirty thousand in property tax. Two hundred ten thousand in maintenance, and more in insurance and fees. That's over one million dollars I never get back either.",
+  "unrecov"
+ ],
+ [
+  "A",
+  "And my rent over thirty years adds up to about one point three six million. So yes, I lose more to housing. But I also start with more money invested, and I invest the difference every month.",
+  "unrecov2"
+ ],
+ [
+  "S",
+  "So neither of us is throwing money away. We just lose it in different places. The question is who ends up with more. Let's run it.",
+  "unrecov2"
+ ],
+ [
+  "S",
+  "Here's the key thing about my side. My mortgage payment is fixed for thirty years. Your rent is not.",
+  "chart0"
+ ],
+ [
+  "A",
+  "Right. After five years, I'm ahead. One hundred seventy one thousand for me, one hundred forty seven for Sam. I'm up by about twenty four thousand.",
+  "chart5"
+ ],
+ [
+  "S",
+  "Keep going.",
+  "chart5"
+ ],
+ [
+  "A",
+  "Year ten. Two hundred sixty three thousand for me, two hundred fifty nine for you. Basically a tie.",
+  "chart10"
+ ],
+ [
+  "S",
+  "And this is where it flips. By now, your rent has climbed past my monthly cost. So I'm the one investing the difference, and the house keeps growing on top of that.",
+  "chart10b"
+ ],
+ [
+  "A",
+  "Year twenty. Sam has six hundred and three thousand. I have five hundred twenty one.",
+  "chart20"
+ ],
+ [
+  "S",
+  "And year thirty. One point three million for the owner. One point zero two million for the renter. A gap of almost two hundred eighty thousand dollars.",
+  "chart30"
+ ],
+ [
+  "A",
+  "So in our base case, buying wins. But only after about eleven years. And that's exactly why the what if part matters. Small changes move that crossover point a lot.",
+  "chart30"
+ ],
+ [
+  "S",
+  "Let me show why the flip happens, because it's not magic. Look at our monthly costs over time.",
+  "whyflip"
+ ],
+ [
+  "A",
+  "In year one, Sam pays about twenty eight seventy a month all in, and I pay twenty two hundred. I'm cheaper by almost seven hundred dollars.",
+  "whyflip"
+ ],
+ [
+  "S",
+  "But my biggest cost, the mortgage payment, never changes. Only my tax, upkeep and insurance grow. Your entire rent grows, every single year.",
+  "whyflip"
+ ],
+ [
+  "A",
+  "So around year twelve, the lines cross. My rent hits about thirty three hundred, and Sam's total cost is lower than mine. From then on, Sam invests the difference.",
+  "whyflip"
+ ],
+ [
+  "S",
+  "And in year thirty one, my mortgage is paid off. My housing cost drops to about twenty three hundred a month, for taxes, upkeep and insurance. Your rent at that point would be over six thousand.",
+  "whyflip"
+ ],
+ [
+  "A",
+  "Which is the real long game of owning. Not the house going up, but the payment staying flat while everything else gets more expensive.",
+  "whyflip"
+ ],
+ [
+  "S",
+  "What if number one. Interest rates. What if I locked in a mortgage at four percent instead of six and a half?",
+  "w_rate"
+ ],
+ [
+  "A",
+  "Then your payment drops to about fifteen hundred thirty a month. My difference to invest shrinks, and you pull ahead in year four.",
+  "w_rate"
+ ],
+ [
+  "S",
+  "And after thirty years, it's not even close. One point six million for me, about seven hundred forty thousand for you. The rate you lock in is one of the biggest levers in this whole decision.",
+  "w_rate"
+ ],
+ [
+  "A",
+  "What if number two. The house doesn't grow three and a half percent a year. It only grows two percent. That happens in a lot of places.",
+  "w_appr"
+ ],
+ [
+  "S",
+  "Ouch. Then I'm behind for twenty five years. I only take the lead in year twenty six.",
+  "w_appr"
+ ],
+ [
+  "A",
+  "And at the end you're at one point zero eight million, I'm at nine hundred eighty one thousand. You still win, barely, but you spent a quarter century behind.",
+  "w_appr"
+ ],
+ [
+  "S",
+  "What if number three. And this one's for you, Alex. What if the renter doesn't actually invest the difference? What if it goes into a nicer car, takeout, vacations?",
+  "w_spend"
+ ],
+ [
+  "A",
+  "Then I lose. Badly. I start with my ninety two thousand invested, but without the monthly difference I end up at about seven hundred thousand. Sam ends at one point three million.",
+  "w_spend"
+ ],
+ [
+  "S",
+  "That's the hidden superpower of a mortgage. It's forced saving. You can't skip a payment and buy a jet ski instead.",
+  "w_spend"
+ ],
+ [
+  "A",
+  "Fair. Renting only wins if you're disciplined. Automate the investing, or don't bother with this strategy.",
+  "w_spend"
+ ],
+ [
+  "S",
+  "And what if number four. What if I sell after five years, because of a new job, a new city, a growing family?",
+  "w_move"
+ ],
+ [
+  "A",
+  "Then you pay closing costs going in and six percent going out, with barely any loan paid off. After five years, I'm ahead by about twenty four thousand dollars.",
+  "w_move"
+ ],
+ [
+  "S",
+  "So buying a home you might leave in a few years is usually the expensive choice.",
+  "w_move"
+ ],
+ [
+  "A",
+  "Before the scoreboard, one thing the spreadsheet can't show. Renting buys flexibility. If my job moves, I move. If the roof leaks, it's the landlord's problem, not my weekend.",
+  "life"
+ ],
+ [
+  "S",
+  "And owning buys stability. Nobody can raise my rent or tell me to move out. I can paint the walls, build a garden, and the kids can stay in the same school.",
+  "life"
+ ],
+ [
+  "A",
+  "So if two options are close in money, pick the one that fits your life. The math only tells you the price of that choice.",
+  "life"
+ ],
+ [
+  "A",
+  "Let's put it all on one board. Base case: the owner wins, but only after year eleven. Lower interest rate: the owner wins big. Slow home growth: the owner wins, barely, after twenty six years.",
+  "score"
+ ],
+ [
+  "S",
+  "Renter spends the difference: the owner wins big. And moving after five years: the renter wins.",
+  "score"
+ ],
+ [
+  "A",
+  "So here's the honest answer. Buy if you plan to stay ten years or more, you can get a decent rate, and you can handle the surprise repairs.",
+  "check"
+ ],
+ [
+  "S",
+  "And rent if you might move in the next few years, if buying would stretch your budget, or if you genuinely love investing and will do it every month, no exceptions.",
+  "check"
+ ],
+ [
+  "A",
+  "And whatever you choose, the real winner is the person who invests the difference. In every single version of this race, the one who saves and invests consistently does well.",
+  "check"
+ ],
+ [
+  "S",
+  "Next episode, we run the same race again. But this time, the stock market crashes in year three. Does the renter recover?",
+  "cta"
+ ],
+ [
+  "A",
+  "Which path are you on? Rent or buy? Tell us in the comments, and tell us what decision we should split next.",
+  "cta"
+ ],
+ [
+  "S",
+  "And as always, this is a simplified simulation with constant average returns. Real markets go up and down, and this is not financial advice. See you at the next fork.",
+  "cta"
+ ]
+]
