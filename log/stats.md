@@ -221,3 +221,12 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 - Kandidat A: Pick A Country "World Flag Cup – 32 Countries, 1 Winner" (~10 Min, Gruppenphase 8x4 → K.o., Turnierbaum, Kapitel, "Pick your country"). Pro: Identifikation mit eigenem Land, Serien (Part 1) laufen schon, Shorts-Auskopplungen. Konfliktländer weglassen.
 - Kandidat B: Pick A Kingdom "1,000 Years, 12 Kingdoms" (bisheriger Plan).
 - Sonntag: 7-Tage-Werte vergleichen (bis zum Ende angesehen, Aufrufe/Short, Abos pro 1'000 Aufrufe, Kommentare) → Kanal mit besseren Werten bekommt das erste lange Video.
+
+## 12.12.2026 – Umzug auf eigenes Postiz (self-hosted)
+- Postiz Cloud ist gekündigt und läuft bis 15.12.2026. Bereits dort geplante Posts (bis 15.12.) bleiben dort.
+- Ab sofort neue Planung NUR über die eigene Instanz https://postiz.pickasim.tech (Connector "Pickasim MCP", Tools mcp__Pickasim_MCP__*). Alle 9 YouTube-Kanäle verbunden, neue IDs in produce.py CH; alte Cloud-IDs in POSTIZ_CLOUD_IDS (nur Rückfall).
+- uploadFromUrlTool mit raw.githubusercontent.com-Commit-URL funktioniert auf der eigenen Instanz (getestet 12.12.).
+- Neue Planung erst für Termine ab 16.12. (13.–15.12. sind in der Cloud geplant) – nichts doppelt.
+- Instagram "Pick A Sim" ist NICHT in der eigenen Instanz (eigene Meta-App fehlt). Ab 16.12. pausiert, bis der Nutzer entscheidet (Buffer gratis oder Meta-App).
+- YouTube-Kontingent: 100 Uploads/Tag pro Google-Projekt (Bestätigung YouTube API Team 12.12.). Max. ~90/Tag planen.
+- VPS: 1 vCPU, 4 GB RAM + 4 GB Swap, 50 GB Disk. Uploads in Postiz belegen Speicher → nach jedem Sonntag Speicher prüfen lassen (Nutzer), Aufräum-Job folgt.

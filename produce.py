@@ -9,18 +9,22 @@ import brainweather, jarworld, twopaths, kingdom, whichismore, marble, country, 
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RAW = "https://raw.githubusercontent.com/gzimademi3-max/channel-media/main/"
-CH = {  # postiz integration id, publish time (UTC), module, data loader
-  "brainweather": ("cmxernv7z01hsmn07ft7ewlz9", "18:00", brainweather),
-  "jarworld":     ("cmxerkq6n06oelv07xrl51hig", "17:30", jarworld),
-  "twopaths":     ("cmxerl7ts06oolv07dhankovw", "16:30", twopaths),
-  "kingdom":      ("cmxermbo906p7lv07gfq769hq", "17:00", kingdom),
-  "whichismore":  ("cmxerlrte06p0lv07afe3b0dw", "16:00", whichismore),
+# Postiz: eigene Instanz https://postiz.pickasim.tech (Connector "Pickasim MCP") seit 12.12.2026.
+# Rueckfall Postiz Cloud (bis 15.12.2026): IDs in POSTIZ_CLOUD_IDS unten.
+CH = {  # postiz integration id (self-hosted), publish time (UTC), module, data loader
+  "brainweather": ("cmxkc0ssw000vlm7pvef3r3j4", "18:00", brainweather),
+  "jarworld":     ("cmxk7t6po0001lm7pfxyab1s7", "17:30", jarworld),
+  "twopaths":     ("cmxkafgcy000elm7p9nryjuvw", "16:30", twopaths),
+  "kingdom":      ("cmxkbyhbm000jlm7pwsat2yjk", "17:00", kingdom),
+  "whichismore":  ("cmxkbx5x4000hlm7pt6lg982u", "16:00", whichismore),
   # new channels: set the Postiz integration id once connected (None = skipped)
-  "marble":       ("cmxg9t0jj04mcme07jxoqeofr", "18:30", marble),
-  "country":      ("cmxg9trzh04ldk407sh6lf3el", "19:00", country),
-  "bounce":       ("cmxg9tcx904kzk407uuw60pqu", "19:30", bounce),
-  "pixelcut":     ("cmxgj1k030az2me07touzexpf", "20:00", pixelcut),
+  "marble":       ("cmxkc0drs000tlm7paeknecil", "18:30", marble),
+  "country":      ("cmxkbzegl000nlm7pzktpgj5v", "19:00", country),
+  "bounce":       ("cmxkbzqdc000plm7pzfxcp3xw", "19:30", bounce),
+  "pixelcut":     ("cmxkc02gg000rlm7p9cczlsd5", "20:00", pixelcut),
 }
+
+POSTIZ_CLOUD_IDS = {'brainweather': 'cmxernv7z01hsmn07ft7ewlz9', 'jarworld': 'cmxerkq6n06oelv07xrl51hig', 'twopaths': 'cmxerl7ts06oolv07dhankovw', 'kingdom': 'cmxermbo906p7lv07gfq769hq', 'whichismore': 'cmxerlrte06p0lv07afe3b0dw', 'marble': 'cmxg9t0jj04mcme07jxoqeofr', 'country': 'cmxg9trzh04ldk407sh6lf3el', 'bounce': 'cmxg9tcx904kzk407uuw60pqu', 'pixelcut': 'cmxgj1k030az2me07touzexpf'}
 
 SLOT2 = {"whichismore": "11:00", "twopaths": "11:20", "kingdom": "11:40", "jarworld": "12:00", "brainweather": "12:20",
          "marble": "12:40", "country": "13:00", "bounce": "13:20", "pixelcut": "13:40"}  # UTC, second daily slot
