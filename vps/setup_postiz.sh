@@ -62,7 +62,7 @@ if ! grep -q "$DOMAIN_PZ" "$CADDYFILE"; then
   cp "$CADDYFILE" "$CADDYFILE.bak"
   printf '\n%s {\n\treverse_proxy postiz:5000\n}\n' "$DOMAIN_PZ" >> "$CADDYFILE"
 fi
-docker exec "$CADDY" caddy reload --config "$MOUNT" --adapter caddyfile
+docker restart "$CADDY" >/dev/null  # restart statt reload: Datei-Mount wird sonst evtl. nicht neu gelesen
 
 echo "== Fertig. Status:"
 docker compose ps --format "table {{.Name}}\t{{.Status}}"
