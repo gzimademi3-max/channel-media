@@ -232,3 +232,11 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 - VPS: 1 vCPU, 4 GB RAM + 4 GB Swap, 50 GB Disk. Uploads in Postiz belegen Speicher → nach jedem Sonntag Speicher prüfen lassen (Nutzer), Aufräum-Job folgt.
 - 12.12. 12:50: Alle 18 YouTube-Posts vom 15.12. aus der Cloud ins eigene Postiz umgezogen (gleiche Videos, Titel, Beschreibungen, Tags, Uhrzeiten; Medien von uploads.postiz.com übernommen) und in der Cloud gelöscht. Cloud enthält danach nur noch YouTube bis 14.12. + Instagram.
 - 12.12.2026 (2): Auch die übrigen 48 YouTube-Posts (12.12. 13:00 UTC bis 14.12.) ins eigene Postiz umgezogen, geprüft (alle QUEUE) und in der Cloud gelöscht. In der Cloud liegen nur noch YouTube 12.12. 12:00–12:40 UTC und die Instagram-Reels bis 14.12. Alle YouTube-Planung läuft ab jetzt nur noch über das eigene Postiz (Pickasim MCP).
+
+## Produktionsrhythmus (Entscheid Nutzer 12.12.2026)
+- 13.12.: letzte grosse Sonntagsproduktion (Vorrat bis ca. 21.12.).
+- Ab 14.12.: der tägliche Check (21:37 Zürich) produziert jeden Abend genau einen neuen Tag (heute+8) für alle Kanäle/Slots. Vorrat bleibt konstant ~8 Tage. Ausfall → nächster Abend holt nach.
+- Ab 20.12.: Sonntag = nur Zahlen, Fable-Analyse, Entscheide (AKTUELLE FREQUENZ / Lange Videos), neue Vorlagen, Backlogs, ggf. langes Video. Keine Massenproduktion.
+- Lange Videos immer 15:00 UTC (16:00 Zürich), max. 1/Tag; in diesem Fenster keine Shorts (VPS-RAM).
+- VPS löscht hochgeladene .mp4 nach 16 Tagen automatisch (cron 04:17) → nie weiter als 14 Tage im Voraus planen. Stand 12.12.: 68 Videos = 148 MB (~2 MB/Short).
+- KVM 1 reicht bis ca. 15 Kanäle; ab ~20 Kanälen KVM 2; ab ~25 Kanälen zweites Google-Projekt (100 Uploads/Tag pro Projekt).
