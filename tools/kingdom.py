@@ -201,7 +201,8 @@ def make(ep, out, preview=None):
     T = [f"{k} Colors, 1 Island, 1 Winner ⚔️ Pick Yours!", f"Pick A Color – Biggest Kingdom After 1,000 Years Wins 🗺️",
          f"Your Color Has 2 Seconds To Choose 🎨", f"Pick A Color Before The War Starts ⚔️",
          f"Pick A Color – Who Leads At Year 1000? 😱", f"{k} Colors, 1,000 Years – Which One Are You? 👑", f"Pick Your Color: Only 1 Rules The Island 🏰",
-         f"Which Color Survives 1,000 Years? Pick Now 🎨"]
+         f"Which Color Survives 1,000 Years? Pick Now 🎨", f"Pick A Color – Only The Biggest Survives Year 1000 ⚔️",
+         f"{k} Colors Start, 1 Rules – Which Is Yours? 🗺️", f"Your Color vs 1,000 Years Of War – Pick One 🎨", f"Choose A Color Before Year 0 Ends ⏳"]
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     desc = (f"{k} fictional kingdoms, one island, 1,000 years of wars, plagues and golden ages. The biggest kingdom at year 1000 wins. Pick your color in the first 2 seconds – did your kingdom win? Comment your color! 👇\n\n"
             "All worlds and kingdoms are fictional and simulated by Pick A Kingdom.\n\n#shorts #simulation #mapsimulation #kingdoms #pickacolor")

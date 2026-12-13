@@ -87,7 +87,7 @@ def main():
                 # avoid repeating a title used in the last 14 days (scheduled log + this run)
                 recent = {e["title"] for e in load("log/scheduled.json", []) if e.get("date", "") >= (day - dt.timedelta(days=14)).isoformat()} | {e["title"] for e in man}
                 sh = 0
-                while meta["title"] in recent and sh < 8:
+                while meta["title"] in recent and sh < 16:
                     sh += 1; meta = mod.make(dict(ep, tshift=sh), "/tmp/_meta_only", preview=[])
                 man.append(dict(channel=ch, integration=pid, file=fn, url=RAW + fn, date=when.strftime("%Y-%m-%dT%H:%M:00Z"), **meta))
                 state[ch] = i + 1

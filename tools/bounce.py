@@ -231,7 +231,9 @@ def make(ep, out, preview=None):
              f"How Fast Does 1 Ball Become {s.target}? 🌀", f"Each Bounce = New Ball – {s.target} Before Time Runs Out? 🔊"]
         desc = f"Every time a ball hits the wall, a new ball is born. Can 1 ball become {s.target} before time runs out? Guess in the comments 👇\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
     else:
-        T = ["Every Bounce Makes It Bigger – Can It Fill The Circle? 🟡", "Can 1 Ball Fill The Whole Circle? 😮", "It Grows With Every Bounce – Will It Fill 100%? 🌀", "How Many Bounces To Fill The Circle? 🔊"]
+        T = ["Every Bounce Makes It Bigger – Can It Fill The Circle? 🟡", "Can 1 Ball Fill The Whole Circle? 😮", "It Grows With Every Bounce – Will It Fill 100%? 🌀", "How Many Bounces To Fill The Circle? 🔊",
+             "Bigger After Every Bounce – Can It Reach 100%? 🟡", "Guess The Bounce Count Before It Fills Up 😮", "1 Tiny Ball, 1 Huge Circle – Will It Fill It? 🌀",
+             "Each Bounce = Bigger Ball – How Long Until It's Full? 🔊", "Can A Growing Ball Fill The Circle In 20 Seconds? 🟡", "From Tiny To Full – Count The Bounces 😮"]
         desc = "Every bounce makes the ball grow. How many bounces until it fills the circle? Guess in the comments 👇\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     return {"title": title[:100], "description": desc,

@@ -263,7 +263,9 @@ def make(ep, out, preview=None):
     # 13.12. (Fable): only concrete titles with a number or a hint (vague titles had 0-view starts)
     cat = CATEGORY[v.name].title()
     T = ["Can You Guess It After 8 Cuts? 🔪", f"Hint: It's {cat} – Guess It 🔪", "Guess The Picture Before The Last Cut 🔪", "Can You Guess It Before Cut 10? 🔪",
-         f"It's {cat}… But Which One? 🔪", "Bet You Can't Guess It By Cut 6 🔪", f"Hint: {cat} – How Many Cuts Do You Need? 🔪", "14 Cuts, 1 Picture – Guess It By Cut 7 🔪"]
+         f"It's {cat}… But Which One? 🔪", "Bet You Can't Guess It By Cut 6 🔪", f"Hint: {cat} – How Many Cuts Do You Need? 🔪", "14 Cuts, 1 Picture – Guess It By Cut 7 🔪",
+         f"Guess {cat.split(' ', 1)[-1].title()} Before Cut 9 🔪", "Can You Name It Before Cut 5? 🔪", f"Blurry {cat.split(' ', 1)[-1].title()} – Guess It In 10 Cuts 🔪",
+         "1 Pixel Becomes A Picture – Guess It By Cut 8 🔪", f"{cat}: Can You Guess It Before Cut 11? 🔪", "Name It Before Cut 6 – Comment Your Guess 🔪"]
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     desc = ("A knife slices one blurry pixel again and again – can you guess the picture before the last cut? Comment after which cut you knew it! 👇\n\n"
             "Original artwork made by Pixel Cut.\n\n#shorts #satisfying #pixelart #guessthepicture #waitforit")

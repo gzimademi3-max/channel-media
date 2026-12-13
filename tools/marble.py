@@ -223,7 +223,10 @@ def make(ep, out, preview=None):
     T = ["Pick A Marble – But There's A Twist 😳", f"{k} Marbles, Last Place Gets Eliminated 🏁", "Choose Your Marble – Can The Leader Hold On? 😱",
          f"Marble Race: Last Place Is OUT – Pick Yours! 🔴🔵", "Pick A Marble Before The Race Starts 🏁", "Will The Leader Hold On? Pick A Marble 😮",
          f"{k} Marbles, Traps & Eliminations – Who Survives? 🏁", "Marble Elimination Race – Pick Your Color! 🟡", "Can Your Marble Survive The Cut? 🏁",
-         "Pick A Marble – The Ending Is Crazy 😱", "Marble Race: Only The Fast Survive 🔴"]
+         "Pick A Marble – The Ending Is Crazy 😱", "Marble Race: Only The Fast Survive 🔴",
+         f"{k} Colors, 1 Finish Line – Pick Your Marble 🏁", "Last Place Is Out At Every Checkpoint – Pick One 🔴🔵", "Is Your Marble Still In? Elimination Race 🏁",
+         f"Pick 1 Of {k} Marbles – Who Survives The Cuts? 😮", "Marble Race: Who Makes It To The Final? 🟡", "Your Color vs Traps & Boosts – Pick A Marble 🏁",
+         "Marble Knockout Race – Pick Your Color 🔴", f"{k} Marbles Enter, 1 Wins – Pick Fast! 😱"]
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     desc = (f"{k} marbles, one winding track full of boosts and traps – and last place gets eliminated. Pick your color in the first 3 seconds – did your marble win? Comment your color! 👇\n\n"
             "All races are computer simulations made by Pick A Marble.\n\n#shorts #marblerace #marblerun #pickacolor #simulation")
