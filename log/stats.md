@@ -1,6 +1,12 @@
 # Statistik-Log (wird täglich vom Statistik-Check ergänzt)
 
-## AKTUELLE FREQUENZ (gilt vor allen älteren Einträgen) – Entscheid Nutzer 10.12.2026
+## AKTUELLE FREQUENZ – Sonntagsentscheid 13.12.2026 (Fable-Analyse, log/fable_2026-12-13.md) – gilt vor allem Älteren
+- The Bounce Lab: 3 Shorts/Tag ab 16.12. (dritter Modus "split" live, SLOT3 08:40 UTC, `python3 produce.py --slot3`). Rückweg: halbieren sich die Aufrufe/Short über 1 Woche → zurück auf 2.
+- Alle übrigen 8 Kanäle: 2 Shorts/Tag (Abend-Slot CH + Mittags-Slot SLOT2).
+- Empfehlung Fable an den Nutzer (NICHT umgesetzt, Nutzer entscheidet): Brain Weather und Two Paths auf 1/Tag (nur Abend-Slot) – Median 166 bzw. 216, Two-Paths-Null-Starts alle im 11:20-Slot.
+- Tägliche Aufgabe: pro Abend heute+8 für alle Slots inkl. `--slot3` (nur bounce) produzieren.
+
+## (alt) AKTUELLE FREQUENZ – Entscheid Nutzer 10.12.2026
 - Ab 11.12.: ALLE 9 YouTube-Kanäle 2 Shorts/Tag (Abend-Slot laut CH + Mittags-Slot laut SLOT2, --slot2). Instagram unverändert 2 Reels/Tag.
 - Jeden Sonntag pro Kanal anhand der Zahlen entscheiden: bei 2 bleiben, auf 3/Tag (SLOT3 ergänzen) oder zusätzlich lange Videos. Unter 2/Tag nur nach Rückmeldung an den Nutzer.
 - Ältere Einträge mit "Brain Weather 1/Tag" oder "neue Kanäle 1/Tag" sind überholt.
@@ -217,7 +223,12 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 - Muster: viele Shorts bleiben bei ~1'000–1'200 Aufrufen stehen (Test-Pool), einzelne bei 0. Ausbruch über 1'200 braucht höhere Bindung.
 - Nächste Schritte: JarWorld + Which Is More? Hook/Länge überarbeiten (Sonntag); Marble "Elimination Race"-Variante häufiger.
 
-## Lange Videos – Entscheid offen (Nutzer 11.12.: Sonntag anhand der Zahlen entscheiden)
+## Lange Videos – ENTSCHEID 13.12.2026: Pick A Kingdom zuerst
+- Fable-Entscheid: Pick A Kingdom "12 Kingdoms, 1 Island, 1,000 Years – Pick Your Color" (~9:30, 1920x1080, < 95 MB, 15:00 UTC, eigenes Thumbnail – Kanal verifiziert). Gründe: bis zum Ende ~45 % vs Country ~36 %, Median 1'158 vs 975, Abos 0.11 vs 0.00/1'000, kein Länder-Risiko, beste IG-Reels.
+- World Flag Cup (Country) = zweites langes Video, sobald das Turnier in den Shorts echt läuft (Champion-Übernahme ab 17.12. eingebaut).
+- Rhythmus: 1 langes Video/Woche (Kingdom), Entscheid über weitere jeweils sonntags.
+
+## (alt) Lange Videos – Entscheid offen (Nutzer 11.12.: Sonntag anhand der Zahlen entscheiden)
 - Kandidat A: Pick A Country "World Flag Cup – 32 Countries, 1 Winner" (~10 Min, Gruppenphase 8x4 → K.o., Turnierbaum, Kapitel, "Pick your country"). Pro: Identifikation mit eigenem Land, Serien (Part 1) laufen schon, Shorts-Auskopplungen. Konfliktländer weglassen.
 - Kandidat B: Pick A Kingdom "1,000 Years, 12 Kingdoms" (bisheriger Plan).
 - Sonntag: 7-Tage-Werte vergleichen (bis zum Ende angesehen, Aufrufe/Short, Abos pro 1'000 Aufrufe, Kommentare) → Kanal mit besseren Werten bekommt das erste lange Video.
@@ -256,3 +267,10 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
   - Instagram: Kingdom 11.12. 1'329 Views/1'026 Reach/11 Likes, Marble 11.12. 1'174/1'061/7, Bounce 12.12. 120 (2,5 h), Country 12.12. 117 (1,5 h).
 - Erkenntnisse: (1) Which Is More v3 (13 s, 3 Runden, Zeitbalken) wirkt: 3 von 4 neuen Shorts 668–913 statt < 100 → Format beibehalten, Sonntag Bindung prüfen. Two Paths "Alltagskauf"-Szenario (New Car) > Abo-/Kaffee-Szenarien → Backlog weiter auf grosse Alltagsentscheide. (2) Pixel Cut hat 2 Null-Starts in Folge (je einer 20:00 / 13:40) – Einzelwerte, noch keine Änderung; Sonntag Hook/Titel prüfen. Sim-Kanäle stabil bei ~900–1'260 pro gut ausgespieltem Short.
 - Planung: Eigenes Postiz hat YouTube 13.–15.12. je 18 Posts (alle QUEUE) = Vorrat nur bis 15.12.; Sonntagsproduktion 13.12. baut bis ~21.12. auf. Instagram 13.+14.12. je 18:00/19:00 in der Cloud geplant – nichts zu tun. Keine Code-/Titeländerung (Daten nicht eindeutig genug).
+
+### 13.12.2026 – Sonntagslauf (Wochenzahlen log/weekly_2026-12-13.md, Fable log/fable_2026-12-13.md)
+- YouTube 08.–12.12.: 51'892 Aufrufe (73 Shorts). ⌀/Short: Bounce 1'269, Marble 1'225, Kingdom 1'049, Country 932, Pixel Cut 583 (Median 11, 4 Null-Starts), JarWorld 580, WIM 494 (v3 668–937), BW 281, Two Paths 276. Abos 7 T (bis 10.12.): gesamt ~+12.
+- Instagram (Cloud, 8 Reels): Kingdom 1'558 / 1'336, Marble 1'175, Rest 117–220.
+- Fable-Kernaussage: Sim-Kanäle stehen alle am Deckel ~1'000–1'400; Hebel = Bindung > 50 % + Abo-Grund, nicht mehr Uploads.
+- Umgesetzt (Details log/changes.md): Bounce Modus "split" + 20 s + 3/Tag; Kingdom 20 s + nur Farb-Titel + "Next island tomorrow"; Marble 5–6 Murmeln, 1. Elimination ~4 s, "YOUR PICK STILL IN?"; Country 18.5 s, 8–10 Flaggen, Champion-Übernahme (echtes Turnier) ab 17.12.; Pixel Cut +6 Motive, nur konkrete Titel; JarWorld +2 Biome, "I Sealed…"-Titel; WIM Outro 1.0 s, Balkenfarben rotieren, 14 neue Sets; Two Paths "$ ???"-Variante + "X vs Y After N Years"-Titel, 16 neue Szenarien; Brain Weather 7-Day-Challenge-Format (16 s, keine 1%/99%-Titel mehr), 13 neue Folgen.
+- Offen/beobachten: Marble A/B 50 s vs 24 s (Studio: bis zum Ende vergleichen), JarWorld v3 bis 17.12. messen (< 25 % → 13 s), Pixel-Cut-Null-Starts im Studio prüfen (Nutzer), BW/Two Paths 1/Tag = Nutzerentscheid.

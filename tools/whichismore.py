@@ -6,7 +6,7 @@ import common as C
 from common import W, H
 
 OR_, PU, YEL, WHITE, DARK = (255,140,60), (140,90,255), (255,222,60), (255,255,255), (20,14,40)
-INTRO, ROUND, OUTRO = 0.0, 3.8, 1.8
+INTRO, ROUND, OUTRO = 0.0, 3.8, 1.0  # 13.12. (Fable): shorter outro -> faster loop
 NR = 3            # v3 (11.12.): 3 fast rounds (~13 s total)
 CD0, CD_END = 0.0, 1.8
 
@@ -30,6 +30,8 @@ class Quiz:
             if rnd.random() < 0.5: a, b = b, a
             self.rounds.append((a, b))
         self.dur = INTRO + ROUND * len(self.rounds) + OUTRO
+        # 13.12.: alternate bar palette per episode (variant)
+        self.ca, self.cb = [(OR_, PU), ((0, 200, 190), (255, 90, 150)), ((80, 170, 255), (255, 170, 40))][ep['n'] % 3]
         self.t_title = C.shadowed(C.text_sprite("WHICH IS MORE?", C.F_BLACK, 108, WHITE))
         self.t_cat = C.shadowed(C.text_sprite(ep["set"]["cat"].upper(), C.F_BLACK, 80, YEL))
         self.t_top = C.shadowed(C.block_sprite(f"WHICH IS MORE? CAN YOU GET {NR}/{NR}?", C.F_BLACK, 1000, 74, 48, YEL, 1))
@@ -62,7 +64,7 @@ class Quiz:
                 rt = lt - CD_END; p = C.ease_out(rt / 0.4)
                 mx = max(a[1], b[1]); base_y = 1520; maxh = 560
                 win = 0 if a[1] > b[1] else 1
-                for side, (it, cx, col) in enumerate(((a, 270, OR_), (b, 810, PU))):
+                for side, (it, cx, col) in enumerate(((a, 270, self.ca), (b, 810, self.cb))):
                     hgt = max(20, maxh * (it[1] / mx) ** 0.5 * p)
                     C.rrect(fr, [cx - 150, base_y - hgt, cx + 150, base_y], 24, fill=DARK + (235,), outline=col + (255,), width=10)
                     C.paste(fr, self.vals[k][side], cx, base_y - hgt - 70, C.ease_out((rt - 0.3) / 0.25))
@@ -74,8 +76,8 @@ class Quiz:
         else:
             lt = t - (self.dur - OUTRO)
             C.paste(fr, C.shadowed(C.block_sprite("How many did you get?", C.F_BLACK, 940, 110, 70, WHITE, 2)), W/2, 650, C.ease_out(lt / 0.25))
-            C.paste(fr, C.shadowed(C.text_sprite(f"_ / {NR}", C.F_BLACK, 220, YEL)), W/2, 920, C.ease_out((lt - 0.2) / 0.25))
-            C.paste(fr, C.shadowed(C.text_sprite("Comment your score!", C.F_BLACK, 70, WHITE)), W/2, 1140, C.ease_out((lt - 0.5) / 0.25))
+            C.paste(fr, C.shadowed(C.text_sprite(f"_ / {NR}", C.F_BLACK, 220, YEL)), W/2, 920, C.ease_out((lt - 0.1) / 0.2))
+            C.paste(fr, C.shadowed(C.text_sprite("Comment your score!", C.F_BLACK, 70, WHITE)), W/2, 1140, C.ease_out((lt - 0.25) / 0.2))
         C.paste(fr, self.handle, W/2, 1860, 0.9)
         return fr
 
@@ -93,5 +95,5 @@ def make(ep, out, preview=None):
     desc = (f"Higher or lower – {NR} rounds: {s['cat']}. Guess which is more before the timer runs out – how many did you get right? Comment your score! 👇\n\n"
             f"Sources: {s['src']}. Numbers are rounded.\n\n#shorts #quiz #trivia #higherorlower #whichismore")
     T = [f"Higher Or Lower: {s['cat']} – Can You Get 3/3? 🤔", f"Which Is More? {s['cat']} – 3 Seconds Each ⏱️",
-         f"Only Smart People Get 3/3: {s['cat']} 🤔", f"Guess Fast: {s['cat']} Higher Or Lower ⏱️"]
+         f"{s['cat']}: Higher Or Lower In 3 Seconds 🤔", f"Guess Fast: {s['cat']} Higher Or Lower ⏱️"]
     return {"title": (T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts")[:100], "description": desc, "tags": ["quiz", "trivia", "higher or lower", "which is more", "general knowledge", s["cat"].lower()], "kids": "no"}

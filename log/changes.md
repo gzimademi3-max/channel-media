@@ -17,3 +17,15 @@
 - 2026-12-10: Alle 90 geplanten YouTube-Shorts 11.–15.12. mit den neuen Generatoren neu gerendert, mit neuen Titeln neu geplant, alte Postiz-Posts gelöscht. Pick A Country nummeriert Serienteile jetzt nach Datum (Mittag = World Flag Cup, Abend = Europe Battle Royale, Part = Tag seit 11.12.). produce.py vermeidet doppelte Titel der letzten 14 Tage (tshift).
 - 2026-12-11: payload.py --done speichert jetzt den uploads.postiz.com-Pfad je Short in log/scheduled.json ("path"), damit Instagram-Reels eindeutig aus YT-Shorts gewählt werden können (postsListTool liefert keine Anhänge).
 - 2026-12-11: JarWorld v3 (Pick-a-species, 3 Artkarten mit Live-Zahlen, Aussterbe-Stempel "X … EXTINCT", Szenarien pred_dies/herb_wiped/plants_crash/balance, 17.6 s statt 22.5 s, Action ab Frame 0) und Which Is More v3 (3 Runden à 3.8 s, Zeitbalken statt Countdown, Tick/Ding-Sounds, "Can you get 3/3?" ab Frame 0, 13.2 s statt ~20 s). Alle 16 geplanten Shorts beider Kanäle (12.–15.12.) neu gerendert, neu geplant (neue Titel/Beschreibungen), alte Posts gelöscht. rr2.py = Re-Render mit neuen Metadaten.
+- 2026-12-13 (Sonntagslauf, Fable-Empfehlungen; je 1 Frame geprüft):
+  - bounce: neuer Modus "split" (jeder Aufprall = neuer Ball, Ziel 50/64/80/100, Zähler "BALLS: n"), Modus-Zyklus escape/split/grow/escape, DUR 24→20 s, "so close" jede 4. Escape-Folge, Titel "Escape Or Stuck?" ersetzt.
+  - kingdom: DUR 24→20 s (Pick-Phase bleibt 2 s), Schluss "Did your color win? Comment it!" + "NEXT ISLAND TOMORROW", nur noch Farb-/Wahl-Titel.
+  - marble: 5–6 Murmeln, erste Elimination bei ~20 % (~4 s), Banner "YOUR PICK STILL IN?" nach jeder Elimination. A/B 50 s bleibt bis Studio-Vergleich.
+  - country: DUR 22.5→18.5 s, ab 16.12. 8–10 Flaggen, echtes Turnier: Sieger des Vortags (gleiche Serie) kehrt als "CHAMP" (Goldring) zurück, "X DEFENDS THE TITLE!", Titel "Can X Defend The Title?" (Kette startet 16.12., Champion ab 17.12.).
+  - pixelcut: +6 eigene Motive (Saturn, Donut, Pinguin, Leuchtturm, Glace, Heissluftballon) → 16 Motive, neue Reihenfolge; vage Titel gestrichen.
+  - jarworld: +2 Biome (Mountain Stream, Flower Meadow) → 12; "I Sealed…"-Titel.
+  - whichismore: Outro 1.8→1.0 s, Balkenfarben rotieren (3 Paletten), Titel ohne "Only Smart People"; +14 Sets (Quellen geprüft per WebFetch, im src-Feld).
+  - twopaths: Variante "mystery" (ungerade Folgen: "$ ???" bis zum Outro + "GUESS THE GAP: $___"), Titel ohne 💸; +16 Szenarien (grosse Alltagsentscheide).
+  - brainweather: Format "7-Day Challenge" (16 s, eigenes Label/Ergebnis "ARE YOU IN?", keine 1%-Behauptungen), "Only 1% Of Men"-Titel gestrichen; +13 Challenge-Folgen vor die alten 1%-Folgen gestellt.
+  - produce.py: SLOT3 {"bounce": "08:40"} + Option --slot3. payload.py --done löscht keine Unterordner mehr (media/podcast).
+

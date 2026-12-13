@@ -173,7 +173,8 @@ class Episode:
         self.ep = ep
         self.bg = bg
         n = ep["n"]
-        self.label = text_sprite(f"THE 1% TEST  •  #{n}", F_LABEL, 42, LIGHT, tracking=3)
+        ch = ep.get("challenge")
+        self.label = text_sprite(f"7-DAY CHALLENGE  •  #{n}" if ch else f"THE 1% TEST  •  #{n}", F_LABEL, 42, LIGHT, tracking=3)
         self.title = title_sprite(ep["title"])
         self.line = glow_line()
         self.box, self.pad = box_sprite(False)
@@ -190,6 +191,15 @@ class Episode:
         self.cta_sub = text_sprite("The 1% Series  •  @BrainWeather", F_HANDLE, 48, LIGHT)
         neg = any(w in ep["title"].lower() for w in ("never", "don't", "stop", "avoid", "keep you average"))
         self.prompt = text_sprite("+1 point if you DON'T do this" if neg else "+1 point if this fits you", F_FACT, 50, LIGHT)
+        if ch:
+            self.prompt = text_sprite("Could you do this for 7 days?", F_FACT, 50, LIGHT)
+            self.res = [text_sprite("ARE YOU IN?", F_TITLE, 150, WHITE),
+                        text_sprite("7 DAYS  •  5 RULES", F_TITLE, 96, BLUE),
+                        text_sprite("Start today, not Monday", F_FACT, 64, WHITE),
+                        text_sprite("Small steps count", F_FACT, 64, (170, 185, 215)),
+                        text_sprite('Comment "Day 1"', F_FACT, 60, LIGHT),
+                        text_sprite("Save it for day 7", F_HANDLE, 48, GREY)]
+            return
         self.res = [text_sprite("YOUR SCORE?", F_TITLE, 150, WHITE),
                     text_sprite("5/5  =  TOP 1%", F_TITLE, 96, BLUE),
                     text_sprite("3–4  =  ABOVE AVERAGE", F_FACT, 64, WHITE),
@@ -335,7 +345,12 @@ _BG = None
 def make(ep, out, preview=None):
     global _BG
     if _BG is None: _BG = background()
-    ep = dict(ep, style="animated")
+    global DUR, REV_DT, T_RES, T_LOOP
+    ch = "challenge" in ep["title"].lower() or "7 days" in ep["title"].lower()
+    # v4 (13.12., Fable): 7-day challenge format, shorter (16 s) – old 1% test stays 24 s
+    DUR, REV_DT = (16.0, 2.6) if ch else (24.0, 3.3)
+    T_RES = REV0 + 5 * REV_DT; T_LOOP = DUR - 0.6
+    ep = dict(ep, style="animated", challenge=ch)
     e = Episode(ep, _BG)
     common.render(e.frame, DUR, out, "dark", ep["n"], preview)
     tags = ["self improvement", "discipline", "mindset", "the 1 percent", "men", "confidence", "test"]
@@ -343,5 +358,11 @@ def make(ep, out, preview=None):
             "#shorts #the1percent #selfimprovement #discipline #mindset #highvalueman #brainweather")
     em = ep.get('emoji', '🔥'); tt = ep['title'].rstrip('.').rstrip('…')
     if tt.endswith(' If'): tt += '…'
-    T = [f"The 1% Test: {tt} {em}", f"Only 1% Of Men Score 5/5 – {tt} {em}", f"{tt} – Score Yourself /5 {em}"]
+    if ch:
+        desc = (f"{tt}. 5 simple rules, 7 days. {ep.get('question', 'Comment "Day 1" if you are in 👇')}\n\n"
+                "#shorts #7daychallenge #selfimprovement #habits #discipline #brainweather")
+        tags = ["7 day challenge", "self improvement", "habits", "discipline", "mindset", "challenge"]
+        T = [f"{tt} {em}", f"{tt} {em}", f"{tt} {em}"]
+    else:
+        T = [f"The 1% Test: {tt} {em}", f"{tt} – Score Yourself /5 {em}", f"{tt} – Score Yourself /5 {em}"]
     return {"title": (T[(ep["n"] + ep.get("tshift", 0)) % 3] + " #shorts")[:100], "description": desc, "tags": tags, "kids": "no"}

@@ -16,6 +16,9 @@ BIOMES = [
   dict(key="cave", name="Cave", prod="Fungi", herb="Woodlice", pred="Centipedes", soil=(80,75,70), soil2=(55,52,48), plant=(200,190,150), plant2=(160,150,110), tint=(170,160,200), herbc=(150,150,160), predc=(200,110,40), bg=((8,8,14),(26,24,38)), events=["flood","disease","freeze","drought"]),
   dict(key="savanna", name="Savanna", prod="Grass", herb="Grasshoppers", pred="Mantises", soil=(180,140,80), soil2=(150,110,60), plant=(190,190,80), plant2=(150,150,60), tint=(255,220,150), herbc=(120,170,60), predc=(90,200,90), bg=((50,30,10),(110,70,30)), events=["fire","drought","heatwave","flood"]),
   dict(key="bamboo", name="Bamboo Grove", prod="Bamboo", herb="Aphids", pred="Ladybugs", soil=(90,65,40), soil2=(60,45,28), plant=(120,210,90), plant2=(70,160,60), tint=(190,240,180), herbc=(150,230,120), predc=(220,40,40), bg=((10,30,16),(24,70,40)), events=["drought","disease","freeze","fire"]),
+  # 13.12.: two new biomes (variant)
+  dict(key="stream", name="Mountain Stream", prod="Algae", herb="Mayflies", pred="Trout", soil=(110,105,95), soil2=(80,76,70), plant=(100,180,110), plant2=(60,140,80), tint=(160,215,240), herbc=(220,210,170), predc=(200,140,110), bg=((8,24,36),(20,60,80)), events=["freeze","flood","drought","heatwave"], water=True),
+  dict(key="meadow", name="Flower Meadow", prod="Flowers", herb="Bees", pred="Spiders", soil=(100,75,45), soil2=(70,52,32), plant=(230,120,180), plant2=(120,200,90), tint=(220,245,200), herbc=(250,200,40), predc=(50,40,40), bg=((18,40,20),(50,90,40)), events=["drought","heatwave","flood","freeze"]),
 ]
 EVENT_TXT = {"drought":"A DROUGHT hit", "fire":"LIGHTNING. FIRE.", "flood":"The jar FLOODED", "disease":"A DISEASE spread",
              "heatwave":"A HEATWAVE hit", "freeze":"Everything FROZE", "sandstorm":"A SANDSTORM hit"}
@@ -253,7 +256,9 @@ def make(ep, out, preview=None):
     C.render(j.frame, DUR, out, "nature", idx, preview)
     b = j.b
     a_ = 'An' if b['name'][0] in 'AEIOU' else 'A'
-    T = [f"Pick One: {b['prod']}, {b['herb']} Or {b['pred']}? 🫙", f"Which Species Survives The {b['name']} Jar? Pick Now 🫙",
+    # 13.12. (Fable): first-person "I Sealed…" titles performed best
+    T = [f"I Sealed {a_} {b['name']} In A Jar For 100 Days 🫙", f"Pick One: {b['prod']}, {b['herb']} Or {b['pred']}? 🫙",
+         f"I Sealed {b['prod']}, {b['herb']} & {b['pred']} In A Jar – Pick A Survivor 🫙", f"Which Species Survives The {b['name']} Jar? Pick Now 🫙",
          f"3 Species, 1 Jar, 100 Days – Pick Your Survivor 🫙", f"{b['herb']} vs {b['pred']} – Who Goes Extinct First? 🫙",
          f"Pick A Species: {a_} {b['name']} In A Jar For 100 Days 🫙", f"Only The Strongest Survive This {b['name']} Jar 🫙"]
     title = ep.get("title") or (T[(idx + ep.get("tshift", 0)) % len(T)] + " #shorts")

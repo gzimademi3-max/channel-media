@@ -30,7 +30,7 @@ class Race:
         self.long = n % 2 == 1
         self.Tf = 46.0 if self.long else T_FINISH
         self.dur = self.Tf + 4.5
-        self.k = rng.choice([5, 6, 6, 7, 8])
+        self.k = rng.choice([5, 6, 6])  # 13.12. (Fable): 5-6 marbles, easier to follow
         self.m = MARBLES[:self.k] if n % 2 == 0 else rng.sample(MARBLES, self.k)
         self.theme = THEMES[n % len(THEMES)]
         # winding track (world coords: x in [0,W], y grows downwards)
@@ -53,8 +53,9 @@ class Race:
         self.sfx = []; t = 0.0
         hit = set()
         self.out = {}  # marble index -> race time eliminated
-        cps = [0.42, 0.72] if k >= 6 else [0.6]
-        if self.long: cps = [0.3, 0.55, 0.78] if k >= 6 else [0.45, 0.75]
+        # 13.12. (Fable): first elimination early (~4 s), then mid-race
+        cps = [0.2, 0.6] if k >= 6 else [0.2, 0.65]
+        if self.long: cps = [0.15, 0.45, 0.75]
         alive = [True] * k
         while t < 120:
             if cps and pos.max() >= cps[0] * self.L:
@@ -195,6 +196,8 @@ class Video:
             sec = age / max(1e-6, r.lead_t) * (r.Tf - T_RACE)
             if 0 <= sec < 1.6 and t < r.Tf:
                 C.paste(f, C.text_sprite(f"LAST PLACE OUT: {r.m[i][0]}!", C.F_BLACK, 70, r.m[i][1], 5), W // 2, 330, alpha=C.clamp(sec / 0.15) * C.clamp((1.6 - sec) / 0.3), scale=1 + 0.15 * (1 - C.ease_out(sec / 0.3)), center=True)
+            elif 1.6 <= sec < 2.8 and t < r.Tf:
+                C.paste(f, C.text_sprite("YOUR PICK STILL IN?", C.F_BLACK, 64, (255, 220, 60), 5), W // 2, 330, alpha=C.clamp((sec - 1.6) / 0.2) * C.clamp((2.8 - sec) / 0.3), center=True)
         # intro
         if t < 2.6:  # hook: race already running, pick fast
             a = 1 - C.clamp((t - 2.1) / 0.5)

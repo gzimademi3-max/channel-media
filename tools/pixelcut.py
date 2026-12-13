@@ -89,6 +89,54 @@ def cactus(d, r):
     d.rounded_rectangle([210, 220, 252, 250], 10, fill=(20, 20, 30)); d.rounded_rectangle([260, 220, 302, 250], 10, fill=(20, 20, 30)); d.arc([226, 260, 286, 300], 20, 160, fill=(20, 60, 20), width=6)
     d.ellipse([240, 130, 272, 162], fill=(255, 100, 160))
 
+
+# 13.12.: 6 new original motifs (space, food, animal, building, dessert, sky)
+def saturn(d, r):
+    _sky(d, (8, 6, 30), (30, 16, 70))
+    for i in range(90): x, y = r.randint(0, 512), r.randint(0, 512); d.ellipse([x, y, x + 3, y + 3], fill=(255, 255, 255))
+    d.ellipse([40, 215, 472, 315], outline=(230, 200, 140), width=18)
+    d.ellipse([150, 150, 362, 362], fill=(240, 190, 110)); d.chord([150, 150, 362, 362], 200, 340, fill=(220, 160, 90)); d.rectangle([160, 245, 352, 262], fill=(250, 215, 150))
+    d.arc([40, 215, 472, 315], 0, 180, fill=(230, 200, 140), width=18)
+    d.ellipse([205, 250, 225, 270], fill=(30, 20, 20)); d.ellipse([287, 250, 307, 270], fill=(30, 20, 20)); d.arc([226, 270, 286, 310], 20, 160, fill=(120, 60, 30), width=6)
+
+def donut(d, r):
+    _sky(d, (255, 200, 230), (255, 160, 200)); d.ellipse([80, 380, 432, 470], fill=(230, 140, 180))
+    d.ellipse([96, 106, 416, 426], fill=(225, 160, 90)); d.ellipse([110, 110, 402, 390], fill=(250, 110, 170)); d.ellipse([206, 206, 306, 306], fill=(255, 180, 215))
+    for i in range(36):
+        a = r.uniform(0, 6.283); rr = r.uniform(80, 130); x, y = 256 + rr * np.cos(a), 250 + rr * np.sin(a)
+        d.line([(x, y), (x + 12, y + 6)], fill=r.choice([(255, 255, 255), (90, 200, 255), (255, 230, 60), (120, 230, 120)]), width=6)
+    d.ellipse([170, 170, 194, 194], fill=(30, 20, 30)); d.ellipse([318, 170, 342, 194], fill=(30, 20, 30))
+
+def penguin(d, r):
+    _sky(d, (170, 220, 255), (225, 240, 255)); d.rectangle([0, 410, 512, 512], fill=(245, 250, 255)); d.polygon([(0, 410), (120, 330), (230, 410)], fill=(215, 230, 250))
+    d.ellipse([146, 110, 366, 450], fill=(30, 35, 50)); d.ellipse([186, 190, 326, 440], fill=(250, 250, 250))
+    d.ellipse([196, 160, 236, 200], fill=(255, 255, 255)); d.ellipse([276, 160, 316, 200], fill=(255, 255, 255)); d.ellipse([210, 172, 228, 190], fill=(20, 20, 20)); d.ellipse([290, 172, 308, 190], fill=(20, 20, 20))
+    d.polygon([(236, 205), (276, 205), (256, 235)], fill=(255, 160, 40)); d.ellipse([186, 430, 246, 460], fill=(255, 160, 40)); d.ellipse([266, 430, 326, 460], fill=(255, 160, 40))
+    d.rectangle([150, 250, 362, 275], fill=(230, 50, 70))
+
+def lighthouse(d, r):
+    _sky(d, (20, 40, 90), (240, 140, 110)); d.rectangle([0, 400, 512, 512], fill=(40, 90, 160))
+    d.polygon([(256, 100), (60, 40), (60, 70)], fill=(255, 240, 160)); d.polygon([(256, 100), (452, 40), (452, 70)], fill=(255, 240, 160))
+    d.polygon([(206, 430), (226, 140), (286, 140), (306, 430)], fill=(250, 250, 250))
+    for y in (190, 290, 380): d.polygon([(226 - (y - 140) * 0.07, y), (286 + (y - 140) * 0.07, y), (290 + (y - 110) * 0.07, y + 40), (222 - (y - 110) * 0.07, y + 40)], fill=(220, 50, 60))
+    d.rectangle([216, 80, 296, 140], fill=(255, 230, 120)); d.polygon([(206, 80), (256, 30), (306, 80)], fill=(200, 40, 50)); d.ellipse([140, 420, 372, 500], fill=(90, 80, 70))
+
+def ice_cream(d, r):
+    _sky(d, (190, 240, 230), (120, 210, 200))
+    d.polygon([(186, 280), (326, 280), (256, 490)], fill=(225, 170, 90))
+    for y in (320, 365, 410, 450): hw = 70 * (490 - y) / 210; d.line([(256 - hw, y), (256 + hw, y)], fill=(200, 140, 70), width=4)
+    d.ellipse([166, 180, 346, 320], fill=(255, 180, 200)); d.ellipse([186, 90, 326, 220], fill=(255, 245, 220)); d.ellipse([226, 50, 266, 90], fill=(220, 30, 60))
+    d.ellipse([220, 140, 238, 158], fill=(40, 30, 30)); d.ellipse([274, 140, 292, 158], fill=(40, 30, 30)); d.arc([230, 160, 282, 196], 20, 160, fill=(120, 60, 40), width=5)
+
+def balloon(d, r):
+    _sky(d, (120, 190, 255), (255, 220, 170))
+    for i in range(5): x, y = r.randint(0, 420), r.randint(300, 440); d.ellipse([x, y, x + 110, y + 40], fill=(255, 255, 255))
+    for k, col in enumerate([(255, 80, 80), (255, 200, 60), (80, 180, 255), (255, 200, 60), (255, 80, 80)]):
+        d.chord([116 + k * 0, 50, 396, 330], 0, 360, fill=None)
+        d.pieslice([116, 50, 396, 330], 180 + k * 36, 216 + k * 36, fill=col)
+    d.chord([116, 50, 396, 330], 0, 180, fill=(255, 140, 60)); d.polygon([(150, 250), (362, 250), (290, 340), (222, 340)], fill=(255, 140, 60))
+    d.line([(226, 340), (236, 400)], fill=(90, 60, 40), width=4); d.line([(286, 340), (276, 400)], fill=(90, 60, 40), width=4); d.rectangle([226, 400, 286, 450], fill=(150, 100, 60))
+
 SCENES = [
     ("cat_beach", cat_beach, ["Me after ONE day of vacation", "Monday me pretending it's still the weekend", "My plan for this weekend"]),
     ("dog_party", dog_party, ["Me when someone says 'one more episode'", "When the food finally arrives", "Me at 18:00 on a Friday"]),
@@ -100,10 +148,17 @@ SCENES = [
     ("snowman", snowman, ["Me waiting for summer like…", "Me after 5 minutes outside in winter", "Christmas mode: activated"]),
     ("whale", whale, ["Me after eating at grandma's", "Me taking a deep breath before Monday", "Me in the pool on vacation"]),
     ("cactus", cactus, ["Me pretending everything is fine", "Me when someone says 'we need to talk'", "Too cool for this heat"]),
+    ("saturn", saturn, ["Me showing off my one accessory", "When you finally put a ring on it", "Me orbiting the fridge at night"]),
+    ("donut", donut, ["My diet starts tomorrow (again)", "Me when someone brings snacks to work", "The hole is where my willpower was"]),
+    ("penguin", penguin, ["Me dressed up for the office party", "Me walking on ice like a pro", "Waiting for the bus in December"]),
+    ("lighthouse", lighthouse, ["Me spotting the snacks from across the room", "Mom watching me leave at night", "Me at 3 AM, wide awake"]),
+    ("ice_cream", ice_cream, ["Me in July", "When you say 'just one scoop'", "My mood when the sun comes out"]),
+    ("balloon", balloon, ["Me rising above the drama", "My hopes before reading the comments", "Me after one compliment"]),
 ]
 CATEGORY = {"cat_beach": "an animal", "dog_party": "an animal", "frog": "an animal", "whale": "an animal", "pizza": "food", "coffee": "a drink",
-            "rocket": "something in space", "snowman": "something wintery", "ghost": "something spooky", "cactus": "a plant"}
-ORDER = ["cat_beach", "pizza", "rocket", "frog", "coffee", "snowman", "whale", "cactus", "dog_party", "ghost"]
+            "rocket": "something in space", "snowman": "something wintery", "ghost": "something spooky", "cactus": "a plant",
+            "saturn": "a planet", "donut": "a sweet treat", "penguin": "an animal", "lighthouse": "a building", "ice_cream": "a dessert", "balloon": "something that flies"}
+ORDER = ["saturn", "cat_beach", "donut", "lighthouse", "frog", "ice_cream", "rocket", "penguin", "pizza", "balloon", "coffee", "snowman", "whale", "cactus", "dog_party", "ghost"]
 SCENES = sorted(SCENES, key=lambda sc: ORDER.index(sc[0]))
 THEMES = [((26, 18, 48), (36, 24, 70), (255, 205, 60)), ((10, 24, 40), (16, 46, 70), (120, 220, 255)), ((32, 12, 24), (60, 20, 40), (255, 140, 170)),
           ((14, 28, 18), (22, 52, 32), (170, 255, 120)), ((30, 22, 10), (58, 40, 16), (255, 190, 90))]
@@ -205,10 +260,10 @@ class Video:
 def make(ep, out, preview=None):
     v = Video(ep["n"])
     C.render(v.frame, DUR, out, ["playful", "tension", "nature"][ep["n"] % 3], ep["n"], preview, sfx=None if preview else v.sfx)
-    T = ["Guess The Picture Before The Last Cut 🔪", "How Many Cuts Until You Know What It Is? 🔪", "Guess It Before The Knife Does 😂",
-         "Can You Guess It After 8 Cuts? 🔪", "1 Blurry Pixel… What Is It? 🔪", "Guess The Picture – Hint In The Video 😂", "Can You Guess It Before Cut 10? 🔪",
-         f"Hint: It's {CATEGORY[v.name].title()} – Guess It 🔪", "When Did You Know What It Was? 🔪", "The Knife Reveals It Slowly… Guess Fast 😂",
-         "Guess Before The Knife Finishes 🔪", f"It's {CATEGORY[v.name].title()}… But Which One? 🔪", "Blurry Now, Obvious Later – Guess It 😂", "Bet You Can't Guess It By Cut 6 🔪"]
+    # 13.12. (Fable): only concrete titles with a number or a hint (vague titles had 0-view starts)
+    cat = CATEGORY[v.name].title()
+    T = ["Can You Guess It After 8 Cuts? 🔪", f"Hint: It's {cat} – Guess It 🔪", "Guess The Picture Before The Last Cut 🔪", "Can You Guess It Before Cut 10? 🔪",
+         f"It's {cat}… But Which One? 🔪", "Bet You Can't Guess It By Cut 6 🔪", f"Hint: {cat} – How Many Cuts Do You Need? 🔪", "14 Cuts, 1 Picture – Guess It By Cut 7 🔪"]
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     desc = ("A knife slices one blurry pixel again and again – can you guess the picture before the last cut? Comment after which cut you knew it! 👇\n\n"
             "Original artwork made by Pixel Cut.\n\n#shorts #satisfying #pixelart #guessthepicture #waitforit")

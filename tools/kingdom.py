@@ -12,7 +12,7 @@ SYL1 = ["Val","Kor","Mir","Ash","Dra","Eld","Thar","Bel","Ost","Zan","Ryn","Gal"
 SYL2 = ["oria","heim","dor","mark","vale","garde","mere","wyn","thas","oss","aria","holt","fell","rion"]
 GW, GH, PX = 54, 70, 16
 MX, MY = (W - GW * PX) // 2, 420
-DUR, T_PICK, T0, T1 = 24.0, 2.0, 0.0, 20.8
+DUR, T_PICK, T0, T1 = 20.0, 2.0, 0.0, 17.0  # 13.12. (Fable): 24 -> 20 s, pick phase stays 2 s
 PENTA = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3]
 
 def noise(rng, h, w, scale, octv=4):
@@ -188,8 +188,8 @@ class Video:
             C.paste(fr, C.shadowed(C.text_sprite("YEAR 1000", C.F_BLACK, 110, WHITE)), W/2, 560, C.ease_out(lt / 0.4))
             C.paste(fr, C.shadowed(C.block_sprite(f"{self.w.names[win].upper()} WINS", C.F_BLACK, 940, 130, 80, self.w.cols[win], 2, stroke=4)), W/2, 740, C.ease_out((lt - 0.4) / 0.4), 1 + 0.06 * math.sin(lt * 5))
             C.paste(fr, C.shadowed(C.text_sprite(f"({self.w.cnames[win]})", C.F_BOLD, 64, WHITE)), W/2, 950, C.ease_out((lt - 0.7) / 0.4))
-            C.paste(fr, C.shadowed(C.block_sprite("Did your kingdom win? Comment your color!", C.F_BOLD, 900, 62, 44, WHITE, 2)), W/2, 1110, C.ease_out((lt - 1.2) / 0.4))
-            C.paste(fr, C.shadowed(C.text_sprite("FOLLOW FOR THE NEXT WORLD", C.F_BLACK, 66, GOLD)), W/2, 1260, C.ease_out((lt - 1.8) / 0.4))
+            C.paste(fr, C.shadowed(C.block_sprite("Did your color win? Comment it!", C.F_BOLD, 900, 62, 44, WHITE, 2)), W/2, 1110, C.ease_out((lt - 1.2) / 0.4))
+            C.paste(fr, C.shadowed(C.text_sprite("NEXT ISLAND TOMORROW", C.F_BLACK, 66, GOLD)), W/2, 1260, C.ease_out((lt - 1.6) / 0.4))
         C.paste(fr, self.handle, W/2, 1893, 0.9)
         return fr
 
@@ -197,9 +197,11 @@ def make(ep, out, preview=None):
     v = Video(ep["n"])
     C.render(v.frame, DUR, out, "epic", ep["n"], preview, sfx=None if preview else v.sfx)
     k = v.w.k
-    T = [f"{k} Kingdoms, 1 Winner – Pick A Color! 👑", f"Pick A Color – Biggest Kingdom After 1,000 Years Wins 🗺️",
-         f"{k} Colors, 1 Island, 1 Winner ⚔️ Pick Yours!", f"Pick A Color Before The War Starts ⚔️",
-         f"Pick A Color – Who Leads At Year 1000? 😱", f"{k} Kingdoms Fight – Only The Biggest Wins 👑", f"Pick A Color: {k} Kingdoms, 1,000 Years, 1 Winner 🏰"]
+    # 13.12. (Fable): only colour/choice titles ("N Kingdoms Fight…" underperformed)
+    T = [f"{k} Colors, 1 Island, 1 Winner ⚔️ Pick Yours!", f"Pick A Color – Biggest Kingdom After 1,000 Years Wins 🗺️",
+         f"Your Color Has 2 Seconds To Choose 🎨", f"Pick A Color Before The War Starts ⚔️",
+         f"Pick A Color – Who Leads At Year 1000? 😱", f"{k} Colors, 1,000 Years – Which One Are You? 👑", f"Pick Your Color: Only 1 Rules The Island 🏰",
+         f"Which Color Survives 1,000 Years? Pick Now 🎨"]
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     desc = (f"{k} fictional kingdoms, one island, 1,000 years of wars, plagues and golden ages. The biggest kingdom at year 1000 wins. Pick your color in the first 2 seconds – did your kingdom win? Comment your color! 👇\n\n"
             "All worlds and kingdoms are fictional and simulated by Pick A Kingdom.\n\n#shorts #simulation #mapsimulation #kingdoms #pickacolor")

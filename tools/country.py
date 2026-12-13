@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw
 import common as C
 
 W, H, FPS = C.W, C.H, C.FPS
-DUR, T0, T_END = 22.5, 0.5, 18.3
+DUR, T0, T_END = 18.5, 0.5, 14.6  # 13.12. (Fable): 22.5 -> 18.5 s (faster playback)
 CX, CY, AR = W // 2, 1020, 470
 RB = 58  # ball radius
 
@@ -109,8 +109,17 @@ class Battle:
         rng = random.Random(5000 + n); self.rng = rng
         self.ser, self.ser_t, self.part, europe = series_for(ep or {"n": n})
         pool = [f for f in FLAGS if f[0] in EUROPE] if europe else FLAGS
-        k = rng.choice([10, 12, 12, 14])
+        new = ep is not None and ep.get("date", "")[:10] >= "2026-12-16"
+        k = rng.choice([8, 10, 10]) if new else rng.choice([10, 12, 12, 14])  # 13.12.: fewer flags from 16.12.
         self.f = rng.sample(pool, k); self.k = k
+        # 13.12.: real tournament – yesterday's winner of the same series returns as champion
+        self.champ = None
+        ch = (ep or {}).get("champ")
+        if ch:
+            cf = next((f for f in FLAGS if f[0] == ch), None)
+            if cf is not None:
+                if cf not in self.f: self.f[0] = cf
+                self.champ = self.f.index(cf)
         ang = np.linspace(0, 2 * np.pi, k, endpoint=False) + rng.random()
         pos = np.stack([CX + 300 * np.cos(ang), CY + 300 * np.sin(ang)], 1).astype(float)
         va = np.array([rng.uniform(0, 2 * np.pi) for _ in range(k)])
@@ -189,6 +198,9 @@ class Video:
                 continue
             x, y = pos[i]
             f.alpha_composite(self.spr[i], (int(x - RB), int(y - RB)))
+            if i == b.champ:
+                d.ellipse([x - RB - 7, y - RB - 7, x + RB + 7, y + RB + 7], outline=(255, 215, 60), width=6)
+                d.text((x, y - RB - 14), "CHAMP", font=C.font(C.F_BLACK, 28), fill=(255, 215, 60), anchor="ms")
             # hp bar
             w = 90; frac = max(0, hp[i]) / 100
             d.rectangle([x - w / 2, y + RB + 8, x + w / 2, y + RB + 18], fill=(0, 0, 0))
@@ -216,21 +228,47 @@ class Video:
             w = b.winner; k = C.ease_out((t - T_END) / .6)
             C.rrect(f, (80, 1440, W - 80, 1800), 50, fill=(0, 0, 0, int(200 * k)))
             C.paste(f, self.spr[w].resize((140, 140), Image.BICUBIC), W // 2, 1530, alpha=k, center=True)
-            C.paste(f, C.block_sprite(f"{b.f[w][0]} WINS!", C.F_BLACK, 900, 100, 60, (255, 230, 80), 1, 5), W // 2, 1670, alpha=k, scale=.8 + .2 * k, center=True)
+            msg = f"{b.f[w][0]} DEFENDS THE TITLE!" if w == b.champ else f"{b.f[w][0]} WINS!"
+            C.paste(f, C.block_sprite(msg, C.F_BLACK, 900, 100, 60, (255, 230, 80), 1, 5), W // 2, 1670, alpha=k, scale=.8 + .2 * k, center=True)
             if t > T_END + 1.2:
-                C.paste(f, C.text_sprite(f"Part {b.part + 1} tomorrow – follow!", C.F_BOLD, 48, (255, 255, 255)), W // 2, 1760, alpha=C.clamp(t - T_END - 1.5), center=True)
+                C.paste(f, C.text_sprite(f"Champion returns in Part {b.part + 1} tomorrow", C.F_BOLD, 44, (255, 255, 255)), W // 2, 1760, alpha=C.clamp(t - T_END - 1.5), center=True)
         return f
 
 
+import json as _json, os as _os
+_CH_CACHE = {}
+def champion(ep):
+    """winner of yesterday's episode in the same series (same slot), re-simulated from its episode number. Chain starts 16.12."""
+    if "date" not in ep or ep["date"][:10] <= "2026-12-16": return None
+    prev = (_dt.date.fromisoformat(ep["date"][:10]) - _dt.timedelta(days=1)).isoformat(); slot2 = bool(ep.get("slot2"))
+    key = (prev, slot2)
+    if key in _CH_CACHE: return _CH_CACHE[key]
+    root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))); rows = []
+    for fn in ("log/scheduled.json", "media/manifest.json"):
+        try: rows += _json.load(open(_os.path.join(root, fn)))
+        except Exception: pass
+    hit = [e for e in rows if e.get("channel") == "country" and e.get("date", "").startswith(prev) and (int(e["date"][11:13]) < 15) == slot2]
+    res = None
+    if hit:
+        n = int(hit[-1]["file"].split("_")[-1].split(".")[0])
+        pep = {"n": n, "date": prev, "slot2": slot2}; pep["champ"] = champion(pep)
+        b = Battle(n, pep); res = b.f[b.winner][0]
+    _CH_CACHE[key] = res
+    return res
+
+
 def make(ep, out, preview=None):
+    if "champ" not in ep: ep = dict(ep, champ=champion(ep))
     v = Video(ep["n"], ep); b = v.b
     C.render(v.frame, DUR, out, ["epic", "tension", "playful"][ep["n"] % 3], ep["n"], preview, sfx=None if preview else b.sfx)
     order = [x[0] for x in b.f]; names_sorted = sorted(order, key=lambda nm: (nm != "SWITZERLAND", order.index(nm)))
     em = "".join(emoji(nm) for nm in names_sorted[:3])
     T = [f"{b.ser_t} – Part {b.part} {em} Who Survives?", f"{b.ser_t} Part {b.part}: {b.k} Flags, 1 Winner {em}",
-         f"{b.ser_t} – Part {b.part} {em} Pick Your Country!", f"Who Wins {b.ser_t} Part {b.part}? {em}"]
+         f"{b.ser_t} – Part {b.part} {em} Is Your Country In?", f"Who Wins {b.ser_t} Part {b.part}? {em}"]
+    if b.champ is not None:
+        cn = b.f[b.champ][0].title(); T = [f"Can {cn} Defend The Title? {b.ser_t} Part {b.part} {em}", f"{b.ser_t} Part {b.part}: {cn} Returns As Champion {em}"]
     title = T[(ep["n"] // 2 + ep.get("tshift", 0)) % len(T)] + " #shorts"
     names = ", ".join(x[0].title() for x in b.f)
-    desc = (f"{b.ser_t} – Part {b.part}. {b.k} countries enter the arena – only one survives. Pick your country in the first 2 seconds and comment where it finished! Part {b.part + 1} tomorrow 👇\n\n"
+    desc = (f"{b.ser_t} – Part {b.part}. {b.k} countries enter the arena – only one survives. Pick your country in the first 2 seconds and comment where it finished! The winner returns in Part {b.part + 1} tomorrow 👇\n\n"
             f"In this battle: {names}.\n\nRandom computer simulation just for fun – no political meaning. Made by Pick A Country.\n\n#shorts #countryballs #flags #battleroyale #simulation")
     return {"title": title[:100], "description": desc, "tags": ["country battle", "countryballs", "flag battle", "pick a country", "battle royale", "simulation"], "kids": "no"}

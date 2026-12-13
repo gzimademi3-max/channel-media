@@ -28,6 +28,9 @@ POSTIZ_CLOUD_IDS = {'brainweather': 'cmxernv7z01hsmn07ft7ewlz9', 'jarworld': 'cm
 
 SLOT2 = {"whichismore": "11:00", "twopaths": "11:20", "kingdom": "11:40", "jarworld": "12:00", "brainweather": "12:20",
          "marble": "12:40", "country": "13:00", "bounce": "13:20", "pixelcut": "13:40"}  # UTC, second daily slot
+# third daily slot (Sonntagsentscheid 13.12.: only channels listed here get 3 Shorts/day). 08:00-09:30 UTC, 10 min apart.
+# 15:00-15:59 UTC stays free for long videos (VPS RAM).
+SLOT3 = {"bounce": "08:40"}
 
 def load(p, default):
     try: return json.load(open(os.path.join(ROOT, p)))
@@ -50,10 +53,12 @@ def main():
     ap.add_argument("--start", default="2000-01-01"); ap.add_argument("--days", type=int, default=7)
     ap.add_argument("--only", default=""); ap.add_argument("--per-day", type=int, default=1)
     ap.add_argument("--slot2", action="store_true", help="render only the second daily slot (SLOT2 times)")
+    ap.add_argument("--slot3", action="store_true", help="render only the third daily slot (SLOT3 times; channels not in SLOT3 are skipped)")
     ap.add_argument("--test", action="store_true", help="render episode 0 of --only channels to media/test_<ch>.mp4 (no manifest/state)")
     a = ap.parse_args()
     state = load("state.json", {c: 0 for c in CH})
     only = [x for x in a.only.split(",") if x] or list(CH)
+    if a.slot3: only = [c for c in only if c in SLOT3]
     if a.test:
         for ch in only:
             print("test", ch, CH[ch][2].make({"n": 0}, os.path.join(ROOT, f"media/test_{ch}.mp4"))["title"])
@@ -69,6 +74,7 @@ def main():
                 if d == 0: print(f"[{ch}] no Postiz integration id yet – skipped")
                 continue
             if a.slot2: hhmm = SLOT2[ch]
+            if a.slot3: hhmm = SLOT3[ch]
             for k in range(a.per_day):
                 i = state.get(ch, 0); ep = episode(ch, i)
                 if ep is None:

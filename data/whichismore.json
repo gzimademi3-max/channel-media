@@ -780,5 +780,649 @@
     "12"
    ]
   ]
+ },
+ {
+  "cat": "Animal Speed",
+  "src": "Wikipedia (Fastest animals), National Geographic Kids",
+  "rounds": [
+   [
+    "Ostrich top speed (km/h)",
+    61,
+    "61 km/h",
+    "Grizzly bear top speed (km/h)",
+    48,
+    "48 km/h"
+   ],
+   [
+    "Pronghorn top speed (km/h)",
+    88,
+    "~88 km/h",
+    "Ostrich top speed (km/h)",
+    61,
+    "61 km/h"
+   ],
+   [
+    "Lion sprint speed (km/h)",
+    80,
+    "80 km/h",
+    "Ostrich top speed (km/h)",
+    61,
+    "61 km/h"
+   ],
+   [
+    "Pronghorn top speed (km/h)",
+    88,
+    "~88 km/h",
+    "Grizzly bear top speed (km/h)",
+    48,
+    "48 km/h"
+   ],
+   [
+    "Lion sprint speed (km/h)",
+    80,
+    "80 km/h",
+    "Grizzly bear top speed (km/h)",
+    48,
+    "48 km/h"
+   ]
+  ]
+ },
+ {
+  "cat": "Lifespans",
+  "src": "Discover Wildlife, Visual Capitalist, UN (global life expectancy 2022), History.com",
+  "rounds": [
+   [
+    "Brandt's bat lifespan (years)",
+    41,
+    "up to 41",
+    "Tiger lifespan (years)",
+    14,
+    "~14"
+   ],
+   [
+    "Ocean quahog lifespan (years)",
+    507,
+    "507 (Ming)",
+    "Bowhead whale lifespan (years)",
+    200,
+    "200+"
+   ],
+   [
+    "Elephant lifespan (years)",
+    56,
+    "~56",
+    "Western gorilla lifespan (wild, years)",
+    35,
+    "~35"
+   ],
+   [
+    "Bowhead whale lifespan (years)",
+    200,
+    "200+",
+    "Human life expectancy (global, years)",
+    72,
+    "~72"
+   ],
+   [
+    "Human life expectancy (global, years)",
+    72,
+    "~72",
+    "Brown bear lifespan (years)",
+    25,
+    "~25"
+   ]
+  ]
+ },
+ {
+  "cat": "Pregnancy",
+  "src": "Wikipedia (Gestational period), National Geographic",
+  "rounds": [
+   [
+    "Elephant pregnancy (days)",
+    670,
+    "~670 days (22 months)",
+    "Human pregnancy (days)",
+    270,
+    "~270 days"
+   ],
+   [
+    "Giraffe pregnancy (days)",
+    430,
+    "~430 days",
+    "Horse pregnancy (days)",
+    336,
+    "~336 days"
+   ],
+   [
+    "Virginia opossum pregnancy (days)",
+    12,
+    "~12 days",
+    "House mouse pregnancy (days)",
+    19,
+    "~19 days"
+   ],
+   [
+    "Human pregnancy (days)",
+    270,
+    "~270 days",
+    "Dog pregnancy (days)",
+    61,
+    "~61 days"
+   ],
+   [
+    "Cat pregnancy (days)",
+    64,
+    "~64 days",
+    "House mouse pregnancy (days)",
+    19,
+    "~19 days"
+   ]
+  ]
+ },
+ {
+  "cat": "Heavy Animals",
+  "src": "Discover Wildlife, Wikipedia (Largest and heaviest animals)",
+  "rounds": [
+   [
+    "Whale shark (kg)",
+    20000,
+    "~20 tonnes",
+    "Biggest elephant ever recorded (kg)",
+    10400,
+    "10.4 tonnes"
+   ],
+   [
+    "Blue whale, male (kg)",
+    150000,
+    "~150 tonnes",
+    "Whale shark (kg)",
+    20000,
+    "~20 tonnes"
+   ],
+   [
+    "Biggest elephant ever recorded (kg)",
+    10400,
+    "10.4 tonnes",
+    "African elephant, typical (kg)",
+    6000,
+    "~6 tonnes"
+   ],
+   [
+    "Blue whale, male (kg)",
+    150000,
+    "~150 tonnes",
+    "Biggest elephant ever recorded (kg)",
+    10400,
+    "10.4 tonnes"
+   ],
+   [
+    "Whale shark (kg)",
+    20000,
+    "~20 tonnes",
+    "African elephant, typical (kg)",
+    6000,
+    "~6 tonnes"
+   ]
+  ]
+ },
+ {
+  "cat": "World Records",
+  "src": "World Athletics, Track & Field News, Guinness World Records",
+  "rounds": [
+   [
+    "Long jump world record (m)",
+    8.95,
+    "8.95 m",
+    "Tallest man ever, Robert Wadlow (m)",
+    2.72,
+    "2.72 m"
+   ],
+   [
+    "Shot put world record (m)",
+    23.56,
+    "23.56 m",
+    "Long jump world record (m)",
+    8.95,
+    "8.95 m"
+   ],
+   [
+    "High jump world record (m)",
+    2.45,
+    "2.45 m",
+    "Shortest man ever, C. B. Dangi (m)",
+    0.546,
+    "54.6 cm"
+   ],
+   [
+    "Tallest man ever, Robert Wadlow (m)",
+    2.72,
+    "2.72 m",
+    "Shortest man ever, C. B. Dangi (m)",
+    0.546,
+    "54.6 cm"
+   ],
+   [
+    "Long jump world record (m)",
+    8.95,
+    "8.95 m",
+    "High jump world record (m)",
+    2.45,
+    "2.45 m"
+   ]
+  ]
+ },
+ {
+  "cat": "Throw Records",
+  "src": "World Athletics, Track & Field News (men's outdoor records)",
+  "rounds": [
+   [
+    "Discus throw record (m)",
+    75.56,
+    "75.56 m",
+    "Long jump record (m)",
+    8.95,
+    "8.95 m"
+   ],
+   [
+    "Javelin throw record (m)",
+    98.48,
+    "98.48 m",
+    "Discus throw record (m)",
+    75.56,
+    "75.56 m"
+   ],
+   [
+    "Hammer throw record (m)",
+    86.74,
+    "86.74 m",
+    "Shot put record (m)",
+    23.56,
+    "23.56 m"
+   ],
+   [
+    "Discus throw record (m)",
+    75.56,
+    "75.56 m",
+    "Shot put record (m)",
+    23.56,
+    "23.56 m"
+   ],
+   [
+    "Javelin throw record (m)",
+    98.48,
+    "98.48 m",
+    "Shot put record (m)",
+    23.56,
+    "23.56 m"
+   ]
+  ]
+ },
+ {
+  "cat": "Tallest Things",
+  "src": "Guinness World Records, Wikipedia (List of tallest dams, Tallest statue), Redwood National Park data",
+  "rounds": [
+   [
+    "Angel Falls drop (m)",
+    979,
+    "979 m",
+    "Statue of Unity (m)",
+    182,
+    "182 m"
+   ],
+   [
+    "Jinping-I Dam height (m)",
+    305,
+    "305 m",
+    "Hoover Dam height (m)",
+    221,
+    "221 m"
+   ],
+   [
+    "Hyperion, tallest tree (m)",
+    116,
+    "~116 m",
+    "Statue of Unity (m)",
+    182,
+    "182 m"
+   ],
+   [
+    "Hoover Dam height (m)",
+    221,
+    "221 m",
+    "Statue of Unity (m)",
+    182,
+    "182 m"
+   ],
+   [
+    "Angel Falls drop (m)",
+    979,
+    "979 m",
+    "Jinping-I Dam height (m)",
+    305,
+    "305 m"
+   ]
+  ]
+ },
+ {
+  "cat": "Sport Speeds",
+  "src": "Guinness World Records, topendsports.com",
+  "rounds": [
+   [
+    "Tennis serve record (km/h)",
+    263,
+    "263 km/h",
+    "Baseball pitch record (km/h)",
+    170,
+    "~170 km/h"
+   ],
+   [
+    "Badminton smash record (km/h)",
+    565,
+    "565 km/h",
+    "Cricket delivery record (km/h)",
+    161,
+    "~161 km/h"
+   ],
+   [
+    "Tennis serve record (km/h)",
+    263,
+    "263 km/h",
+    "Ice hockey slap shot (km/h)",
+    175,
+    "~175 km/h"
+   ],
+   [
+    "Badminton smash record (km/h)",
+    565,
+    "565 km/h",
+    "Tennis serve record (km/h)",
+    263,
+    "263 km/h"
+   ],
+   [
+    "Badminton smash record (km/h)",
+    565,
+    "565 km/h",
+    "Ice hockey slap shot (km/h)",
+    175,
+    "~175 km/h"
+   ]
+  ]
+ },
+ {
+  "cat": "Human vs Animal",
+  "src": "Guinness World Records, topendsports.com, National Geographic Kids, Wikipedia (Fastest animals)",
+  "rounds": [
+   [
+    "Badminton smash record (km/h)",
+    565,
+    "565 km/h",
+    "Peregrine falcon dive (km/h)",
+    320,
+    "~320 km/h"
+   ],
+   [
+    "Baseball pitch record (km/h)",
+    170,
+    "~170 km/h",
+    "Lion sprint speed (km/h)",
+    80,
+    "80 km/h"
+   ],
+   [
+    "Cricket delivery record (km/h)",
+    161,
+    "~161 km/h",
+    "Ostrich top speed (km/h)",
+    61,
+    "61 km/h"
+   ],
+   [
+    "Ice hockey slap shot (km/h)",
+    175,
+    "~175 km/h",
+    "Pronghorn top speed (km/h)",
+    88,
+    "~88 km/h"
+   ],
+   [
+    "Speed skiing record (km/h)",
+    255,
+    "~255 km/h",
+    "Peregrine falcon dive (km/h)",
+    320,
+    "~320 km/h"
+   ]
+  ]
+ },
+ {
+  "cat": "Animal Feats",
+  "src": "National Geographic Kids, World Athletics, Guinness World Records, Wikipedia",
+  "rounds": [
+   [
+    "Snow leopard longest jump (m)",
+    15,
+    "15 m+",
+    "Human long jump record (m)",
+    8.95,
+    "8.95 m"
+   ],
+   [
+    "Cuvier's beaked whale dive (m)",
+    3048,
+    "~3,050 m",
+    "Angel Falls drop (m)",
+    979,
+    "979 m"
+   ],
+   [
+    "Ostrich top speed (km/h)",
+    61,
+    "61 km/h",
+    "Gentoo penguin diving speed (km/h)",
+    35,
+    "35 km/h"
+   ],
+   [
+    "Cuvier's beaked whale dive (m)",
+    3048,
+    "~3,050 m",
+    "Jinping-I Dam height (m)",
+    305,
+    "305 m"
+   ],
+   [
+    "Shot put record (m)",
+    23.56,
+    "23.56 m",
+    "Snow leopard longest jump (m)",
+    15,
+    "15 m+"
+   ]
+  ]
+ },
+ {
+  "cat": "LEGO Sets",
+  "src": "LEGO.com (biggest LEGO sets)",
+  "rounds": [
+   [
+    "LEGO Icons Eiffel Tower (pieces)",
+    10001,
+    "10,001",
+    "LEGO Millennium Falcon UCS (pieces)",
+    7541,
+    "7,541"
+   ],
+   [
+    "LEGO Icons Titanic (pieces)",
+    9090,
+    "9,090",
+    "LEGO Star Wars AT-AT (pieces)",
+    6785,
+    "6,785"
+   ],
+   [
+    "LEGO Icons Colosseum (pieces)",
+    9036,
+    "9,036",
+    "LEGO Pokémon Venusaur, Charizard & Blastoise (pieces)",
+    6838,
+    "6,838"
+   ],
+   [
+    "LEGO Sagrada Família (pieces)",
+    12060,
+    "12,060",
+    "LEGO Icons Eiffel Tower (pieces)",
+    10001,
+    "10,001"
+   ],
+   [
+    "LEGO Death Star (pieces)",
+    9023,
+    "9,023",
+    "LEGO Millennium Falcon UCS (pieces)",
+    7541,
+    "7,541"
+   ]
+  ]
+ },
+ {
+  "cat": "Big Countries",
+  "src": "UN World Population Prospects 2024 (2025 figures via INED)",
+  "rounds": [
+   [
+    "Population of Nigeria",
+    238000000,
+    "~238 million",
+    "Population of Russia",
+    144000000,
+    "~144 million"
+   ],
+   [
+    "Population of Bangladesh",
+    176000000,
+    "~176 million",
+    "Population of Mexico",
+    132000000,
+    "~132 million"
+   ],
+   [
+    "Population of the Philippines",
+    117000000,
+    "~117 million",
+    "Population of Italy",
+    59000000,
+    "~59 million"
+   ],
+   [
+    "Population of Vietnam",
+    102000000,
+    "~102 million",
+    "Population of Italy",
+    59000000,
+    "~59 million"
+   ],
+   [
+    "Population of Egypt",
+    118000000,
+    "~118 million",
+    "Population of France",
+    67000000,
+    "~67 million"
+   ]
+  ]
+ },
+ {
+  "cat": "Tiny Countries",
+  "src": "World Population Review (CIA World Factbook data)",
+  "rounds": [
+   [
+    "Malta (km²)",
+    316,
+    "316 km²",
+    "Liechtenstein (km²)",
+    160,
+    "160 km²"
+   ],
+   [
+    "Nauru (km²)",
+    21,
+    "21 km²",
+    "Monaco (km²)",
+    2,
+    "2 km²"
+   ],
+   [
+    "San Marino (km²)",
+    61,
+    "61 km²",
+    "Tuvalu (km²)",
+    26,
+    "26 km²"
+   ],
+   [
+    "Liechtenstein (km²)",
+    160,
+    "160 km²",
+    "San Marino (km²)",
+    61,
+    "61 km²"
+   ],
+   [
+    "San Marino (km²)",
+    61,
+    "61 km²",
+    "Nauru (km²)",
+    21,
+    "21 km²"
+   ]
+  ]
+ },
+ {
+  "cat": "Longest Rivers",
+  "src": "USGS, LiveScience (world's longest rivers)",
+  "rounds": [
+   [
+    "Yangtze River (km)",
+    6300,
+    "~6,300 km",
+    "Congo River (km)",
+    4700,
+    "~4,700 km"
+   ],
+   [
+    "Nile River (km)",
+    6650,
+    "~6,650 km",
+    "Yellow River (km)",
+    5464,
+    "~5,460 km"
+   ],
+   [
+    "Amazon River (km)",
+    6400,
+    "~6,400 km",
+    "Lena River (km)",
+    4400,
+    "~4,400 km"
+   ],
+   [
+    "Mississippi-Missouri (km)",
+    6275,
+    "~6,275 km",
+    "Ob River (km)",
+    5410,
+    "~5,410 km"
+   ],
+   [
+    "Nile River (km)",
+    6650,
+    "~6,650 km",
+    "Amur River (km)",
+    4444,
+    "~4,440 km"
+   ]
+  ]
  }
 ]
