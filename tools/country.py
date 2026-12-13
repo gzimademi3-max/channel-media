@@ -27,15 +27,16 @@ FLAGS = [
     ("THAILAND", "thai", [(165, 25, 49), (244, 245, 248), (45, 42, 74)]), ("ARGENTINA", "h3", [(116, 172, 223), (255, 255, 255), (116, 172, 223)]),
     ("GREECE", "greece", [(13, 94, 175), (255, 255, 255)]), ("CHILE", "chile", [(0, 57, 166), (255, 255, 255), (213, 43, 30)]),
     ("BRAZIL", "brazil", [(0, 155, 58), (254, 223, 0), (0, 39, 118)]),
+    ("ALBANIA", "img", "al_big.png"),  # 13.12.: viewer request; flag = Twemoji (CC-BY 4.0)
 ]
 EXCLUDE = {"UKRAINE"}  # avoid current-conflict associations in battle content
 FLAGS = [f for f in FLAGS if f[0] not in EXCLUDE]
 EUROPE = {"FRANCE", "ITALY", "IRELAND", "BELGIUM", "GERMANY", "NETHERLANDS", "AUSTRIA", "HUNGARY", "BULGARIA", "ESTONIA", "SPAIN",
-          "POLAND", "SWITZERLAND", "SWEDEN", "DENMARK", "FINLAND", "NORWAY", "GREECE"}
+          "POLAND", "SWITZERLAND", "SWEDEN", "DENMARK", "FINLAND", "NORWAY", "GREECE", "ALBANIA"}
 ISO = {"FRANCE": "FR", "ITALY": "IT", "IRELAND": "IE", "BELGIUM": "BE", "MEXICO": "MX", "PERU": "PE", "GERMANY": "DE", "NETHERLANDS": "NL",
        "AUSTRIA": "AT", "HUNGARY": "HU", "BULGARIA": "BG", "ESTONIA": "EE", "COLOMBIA": "CO", "SPAIN": "ES", "POLAND": "PL", "INDONESIA": "ID",
        "JAPAN": "JP", "BANGLADESH": "BD", "SWITZERLAND": "CH", "SWEDEN": "SE", "DENMARK": "DK", "FINLAND": "FI", "NORWAY": "NO", "NIGERIA": "NG",
-       "THAILAND": "TH", "ARGENTINA": "AR", "GREECE": "GR", "CHILE": "CL", "BRAZIL": "BR"}
+       "THAILAND": "TH", "ARGENTINA": "AR", "GREECE": "GR", "CHILE": "CL", "BRAZIL": "BR", "ALBANIA": "AL"}
 
 def emoji(name):
     return "".join(chr(0x1F1E6 + ord(c) - 65) for c in ISO[name])
@@ -44,6 +45,7 @@ import datetime as _dt
 SERIES_START = _dt.date(2026, 12, 11)
 
 def series_for(ep):
+    if ep.get("guest"): return f"YOU ASKED: {ep['guest']} JOINS", "Special", 0, True
     """by date: evening slot = Europe Battle Royale, midday slot (slot2) = World Flag Cup, part = day number since 11.12."""
     if "date" in ep:
         part = (_dt.date.fromisoformat(ep["date"][:10]) - SERIES_START).days + 1
@@ -59,7 +61,12 @@ def series(n):
 
 def flag_img(kind, cols, s=RB * 2):
     im = Image.new("RGBA", (s, s), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    if kind == "v3":
+    if kind == "img":
+        src = Image.open(_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "assets/flags", cols)).convert("RGBA")
+        src = src.crop(src.getbbox()); sc = s / src.size[1] * 1.08
+        src = src.resize((int(src.size[0] * sc), int(src.size[1] * sc)), Image.LANCZOS)
+        im.alpha_composite(src, (-(src.size[0] - s) // 2, -(src.size[1] - s) // 2))
+    elif kind == "v3":
         for i in range(3): d.rectangle([i * s / 3, 0, (i + 1) * s / 3, s], fill=cols[i])
     elif kind == "h3":
         for i in range(3): d.rectangle([0, i * s / 3, s, (i + 1) * s / 3], fill=cols[i])
@@ -120,6 +127,12 @@ class Battle:
             if cf is not None:
                 if cf not in self.f: self.f[0] = cf
                 self.champ = self.f.index(cf)
+        self.guest = None
+        gu = (ep or {}).get("guest")
+        if gu:
+            gf = next(f for f in FLAGS if f[0] == gu)
+            if gf not in self.f: self.f[-1] = gf
+            self.guest = self.f.index(gf)
         ang = np.linspace(0, 2 * np.pi, k, endpoint=False) + rng.random()
         pos = np.stack([CX + 300 * np.cos(ang), CY + 300 * np.sin(ang)], 1).astype(float)
         va = np.array([rng.uniform(0, 2 * np.pi) for _ in range(k)])
@@ -201,13 +214,16 @@ class Video:
             if i == b.champ:
                 d.ellipse([x - RB - 7, y - RB - 7, x + RB + 7, y + RB + 7], outline=(255, 215, 60), width=6)
                 d.text((x, y - RB - 14), "CHAMP", font=C.font(C.F_BLACK, 28), fill=(255, 215, 60), anchor="ms")
+            if i == b.guest:
+                d.ellipse([x - RB - 7, y - RB - 7, x + RB + 7, y + RB + 7], outline=(255, 90, 90), width=6)
+                d.text((x, y - RB - 14), "YOU ASKED", font=C.font(C.F_BLACK, 26), fill=(255, 120, 120), anchor="ms")
             # hp bar
             w = 90; frac = max(0, hp[i]) / 100
             d.rectangle([x - w / 2, y + RB + 8, x + w / 2, y + RB + 18], fill=(0, 0, 0))
             d.rectangle([x - w / 2, y + RB + 8, x - w / 2 + w * frac, y + RB + 18], fill=(80, 230, 120) if frac > .4 else (255, 90, 80))
         n_alive = int(alive.sum())
         # HUD
-        C.paste(f, C.text_sprite(f"{b.ser} – PART {b.part}", C.F_BLACK, 46, (255, 220, 60), 3), W // 2, 80, center=True)
+        C.paste(f, C.text_sprite(b.ser if b.part == 0 else f"{b.ser} – PART {b.part}", C.F_BLACK, 46, (255, 220, 60), 3), W // 2, 80, center=True)
         C.rrect(f, (300, 120, W - 300, 230), 40, fill=(0, 0, 0, 160))
         C.paste(f, C.text_sprite(f"{n_alive} LEFT", C.F_BLACK, 76, (255, 255, 255)), W // 2, 175, center=True)
         # kill feed (last 3 eliminations)
@@ -230,7 +246,9 @@ class Video:
             C.paste(f, self.spr[w].resize((140, 140), Image.BICUBIC), W // 2, 1530, alpha=k, center=True)
             msg = f"{b.f[w][0]} DEFENDS THE TITLE!" if w == b.champ else f"{b.f[w][0]} WINS!"
             C.paste(f, C.block_sprite(msg, C.F_BLACK, 900, 100, 60, (255, 230, 80), 1, 5), W // 2, 1670, alpha=k, scale=.8 + .2 * k, center=True)
-            if t > T_END + 1.2:
+            if t > T_END + 1.2 and b.part == 0:
+                C.paste(f, C.text_sprite("Want your country next? Comment it!", C.F_BOLD, 44, (255, 255, 255)), W // 2, 1760, alpha=C.clamp(t - T_END - 1.5), center=True)
+            elif t > T_END + 1.2:
                 C.paste(f, C.text_sprite(f"Champion returns in Part {b.part + 1} tomorrow", C.F_BOLD, 44, (255, 255, 255)), W // 2, 1760, alpha=C.clamp(t - T_END - 1.5), center=True)
         return f
 
