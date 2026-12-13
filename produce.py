@@ -36,9 +36,10 @@ def load(p, default):
     try: return json.load(open(os.path.join(ROOT, p)))
     except FileNotFoundError: return default
 
-def episode(ch, i):
+def episode(ch, i, slot2=False):
     if ch == "brainweather":
-        eps = load("data/brainweather.json", [])
+        # 13.12. (Nutzer): Mittag (slot2) = 1%-Test aus brainweather_mid.json, Abend = 7-Day Challenge aus brainweather.json
+        eps = load("data/brainweather_mid.json" if slot2 else "data/brainweather.json", [])
         return eps[i] if i < len(eps) else None
     if ch == "twopaths":
         sc = load("data/twopaths.json", [])
@@ -75,13 +76,17 @@ def main():
                 continue
             if a.slot2: hhmm = SLOT2[ch]
             if a.slot3: hhmm = SLOT3[ch]
+            skip = set(load("data/skip_slots.json", []))
+            sk = ch + "_mid" if (ch == "brainweather" and a.slot2) else ch
             for k in range(a.per_day):
-                i = state.get(ch, 0); ep = episode(ch, i)
+                i = state.get(sk, 0); ep = episode(ch, i, a.slot2)
                 if ep is None:
                     print(f"[{ch}] backlog empty at index {i} – skipped"); break
-                fn = f"media/{ch}_{i:04d}.mp4"
+                fn = f"media/{sk}_{i:04d}.mp4"
                 h, m = map(int, hhmm.split(":")); m += 47 * k
                 when = dt.datetime(day.year, day.month, day.day, h, 0) + dt.timedelta(minutes=m + 120 * k)
+                if f"{ch}@{when:%Y-%m-%dT%H:%M}" in skip:
+                    print(f"[{ch}] {when} bereits belegt (skip_slots) – übersprungen"); continue
                 ep = dict(ep, date=when.strftime("%Y-%m-%d"), slot2=bool(a.slot2))  # series/part numbering (country)
                 meta = mod.make(ep, os.path.join(ROOT, fn))
                 # avoid repeating a title used in the last 14 days (scheduled log + this run)
@@ -90,7 +95,7 @@ def main():
                 while meta["title"] in recent and sh < 16:
                     sh += 1; meta = mod.make(dict(ep, tshift=sh), "/tmp/_meta_only", preview=[])
                 man.append(dict(channel=ch, integration=pid, file=fn, url=RAW + fn, date=when.strftime("%Y-%m-%dT%H:%M:00Z"), **meta))
-                state[ch] = i + 1
+                state[sk] = i + 1
                 print("rendered", fn, meta["title"])
                 json.dump(man, open(os.path.join(ROOT, "media/manifest.json"), "w"), ensure_ascii=False, indent=1)
                 json.dump(state, open(os.path.join(ROOT, "state.json"), "w"), indent=1)

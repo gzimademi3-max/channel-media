@@ -31,3 +31,8 @@
 
 
 - 2026-12-13 (Nutzer): Pick A Country – Albanien in den Flaggen-Pool (Zuschauerwunsch, Twemoji CC-BY 4.0, Typ 'img'), Option ep['guest'] für Sonderfolgen ('YOU ASKED'-Ring, Schluss 'Want your country next? Comment it!'). Sonder-Short 'You Asked For Albania' 13.12. 17:15 UTC (Postiz cmxluubj00063lm7p4c7puufj). Kein Formatumbau.
+
+- 2026-12-13 (Nutzer, nach Studio-Zahlen: «Only 1% Can Pass» 561 Aufrufe in 2.5 h, «Can You Do This For 7 Days?» 1'064 + 5 Kommentare): Brain Weather Mittag (12:20 UTC) = **1%-Test**, Abend (18:00 UTC) = **7-Day Challenge**.
+  - Mittag 16.–21.12.: 6 neue 1%-Tests (Backlog-Idx 27–32) eingeplant; die 6 dort geplanten Challenges NICHT gelöscht, sondern auf Abend 22.–27.12. verschoben (gleiche Postiz-Medien).
+  - produce.py: Brain Weather slot2 nutzt data/brainweather_mid.json + state 'brainweather_mid'; data/skip_slots.json überspringt belegte Slots (brainweather 22.–27.12. 18:00).
+  - Abend-Backlog: nur noch 1 Challenge (Idx 26 → 28.12.), danach leer → im Sonntagslauf 20.12. neue Challenge-Folgen ergänzen (oder Abend auch 1%-Test), je nach Zahlen.
