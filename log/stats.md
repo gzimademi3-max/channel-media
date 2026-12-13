@@ -280,3 +280,12 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 - Backlogs nach 13.12. (Rest): Which Is More 16 Sets (+12 neu, zweite Runde), Two Paths 21 Szenarien (+12 neu), Brain Weather 15 Folgen (13 Challenge-Folgen verbraucht bis 21.12.; Rest = alte 1%-Folgen → nächste Woche neue Challenge-Folgen nachfüllen).
 - Hinweis tägliche Aufgabe: zusätzlich `python3 produce.py --start <heute+8> --days 1 --slot3` (nur Bounce). Pick A Country: Champion-Kette liest log/scheduled.json (Sieger des Vortags gleicher Serie) – Reihenfolge Abend vor Mittag ist egal, nur Vortag muss geloggt sein.
 
+
+### 13.12.2026 – Tageslauf abends (nur prüfen, keine Produktion)
+- Kanal-Analytics (YouTube-Lag, Daten bis 11.12.): Wiedergabeminuten 7 T: Kingdom 1'128, Bounce 872, Country 691, Marble 624, Pixel Cut 361, JarWorld 239, WIM 159, Two Paths 70, BW 60 (gesamt ~4'200). Abos: Kingdom +10/−7, Marble +4/−1, JarWorld +3, WIM +2, Bounce +1, Pixel Cut +1, Rest 0 → netto ~+13.
+- Shorts 12.12. 13:00–20:00 (12 Stück, ~1 Tag alt): ~13'000 Aufrufe. Beste: Pixel Cut "Can You Guess It After 8 Cuts?" 2'731, Bounce "Every Bounce Makes It Bigger" 1'609, Kingdom "Pick A Color – Who Leads At Year 1000?" 1'236, Two Paths "New Car Every 5 Years vs Keeping One" 1'216. Schwächste: Pixel Cut "When Did You Know What It Was?" 6, JarWorld "Only The Strongest Survive This Jungle Jar" 99. BW "Can You Do This For 7 Days?" 1'058 / 5 Kommentare.
+- Mittag 13.12. (9 Shorts, 8–10 h alt): ~8'450. Pixel Cut "The Knife Reveals It Slowly" 1'537, Kingdom 1'345, Bounce 1'245, Marble 1'113; schwach Country "World Flag Cup Part 3" 185, JarWorld Desert 428. Country "You Asked For Albania" (17:15) 524 nach 4 h.
+- The Money Fork (neuer Kanal, langes Video 12.12. 22:00) 0 Aufrufe, Short 2 → beobachten (frischer Kanal).
+- Instagram: Bounce 12.12. 121, Country 12.12. 117, Marble 13.12. 731 (492 Reach, 7 Likes), Bounce 13.12. 155. Marble/Kingdom bleiben die IG-Zugpferde. 14.12. (Country 18:00, JarWorld 19:00) war bereits geplant.
+- Erkenntnisse: (1) Pixel Cut: vage Titel jetzt 3× Null-Start (0/11/6), konkrete Zahl-/Hinweis-Titel 1'200–2'700 → die zwei vagen Titel vom 14.12. per postSettingsTool auf Zahl-Titel geändert. (2) Two Paths Alltagskauf-Szenarien (Auto 1'216, Raises 931) laufen deutlich besser als frühere Abo-/Kaffee-Szenarien.
+- Vorrat eigenes Postiz: 14.–21.12. vollständig (18–20/Tag), 22.–27.12. je 6 Abend-Slots (A/B-Verschiebung) – keine Duplikate, keine Fehler. Ab 14.12. tägliche Produktion heute+8.
