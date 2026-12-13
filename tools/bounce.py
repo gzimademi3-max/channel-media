@@ -210,7 +210,7 @@ class Video:
             C.paste(f, C.text_sprite("Rematch tomorrow?", C.F_BOLD, 64, (255, 255, 255)), W // 2, 470, alpha=C.clamp((t - DUR + 1.6) * 2), center=True)
         if done is not None and t > done + 0.3:
             k = C.ease_out((t - done - 0.3) / 0.6)
-            msg = {"escape": "ESCAPED!", "split": f"{s.target} BALLS!"}.get(s.mode, "FULL!")
+            msg = "ESCAPED!" if s.mode == "escape" else (f"{s.target} BALLS!" if s.mode == "split" else "FULL!")
             sp = C.text_sprite(msg, C.F_BLACK, 150, (255, 230, 80), 6)
             C.paste(f, sp, W // 2, 330, alpha=k, scale=0.7 + 0.3 * k, center=True)
             if t > done + 0.9:
