@@ -227,6 +227,7 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 - Fable-Entscheid: Pick A Kingdom "12 Kingdoms, 1 Island, 1,000 Years – Pick Your Color" (~9:30, 1920x1080, < 95 MB, 15:00 UTC, eigenes Thumbnail – Kanal verifiziert). Gründe: bis zum Ende ~45 % vs Country ~36 %, Median 1'158 vs 975, Abos 0.11 vs 0.00/1'000, kein Länder-Risiko, beste IG-Reels.
 - World Flag Cup (Country) = zweites langes Video, sobald das Turnier in den Shorts echt läuft (Champion-Übernahme ab 17.12. eingebaut).
 - Rhythmus: 1 langes Video/Woche (Kingdom), Entscheid über weitere jeweils sonntags.
+- #1 GEPLANT: Mi 16.12.2026 15:00 UTC, Pick A Kingdom, "12 Kingdoms, 1 Island, 1,000 Years – Pick Your Color" (9:30, 1920x1080, 64.5 MB, eigenes Thumbnail, 8 Kapitel in der Beschreibung). Postiz-Post cmxljujda003dlm7pq8zt8dde. Code: tools/kingdom_long.py (Seed 2026; nächste Folge anderer Seed, z. B. 2027). Sieger: Havvale (Orange), 21 Führungswechsel, 9 Reiche gefallen.
 
 ## (alt) Lange Videos – Entscheid offen (Nutzer 11.12.: Sonntag anhand der Zahlen entscheiden)
 - Kandidat A: Pick A Country "World Flag Cup – 32 Countries, 1 Winner" (~10 Min, Gruppenphase 8x4 → K.o., Turnierbaum, Kapitel, "Pick your country"). Pro: Identifikation mit eigenem Land, Serien (Part 1) laufen schon, Shorts-Auskopplungen. Konfliktländer weglassen.
