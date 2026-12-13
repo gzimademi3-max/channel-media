@@ -29,3 +29,5 @@
   - brainweather: Format "7-Day Challenge" (16 s, eigenes Label/Ergebnis "ARE YOU IN?", keine 1%-Behauptungen), "Only 1% Of Men"-Titel gestrichen; +13 Challenge-Folgen vor die alten 1%-Folgen gestellt.
   - produce.py: SLOT3 {"bounce": "08:40"} + Option --slot3. payload.py --done löscht keine Unterordner mehr (media/podcast).
 
+
+- 2026-12-13 (Nutzer): Pick A Country – Albanien in den Flaggen-Pool (Zuschauerwunsch, Twemoji CC-BY 4.0, Typ 'img'), Option ep['guest'] für Sonderfolgen ('YOU ASKED'-Ring, Schluss 'Want your country next? Comment it!'). Sonder-Short 'You Asked For Albania' 13.12. 17:15 UTC (Postiz cmxluubj00063lm7p4c7puufj). Kein Formatumbau.
