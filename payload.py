@@ -24,4 +24,4 @@ for e in man:
                      {"key": "selfDeclaredMadeForKids", "value": e["kids"]},
                      {"key": "tags", "value": [{"value": t, "label": t} for t in e["tags"]]}]})
 for i in range(0, len(posts), 7):
-    print(json.dumps(posts[i:i + 7], ensure_ascii=False))
+    print(json.dumps(posts[i:i + 7], ensure_ascii=False, separators=(",", ":")))
