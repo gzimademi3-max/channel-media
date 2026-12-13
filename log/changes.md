@@ -36,3 +36,9 @@
   - Mittag 16.–21.12.: 6 neue 1%-Tests (Backlog-Idx 27–32) eingeplant; die 6 dort geplanten Challenges NICHT gelöscht, sondern auf Abend 22.–27.12. verschoben (gleiche Postiz-Medien).
   - produce.py: Brain Weather slot2 nutzt data/brainweather_mid.json + state 'brainweather_mid'; data/skip_slots.json überspringt belegte Slots (brainweather 22.–27.12. 18:00).
   - Abend-Backlog: nur noch 1 Challenge (Idx 26 → 28.12.), danach leer → im Sonntagslauf 20.12. neue Challenge-Folgen ergänzen (oder Abend auch 1%-Test), je nach Zahlen.
+
+- 2026-12-13 (Nutzer, Prinzip «nichts verlieren, was läuft»): **A/B pro Kanal** – Mittag (slot2) = Version vor dem Sonntagslauf (tools/<kanal>_v12.py aus Commit 7fc590a), Abend = neue Version vom 13.12.
+  - Kanäle: Kingdom (24 s vs 20 s), Bounce (alt vs Split/20 s), Marble (5–8 Murmeln vs 5–6 + frühe Elimination), JarWorld (alte Biome/Titel vs neu), Which Is More (alt vs Outro 1.0 s/Farben), Country (neuer Turnier-Inhalt, aber 22.5 s vs 18.5 s). Brain Weather: Mittag 1%-Test / Abend Challenge. Two Paths hat bereits A/B (gerade/ungerade «mystery»). Pixel Cut: nur neue Motive/konkrete Titel, kein A/B nötig.
+  - 36 Mittags-Shorts 16.–21.12. neu in alter Version gerendert und eingeplant; die 30 dort geplanten neuen Versionen (ohne Country) auf den Abend 22.–27.12. verschoben (nicht gelöscht). Country: die 6 neuen Mittags-Folgen ersetzt durch dieselben Folgen in 22.5 s (gleiche Turnier-Parts, sonst doppelte «Part X»).
+  - produce.py: AB_OLD – slot2 rendert mit *_v12-Modulen; data/skip_slots.json: Abend 22.–27.12. für whichismore/kingdom/jarworld/marble/bounce belegt.
+  - Auswertung: ab ~23.12. (1 Woche Daten) Mittag vs Abend pro Kanal vergleichen (Aufrufe pro Short, angesehen-statt-weggewischt, Ø Wiedergabe). Achtung: Uhrzeit ist mitvermischt (Mittag 12–14 Uhr vs Abend 17–21 Uhr) → nach 1 Woche Slots tauschen (alt abends / neu mittags) für sauberen Vergleich. Gewinner bleibt.
