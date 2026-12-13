@@ -11,6 +11,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 RAW = "https://raw.githubusercontent.com/gzimademi3-max/channel-media/main/"
 # Postiz: eigene Instanz https://postiz.pickasim.tech (Connector "Pickasim MCP") seit 12.12.2026.
 # Rueckfall Postiz Cloud (bis 15.12.2026): IDs in POSTIZ_CLOUD_IDS unten.
+# A/B (13.12., Nutzer): slot2 (Mittag) = Version vor dem Sonntagslauf 13.12., Hauptslot (Abend) = neue Version.
+# Wer nach >=1 Woche besser läuft, bleibt (Vergleich in log/stats.md). Brain Weather: siehe episode().
+import kingdom_v12, bounce_v12, marble_v12, country_v12, jarworld_v12, whichismore_v12
+AB_OLD = {"kingdom": kingdom_v12, "bounce": bounce_v12, "marble": marble_v12,
+          "country": country_v12, "jarworld": jarworld_v12, "whichismore": whichismore_v12}
 CH = {  # postiz integration id (self-hosted), publish time (UTC), module, data loader
   "brainweather": ("cmxkc0ssw000vlm7pvef3r3j4", "18:00", brainweather),
   "jarworld":     ("cmxk7t6po0001lm7pfxyab1s7", "17:30", jarworld),
@@ -75,6 +80,7 @@ def main():
                 if d == 0: print(f"[{ch}] no Postiz integration id yet – skipped")
                 continue
             if a.slot2: hhmm = SLOT2[ch]
+            if a.slot2 and ch in AB_OLD: mod = AB_OLD[ch]
             if a.slot3: hhmm = SLOT3[ch]
             skip = set(load("data/skip_slots.json", []))
             sk = ch + "_mid" if (ch == "brainweather" and a.slot2) else ch
