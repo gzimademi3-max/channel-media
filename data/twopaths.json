@@ -619,5 +619,209 @@
   },
   "years": 30,
   "start_age": 25
+ },
+ {
+  "title": "Short Commute vs Long Commute After 30 Years",
+  "a": {
+   "name": "Lives Close",
+   "desc": "Lives near work, invests $300/mo",
+   "monthly": 300,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Long Commute",
+   "desc": "Spends ~$300/mo more on commuting",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "E-Bike vs Second Car After 30 Years",
+  "a": {
+   "name": "E-Bike",
+   "desc": "Rides an e-bike, invests $450/mo",
+   "monthly": 450,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Second Car",
+   "desc": "Owns and runs a second car",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "DIY Repairs vs Hiring Help After 30 Years",
+  "a": {
+   "name": "DIY Fixer",
+   "desc": "Handles simple repairs, invests $120/mo",
+   "monthly": 120,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Hires Out",
+   "desc": "Pays for every small repair",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Efficient Home vs Standard Home After 30 Years",
+  "a": {
+   "name": "Efficient Home",
+   "desc": "Invests the ~$90/mo energy savings",
+   "monthly": 90,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Standard Home",
+   "desc": "Pays the higher energy bills",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Paying In Full vs Carrying A Balance After 30 Years",
+  "a": {
+   "name": "Pays In Full",
+   "desc": "Clears the card, invests $90/mo",
+   "monthly": 90,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Carries Balance",
+   "desc": "Pays ~$90/mo card interest",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Shopping Insurance vs Staying Loyal After 30 Years",
+  "a": {
+   "name": "Shops Around",
+   "desc": "Compares quotes, invests $60/mo",
+   "monthly": 60,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Stays Loyal",
+   "desc": "Never compares insurance prices",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Bulk Buying vs Small Weekly Shops After 30 Years",
+  "a": {
+   "name": "Bulk Buyer",
+   "desc": "Plans and buys bulk, invests $75/mo",
+   "monthly": 75,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Small Shops",
+   "desc": "Buys small amounts as needed",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Grocery Pickup vs Delivery Fees After 30 Years",
+  "a": {
+   "name": "Picks Up",
+   "desc": "Picks up groceries, invests $50/mo",
+   "monthly": 50,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Delivery",
+   "desc": "Pays ~$50/mo in delivery fees",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Employer Match vs Skipping It After 35 Years",
+  "a": {
+   "name": "Takes Match",
+   "desc": "Invests $200/mo plus $200 match",
+   "monthly": 400,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Skips Match",
+   "desc": "Leaves the employer match unused",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 35,
+  "start_age": 25
+ },
+ {
+  "title": "Staying Put vs Moving Often After 30 Years",
+  "a": {
+   "name": "Stays Put",
+   "desc": "Rarely moves, invests $125/mo",
+   "monthly": 125,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Moves Often",
+   "desc": "Moves every 2 years, ~$3,000 each",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Used Kids' Gear vs New Kids' Gear After 20 Years",
+  "a": {
+   "name": "Buys Used",
+   "desc": "Buys second-hand gear, invests $70/mo",
+   "monthly": 70,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Buys New",
+   "desc": "Buys all kids' gear new",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 20,
+  "start_age": 30
+ },
+ {
+  "title": "Library Books vs Buying Books After 40 Years",
+  "a": {
+   "name": "Borrows Books",
+   "desc": "Uses the library, invests $30/mo",
+   "monthly": 30,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Buys Books",
+   "desc": "Buys every book new",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 40,
+  "start_age": 25
  }
 ]
