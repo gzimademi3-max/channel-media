@@ -46,3 +46,6 @@
 
 - 2026-12-15 (Nutzer, Zuschauerkommentar «add by how much it increases»): The Bounce Lab, Modus «grow» in der NEUEN Version (bounce.py; Abend + 08:40-Slot): fester Zuwachs pro Aufprall (Radius +N px, N automatisch so gewählt, dass der Ball rechtzeitig voll wird), Einblendung «EVERY BOUNCE: RADIUS +N PX», Zähler FILLED in % der Fläche + BOUNCES, Schluss «Full after X bounces!», Beschreibung nennt N. Alte Mittags-Version (bounce_v12) unverändert → A/B.
   - 5 bereits geplante neue grow-Shorts (17.12. 08:40, 19.12., 21.12. 08:40, 22.12., 26.12.) neu gerendert und ersetzt (gleiche Zeiten/Titel).
+
+- 2026-12-15 (Tageslauf): Titel-Pools Kingdom v12 und Marble v12 (Mittag/A/B alt) waren bei 2 Shorts/Tag in 14 Tagen erschöpft (Duplikat-Schutz lief ins Leere → 23.12. hätte "7 Colors, 1 Island, 1 Winner" (11.12.) bzw. "The Ending Is Crazy" (13.12.) wiederholt). Je 3 neue Titel ergänzt (nur Titel, kein Format → kein A/B nötig), 23.12.-Titel ersetzt. Pixel Cut Titelvorlage "Guess Animal Before Cut 9" → "Guess The Animal Before Cut 9".
+- 2026-12-15: Instagram läuft über Nimply. Medien-Upload nur über jsDelivr-URL (https://cdn.jsdelivr.net/gh/gzimademi3-max/channel-media@<sha>/media/<datei>); raw.githubusercontent liefert falschen Content-Type → Nimply-Typ DOCUMENT → Reel abgelehnt.
