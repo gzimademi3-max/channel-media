@@ -43,3 +43,6 @@
   - produce.py: AB_OLD – slot2 rendert mit *_v12-Modulen; data/skip_slots.json: Abend 22.–27.12. für whichismore/kingdom/jarworld/marble/bounce belegt.
   - Auswertung: ab ~23.12. (1 Woche Daten) Mittag vs Abend pro Kanal vergleichen (Aufrufe pro Short, angesehen-statt-weggewischt, Ø Wiedergabe). Achtung: Uhrzeit ist mitvermischt (Mittag 12–14 Uhr vs Abend 17–21 Uhr) → nach 1 Woche Slots tauschen (alt abends / neu mittags) für sauberen Vergleich. Gewinner bleibt.
 - 2026-12-13 (Tageslauf): Pixel Cut 14.12. Titel geändert (vage → konkret): 13:40 "Guess Before The Knife Finishes" → "Can You Guess It By Cut 9?", 20:00 "Guess The Picture – Hint In The Video" → "How Many Cuts Do You Need? Guess Early" (Grund: 3 vage Titel = Null-Starts).
+
+- 2026-12-15 (Nutzer, Zuschauerkommentar «add by how much it increases»): The Bounce Lab, Modus «grow» in der NEUEN Version (bounce.py; Abend + 08:40-Slot): fester Zuwachs pro Aufprall (Radius +N px, N automatisch so gewählt, dass der Ball rechtzeitig voll wird), Einblendung «EVERY BOUNCE: RADIUS +N PX», Zähler FILLED in % der Fläche + BOUNCES, Schluss «Full after X bounces!», Beschreibung nennt N. Alte Mittags-Version (bounce_v12) unverändert → A/B.
+  - 5 bereits geplante neue grow-Shorts (17.12. 08:40, 19.12., 21.12. 08:40, 22.12., 26.12.) neu gerendert und ersetzt (gleiche Zeiten/Titel).

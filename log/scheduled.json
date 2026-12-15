@@ -895,12 +895,14 @@
  },
  {
   "channel": "bounce",
-  "file": "media/bounce_0014.mp4",
+  "file": "media/bounce_grow15_0014.mp4",
   "date": "2026-12-22T19:30:00Z",
   "title": "1 Tiny Ball, 1 Huge Circle – Will It Fill It? 🌀 #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/13/d8cb8a35e5d17999c0a9a59ce53ce92b.mp4",
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/15/b833e16c410cb71537bb361136f4b7546.mp4",
   "moved_from": "2026-12-16T13:20:00Z",
-  "ab": "new"
+  "ab": "new",
+  "replaced_old_file": "media/bounce_0014.mp4",
+  "grow_step": 10.0
  },
  {
   "channel": "pixelcut",
@@ -1056,10 +1058,12 @@
  },
  {
   "channel": "bounce",
-  "file": "media/bounce_0018.mp4",
+  "file": "media/bounce_grow15_0018.mp4",
   "date": "2026-12-17T08:40:00Z",
   "title": "From Tiny To Full – Count The Bounces 😮 #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/13/fefe8e35e41e810a8c5706adf1d6e32bb.mp4"
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/15/efe65896671b56de5c43f10ec5d9ebd18.mp4",
+  "replaced_old_file": "media/bounce_0018.mp4",
+  "grow_step": 11.5
  },
  {
   "channel": "brainweather",
@@ -1257,10 +1261,12 @@
  },
  {
   "channel": "bounce",
-  "file": "media/bounce_0022.mp4",
+  "file": "media/bounce_grow15_0022.mp4",
   "date": "2026-12-19T19:30:00Z",
   "title": "Bigger After Every Bounce – Can It Reach 100%? 🟡 #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/13/b8b10310ac5b8850ea8d58be6dd9412132.mp4"
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/15/81a31c398cb1acafb76c1015b04c89a310.mp4",
+  "replaced_old_file": "media/bounce_0022.mp4",
+  "grow_step": 10.0
  },
  {
   "channel": "pixelcut",
@@ -1475,12 +1481,14 @@
  },
  {
   "channel": "bounce",
-  "file": "media/bounce_0026.mp4",
+  "file": "media/bounce_grow15_0026.mp4",
   "date": "2026-12-26T19:30:00Z",
   "title": "Each Bounce = Bigger Ball – How Long Until It's Full? 🔊 #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/13/1bb104ede7c42981f1956ba4b5415be2e.mp4",
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/15/fba727648333b7b91e196f3a3e3619d1.mp4",
   "moved_from": "2026-12-20T13:20:00Z",
-  "ab": "new"
+  "ab": "new",
+  "replaced_old_file": "media/bounce_0026.mp4",
+  "grow_step": 9.0
  },
  {
   "channel": "pixelcut",
@@ -1636,10 +1644,12 @@
  },
  {
   "channel": "bounce",
-  "file": "media/bounce_0030.mp4",
+  "file": "media/bounce_grow15_0030.mp4",
   "date": "2026-12-21T08:40:00Z",
   "title": "Guess The Bounce Count Before It Fills Up 😮 #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/13/b21095bb4ef92d828f6b16a63634f8f86.mp4"
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/15/a0b972cbf5271ba680de1d325a95277b.mp4",
+  "replaced_old_file": "media/bounce_0030.mp4",
+  "grow_step": 8.0
  },
  {
   "channel": "country",
