@@ -308,3 +308,18 @@ Erkenntnis: Entscheidend sind die ersten 1–2 Sekunden. Alle Intros starten zu 
 - Erkenntnisse: (1) Brain Weather 1%-Tests brechen ein (46 / 18 Aufrufe; 13.12. noch 1'176) – Mittag 16.–22.12. sind weitere 1%-Tests geplant; Challenge-Format läuft erst ab 16.12. abends → Sonntag 20.12. entscheiden (Empfehlung Fable: BW 1/Tag). (2) Two Paths hat erneut einen Null-Start im 11:20-Slot ("Lottery", 6), Abend-Szenarien 840–1'216 → bestätigt Fable-Hinweis zum Mittags-Slot; Entscheid beim Nutzer.
 - Produktion: 23.12. ergänzt (13 Shorts: 9 Mittag, Abend Two Paths/Country/Pixel Cut, Bounce 08:40) → 23.12. komplett mit 19 Shorts, Vorrat bis 23.12.
 - Kommentare: erster Kommentar-Check, 7 neue (log/comments_2026-12-15.md), keine umsetzbaren Wünsche.
+
+## 15.12.2026 – Studio (28 Tage, Daten bis 14.12.), vom Nutzer angefragt
+| Kanal | Aufrufe (13.12.→15.12.) | bis zum Ende/angesehen (13.12.→15.12.) | Abos 28T |
+|---|---|---|---|
+| Pick A Kingdom | 6'551 → 14'378 | 46,8 → 45,6 % | +10 |
+| The Bounce Lab | 5'927 → 15'436 | 40,1 → 40,4 % | +9 |
+| Pick A Marble | 6'008 → 14'069 | 29,2 → 32,9 % | +8 |
+| Pick A Country | 4'291 → 12'914 | 37,8 → 38,3 % | +8 |
+| Pixel Cut | 2'474 → 11'926 | 50,3 → 53,3 % | +5 |
+| Which Is More? | 1'842 → 7'562 | 24,8 → 34,9 % | +3 |
+| JarWorld | 4'668 → 6'821 | 12,3 → 11,5 % | +3 |
+| Two Paths | 827 → 6'476 | 27,4 → 35,5 % | +1 |
+| Brain Weather | 1'746 → 4'973 | 23,0 → 36,6 % | +3 |
+| The Money Fork | Folge 1: 0 Aufrufe, Short: 6 (nach 3 Tagen) | – | 0 |
+Total 9 Shorts-Kanäle: 34'334 → 94'555 Aufrufe (28T), +50 Abos. Top-Shorts: Pixel Cut «Can You Guess It After 8 Cuts?» 3'030; Bounce «Every Bounce Makes It Bigger» 1'854. Studio-Kanal-IDs: Brain Weather UCRbxXM8ph4brORtp3FKD7XA, Kingdom UCHBmPuuYY5K4daP9Dsnub3Q, Bounce UCf9U-91tHvuGcuOvBdMDkHg, Marble UCWFNeaf9KJQKWXFCoTtKoUw, Country UC-P1e71G0tnRkaqv-8cliiQ, JarWorld UCnASDc5J1RAtXm_bVn5JZrQ, Pixel Cut UCkRwXIqoZJzXLHqkUIxhw0w, Two Paths UC_vKK5YxUjaxkOKzvqSsYPQ, Which Is More UCoDgQUHXeeBzixKeI-r_zNw, Money Fork UCF4UKpF4u1TDZCXja3vHraw (Studio-URL …/channel/<ID>/analytics/tab-content/period-default öffnet direkt).
