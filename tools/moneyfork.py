@@ -25,6 +25,9 @@ def kokoro():
         _K = Kokoro(os.path.join(MD, "kokoro-v1.0.onnx"), os.path.join(MD, "voices-v1.0.bin"))
     return _K
 
+def cap(p):
+    p = p.lower(); return p[:1].upper() + p[1:]
+
 def money(v):
     return f"${v/1e6:.2f}M" if v >= 1e6 else f"${v:,.0f}"
 
@@ -93,7 +96,7 @@ def make(ep, out, preview=None):
     titles = [f"{sc['q']} 🎙️", f"{sc['q']} (We Ran The Numbers)", f"{sc['q']} – Which Fork Would You Take?"]
     W_ = max(A[-1], B[-1]); gap = abs(A[-1] - B[-1])
     meta = {"title": (titles[(n + ep.get("tshift", 0)) % len(titles)] + " #shorts")[:100],
-            "description": (f"Alex: {sc['a']['pick'].title()}. Sam: {sc['b']['pick'].title()}. After {sc['years']} years the gap is {money(gap)}. "
+            "description": (f"Alex: {cap(sc['a']['pick'])}. Sam: {cap(sc['b']['pick'])}. After {sc['years']} years the gap is {money(gap)}. "
                             f"Which fork would you take, A or B? 👇\n\nAssumptions: {sc['src']}. Simplified simulation, not financial advice. "
                             "Voices are AI-generated.\n\n#personalfinance #investing #money #podcast"),
             "tags": ["personal finance", "money podcast", "investing", "money decisions", "compound interest", "the money fork"], "kids": "no"}
