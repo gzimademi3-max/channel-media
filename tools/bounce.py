@@ -18,7 +18,20 @@ PENTA = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3, 784.0, 880.0]
 
 
 class Sim:
-    def __init__(self, n):
+    def __init__(self, n, step=None):
+        # 15.12. (Zuschauerwunsch): "grow" waechst pro Aufprall um einen FESTEN Betrag (Regel wird eingeblendet).
+        # Den Betrag so waehlen, dass der Ball rechtzeitig voll wird.
+        if step is None and ["escape", "split", "grow", "escape"][n % 4] == "grow":
+            best = None
+            for c in [x / 2 for x in range(4, 41)]:
+                cand = Sim(n, step=c)
+                if cand.done_t is not None:
+                    best = cand
+                    if cand.done_t <= DUR - 1.8 - 0.4:
+                        break
+            if best is not None:
+                self.__dict__.update(best.__dict__); return
+        self.step = step
         rng = random.Random(9000 + n)
         self.rng = rng
         # 13.12.: third mode "split" (every bounce spawns a new ball) – cycle escape/split/grow/escape
@@ -89,13 +102,16 @@ class Sim:
                         vn = vx * nx + vy * ny
                         if vn > 0:
                             vx -= 2 * vn * nx; vy -= 2 * vn * ny
-                            rate = bounce_i / max(0.5, t - T0); need = (self.R - 40 - r) / max(1.0, rate * max(0.3, T1 - 0.1 - t))
-                            r = min(self.R - 2, r + max(1.5, min(14.0, need * rng.uniform(0.65, 0.95))))
+                            if self.step is not None:
+                                r = min(self.R - 2, r + self.step)
+                            else:
+                                rate = bounce_i / max(0.5, t - T0); need = (self.R - 40 - r) / max(1.0, rate * max(0.3, T1 - 0.1 - t))
+                                r = min(self.R - 2, r + max(1.5, min(14.0, need * rng.uniform(0.65, 0.95))))
                             sp = math.hypot(vx, vy)
                             if sp < 700: vx, vy = vx * 700 / sp, vy * 700 / sp
                             self.sfx.append((t, PENTA[bounce_i % 10], 0.6)); bounce_i += 1
                         x, y = CX + nx * (self.R - r - 0.5), CY + ny * (self.R - r - 0.5)
-                        if r >= self.R - 40: done_t = t
+                        if r >= self.R - (14 if self.step is not None else 40): done_t = t
             if s % 8 == 0:
                 self.frames.append((x, y, r, [q["alive"] for q in self.rings], sum(not q["alive"] for q in self.rings), done_t))
             t += dt
@@ -197,7 +213,16 @@ class Video:
             counter = f"BALLS: {esc}"
         else:
             hook = "Every bounce makes it bigger – can it fill the circle?"
-            counter = f"FILLED: {min(100, int(100 * r / (s.R - 40)))}%"
+            if getattr(s, "step", None):
+                full = s.R - 14
+                counter = f"FILLED: {min(100, int(100 * (r / full) ** 2))}%"
+                if done is None or t < done:
+                    rule = C.text_sprite(f"EVERY BOUNCE: RADIUS +{s.step:g} PX", C.F_BLACK, 50, (255, 230, 80), 3)
+                    C.paste(f, rule, W // 2, 1505, center=True)
+                    nb = sum(1 for (st, _, _) in s.sfx if st <= t)
+                    C.paste(f, C.text_sprite(f"BOUNCES: {nb}", C.F_BOLD, 54, (255, 255, 255), 3), W // 2, 1720, center=True)
+            else:
+                counter = f"FILLED: {min(100, int(100 * r / (s.R - 40)))}%"
         if done is None and not (s.mode == "escape" and t > DUR - 2.2):
             spr = C.block_sprite(hook, C.F_BLACK, 940, 84, 52, (255, 255, 255), 2, 3)
             sc = 1.0 if t < 2.5 else 0.72
@@ -211,6 +236,8 @@ class Video:
         if done is not None and t > done + 0.3:
             k = C.ease_out((t - done - 0.3) / 0.6)
             msg = "ESCAPED!" if s.mode == "escape" else (f"{s.target} BALLS!" if s.mode == "split" else "FULL!")
+            if s.mode == "grow" and getattr(s, "step", None) and t > done + 0.9:
+                C.paste(f, C.text_sprite(f"Full after {s.bounces} bounces!", C.F_BLACK, 64, (255, 255, 255), 3), W // 2, 1720, center=True)
             sp = C.text_sprite(msg, C.F_BLACK, 150, (255, 230, 80), 6)
             C.paste(f, sp, W // 2, 330, alpha=k, scale=0.7 + 0.3 * k, center=True)
             if t > done + 0.9:
@@ -234,7 +261,7 @@ def make(ep, out, preview=None):
         T = ["Every Bounce Makes It Bigger – Can It Fill The Circle? 🟡", "Can 1 Ball Fill The Whole Circle? 😮", "It Grows With Every Bounce – Will It Fill 100%? 🌀", "How Many Bounces To Fill The Circle? 🔊",
              "Bigger After Every Bounce – Can It Reach 100%? 🟡", "Guess The Bounce Count Before It Fills Up 😮", "1 Tiny Ball, 1 Huge Circle – Will It Fill It? 🌀",
              "Each Bounce = Bigger Ball – How Long Until It's Full? 🔊", "Can A Growing Ball Fill The Circle In 20 Seconds? 🟡", "From Tiny To Full – Count The Bounces 😮"]
-        desc = "Every bounce makes the ball grow. How many bounces until it fills the circle? Guess in the comments 👇\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
+        desc = (f"Every bounce makes the ball's radius grow by exactly {s.step:g} px. " if getattr(s, "step", None) else "Every bounce makes the ball grow. ") + "How many bounces until it fills the circle? Guess in the comments 👇\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     return {"title": title[:100], "description": desc,
             "tags": ["satisfying", "oddly satisfying", "physics simulation", "bouncing ball", "ball escape", "simulation"], "kids": "no"}
