@@ -1,0 +1,77 @@
+"""Video-Datenbank (Nutzer 15.12.2026: Daten sammeln, um später besser zu entscheiden, was läuft).
+log/videos.csv = eine Zeile pro geplantem/veröffentlichtem Video, mit Merkmalen + Aufrufen nach ~1, ~3, ~7 Tagen.
+
+Nutzung (täglicher Lauf):
+  1. Zahlen holen (postAnalyticsTool pro veröffentlichtem Post) und als JSON-Liste speichern, z. B. /tmp/stats.json:
+     [{"date": "2026-12-14T11:20:00Z", "channel": "kingdom", "title": "...", "views": 1234, "likes": 20, "comments": 3}, ...]
+     (date = geplanter Termin UTC wie in log/scheduled.json; title optional zur Kontrolle)
+  2. python3 tools/videodb.py /tmp/stats.json [--now 2026-12-16T21:00:00Z]
+  3. python3 tools/videodb.py --report  -> Auswertung pro Kanal / Slot / Variante / Titelmerkmal (Median Aufrufe nach 1 Tag)
+"""
+import csv, json, os, re, sys, statistics as st, datetime as dt
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB = os.path.join(R, "log/videos.csv")
+COLS = ["date", "channel", "slot", "variant", "title", "len_title", "has_number", "is_question", "emoji",
+        "views_1d", "views_3d", "views_7d", "views_last", "likes", "comments", "age_last_h"]
+SLOT2 = {"11:00", "11:20", "11:40", "12:00", "12:20", "12:40", "13:00", "13:20", "13:40", "14:00"}
+
+def parse(d): return dt.datetime.fromisoformat(d.replace("Z", "+00:00"))
+
+def features(e):
+    t = e["title"].replace(" #shorts", "")
+    f = e.get("file", "")
+    hm = e["date"][11:16]
+    slot = "slot3" if hm in {"08:00", "08:10", "08:20", "08:30", "08:40", "08:50", "09:00"} else ("mittag" if hm in SLOT2 else "abend")
+    var = "alt_v12" if "_v12" in f else ("1pct_test" if "brainweather_mid" in f else ("grow" if "grow" in f else ("special" if "special" in f else "neu")))
+    return dict(date=e["date"], channel=e["channel"], slot=slot, variant=var, title=t, len_title=len(t),
+                has_number=int(bool(re.search(r"\d", t))), is_question=int("?" in t),
+                emoji=int(bool(re.search(r"[\U0001F300-\U0001FAFF☀-➿]", t))))
+
+def load():
+    rows = {}
+    if os.path.exists(DB):
+        for r in csv.DictReader(open(DB, encoding="utf-8")): rows[(r["date"], r["channel"])] = r
+    for e in json.load(open(os.path.join(R, "log/scheduled.json"))):
+        k = (e["date"], e["channel"])
+        if k not in rows: rows[k] = {c: "" for c in COLS} | features(e)
+    return rows
+
+def save(rows):
+    with open(DB, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, COLS); w.writeheader()
+        for k in sorted(rows): w.writerow({c: rows[k].get(c, "") for c in COLS})
+
+def update(stats, now):
+    rows = load(); n = 0
+    for s in stats:
+        k = (s["date"], s["channel"]); r = rows.get(k)
+        if r is None: continue
+        age = (now - parse(s["date"])).total_seconds() / 3600
+        if age < 0: continue
+        v = int(s.get("views", 0) or 0)
+        r["views_last"], r["age_last_h"] = v, round(age)
+        r["likes"], r["comments"] = s.get("likes", r.get("likes", "")), s.get("comments", r.get("comments", ""))
+        for col, lo, hi in (("views_1d", 18, 40), ("views_3d", 60, 96), ("views_7d", 150, 200)):
+            if lo <= age <= hi and not r.get(col): r[col] = v
+        n += 1
+    save(rows); print("aktualisiert", n, "von", len(stats))
+
+def report():
+    rows = [r for r in load().values() if r.get("views_1d")]
+    def grp(key):
+        g = {}
+        for r in rows: g.setdefault(key(r), []).append(int(r["views_1d"]))
+        return sorted(((k, len(v), int(st.median(v))) for k, v in g.items()), key=lambda x: -x[2])
+    for name, key in (("Kanal", lambda r: r["channel"]), ("Kanal+Slot", lambda r: r["channel"] + "/" + r["slot"]),
+                      ("Kanal+Variante", lambda r: r["channel"] + "/" + r["variant"]),
+                      ("Zahl im Titel", lambda r: r["has_number"]), ("Frage im Titel", lambda r: r["is_question"]),
+                      ("Emoji im Titel", lambda r: r["emoji"])):
+        print(f"\n## Median Aufrufe nach 1 Tag – {name} (n)")
+        for k, cnt, med in grp(key): print(f"- {k}: {med} ({cnt})")
+
+if __name__ == "__main__":
+    if "--report" in sys.argv: report()
+    else:
+        now = dt.datetime.now(dt.timezone.utc)
+        if "--now" in sys.argv: now = parse(sys.argv[sys.argv.index("--now") + 1])
+        update(json.load(open(sys.argv[1])) if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else [], now)
