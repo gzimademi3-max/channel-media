@@ -49,3 +49,5 @@
 
 - 2026-12-15 (Tageslauf): Titel-Pools Kingdom v12 und Marble v12 (Mittag/A/B alt) waren bei 2 Shorts/Tag in 14 Tagen erschöpft (Duplikat-Schutz lief ins Leere → 23.12. hätte "7 Colors, 1 Island, 1 Winner" (11.12.) bzw. "The Ending Is Crazy" (13.12.) wiederholt). Je 3 neue Titel ergänzt (nur Titel, kein Format → kein A/B nötig), 23.12.-Titel ersetzt. Pixel Cut Titelvorlage "Guess Animal Before Cut 9" → "Guess The Animal Before Cut 9".
 - 2026-12-15: Instagram läuft über Nimply. Medien-Upload nur über jsDelivr-URL (https://cdn.jsdelivr.net/gh/gzimademi3-max/channel-media@<sha>/media/<datei>); raw.githubusercontent liefert falschen Content-Type → Nimply-Typ DOCUMENT → Reel abgelehnt.
+
+- 2026-12-15 (Nutzer): **The Money Fork vorerst nur Shorts, 2/Tag** (14:00 + 20:30 UTC), keine langen Folgen, bis Abos da sind. Neuer Generator tools/moneyfork.py (Podcast-Clip ~26 s: Alex vs Sam, Kokoro-Stimmen, wachsender Chart, berechnete Zahlen, Schluss «A or B?»), Backlog data/moneyfork.json (16 Szenarien, alle für 16.–23.12. verbraucht → täglicher Lauf füllt nach). produce.py CH/SLOT2 "moneyfork". Tägliche Aufgabe angepasst.

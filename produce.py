@@ -5,7 +5,7 @@ Then: git add media && push; schedule each manifest entry via Postiz (uploadFrom
 """
 import argparse, datetime as dt, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "tools"))
-import brainweather, jarworld, twopaths, kingdom, whichismore, marble, country, bounce, pixelcut
+import brainweather, jarworld, twopaths, kingdom, whichismore, marble, country, bounce, pixelcut, moneyfork
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RAW = "https://raw.githubusercontent.com/gzimademi3-max/channel-media/main/"
@@ -27,12 +27,14 @@ CH = {  # postiz integration id (self-hosted), publish time (UTC), module, data 
   "country":      ("cmxkbzegl000nlm7pzktpgj5v", "19:00", country),
   "bounce":       ("cmxkbzqdc000plm7pzfxcp3xw", "19:30", bounce),
   "pixelcut":     ("cmxkc02gg000rlm7p9cczlsd5", "20:00", pixelcut),
+  # 15.12. (Nutzer): The Money Fork vorerst nur Shorts (2/Tag, Podcast-Clips), keine langen Folgen bis Abos da sind
+  "moneyfork":    ("cmxkv8nyq002rlm7p9trh0gea", "20:30", moneyfork),
 }
 
 POSTIZ_CLOUD_IDS = {'brainweather': 'cmxernv7z01hsmn07ft7ewlz9', 'jarworld': 'cmxerkq6n06oelv07xrl51hig', 'twopaths': 'cmxerl7ts06oolv07dhankovw', 'kingdom': 'cmxermbo906p7lv07gfq769hq', 'whichismore': 'cmxerlrte06p0lv07afe3b0dw', 'marble': 'cmxg9t0jj04mcme07jxoqeofr', 'country': 'cmxg9trzh04ldk407sh6lf3el', 'bounce': 'cmxg9tcx904kzk407uuw60pqu', 'pixelcut': 'cmxgj1k030az2me07touzexpf'}
 
 SLOT2 = {"whichismore": "11:00", "twopaths": "11:20", "kingdom": "11:40", "jarworld": "12:00", "brainweather": "12:20",
-         "marble": "12:40", "country": "13:00", "bounce": "13:20", "pixelcut": "13:40"}  # UTC, second daily slot
+         "marble": "12:40", "country": "13:00", "bounce": "13:20", "pixelcut": "13:40", "moneyfork": "14:00"}  # UTC, second daily slot
 # third daily slot (Sonntagsentscheid 13.12.: only channels listed here get 3 Shorts/day). 08:00-09:30 UTC, 10 min apart.
 # 15:00-15:59 UTC stays free for long videos (VPS RAM).
 SLOT3 = {"bounce": "08:40"}
@@ -49,6 +51,9 @@ def episode(ch, i, slot2=False):
     if ch == "twopaths":
         sc = load("data/twopaths.json", [])
         return {"n": i, "scenario": sc[i]} if i < len(sc) else None
+    if ch == "moneyfork":
+        s = load("data/moneyfork.json", [])
+        return {"n": i, "scenario": s[i]} if i < len(s) else None
     if ch == "whichismore":
         s = load("data/whichismore.json", [])
         return {"n": i, "set": s[i]} if i < len(s) else None

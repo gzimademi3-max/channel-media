@@ -1,0 +1,312 @@
+[
+ {
+  "q": "Pay Off The Mortgage Early Or Invest?",
+  "years": 20,
+  "a": {
+   "pick": "INVEST $500/MO",
+   "say": "I'd invest the extra five hundred a month in an index fund.",
+   "monthly": 500,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "PAY MORTGAGE +$500/MO",
+   "say": "I'd throw the extra five hundred at my six and a half percent mortgage.",
+   "monthly": 500,
+   "rate": 0.065
+  },
+  "hook": "Extra five hundred bucks a month. Mortgage or market?",
+  "twist": "But Sam's return is guaranteed. Alex's can drop thirty percent in a bad year.",
+  "src": "a: 7% avg. index return assumption; b: interest saved on a 6.5% mortgage, treated as a 6.5% return"
+ },
+ {
+  "q": "Take The 401(k) Match Or Skip It?",
+  "years": 30,
+  "a": {
+   "pick": "401(k) + 50% MATCH",
+   "say": "I put three hundred a month in the 401k, and my boss adds half on top.",
+   "monthly": 450,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "INVEST ON MY OWN",
+   "say": "I skip the match and invest my three hundred myself.",
+   "monthly": 300,
+   "rate": 0.07
+  },
+  "hook": "Your boss offers free money. Sam says no thanks.",
+  "twist": "Same three hundred dollars out of pocket. The match alone makes the gap.",
+  "src": "a: $300 + 50% employer match = $450/mo at 7%; b: $300/mo at 7%; taxes ignored"
+ },
+ {
+  "q": "Lease A New Car Or Drive A Used One?",
+  "years": 15,
+  "a": {
+   "pick": "LEASE NEW, FOREVER",
+   "say": "I lease a new car every three years. Four fifty a month, always under warranty.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "USED CAR + INVEST $200",
+   "say": "I drive a used car and invest the two hundred I save every month.",
+   "monthly": 200,
+   "rate": 0.07
+  },
+  "hook": "New car smell every three years. Is it worth it?",
+  "twist": "Alex always has a newer car. Sam has the money.",
+  "src": "b: $200/mo difference invested at 7%; lease cost not shown as investment"
+ },
+ {
+  "q": "A $35,000 Wedding Or A $10,000 One?",
+  "years": 25,
+  "a": {
+   "pick": "$35K DREAM WEDDING",
+   "say": "One day in your life. I'd spend the thirty five thousand.",
+   "monthly": 0,
+   "lump": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "$10K WEDDING + INVEST $25K",
+   "say": "I'd do a ten thousand dollar wedding and invest the other twenty five.",
+   "monthly": 0,
+   "lump": 25000,
+   "rate": 0.07
+  },
+  "hook": "Same couple, same budget. One big day or one big head start?",
+  "twist": "Of course, memories don't show up on a chart.",
+  "src": "b: $25,000 lump sum at 7% for 25 years"
+ },
+ {
+  "q": "Emergency Fund: Savings Account Or Stocks?",
+  "years": 10,
+  "a": {
+   "pick": "STOCKS (7%)",
+   "say": "I keep my ten thousand emergency fund in stocks. More growth.",
+   "monthly": 0,
+   "lump": 10000,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "HIGH-YIELD SAVINGS (4%)",
+   "say": "Mine sits in a high-yield savings account at four percent.",
+   "monthly": 0,
+   "lump": 10000,
+   "rate": 0.04
+  },
+  "hook": "Ten thousand dollars for emergencies. Where do you park it?",
+  "twist": "But emergencies love crashes. Lose your job in a bad year, and Alex sells at a loss.",
+  "src": "a: $10,000 at 7%; b: $10,000 at 4% savings rate assumption"
+ },
+ {
+  "q": "$1,200 Phone Or $400 Phone Every 2 Years?",
+  "years": 30,
+  "a": {
+   "pick": "$1,200 FLAGSHIP",
+   "say": "I buy the newest twelve hundred dollar phone every two years.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "$400 PHONE + INVEST $33",
+   "say": "I buy a four hundred dollar phone and invest the difference. That's about thirty three a month.",
+   "monthly": 33,
+   "rate": 0.07
+  },
+  "hook": "It's just a phone. Or is it?",
+  "twist": "Thirty three dollars a month. That's all it takes.",
+  "src": "b: $800 saved per 2 years = ~$33/mo at 7%"
+ },
+ {
+  "q": "Tax Refund: Vacation Or Invest It?",
+  "years": 30,
+  "a": {
+   "pick": "$3,000 VACATION / YEAR",
+   "say": "Every year my three thousand dollar refund pays for a vacation.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "INVEST $3,000 / YEAR",
+   "say": "I invest mine. Every single year.",
+   "monthly": 250,
+   "rate": 0.07
+  },
+  "hook": "Three thousand dollar tax refund. Every year. What do you do?",
+  "twist": "Alex has thirty vacations. Sam has a retirement.",
+  "src": "b: $3,000/yr (~$250/mo) at 7% for 30 years"
+ },
+ {
+  "q": "$40,000 Kitchen Remodel Or Invest It?",
+  "years": 20,
+  "a": {
+   "pick": "REMODEL THE KITCHEN",
+   "say": "Forty thousand for a new kitchen. I cook there every day.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "INVEST $40K",
+   "say": "I keep the old kitchen and invest the forty thousand.",
+   "monthly": 0,
+   "lump": 40000,
+   "rate": 0.07
+  },
+  "hook": "Forty thousand dollars. New kitchen or nothing?",
+  "twist": "A remodel can add some value to the house, but rarely all of it back.",
+  "src": "b: $40,000 lump sum at 7% for 20 years"
+ },
+ {
+  "q": "Two Cars Or One Car + Rideshare?",
+  "years": 15,
+  "a": {
+   "pick": "TWO CARS",
+   "say": "We need two cars. Two jobs, two schedules.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "ONE CAR + INVEST $350",
+   "say": "We share one car, use rideshare sometimes, and invest the three fifty we save.",
+   "monthly": 350,
+   "rate": 0.07
+  },
+  "hook": "Couple with two cars. Do they really need both?",
+  "twist": "It only works if your life fits one car. For many families, it doesn't.",
+  "src": "b: $350/mo saved (insurance, payment, upkeep minus rideshare) at 7%"
+ },
+ {
+  "q": "Private School Or Public + Invest?",
+  "years": 12,
+  "a": {
+   "pick": "PRIVATE SCHOOL",
+   "say": "Private school, fifteen thousand a year. Best start for my kid.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "PUBLIC + INVEST $1,250",
+   "say": "Public school, and I invest the fifteen thousand a year for my kid.",
+   "monthly": 1250,
+   "rate": 0.07
+  },
+  "hook": "Fifteen thousand a year for school. Or for your kid's future?",
+  "twist": "Money isn't the only thing school gives you. But the number is wild.",
+  "src": "b: $15,000/yr (=$1,250/mo) at 7% for 12 years"
+ },
+ {
+  "q": "Side Hustle Money: Spend It Or Invest It?",
+  "years": 10,
+  "a": {
+   "pick": "SPEND THE $500",
+   "say": "My side hustle makes five hundred a month. That's my fun money.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "INVEST $500/MO",
+   "say": "Same side hustle, but every dollar goes into an index fund.",
+   "monthly": 500,
+   "rate": 0.07
+  },
+  "hook": "Five hundred extra a month from a side hustle. Now what?",
+  "twist": "Ten years. Same work. Completely different result.",
+  "src": "b: $500/mo at 7% for 10 years"
+ },
+ {
+  "q": "Bigger House Or Stay And Invest?",
+  "years": 15,
+  "a": {
+   "pick": "BIGGER HOUSE (+$800/MO)",
+   "say": "We upgrade to the bigger house. It costs eight hundred more a month.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "STAY + INVEST $800",
+   "say": "We stay put and invest the eight hundred every month.",
+   "monthly": 800,
+   "rate": 0.07
+  },
+  "hook": "Growing family. Bigger house, or stay where you are?",
+  "twist": "The bigger house may gain value too. But only some of that gap comes back.",
+  "src": "b: $800/mo extra housing cost invested at 7%; home appreciation not modeled"
+ },
+ {
+  "q": "Yearly $5,000 Bonus: Treat Yourself Or Invest?",
+  "years": 20,
+  "a": {
+   "pick": "TREAT MYSELF",
+   "say": "Every year my five thousand dollar bonus goes to something nice.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "INVEST THE BONUS",
+   "say": "I invest my bonus. Every year, no exceptions.",
+   "monthly": 417,
+   "rate": 0.07
+  },
+  "hook": "Five thousand dollar bonus. Every year for twenty years.",
+  "twist": "Alex enjoyed twenty bonuses. Sam turned them into a small fortune.",
+  "src": "b: $5,000/yr (~$417/mo) at 7% for 20 years"
+ },
+ {
+  "q": "Buy A $60,000 Boat Or Invest It?",
+  "years": 15,
+  "a": {
+   "pick": "BUY THE BOAT",
+   "say": "Sixty thousand dollar boat. Plus about three hundred a month to keep it running.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "INVEST $60K + $300/MO",
+   "say": "I'd invest the sixty thousand and the three hundred a month instead.",
+   "monthly": 300,
+   "lump": 60000,
+   "rate": 0.07
+  },
+  "hook": "Sixty thousand dollars. Weekends on the water, or nothing?",
+  "twist": "And the boat itself? It loses value every single year.",
+  "src": "b: $60,000 lump + $300/mo upkeep at 7% for 15 years; boat resale value not modeled"
+ },
+ {
+  "q": "$150 Gym Or $25 Gym?",
+  "years": 20,
+  "a": {
+   "pick": "$150 PREMIUM GYM",
+   "say": "I pay a hundred fifty a month for the fancy gym. Sauna, classes, towels.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "$25 GYM + INVEST $125",
+   "say": "Twenty five dollar gym. I invest the other hundred twenty five.",
+   "monthly": 125,
+   "rate": 0.07
+  },
+  "hook": "Same workout. Six times the price. Worth it?",
+  "twist": "If the fancy gym is the only way you actually go, it might still be worth it.",
+  "src": "b: $125/mo difference at 7% for 20 years"
+ },
+ {
+  "q": "Pay Off An 8% Car Loan Or Invest?",
+  "years": 5,
+  "a": {
+   "pick": "INVEST $300/MO (7%)",
+   "say": "I'd invest the extra three hundred a month. Stocks average about seven percent.",
+   "monthly": 300,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "PAY 8% LOAN +$300/MO",
+   "say": "My car loan is at eight percent. I'd pay that down first.",
+   "monthly": 300,
+   "rate": 0.08
+  },
+  "hook": "Extra three hundred a month. Your car loan charges eight percent.",
+  "twist": "Paying off debt at eight percent is a guaranteed eight percent return. Hard to beat.",
+  "src": "a: $300/mo at 7%; b: interest saved on an 8% loan, treated as an 8% return"
+ }
+]
