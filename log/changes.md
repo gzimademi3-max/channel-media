@@ -51,3 +51,7 @@
 - 2026-12-15: Instagram läuft über Nimply. Medien-Upload nur über jsDelivr-URL (https://cdn.jsdelivr.net/gh/gzimademi3-max/channel-media@<sha>/media/<datei>); raw.githubusercontent liefert falschen Content-Type → Nimply-Typ DOCUMENT → Reel abgelehnt.
 
 - 2026-12-15 (Nutzer): **The Money Fork vorerst nur Shorts, 2/Tag** (14:00 + 20:30 UTC), keine langen Folgen, bis Abos da sind. Neuer Generator tools/moneyfork.py (Podcast-Clip ~26 s: Alex vs Sam, Kokoro-Stimmen, wachsender Chart, berechnete Zahlen, Schluss «A or B?»), Backlog data/moneyfork.json (16 Szenarien, alle für 16.–23.12. verbraucht → täglicher Lauf füllt nach). produce.py CH/SLOT2 "moneyfork". Tägliche Aufgabe angepasst.
+
+- 2026-12-16 (Tageslauf): Pick A Country – Argentinien-Flagge bekommt die "Sonne des Mai" (neuer Flaggentyp "arg" in tools/country.py + country_v12.py; Bugfix nach Zuschauerkommentar "Arg has no sun", kein Format-Wechsel → beide Versionen). Wirkt ab Produktion 24.12. abends.
+- 2026-12-16: Bounce v12 Titel-Pool (grow) erschöpft → 3 neue Titel; 24.12. 13:20 "How Many Bounces To Fill The Circle?" (Duplikat 15./19.12.) → "Guess Now: How Many Bounces Until It's Full?".
+- 2026-12-16: data/moneyfork.json +10 Szenarien (Weihnachtsgeschenke, Studienkredit, Pool, Timeshare, First Class, Tagesgeld/HYSA, Verlobungsring, Solar, Untermiete, Gaming-Setup).
