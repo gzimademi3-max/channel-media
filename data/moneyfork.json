@@ -308,5 +308,201 @@
   "hook": "Extra three hundred a month. Your car loan charges eight percent.",
   "twist": "Paying off debt at eight percent is a guaranteed eight percent return. Hard to beat.",
   "src": "a: $300/mo at 7%; b: interest saved on an 8% loan, treated as an 8% return"
+ },
+ {
+  "q": "$2,000 On Christmas Gifts Or $500 + Invest?",
+  "years": 30,
+  "a": {
+   "pick": "$2,000 GIFTS EVERY YEAR",
+   "say": "It's Christmas. I'd spend the full two thousand on gifts, every single year.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "$500 GIFTS + INVEST $1,500",
+   "say": "I'd keep gifts at five hundred and invest the other fifteen hundred every year.",
+   "monthly": 125,
+   "rate": 0.07
+  },
+  "hook": "Two thousand dollars on gifts every December. Worth it?",
+  "twist": "Then again, nobody remembers the gift. They remember who showed up.",
+  "src": "b: $1,500/yr saved = $125/mo at 7% avg. index return, 30 years"
+ },
+ {
+  "q": "Pay Off Student Loans Fast Or Invest?",
+  "years": 10,
+  "a": {
+   "pick": "INVEST $400/MO",
+   "say": "I'd pay the minimum on my loans and invest the extra four hundred.",
+   "monthly": 400,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "LOANS +$400/MO",
+   "say": "I'd throw the extra four hundred at my five percent student loans.",
+   "monthly": 400,
+   "rate": 0.05
+  },
+  "hook": "Extra four hundred a month. Student loans or the stock market?",
+  "twist": "Sam's five percent is guaranteed. Alex's seven percent is just an average.",
+  "src": "a: 7% avg. index return; b: interest saved on 5% loans, treated as a 5% return"
+ },
+ {
+  "q": "A $30,000 Pool Or Invest It?",
+  "years": 20,
+  "a": {
+   "pick": "$30K BACKYARD POOL",
+   "say": "Summers at home, kids in the water. I'd build the thirty thousand dollar pool.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "INVEST $30K",
+   "say": "I'd skip the pool and invest the thirty thousand.",
+   "monthly": 0,
+   "lump": 30000,
+   "rate": 0.07
+  },
+  "hook": "Thirty grand. Backyard pool or brokerage account?",
+  "twist": "And Alex's chart doesn't even count pool upkeep, which runs thousands a year.",
+  "src": "b: $30,000 lump sum at 7% for 20 years; pool maintenance costs not included"
+ },
+ {
+  "q": "Buy A Timeshare Or Invest The Money?",
+  "years": 20,
+  "a": {
+   "pick": "$20K TIMESHARE",
+   "say": "Guaranteed vacation every year. I'd buy the twenty thousand dollar timeshare.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "INVEST $20K + FEES",
+   "say": "I'd invest the twenty thousand, plus the eighty five a month in yearly fees.",
+   "monthly": 85,
+   "lump": 20000,
+   "rate": 0.07
+  },
+  "hook": "Twenty grand for a timeshare. Smart or trap?",
+  "twist": "Plus timeshares are famously hard to sell later.",
+  "src": "b: $20,000 lump + $1,000/yr maintenance fees (~$85/mo) at 7%; fees vary by resort"
+ },
+ {
+  "q": "First Class Or Economy + Invest?",
+  "years": 25,
+  "a": {
+   "pick": "FIRST CLASS",
+   "say": "Life's too short for middle seats. I'd pay fifteen hundred more a year for first class.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "ECONOMY + INVEST",
+   "say": "Same flight, same destination. I'd fly economy and invest the fifteen hundred.",
+   "monthly": 125,
+   "rate": 0.07
+  },
+  "hook": "Same flights for twenty five years. Big seat or big portfolio?",
+  "twist": "But if you fly every week for work, comfort is worth real money.",
+  "src": "b: $1,500/yr upgrade cost saved = $125/mo at 7%, 25 years"
+ },
+ {
+  "q": "$20,000 In Checking Or A High-Yield Account?",
+  "years": 10,
+  "a": {
+   "pick": "LEAVE IT IN CHECKING",
+   "say": "I just leave my twenty thousand in checking. It's easy.",
+   "monthly": 0,
+   "lump": 20000,
+   "rate": 0.0001
+  },
+  "b": {
+   "pick": "HIGH-YIELD SAVINGS",
+   "say": "I'd move the twenty thousand to a high yield savings account at four percent.",
+   "monthly": 0,
+   "lump": 20000,
+   "rate": 0.04
+  },
+  "hook": "Same twenty thousand, same bank balance. Or is it?",
+  "twist": "High yield rates move with the market. Four percent won't last forever.",
+  "src": "a: checking ~0.01%; b: 4% high-yield savings assumed constant (rates change)"
+ },
+ {
+  "q": "$12,000 Ring Or $3,000 Ring + Invest?",
+  "years": 25,
+  "a": {
+   "pick": "$12K RING",
+   "say": "It's a once in a lifetime moment. I'd buy the twelve thousand dollar ring.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "$3K RING + INVEST $9K",
+   "say": "I'd buy a three thousand dollar ring and invest the other nine.",
+   "monthly": 0,
+   "lump": 9000,
+   "rate": 0.07
+  },
+  "hook": "One ring, nine thousand dollars apart. Which would you pick?",
+  "twist": "Ask your partner first. This chart won't save you from that conversation.",
+  "src": "b: $9,000 lump sum at 7% for 25 years"
+ },
+ {
+  "q": "Solar Panels Or Invest The $20,000?",
+  "years": 20,
+  "a": {
+   "pick": "SOLAR + INVEST SAVINGS",
+   "say": "I'd put in twenty thousand of solar and invest the hundred fifty a month I save on power.",
+   "monthly": 150,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "INVEST $20K",
+   "say": "I'd keep paying the power bill and invest the twenty thousand instead.",
+   "monthly": 0,
+   "lump": 20000,
+   "rate": 0.07
+  },
+  "hook": "Twenty grand. Solar on the roof or money in the market?",
+  "twist": "It depends on your sun and your bill. Run your own numbers.",
+  "src": "a: $150/mo electricity savings invested at 7% (varies a lot by region); b: $20,000 lump at 7%"
+ },
+ {
+  "q": "Rent Out Your Spare Room Or Keep It?",
+  "years": 15,
+  "a": {
+   "pick": "KEEP THE GUEST ROOM",
+   "say": "I like my space. The spare room stays a guest room.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "RENT IT + INVEST $700",
+   "say": "I'd rent the spare room for seven hundred a month and invest all of it.",
+   "monthly": 700,
+   "rate": 0.07
+  },
+  "hook": "Empty spare room. Guest room or seven hundred a month?",
+  "twist": "Before taxes, and you're sharing your kitchen with a stranger.",
+  "src": "b: $700/mo rent invested at 7%, before taxes and costs"
+ },
+ {
+  "q": "$4,000 Gaming Setup Or $1,500 Setup + Invest?",
+  "years": 30,
+  "a": {
+   "pick": "$4K SETUP EVERY 3 YEARS",
+   "say": "I want the best rig. Four thousand dollars, new one every three years.",
+   "monthly": 0,
+   "rate": 0.07
+  },
+  "b": {
+   "pick": "$1.5K SETUP + INVEST",
+   "say": "A fifteen hundred dollar setup plays everything. I'd invest the difference.",
+   "monthly": 70,
+   "rate": 0.07
+  },
+  "hook": "Gamer upgrades every three years. Top tier or good enough?",
+  "twist": "Frame rates versus net worth. Pick your boss fight.",
+  "src": "b: $2,500 saved per 3 years ≈ $70/mo at 7%, 30 years"
  }
 ]

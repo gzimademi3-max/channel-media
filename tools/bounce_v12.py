@@ -180,7 +180,8 @@ def make(ep, out, preview=None):
              f"1 Ball vs {s.k} Rings – Escape Or Stuck? 🔊", f"Can It Break {s.k} Rings Before Time Runs Out? 🟡", f"{s.k} Rings Left… Will It Escape? 😮"]
         desc = f"One ball, {s.k} spinning rings, one gap in each. Can it break out? Watch till the end 👇\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
     else:
-        T = ["Every Bounce Makes It Bigger – Can It Fill The Circle? 🟡", "Can 1 Ball Fill The Whole Circle? 😮", "It Grows With Every Bounce – Will It Fill 100%? 🌀", "How Many Bounces To Fill The Circle? 🔊"]
+        T = ["Every Bounce Makes It Bigger – Can It Fill The Circle? 🟡", "Can 1 Ball Fill The Whole Circle? 😮", "It Grows With Every Bounce – Will It Fill 100%? 🌀", "How Many Bounces To Fill The Circle? 🔊",
+             "Guess Now: How Many Bounces Until It's Full? 🟡", "Small Ball, Big Circle – Does It Fill Up? 😮", "Bounce, Grow, Repeat – Can It Fill The Circle? 🌀"]
         desc = "Every bounce makes the ball grow. How many bounces until it fills the circle? Guess in the comments 👇\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     return {"title": title[:100], "description": desc,

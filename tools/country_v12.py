@@ -24,7 +24,7 @@ FLAGS = [
     ("SWITZERLAND", "swiss", [(255, 0, 0), (255, 255, 255)]), ("SWEDEN", "nordic", [(0, 106, 167), (254, 204, 0)]),
     ("DENMARK", "nordic", [(200, 16, 46), (255, 255, 255)]), ("FINLAND", "nordic", [(255, 255, 255), (0, 47, 108)]),
     ("NORWAY", "nordic2", [(186, 12, 47), (255, 255, 255), (0, 32, 91)]), ("NIGERIA", "v3", [(0, 135, 81), (255, 255, 255), (0, 135, 81)]),
-    ("THAILAND", "thai", [(165, 25, 49), (244, 245, 248), (45, 42, 74)]), ("ARGENTINA", "h3", [(116, 172, 223), (255, 255, 255), (116, 172, 223)]),
+    ("THAILAND", "thai", [(165, 25, 49), (244, 245, 248), (45, 42, 74)]), ("ARGENTINA", "arg", [(116, 172, 223), (255, 255, 255), (116, 172, 223)]),
     ("GREECE", "greece", [(13, 94, 175), (255, 255, 255)]), ("CHILE", "chile", [(0, 57, 166), (255, 255, 255), (213, 43, 30)]),
     ("BRAZIL", "brazil", [(0, 155, 58), (254, 223, 0), (0, 39, 118)]),
     ("ALBANIA", "img", "al_big.png"),  # 13.12.: viewer request; flag = Twemoji (CC-BY 4.0)
@@ -70,6 +70,15 @@ def flag_img(kind, cols, s=RB * 2):
         for i in range(3): d.rectangle([i * s / 3, 0, (i + 1) * s / 3, s], fill=cols[i])
     elif kind == "h3":
         for i in range(3): d.rectangle([0, i * s / 3, s, (i + 1) * s / 3], fill=cols[i])
+    elif kind == "arg":  # 16.12.: viewer comment "Arg has no sun" -> Sun of May added
+        import math as _m
+        for i in range(3): d.rectangle([0, i * s / 3, s, (i + 1) * s / 3], fill=cols[i])
+        c, r0, r1 = s / 2, s * .075, s * .145
+        for k in range(16):
+            a = k * _m.pi / 8; w = .13
+            d.polygon([(c + r0 * _m.cos(a - w), c + r0 * _m.sin(a - w)), (c + r1 * _m.cos(a), c + r1 * _m.sin(a)),
+                       (c + r0 * _m.cos(a + w), c + r0 * _m.sin(a + w))], fill=(246, 180, 14))
+        d.ellipse([c - r0, c - r0, c + r0, c + r0], fill=(246, 180, 14), outline=(133, 52, 15), width=max(1, int(s * .006)))
     elif kind == "h2":
         for i in range(2): d.rectangle([0, i * s / 2, s, (i + 1) * s / 2], fill=cols[i])
     elif kind == "col":
