@@ -354,3 +354,4 @@ Total 9 Shorts-Kanäle: 34'334 → 94'555 Aufrufe (28T), +50 Abos. Top-Shorts: P
 - Pausiert (nie löschen): JarWorld-Format, Money-Fork-Format.
 - Messlatten: Two Paths + Brain Weather am 23.12. (Median 1 Tag ≥ 600 + ≥3 Abos bzw. ≥ 500) → sonst Ersatz auf demselben Kanal: Two Paths → «Guess The Country Shape», Brain Weather → «Eyes Lie»; WIM am 30.12. (≥ 800). Entscheid jeweils dem Nutzer vorlegen, Fable-Datei log/fable_2026-12-18.md.
 - Lange Videos: vorerst keine (Kingdom-Langvideo 0 Aufrufe nach 30 h).
+- 18.12. (Nutzer): Kandidaten werden bei Verfehlen der Messlatte AUSGETAUSCHT (nicht nur gemeldet). Umsetzung über Erinnerungen im Chat am 23.12. 22:30 (Two Paths, Brain Weather) und 30.12. 22:30 (Which Is More; Ersatz-Idee dann von Fable). Der Abendlauf meldet nur die Zahlen.
