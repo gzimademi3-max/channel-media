@@ -15,6 +15,8 @@ COLS = ["date", "channel", "slot", "variant", "title", "len_title", "has_number"
         "views_1d", "views_3d", "views_7d", "views_last", "likes", "comments", "age_last_h"]
 SLOT2 = {"11:00", "11:20", "11:40", "12:00", "12:20", "12:40", "13:00", "13:20", "13:40", "14:00"}
 
+AB_OLD = {"kingdom", "bounce", "marble", "country", "whichismore"}  # wie produce.py AB_OLD
+
 def parse(d): return dt.datetime.fromisoformat(d.replace("Z", "+00:00"))
 
 def features(e):
@@ -23,6 +25,9 @@ def features(e):
     hm = e["date"][11:16]
     slot = "slot3" if hm in {"08:00", "08:10", "08:20", "08:30", "08:40", "08:50", "09:00"} else ("mittag" if hm in SLOT2 else "abend")
     var = "alt_v12" if "_v12" in f else ("1pct_test" if "brainweather_mid" in f else ("grow" if "grow" in f else ("special" if "special" in f else "neu")))
+    # A/B: seit 22.12. heissen die Mittags-Dateien (alte Version, produce.py AB_OLD) nicht mehr "_v12" -> über Slot+Datum erkennen
+    if var == "neu" and slot == "mittag" and e["date"] >= "2026-12-22" and e["channel"] in AB_OLD: var = "alt_v12"
+    if var == "1pct_test" and e["date"] >= "2026-12-26": var = "selftest"  # 18.12.: neutral, ohne 1%-Behauptung
     return dict(date=e["date"], channel=e["channel"], slot=slot, variant=var, title=t, len_title=len(t),
                 has_number=int(bool(re.search(r"\d", t))), is_question=int("?" in t),
                 emoji=int(bool(re.search(r"[\U0001F300-\U0001FAFF☀-➿]", t))))
@@ -31,10 +36,12 @@ def load():
     rows = {}
     if os.path.exists(DB):
         for r in csv.DictReader(open(DB, encoding="utf-8")): rows[(r["date"], r["channel"])] = r
+    seen = set()
     for e in json.load(open(os.path.join(R, "log/scheduled.json"))):
-        k = (e["date"], e["channel"])
-        if k not in rows: rows[k] = {c: "" for c in COLS} | features(e)
-    return rows
+        if "REPLACED" in e["date"]: continue
+        k = (e["date"], e["channel"]); seen.add(k)
+        rows[k] = rows.get(k, {c: "" for c in COLS}) | features(e)  # Titel/Variante auffrischen, Zahlen behalten
+    return {k: r for k, r in rows.items() if k in seen or r.get("views_last")}
 
 def save(rows):
     with open(DB, "w", newline="", encoding="utf-8") as f:
