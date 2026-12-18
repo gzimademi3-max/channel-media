@@ -46,6 +46,7 @@ SERIES_START = _dt.date(2026, 12, 11)
 
 def series_for(ep):
     if ep.get("guest"): return f"YOU ASKED: {ep['guest']} JOINS", "Special", 0, True
+    if ep.get("slot3"): return "LAST ONE STANDING", "Last One Standing", 0, ep["n"] % 2 == 0  # 18.12.: 3. Slot = Einzelfolge ohne Serie
     """by date: evening slot = Europe Battle Royale, midday slot (slot2) = World Flag Cup, part = day number since 11.12."""
     if "date" in ep:
         part = (_dt.date.fromisoformat(ep["date"][:10]) - SERIES_START).days + 1
@@ -266,7 +267,7 @@ import json as _json, os as _os
 _CH_CACHE = {}
 def champion(ep):
     """winner of yesterday's episode in the same series (same slot), re-simulated from its episode number. Chain starts 16.12."""
-    if "date" not in ep or ep["date"][:10] <= "2026-12-16": return None
+    if "date" not in ep or ep["date"][:10] <= "2026-12-16" or ep.get("slot3"): return None
     prev = (_dt.date.fromisoformat(ep["date"][:10]) - _dt.timedelta(days=1)).isoformat(); slot2 = bool(ep.get("slot2"))
     key = (prev, slot2)
     if key in _CH_CACHE: return _CH_CACHE[key]
@@ -274,7 +275,7 @@ def champion(ep):
     for fn in ("log/scheduled.json", "media/manifest.json"):
         try: rows += _json.load(open(_os.path.join(root, fn)))
         except Exception: pass
-    hit = [e for e in rows if e.get("channel") == "country" and e.get("date", "").startswith(prev) and (int(e["date"][11:13]) < 15) == slot2]
+    hit = [e for e in rows if e.get("channel") == "country" and e.get("date", "").startswith(prev) and int(e["date"][11:13]) >= 10 and (int(e["date"][11:13]) < 15) == slot2]  # 08:xx = slot3, nicht Teil der Serien
     res = None
     if hit:
         n = int(hit[-1]["file"].split("_")[-1].split(".")[0])
@@ -294,8 +295,15 @@ def make(ep, out, preview=None):
          f"{b.ser_t} – Part {b.part} {em} Is Your Country In?", f"Who Wins {b.ser_t} Part {b.part}? {em}"]
     if b.champ is not None:
         cn = b.f[b.champ][0].title(); T = [f"Can {cn} Defend The Title? {b.ser_t} Part {b.part} {em}", f"{b.ser_t} Part {b.part}: {cn} Returns As Champion {em}"]
+    if ep.get("slot3"):
+        T = [f"Pick A Country – Last One Standing Wins 🏆 {em}", f"{b.k} Countries, 1 Survivor – Pick Yours! {em}",
+             f"Pick Your Country Before The Battle Starts {em}", f"Which Country Survives? {b.k} Flags Battle {em}"]
     title = T[(ep["n"] // 2 + ep.get("tshift", 0)) % len(T)] + " #shorts"
     names = ", ".join(x[0].title() for x in b.f)
+    if ep.get("slot3"):
+        desc = (f"{b.k} countries enter the arena – only one survives. Pick your country in the first 2 seconds and comment where it finished! 👇\n\n"
+                f"In this battle: {names}.\n\nRandom computer simulation just for fun – no political meaning. Made by Pick A Country.\n\n#shorts #countryballs #flags #battleroyale #simulation")
+        return {"title": title[:100], "description": desc, "tags": ["country battle", "countryballs", "flag battle", "pick a country", "battle royale", "simulation"], "kids": "no"}
     desc = (f"{b.ser_t} – Part {b.part}. {b.k} countries enter the arena – only one survives. Pick your country in the first 2 seconds and comment where it finished! The winner returns in Part {b.part + 1} tomorrow 👇\n\n"
             f"In this battle: {names}.\n\nRandom computer simulation just for fun – no political meaning. Made by Pick A Country.\n\n#shorts #countryballs #flags #battleroyale #simulation")
     return {"title": title[:100], "description": desc, "tags": ["country battle", "countryballs", "flag battle", "pick a country", "battle royale", "simulation"], "kids": "no"}

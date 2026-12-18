@@ -5,7 +5,7 @@ Then: git add media && push; schedule each manifest entry via Postiz (uploadFrom
 """
 import argparse, datetime as dt, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "tools"))
-import brainweather, jarworld, twopaths, kingdom, whichismore, marble, country, bounce, pixelcut, moneyfork
+import brainweather, jarworld, twopaths, kingdom, whichismore, marble, country, bounce, pixelcut, moneyfork, trackball, spotit
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RAW = "https://raw.githubusercontent.com/gzimademi3-max/channel-media/main/"
@@ -15,10 +15,11 @@ RAW = "https://raw.githubusercontent.com/gzimademi3-max/channel-media/main/"
 # Wer nach >=1 Woche besser läuft, bleibt (Vergleich in log/stats.md). Brain Weather: siehe episode().
 import kingdom_v12, bounce_v12, marble_v12, country_v12, jarworld_v12, whichismore_v12
 AB_OLD = {"kingdom": kingdom_v12, "bounce": bounce_v12, "marble": marble_v12,
-          "country": country_v12, "jarworld": jarworld_v12, "whichismore": whichismore_v12}
+          "country": country_v12, "whichismore": whichismore_v12}
 CH = {  # postiz integration id (self-hosted), publish time (UTC), module, data loader
   "brainweather": ("cmxkc0ssw000vlm7pvef3r3j4", "18:00", brainweather),
-  "jarworld":     ("cmxk7t6po0001lm7pfxyab1s7", "17:30", jarworld),
+  # 18.12. (Fable 5.2, Nutzer): JarWorld pausiert -> derselbe YouTube-Kanal läuft als "Track The Ball"
+  "trackball":    ("cmxk7t6po0001lm7pfxyab1s7", "17:30", trackball),
   "twopaths":     ("cmxkafgcy000elm7p9nryjuvw", "16:30", twopaths),
   "kingdom":      ("cmxkbyhbm000jlm7pwsat2yjk", "17:00", kingdom),
   "whichismore":  ("cmxkbx5x4000hlm7pt6lg982u", "16:00", whichismore),
@@ -28,16 +29,18 @@ CH = {  # postiz integration id (self-hosted), publish time (UTC), module, data 
   "bounce":       ("cmxkbzqdc000plm7pzfxcp3xw", "19:30", bounce),
   "pixelcut":     ("cmxkc02gg000rlm7p9cczlsd5", "20:00", pixelcut),
   # 15.12. (Nutzer): The Money Fork vorerst nur Shorts (2/Tag, Podcast-Clips), keine langen Folgen bis Abos da sind
-  "moneyfork":    ("cmxkv8nyq002rlm7p9trh0gea", "20:30", moneyfork),
+  # 18.12. (Fable 5.2, Nutzer): The Money Fork pausiert -> derselbe YouTube-Kanal läuft als "Spot It Fast"
+  "spotit":       ("cmxkv8nyq002rlm7p9trh0gea", "20:30", spotit),
 }
 
 POSTIZ_CLOUD_IDS = {'brainweather': 'cmxernv7z01hsmn07ft7ewlz9', 'jarworld': 'cmxerkq6n06oelv07xrl51hig', 'twopaths': 'cmxerl7ts06oolv07dhankovw', 'kingdom': 'cmxermbo906p7lv07gfq769hq', 'whichismore': 'cmxerlrte06p0lv07afe3b0dw', 'marble': 'cmxg9t0jj04mcme07jxoqeofr', 'country': 'cmxg9trzh04ldk407sh6lf3el', 'bounce': 'cmxg9tcx904kzk407uuw60pqu', 'pixelcut': 'cmxgj1k030az2me07touzexpf'}
 
-SLOT2 = {"whichismore": "11:00", "twopaths": "11:20", "kingdom": "11:40", "jarworld": "12:00", "brainweather": "12:20",
-         "marble": "12:40", "country": "13:00", "bounce": "13:20", "pixelcut": "13:40", "moneyfork": "14:00"}  # UTC, second daily slot
+SLOT2 = {"whichismore": "11:00", "twopaths": "11:20", "kingdom": "11:40", "trackball": "12:00", "brainweather": "12:20",
+         "marble": "12:40", "country": "13:00", "bounce": "13:20", "pixelcut": "13:40", "spotit": "14:00"}  # UTC, second daily slot
 # third daily slot (Sonntagsentscheid 13.12.: only channels listed here get 3 Shorts/day). 08:00-09:30 UTC, 10 min apart.
 # 15:00-15:59 UTC stays free for long videos (VPS RAM).
-SLOT3 = {"bounce": "08:40"}
+SLOT3 = {"bounce": "08:40", "pixelcut": "08:00", "country": "08:20"}
+SLOT3_FROM = {"pixelcut": "2026-12-24", "country": "2026-12-24"}  # 18.12. Fable 5.2: 3/Tag erst nach dem A/B-Test
 
 def load(p, default):
     try: return json.load(open(os.path.join(ROOT, p)))
@@ -86,7 +89,9 @@ def main():
                 continue
             if a.slot2: hhmm = SLOT2[ch]
             if a.slot2 and ch in AB_OLD: mod = AB_OLD[ch]
-            if a.slot3: hhmm = SLOT3[ch]
+            if a.slot3:
+                hhmm = SLOT3[ch]
+                if day.isoformat() < SLOT3_FROM.get(ch, "2000-01-01"): continue
             skip = set(load("data/skip_slots.json", []))
             sk = ch + "_mid" if (ch == "brainweather" and a.slot2) else ch
             for k in range(a.per_day):
@@ -98,7 +103,7 @@ def main():
                 when = dt.datetime(day.year, day.month, day.day, h, 0) + dt.timedelta(minutes=m + 120 * k)
                 if f"{ch}@{when:%Y-%m-%dT%H:%M}" in skip:
                     print(f"[{ch}] {when} bereits belegt (skip_slots) – übersprungen"); continue
-                ep = dict(ep, date=when.strftime("%Y-%m-%d"), slot2=bool(a.slot2))  # series/part numbering (country)
+                ep = dict(ep, date=when.strftime("%Y-%m-%d"), slot2=bool(a.slot2), slot3=bool(a.slot3))  # series/part numbering (country)
                 meta = mod.make(ep, os.path.join(ROOT, fn))
                 # avoid repeating a title used in the last 14 days (scheduled log + this run)
                 recent = {e["title"] for e in load("log/scheduled.json", []) if e.get("date", "") >= (day - dt.timedelta(days=14)).isoformat()} | {e["title"] for e in man}

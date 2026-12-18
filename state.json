@@ -5,9 +5,11 @@
  "kingdom": 31,
  "whichismore": 31,
  "marble": 29,
- "country": 33,
+ "country": 35,
  "bounce": 39,
- "pixelcut": 33,
+ "pixelcut": 35,
  "brainweather_mid": 4,
- "moneyfork": 20
+ "moneyfork": 20,
+ "trackball": 16,
+ "spotit": 15
 }
