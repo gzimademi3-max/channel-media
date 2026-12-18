@@ -1476,14 +1476,6 @@
   "src": "National Geographic",
   "rounds": [
    [
-    "Leatherback turtle dive (ft)",
-    4200,
-    "up to 4,200 ft",
-    "Sperm whale dive (ft)",
-    3280,
-    "~3,280 ft"
-   ],
-   [
     "Sailfish top speed (mph)",
     68,
     "68 mph",
@@ -1514,6 +1506,14 @@
     "Giant Pacific octopus (years)",
     4,
     "~4 years"
+   ],
+   [
+    "Leatherback turtle dive (ft)",
+    4200,
+    "up to 4,200 ft",
+    "Sperm whale dive (ft)",
+    3280,
+    "~3,280 ft"
    ]
   ]
  },

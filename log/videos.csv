@@ -83,7 +83,7 @@ date,channel,slot,variant,title,len_title,has_number,is_question,emoji,views_1d,
 2026-12-13T16:00:00Z,whichismore,abend,neu,Only Smart People Get 3/3: Time & Numbers 🤔,43,1,0,1,,992,,991,3,0,125
 2026-12-13T16:30:00Z,twopaths,abend,neu,Cash Under The Mattress vs Index Fund – Guess The Gap 💸,55,0,0,1,,998,,998,4,0,124
 2026-12-13T17:00:00Z,kingdom,abend,neu,"Pick A Color: 7 Kingdoms, 1,000 Years, 1 Winner 🏰",49,1,0,1,,1265,,1262,1,2,124
-2026-12-13T17:15:00Z,country,abend,special,You Asked For Albania 🇦🇱 Can It Beat 9 Countries?,49,1,1,0,,1338,,1364,7,2,123
+2026-12-13T17:15:00Z,country,abend,special,You Asked For Albania 🇦🇱 Can It Beat 9 Countries?,49,1,1,0,,1338,,1364,7,2,124
 2026-12-13T17:30:00Z,jarworld,abend,neu,"Pick One: Moss, Springtails Or Mites? 🫙",39,0,1,1,,142,,142,0,0,123
 2026-12-13T18:00:00Z,brainweather,abend,neu,Only 1% Of Men Score 5/5 – Signs You're Leveling Up 📈,53,1,0,1,,824,,828,4,0,123
 2026-12-13T18:30:00Z,marble,abend,neu,Pick A Marble Before The Race Starts 🏁,38,0,0,1,,1385,,1385,2,0,122
@@ -352,12 +352,29 @@ date,channel,slot,variant,title,len_title,has_number,is_question,emoji,views_1d,
 2026-12-25T19:30:00Z,bounce,abend,neu,20 Rings Left… Will It Escape? 😮,32,1,1,1,,,,,,,
 2026-12-25T20:00:00Z,pixelcut,abend,neu,It's A Planet… But Which One? 🔪,31,0,1,1,,,,,,,
 2026-12-25T20:30:00Z,spotit,abend,neu,Eye Test: Which Emoji Is Different? 🔍,37,0,1,1,,,,,,,
+2026-12-26T08:00:00Z,pixelcut,slot3,neu,Blurry Dessert – Guess It In 10 Cuts 🔪,38,1,0,1,,,,,,,
+2026-12-26T08:20:00Z,country,slot3,neu,Pick Your Country Before The Battle Starts 🇨🇭🇵🇪🇨🇱,49,0,0,0,,,,,,,
+2026-12-26T08:40:00Z,bounce,slot3,neu,18 Rings Left… Will It Escape? 😮,32,1,1,1,,,,,,,
+2026-12-26T11:00:00Z,whichismore,mittag,alt_v12,Guess Fast: Bird Records Higher Or Lower ⏱️,43,0,0,0,,,,,,,
+2026-12-26T11:20:00Z,twopaths,mittag,neu,Monthly Live Events vs Twice A Year After 30 Years – Which Path Are You On?,75,1,1,0,,,,,,,
+2026-12-26T11:40:00Z,kingdom,mittag,alt_v12,"8 Colors, 1 Island, 1 Winner ⚔️ Pick Yours!",43,1,0,1,,,,,,,
+2026-12-26T12:00:00Z,trackball,mittag,neu,The Cups Get Faster – Can You Keep Up? 👀,40,0,1,1,,,,,,,
+2026-12-26T12:20:00Z,brainweather,mittag,selftest,Social Media Rules For A Clear Head – What's Your Score? 📵,58,0,1,1,,,,,,,
+2026-12-26T12:40:00Z,marble,mittag,alt_v12,Choose Your Marble – Can The Leader Hold On? 😱,46,0,1,1,,,,,,,
+2026-12-26T13:00:00Z,country,mittag,alt_v12,World Flag Cup Part 16: Thailand Returns As Champion 🇭🇺🇫🇷🇪🇸,59,1,0,0,,,,,,,
+2026-12-26T13:20:00Z,bounce,mittag,alt_v12,1 Ball vs 18 Rings – Escape Or Stuck? 🔊,39,1,1,1,,,,,,,
+2026-12-26T13:40:00Z,pixelcut,mittag,neu,Guess The Building Before Cut 9 🔪,33,1,0,1,,,,,,,
+2026-12-26T14:00:00Z,spotit,mittag,neu,Spot The Different Emoji – Score Yourself /3 👀,46,1,0,1,,,,,,,
 2026-12-26T16:00:00Z,whichismore,abend,neu,Higher Or Lower: Sport Speeds – Can You Get 3/3? 🤔,50,1,1,1,,,,,,,
+2026-12-26T16:30:00Z,twopaths,abend,neu,Short Commute vs Long Commute After 30 Years 😳,46,1,0,1,,,,,,,
 2026-12-26T17:00:00Z,kingdom,abend,neu,"6 Colors, 1 Island, 1 Winner ⚔️ Pick Yours!",43,1,0,1,,,,,,,
 2026-12-26T17:30:00Z,trackball,abend,neu,How Many Levels Can You Track? 👀,32,0,1,1,,,,,,,
 2026-12-26T18:00:00Z,brainweather,abend,neu,7-Day Challenge: Call Someone You Miss – Comment Day 1 📞,56,1,0,1,,,,,,,
 2026-12-26T18:30:00Z,marble,abend,neu,Pick 1 Of 5 Marbles – Who Survives The Cuts? 😮,46,1,1,1,,,,,,,
+2026-12-26T19:00:00Z,country,abend,neu,Can Switzerland Defend The Title? Europe Battle Royale Part 16 🇨🇭🇩🇪🇧🇪,69,1,1,0,,,,,,,
 2026-12-26T19:30:00Z,bounce,abend,grow,Each Bounce = Bigger Ball – How Long Until It's Full? 🔊,55,0,1,1,,,,,,,
+2026-12-26T20:00:00Z,pixelcut,abend,neu,Guess The Picture Before The Last Cut 🔪,39,0,0,1,,,,,,,
+2026-12-26T20:30:00Z,spotit,abend,neu,Hidden In Plain Sight: Find The Odd Emoji 🔍,43,0,0,1,,,,,,,
 2026-12-27T16:00:00Z,whichismore,abend,neu,Animal Feats: Higher Or Lower In 3 Seconds 🤔,44,1,0,1,,,,,,,
 2026-12-27T17:00:00Z,kingdom,abend,neu,"7 Colors Start, 1 Rules – Which Is Yours? 🗺️",44,1,1,1,,,,,,,
 2026-12-27T17:30:00Z,trackball,abend,neu,Find The Ball After 13 Swaps 👀,30,1,0,1,,,,,,,

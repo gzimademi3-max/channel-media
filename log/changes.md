@@ -62,3 +62,9 @@
   - Alte, noch nicht veröffentlichte JarWorld-/Money-Fork-Posts 18.–27.12. in Postiz ersetzt (neu geplant vor dem Löschen; in log/scheduled.json als REPLACED markiert). Veröffentlichte Videos bleiben online. Alte Generatoren (jarworld.py, moneyfork.py, data/moneyfork.json) bleiben im Repo.
   - **Pixel Cut + Pick A Country ab 24.12. 3 Shorts/Tag** (SLOT3 08:00 / 08:20 UTC, SLOT3_FROM in produce.py). Country-Slot3 = Einzelfolge «Last One Standing» ohne Serie (eigene Titel; Champion-Kette ignoriert 08:xx). 24.+25.12. geplant.
   - Beobachten mit Messlatte: Two Paths bis 23.12. (Median 1 Tag ≥ 600 + ≥3 Abos, sonst Ersatz «Guess The Country Shape»), Brain Weather bis 23.12. (Median ≥ 500, sonst «Eyes Lie»), Which Is More bis 30.12. (Median ≥ 800). Marble = Wackelkandidat (Weiterschau 32,8 %).
+
+- 2026-12-18 (Tageslauf):
+  - Brain Weather Mittag ab 26.12.: neutraler «SELF TEST» statt «THE 1% TEST» (Label, Ergebnis «5/5 = ON FIRE» statt «TOP 1%», Titel/Beschreibung/Tags ohne 1%-Behauptung); Titel der Reserve-Folgen umformuliert. Video-DB-Variante ab 26.12. «selftest». Bereits geplante 1%-Titel (20./21./23.12.) unverändert.
+  - Titel-Dubletten (<= 14 Tage) in 5 geplanten Posts per postSettingsTool ersetzt: Bounce 19.12. 13:20, Marble 19./20./21.12. 12:40, Kingdom 22.12. 17:00 (nur Titel).
+  - tools/videodb.py: Bugfix – Mittags-Shorts ab 22.12. (Dateiname ohne «_v12») wurden als «neu» statt «alt_v12» gezählt, hätte die A/B-Auswertung verfälscht; REPLACED-Einträge zählen nicht mehr, Titel werden aufgefrischt.
+  - data/skip_slots.json: trackball 26./27.12. 17:30 (schon geplant) ergänzt. Which Is More «Ocean Animals»: Pottwal-Runde (Wert zu tief für einen Rekordvergleich) aus den 3 gezeigten Runden verschoben. Brain Weather Abend +4 Challenge-Folgen (Reserve 5).

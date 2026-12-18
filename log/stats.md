@@ -1,5 +1,20 @@
 # Statistik-Log (wird täglich vom Statistik-Check ergänzt)
 
+### 18.12.2026 (täglicher Check, ~20:45 UTC) – Tagesproduktion 26.12.
+- Quelle Aufrufe: TubeAlfred videos_batch (öffentliche YouTube-Zahlen, ~4 Aufrufe statt ~150), Lücken via postAnalytics. Passt zu den Postiz-Werten.
+- Aufrufe Shorts seit 10.12. 19:30 (159 Videos, kumulativ, ohne 2 nicht abrufbare): 129'139. Bounce 25'018 (19), Country 19'172, Pixel Cut 19'078, Kingdom 17'360, Marble 17'073, WIM 10'581, Two Paths 9'521, JarWorld 5'573, BW 5'455, Money Fork 184, Spot It Fast 124 (1).
+- Am 17.12. veröffentlicht (21 Shorts): 11'869. Heute 18.12. bisher (21 Shorts): 8'638.
+- Kanal-Analytics 7 T (Lag, Daten bis 16.12.): Abos Kingdom +20/−11, Bounce +12/−1, Country +10/−4, Marble +9/−4, Pixel Cut +6, BW +4/−1, WIM +2, Two Paths +1, JarWorld +1, Money Fork 0 → netto +44. Wiedergabeminuten Bounce 2'868, Country 2'370, Pixel Cut 2'214, Kingdom 2'175, Marble 1'893, WIM 971, Two Paths 771, BW 541, JarWorld 240.
+- Beste vom 17.12.: Bounce "Can 1 Ball Fill The Whole Circle?" 1'205, Bounce "From Tiny To Full" 1'156, Marble "Only The Fast Survive" 1'145, Country Cup Part 7 1'110. Schwächste: Money Fork 18/28, BW Challenge 36, Two Paths "$10 A Day" 104. Heute stark: Bounce 1'110 / 1'094, Kingdom 1'085, Two Paths "New Phone Every Year" 906.
+- Null-Starts heute: Country World Flag Cup Part 8 (13:00) 0 nach 7,5 h, WIM "Pregnancy" (16:00) 0 nach 4,5 h (beide auch laut Postiz 0); Marble 18:30 0 nach 2 h, Pixel Cut 20:00 (zu frisch). BW Challenge 16.12. weiter 0, Kingdom-Langvideo weiter 0.
+- Neue Formate: Spot It Fast Short #1 (20:30) 124 Aufrufe nach ~15 Min – mehr als jeder Money-Fork-Short. Track The Ball startet 19.12. 12:00.
+- Video-DB: 60 Videos mit Wert nach 1 Tag (56 nach 3, 62 nach 7). Median 1 Tag: Bounce 1'186 (8), Pixel Cut 1'146 (6), Kingdom 1'043 (6), Country 1'023 (6), Marble 992 (6), WIM 482 (6), Two Paths 294 (6), JarWorld 243 (6), BW 88 (6), Money Fork 41 (4). Titel mit Frage 901 (31) vs ohne 350 (29); Zahl 735 (44) vs 602 (16).
+- A/B seit 16.12. (Aufrufe 16./17.12., n=2 je – nur Tendenz): Mittag (alt) vs Abend (neu): Kingdom 1'057/1'032 vs 836/754, Bounce 1'401/1'205 vs 1'356/847, Marble 1'026/1'145 vs 616/216, Country 1'336/1'110 vs 1'012/552, WIM 1'095/251 vs 134/537.
+- Erkenntnisse: (1) Die alte Mittags-Version liegt bisher in 9 von 10 Kanal-Tagen vorn (nur WIM 17.12. nicht) – Uhrzeit ist mitvermischt (Abend-Shorts sind bei der Messung auch ~6 h jünger); Entscheid ab 23.12., danach Slot-Tausch. (2) Messlatten-Zwischenstand: Two Paths 294 (Ziel 600), BW 88 (Ziel 500), WIM 482 (Ziel 800) – alle drei derzeit klar darunter.
+- Instagram (Nimply, HEALTHY): 15.–17.12. je Reel 137–163 Aufrufe, 0 Kommentare. Neu geplant 21.12.: Pixel Cut (pixelcut_0003, 2'994 YT-Aufrufe) 19:00 CH, Two Paths (twopaths_0003, 1'217) 20:00 CH → 6 Reels geplant bis 21.12.
+- Produktion: 26.12. ergänzt (17 Shorts: 10 Mittag, Abend Two Paths/Country/Pixel Cut/Spot It Fast, 08:00/08:20/08:40) → 26.12. komplett mit 23 Shorts, Vorrat bis 26.12. (8 Tage). Backlog-Reserve: Two Paths 11, WIM 11, BW Abend 5, BW Mittag 3.
+- Kommentare: 6 neue (log/comments_2026-12-18.md), 1 Frage (Country-Regel).
+
 ## AKTUELLE FREQUENZ – Sonntagsentscheid 13.12.2026 (Fable-Analyse, log/fable_2026-12-13.md) – gilt vor allem Älteren
 - The Bounce Lab: 3 Shorts/Tag ab 16.12. (dritter Modus "split" live, SLOT3 08:40 UTC, `python3 produce.py --slot3`). Rückweg: halbieren sich die Aufrufe/Short über 1 Woche → zurück auf 2.
 - Alle übrigen 8 Kanäle: 2 Shorts/Tag (Abend-Slot CH + Mittags-Slot SLOT2).
