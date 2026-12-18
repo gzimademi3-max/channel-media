@@ -55,3 +55,10 @@
 - 2026-12-16 (Tageslauf): Pick A Country – Argentinien-Flagge bekommt die "Sonne des Mai" (neuer Flaggentyp "arg" in tools/country.py + country_v12.py; Bugfix nach Zuschauerkommentar "Arg has no sun", kein Format-Wechsel → beide Versionen). Wirkt ab Produktion 24.12. abends.
 - 2026-12-16: Bounce v12 Titel-Pool (grow) erschöpft → 3 neue Titel; 24.12. 13:20 "How Many Bounces To Fill The Circle?" (Duplikat 15./19.12.) → "Guess Now: How Many Bounces Until It's Full?".
 - 2026-12-16: data/moneyfork.json +10 Szenarien (Weihnachtsgeschenke, Studienkredit, Pool, Timeshare, First Class, Tagesgeld/HYSA, Verlobungsring, Solar, Untermiete, Gaming-Setup).
+
+- 2026-12-18 (Nutzer: «so umsetzen wie Fable 5.2 gesagt hat», log/fable_2026-12-18.md):
+  - **JarWorld pausiert → derselbe YouTube-Kanal heisst jetzt «Track The Ball»** (@TrackTheBallGame, neues Profilbild, Banner entfernt). Generator tools/trackball.py (Hütchenspiel, 3 Levels 3/4/5 Becher, ~23 s). produce.py-Schlüssel "trackball" (17:30 + 12:00 UTC). 16 Shorts 19.–27.12. geplant.
+  - **The Money Fork pausiert → derselbe Kanal heisst jetzt «Spot It Fast Puzzles»** («Spot It Fast» war als Name gesperrt; Alias @SpotItFastGame-h9w, neues Profilbild, Banner entfernt). Generator tools/spotit.py (Odd-one-out-Emoji-Raster, 3 Runden, ~21 s). Schlüssel "spotit" (20:30 + 14:00 UTC). 15 Shorts 18.–25.12. geplant.
+  - Alte, noch nicht veröffentlichte JarWorld-/Money-Fork-Posts 18.–27.12. in Postiz ersetzt (neu geplant vor dem Löschen; in log/scheduled.json als REPLACED markiert). Veröffentlichte Videos bleiben online. Alte Generatoren (jarworld.py, moneyfork.py, data/moneyfork.json) bleiben im Repo.
+  - **Pixel Cut + Pick A Country ab 24.12. 3 Shorts/Tag** (SLOT3 08:00 / 08:20 UTC, SLOT3_FROM in produce.py). Country-Slot3 = Einzelfolge «Last One Standing» ohne Serie (eigene Titel; Champion-Kette ignoriert 08:xx). 24.+25.12. geplant.
+  - Beobachten mit Messlatte: Two Paths bis 23.12. (Median 1 Tag ≥ 600 + ≥3 Abos, sonst Ersatz «Guess The Country Shape»), Brain Weather bis 23.12. (Median ≥ 500, sonst «Eyes Lie»), Which Is More bis 30.12. (Median ≥ 800). Marble = Wackelkandidat (Weiterschau 32,8 %).

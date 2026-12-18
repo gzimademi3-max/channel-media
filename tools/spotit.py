@@ -109,7 +109,11 @@ def make(ep, out, preview=None):
     T = ["Can You Spot The Odd One In 5 Seconds? 👀", "Find The Different Emoji – 3 Rounds 🔍", "How Fast Can You Find It? Round 3 Is Tiny 🔍",
          "One Emoji Is Different – Can You Find It? 👀", "117 Emojis, 1 Is Different – Find It! 🔍", "Spot The Odd One Out Before Time Runs Out ⏱️",
          "Find The Odd Emoji – Can You Get 3/3? 👀", "Eye Test: Which Emoji Is Different? 🔍", "Can You Find It In 4 Seconds? Odd One Out 👀",
-         "3 Rounds, 3 Odd Emojis – How Many Can You Find? 🔍", "Only Sharp Eyes Find All 3 – Odd One Out 👀", "Round 1 Easy, Round 3 Hard – Find The Odd Emoji ⏱️"]
+         "3 Rounds, 3 Odd Emojis – How Many Can You Find? 🔍", "Only Sharp Eyes Find All 3 – Odd One Out 👀", "Round 1 Easy, Round 3 Hard – Find The Odd Emoji ⏱️",
+         "Which Emoji Doesn't Belong? 3 Rounds 🔍", "Find The 1 Different Emoji Fast ⏱️", "Odd One Out: Can You Beat The Timer? ⏱️",
+         "Spot The Different Emoji – Score Yourself /3 👀", "Hidden In Plain Sight: Find The Odd Emoji 🔍", "Can Your Eyes Find It First? Odd One Out 👀",
+         "Emoji Eye Test – 3 Rounds, Getting Harder 🔍", "Find It Before The Timer Hits Zero ⏱️", "1 Emoji Is Not Like The Others 👀",
+         "Quick Eyes Test: Find The Odd Emoji 🔍", "Spot It Fast: 3 Grids, 3 Odd Emojis ⏱️", "Look Closely – Which Emoji Is Different? 👀"]
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     desc = ("One emoji in the grid is different. Can you find it before the timer runs out? 3 rounds, each one bigger. Comment your score (1/3, 2/3 or 3/3)! 👇\n\n"
             "Emoji: Noto Color Emoji (SIL Open Font License).\n\n#shorts #oddoneout #findthedifference #eyetest #puzzle")

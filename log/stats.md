@@ -347,3 +347,10 @@ Total 9 Shorts-Kanäle: 34'334 → 94'555 Aufrufe (28T), +50 Abos. Top-Shorts: P
 - Erkenntnisse: (1) Brain Weather 7-Day-Challenge-Abend startet mit 0/6 Aufrufen – YouTube spielt sie kaum aus; 1%-Test Mittag 130. Sonntag 20.12. mit mehr Daten entscheiden (Abende 22.–27.12. sind bereits Challenges). (2) Titel mit Frage weiterhin klar vorn (n=23 vs 16) – bestätigt die bisherige Titelregel; keine Änderung nötig, da neue Titel fast alle Fragen sind.
 - Produktion: 25.12. ergänzt (15 Shorts: 10 Mittag inkl. Money Fork, Abend Two Paths/Country/Pixel Cut/Money Fork, Bounce 08:40) → 25.12. komplett mit 21 Shorts, Vorrat bis 25.12. (8 Tage). Backlog-Reserve: Money Fork 6, Two Paths 13, WIM 12, BW Mittag 4.
 - Kommentare: 2 neue (Pixel Cut, Ratespiel), log/comments_2026-12-17.md.
+
+## AKTUELLE FREQUENZ (Stand 18.12.2026, Fable 5.2 + Nutzer)
+- 3/Tag: Bounce (08:40), Pixel Cut (08:00, ab 24.12.), Pick A Country (08:20, ab 24.12., Einzelfolgen «Last One Standing»)
+- 2/Tag: Kingdom, Marble, Which Is More, Two Paths, Brain Weather, Track The Ball (ex JarWorld), Spot It Fast (ex Money Fork)
+- Pausiert (nie löschen): JarWorld-Format, Money-Fork-Format.
+- Messlatten: Two Paths + Brain Weather am 23.12. (Median 1 Tag ≥ 600 + ≥3 Abos bzw. ≥ 500) → sonst Ersatz auf demselben Kanal: Two Paths → «Guess The Country Shape», Brain Weather → «Eyes Lie»; WIM am 30.12. (≥ 800). Entscheid jeweils dem Nutzer vorlegen, Fable-Datei log/fable_2026-12-18.md.
+- Lange Videos: vorerst keine (Kingdom-Langvideo 0 Aufrufe nach 30 h).
