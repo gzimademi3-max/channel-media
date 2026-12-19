@@ -1374,16 +1374,6 @@
   "path": "https://postiz.pickasim.tech/uploads/2026/12/13/29bc54616755e515f11cf9d21058c664f.mp4"
  },
  {
-  "channel": "kingdom",
-  "file": "media/kingdom_0024.mp4",
-  "date": "2026-12-28T17:00:00Z",
-  "title": "6 Colors, 1 Island, 1 Winner ⚔️ Pick Yours! #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/13/482a7dbde3f1b813ecdf10710175d910efb.mp4",
-  "moved_from": "2026-12-26T17:00:00Z",
-  "ab": "new",
-  "variant": "neu"
- },
- {
   "channel": "whichismore",
   "file": "media/whichismore_0024.mp4",
   "date": "2026-12-26T16:00:00Z",
@@ -1514,15 +1504,6 @@
   "title": "Animal Feats: Higher Or Lower In 3 Seconds 🤔 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/13/03ae410e3e61050582a6f89405eae8114.mp4",
   "moved_from": "2026-12-21T11:00:00Z",
-  "ab": "new"
- },
- {
-  "channel": "marble",
-  "file": "media/marble_0024.mp4",
-  "date": "2026-12-27T18:30:00Z",
-  "title": "Pick 1 Of 6 Marbles – Who Survives The Cuts? 😮 #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/13/ffac789bddc101085fdfa10b8511aeeddb5.mp4",
-  "moved_from": "2026-12-21T12:40:00Z",
   "ab": "new"
  },
  {
@@ -2450,13 +2431,6 @@
  },
  {
   "channel": "trackball",
-  "file": "media/trackball_0008.mp4",
-  "date": "2026-12-27T17:30:00Z",
-  "title": "Find The Ball After 13 Swaps 👀 #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/18/31b97aecb1d31c985a505be2c9116292.mp4"
- },
- {
-  "channel": "trackball",
   "file": "media/trackball_0009.mp4",
   "date": "2026-12-19T12:00:00Z",
   "title": "Can You Beat Level 3? Cup Game Challenge 👀 #shorts",
@@ -3169,5 +3143,26 @@
   "date": "2026-12-26T08:40:00Z",
   "title": "10 Spinning Rings – Does It Get Out? 👀 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/19/f62b1e3dbaaf4bf6b29cbd7b634236a10.mp4"
+ },
+ {
+  "channel": "trackball",
+  "file": "media/trackball_glow_0025.mp4",
+  "date": "2026-12-27T17:30:00Z",
+  "title": "Stay Focused: 3 Rounds Of Cups 👀 #shorts",
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/19/77d9775edba1d414987d81f791661061d.mp4"
+ },
+ {
+  "channel": "marble",
+  "file": "media/marble_glow_0023.mp4",
+  "date": "2026-12-27T18:30:00Z",
+  "title": "Watch The Arrow: Who Leads Now? 🔻 #shorts",
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/19/6a29ca4b90bbb1060fbd10dcf4f32114df.mp4"
+ },
+ {
+  "channel": "kingdom",
+  "file": "media/kingdom_relief_0022.mp4",
+  "date": "2026-12-28T17:00:00Z",
+  "title": "From 17% To The Whole Island? 🗺️ #shorts",
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/19/8810fefb6b024865514a9912c5fcfebbf.mp4"
  }
 ]
