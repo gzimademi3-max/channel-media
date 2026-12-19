@@ -9,3 +9,4 @@ media/long_manifest.json
 media/*.mp4
 media/*.wav
 __pycache__/
+media/long/
