@@ -12,7 +12,7 @@
 - Neuer Qualitätsstandard: erste Werte von heute (nur Stunden alt) 14:10–14:50 UTC: Kingdom 1'130, Country 1'045, Marble 1'062, Track The Ball 1'069, Spot It 1'325, Pixel Cut 0. Auswertung wie geplant ab 27.12.
 - Lange Videos: Kingdom #2 (19.12.) 8 Aufrufe nach 6 h, Kingdom #1 (16.12.) 1.
 - Instagram (HEALTHY): 10 Reels veröffentlicht, 15 Likes, 0 Kommentare. Neu: 22.12. 19:00 CH Spot It Fast, 20:00 CH Bounce → 6 geplant bis 22.12.
-- Produktion: 27.12. ergänzt (25 Shorts) → komplett mit 29, Vorrat bis 27.12. (8 Tage). Backlog-Reserve: Two Paths 9, WIM 10, BW Abend 5, BW Mittag 6. LONGSTATUS
+- Produktion: 27.12. ergänzt (25 Shorts) → komplett mit 29, Vorrat bis 27.12. (8 Tage). Backlog-Reserve: Two Paths 9, WIM 10, BW Abend 5, BW Mittag 6. Lange Videos: 22.12. Country #2 (8:22, −15,1 LUFS) und 23.12. Kingdom #4 (8:20, −15,8 LUFS) geplant; es fehlen 24.–27.12. (täglich 1–2).
 - Korrekturen: abgeschnittene Wörter bei WIM (siehe changes.md); Videos vom 23. und 24.12. 11:00 ausgetauscht. Kingdom-Titel «Two Kingdoms Left…» ersetzt (passte nicht zum Verlauf).
 - Kommentare: 4 neue (log/comments_2026-12-19.md), keine Fragen oder Wünsche.
 
