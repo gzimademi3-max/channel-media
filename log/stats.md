@@ -370,3 +370,51 @@ Total 9 Shorts-Kanäle: 34'334 → 94'555 Aufrufe (28T), +50 Abos. Top-Shorts: P
 - Messlatten: Two Paths + Brain Weather am 23.12. (Median 1 Tag ≥ 600 + ≥3 Abos bzw. ≥ 500) → sonst Ersatz auf demselben Kanal: Two Paths → «Guess The Country Shape», Brain Weather → «Eyes Lie»; WIM am 30.12. (≥ 800). Entscheid jeweils dem Nutzer vorlegen, Fable-Datei log/fable_2026-12-18.md.
 - Lange Videos: vorerst keine (Kingdom-Langvideo 0 Aufrufe nach 30 h).
 - 18.12. (Nutzer): Kandidaten werden bei Verfehlen der Messlatte AUSGETAUSCHT (nicht nur gemeldet). Umsetzung über Erinnerungen im Chat am 23.12. 22:30 (Two Paths, Brain Weather) und 30.12. 22:30 (Which Is More; Ersatz-Idee dann von Fable). Der Abendlauf meldet nur die Zahlen.
+
+
+## MONETARISIERUNGS-ZIEL & Datenkreislauf (Stand 19.12.2026)
+
+Grundlage: neue Projekt-Anweisung des Nutzers – möglichst viele Kanäle (YouTube, Instagram, weitere) monetarisieren und die Daten aller Kanäle nutzen, damit alle schneller besser werden. Fehlende Ressourcen beim Nutzer anfragen. Bestehende Entscheide gelten weiter (10 Kanäle als Testfeld, vorerst keine neuen, Änderungen nur als A/B, Claude bezahlt/kommentiert nie, kein automatisierter Zugriff auf YouTube Studio).
+
+### Schwellen YouTube-Partnerprogramm (pro Kanal, nicht zusammen)
+| Stufe | Abos | Shorts-Aufrufe in 90 Tagen | oder Wiedergabestunden in 365 Tagen (nur lange Videos) |
+|---|---|---|---|
+| Fan-Funding (keine Werbung) | 500 | 3 Mio. | 3'000 |
+| Werbung bis 31.1.2027 | 1'000 | 10 Mio. | 4'000 |
+| Werbung ab 1.2.2027 (neue Bewerber) | 1'000 (Änderung nicht bestätigt) | 20 Mio. | 8'000 |
+
+- Nur «engaged views» zählen, ohne Loops – die öffentliche Aufrufzahl liegt höher.
+- Shorts-Werbung ab 1.2.2027 nur bei mind. 10 Mio. Shorts-Aufrufen in 90 Tagen.
+- Vorlagenhafte/massenproduzierte Inhalte sind nicht monetarisierbar, auch wenn die Schwelle erreicht ist.
+- Quellen: support.google.com/youtube/answer/72851 und /1311392, blog.youtube (12.8.2026), tubefilter.com (10.8.2026).
+
+### Stand 19.12.2026 (öffentliche Zahlen)
+| Kanal | Aufrufe | Abos | Median nach 1 Tag (n) |
+|---|---|---|---|
+| The Bounce Lab | 28'547 | 18 | 1'186 (8) |
+| Pick A Kingdom | 21'843 | 13 | 1'043 (6) |
+| Pick A Marble | 21'060 | 7 | 992 (6) |
+| Pick A Country | 19'728 | 6 | 1'023 (6) |
+| Pixel Cut | 19'109 | 8 | 1'146 (6) |
+| Which Is More? | 11'616 | 4 | 482 (6) |
+| Brain Weather | 11'283 | 6 | 88 (6) |
+| Two Paths | 9'922 | 2 | 294 (6) |
+| Track The Ball (ex JarWorld) | 8'441 | 5 | 243 (6, altes Format) |
+| Spot It Fast (ex Money Fork) | 164 | 2 | 41 (4, altes Format) |
+| Total | 151'713 | 71 | |
+
+Engpass: Abos (ca. 1 pro 2'100 Aufrufe) und fehlende Wiedergabestunden, nicht nur Reichweite.
+
+### Datenkreislauf über alle Kanäle
+1. Jeden Abend: Zahlen aller Kanäle in log/videos.csv (läuft).
+2. Vergleiche immer relativ zum Median des eigenen Kanals, sonst misst man Kanalunterschiede statt Wirkung.
+3. Gewinner ab ca. 5 Videos pro Gruppe als A/B auf 2 ähnliche Kanäle übertragen; bestätigt er sich, auf alle.
+4. Zusätzlich auswerten: Abos pro 1'000 Aufrufe (nicht nur Aufrufe).
+
+### Erste Befunde (60 Videos, relativ zum Kanal-Median)
+- Frage im Titel: 1.09 vs. 0.91 ohne Frage. Der Rohvergleich (901 vs. 350) übertreibt stark, weil die starken Kanäle mehr Fragen nutzen. Hilft v. a. bei Pixel Cut, Country, Which Is More; nicht bei Kingdom/Marble. n = 2–4 pro Gruppe, also Hypothese.
+- Mittag 1.11 vs. Abend 0.75. Nicht sauber trennbar, weil mittags teils die alte Version läuft. Test: auf 2 Kanälen Versionen zwischen den Slots tauschen.
+- Zahl im Titel: kein Effekt (1.00 vs. 1.04).
+
+### Offen beim Nutzer
+- Langformat-Test auf einem Kanal (Wiedergabestunden-Weg). Vorher klären, warum das lange Kingdom-Video nach 30 h 0 Aufrufe hatte.
