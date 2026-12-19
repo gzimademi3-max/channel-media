@@ -18,7 +18,7 @@ def ints(c): return tuple(int(max(0, min(255, v))) for v in c)
 
 _txt = {}
 def text(s, size, col, st=0, maxw=1000):
-    size = C.fit_size(s, C.F_BLACK, maxw, size, 30); key = (s, size, col, st)
+    size = C.fit_size(s, C.F_BLACK, maxw, size, min(30, int(size * .6))); key = (s, size, col, st)
     if key not in _txt: _txt[key] = np.asarray(C.text_sprite(s, C.F_BLACK, size, col, st))
     return _txt[key]
 
@@ -73,14 +73,14 @@ class Sound:
         q = np.arange(int(.55 * self.sr)) / self.sr; self.add(t, v * np.sin(math.tau * (330 * q - 230 * q * q)) * np.exp(-q * 5))
     def fanfare(self, t):
         for m, z in enumerate((0, 3, 5, 8, 10, 13)): self.bell(t + .06 + m * .075, note(z), 2.2, .24, (m - 2.5) / 4)
-    def groove(self, t0, t1, bpm=112, v=1.0):
+    def groove(self, t0, t1, bpm=112, v=1.0, tr=1.0):
         """leiser Antrieb: Bass + Takt, wird bis zum Schluss dichter"""
         b = 60 / bpm; n = int((t1 - t0) / (b / 2)); roots = (65.41, 98.0, 110.0, 87.31)
         for j in range(n):
             t = t0 + j * b / 2; u = j / max(1, n); bar = (j // 8) % 4
             if j % 2 == 0: self.thump(t, (.20 + .14 * u) * v)
             if j % 2 == 1 or u > .6: self.hat(t, (.012 + .018 * u) * v)
-            q = np.arange(int(.21 * self.sr)) / self.sr; f = roots[bar] * (2 if j % 4 == 3 else 1); self.add(t, v * (.07 + .05 * u) * (np.sin(math.tau * f * q) + .5 * np.sin(math.tau * 2 * f * q) + .22 * np.sin(math.tau * 3 * f * q)) * np.minimum(1, q / .004) * np.exp(-q * 9))
+            q = np.arange(int(.21 * self.sr)) / self.sr; f = tr * roots[bar] * (2 if j % 4 == 3 else 1); self.add(t, v * (.07 + .05 * u) * (np.sin(math.tau * f * q) + .5 * np.sin(math.tau * 2 * f * q) + .22 * np.sin(math.tau * 3 * f * q)) * np.minimum(1, q / .004) * np.exp(-q * 9))
     def save(self, path):
         o = self.o[:int(self.dur * self.sr)].copy()
         for d, g in ((.19, .17), (.31, .10)): k = int(d * self.sr); o[k:, 0] += g * o[:-k, 1]; o[k:, 1] += g * o[:-k, 0]

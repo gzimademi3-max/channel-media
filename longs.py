@@ -30,9 +30,9 @@ def main():
     elif a[0] == "--render":
         day = a[1]; ch = a[2] if len(a) > 2 else chan(day); guard(day, ch); no = sum(e["channel"] == ch for e in rd(LOG) + [m for m in rd(MAN) if m["date"][:10] != day]) + 1
         seed = 1000 * no + int(day[5:7]) * 31 + int(day[8:]); fn = f"media/long/{ch}_long_{no:02d}.mp4"; out = os.path.join(R, fn); os.makedirs(os.path.dirname(out), exist_ok=True)
-        if ch == "country": import country_long as L; m = L.meta(L.render(out, seed, no))
+        if ch == "country": import country_long_glow as L; m = L.meta(L.render(out, seed, no))
         else:
-            import kingdom_long as L; m = L.meta(L.render(out, seed)); m["title"] = K_TITLES[(no - 1) % len(K_TITLES)] + (f" #{no}" if no > len(K_TITLES) else "")
+            import kingdom_long_relief as L; m = L.meta(L.render(out, seed)); m["title"] = K_TITLES[(no - 1) % len(K_TITLES)] + (f" #{no}" if no > len(K_TITLES) else "")
         mb = os.path.getsize(out) / 1e6
         if mb > 95: sys.exit(f"{fn}: {mb:.0f} MB, über 95 MB – nicht verwenden")
         wr(MAN, [x for x in rd(MAN) if x["date"][:10] != day] + [dict(m, channel=ch, integration=P.CH[ch][0], file=fn, date=f"{day}T15:00:00Z")]); print("FERTIG", fn, f"{mb:.0f} MB", m["title"])
@@ -43,7 +43,7 @@ def main():
             "postsAndComments": [{"content": "".join(f"<p>{html.escape(l)}</p>" for l in e["description"].split("\n") if l.strip()), "attachments": [att]}],
             "settings": [{"key": "title", "value": e["title"]}, {"key": "type", "value": "public"}, {"key": "selfDeclaredMadeForKids", "value": "no"}, {"key": "tags", "value": [{"value": t, "label": t} for t in e["tags"]]}]}], ensure_ascii=False))
     elif a[0] == "--done":
-        m = rd(MAN); e = next(x for x in m if x["date"][:10] == a[1]); wr(LOG, rd(LOG) + [{k: e[k] for k in ("channel", "file", "date", "title")} | {"path": a[2]}]); wr(MAN, [x for x in m if x is not e])
+        m = rd(MAN); e = next(x for x in m if x["date"][:10] == a[1]); wr(LOG, rd(LOG) + [{k: e[k] for k in ("channel", "file", "date", "title")} | {"path": a[2]} | ({"winner": e["winner"]} if e.get("winner") else {})]); wr(MAN, [x for x in m if x is not e])
         for f in (e["file"], e["file"].replace(".mp4", "_thumb.png")):
             if os.path.exists(os.path.join(R, f)): os.remove(os.path.join(R, f))
         print("eingetragen", e["title"])

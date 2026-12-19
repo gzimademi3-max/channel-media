@@ -51,3 +51,21 @@ int multi(int maxb,double r,double Rg,double om,double a0,double gap,unsigned se
        if(th>e&&th<gap-e&&t<tend){ if(d>Rg){in[i]=2; EV(t,1,i,*x,*y,n); for(int j=0;j<2&&n<maxb;j++){double z=RND*6.2831853; p[2*n]=8*cos(z);p[2*n+1]=8*sin(z);v[2*n]=640*cos(z);v[2*n+1]=640*sin(z);in[n]=1;n++;}} }
        else{double nx=*x/d,ny=*y/d,vn=*a*nx+*b*ny; if(vn>0){*a-=2*vn*nx;*b-=2*vn*ny;*a+=-ny*om*60;*b+=nx*om*60;double z=sqrt(*a**a+*b**b);*a*=700/z;*b*=700/z; EV(t,0,i,*x,*y,vn);} *x=nx*(Rg-r);*y=ny*(Rg-r);}}}}
   } return ne; }
+// Turnier-Arena (country_long_glow.py): ng Luecken, optional Drehkreuz in der Mitte (sl>0), Ring schrumpft von R0 auf R1 bis T1. lives: Leben pro Kugel; nach Verlust Rueckkehr gegenueber der Luecke nach 0.9 s. Stoppt bei nstop uebrigen.
+// out: frames*k*2 Positionen, dann frames Lueckenbreite, dann frames Ringradius. ev: t, art (0 Ring 1 Ball-Ball 2 Leben weg 3 Kreuz 4 AUS), i, x, y, staerke (bei 2/4: Leben uebrig)
+int arena(int k,double r,double R0,double R1,double T1,double om,double a0,int ng,const double*gap,double sl,double so,int nstop,int nl,unsigned seed,double*p,double*v,int frames,int sub,double g,double spd,double*out,double*ev,int maxe,int*left){
+  double dt=1.0/(30.0*sub); int ne=0,in[32],n=k; double last[32]; int lv[32]; double back[32]; unsigned rs=seed*2654435761u+99u; for(int i=0;i<k;i++){in[i]=1;last[i]=-1;lv[i]=nl;back[i]=0;} double gp=gap[k],imp,hx,hy;
+  for(int f=0;f<frames;f++){ double Rg=R0+(R1-R0)*(f/30.0<T1?f/30.0/T1:1); for(int i=0;i<k;i++){out[(f*k+i)*2]=p[2*i];out[(f*k+i)*2+1]=p[2*i+1];} out[frames*k*2+f]=gp; out[frames*k*2+frames+f]=Rg;
+   for(int q=0;q<sub;q++){ double t=(f*sub+q+1)*dt; double tg=n<=nstop?0:gap[n]; gp+=(tg-gp)*dt*3;
+    for(int i=0;i<k;i++){ double*x=p+2*i,*y=x+1,*a=v+2*i,*b=a+1; *b+=(in[i]?g:1900)*dt; *x+=*a*dt;*y+=*b*dt;
+      if(!in[i]&&lv[i]>0&&t>back[i]&&n>nstop){ double w=a0+om*t+gp/2+3.14159265/ng+((ng==1)?0:0); rs=rs*1664525u+1013904223u; double z=w+3.14159265+(((rs>>8)/16777216.0)-.5)*1.6; *x=(Rg-r-50)*cos(w);*y=(Rg-r-50)*sin(w);*a=spd*cos(z);*b=spd*sin(z);in[i]=1; EV(t,5,i,*x,*y,lv[i]); }
+      if(!in[i])continue; double d=sqrt(*x**x+*y**y);
+      if(sl>0)for(int s=0;s<3;s++){double w=so*t+2.0943951*s; if(caps(x,y,a,b,r,0,0,sl*cos(w),sl*sin(w),11,.95,so,0,0,&imp,&hx,&hy)&&t-last[i]>.06){last[i]=t;EV(t,3,i,hx,hy,imp);}}
+      d=sqrt(*x**x+*y**y);
+      if(d+r>Rg){ double per=6.283185307/ng,th=fmod(atan2(*y,*x)-a0-om*t,per); if(th<0)th+=per; double m=asin(r/Rg)*.8;
+        if(th>m&&th<gp-m&&n>nstop){ if(d>Rg+r*.2){in[i]=0;lv[i]--;back[i]=t+.9; if(lv[i]==0){n--;EV(t,4,i,*x,*y,0);} else EV(t,2,i,*x,*y,lv[i]);} }
+        else { double nx=*x/d,ny=*y/d,vn=*a*nx+*b*ny; if(vn>0){*a-=2*vn*nx;*b-=2*vn*ny; double w=om*Rg*.22; *a+=-ny*w;*b+=nx*w; if(t-last[i]>.06){last[i]=t;EV(t,0,i,*x+nx*r,*y+ny*r,vn);}} *x=nx*(Rg-r);*y=ny*(Rg-r);} }
+      double s=sqrt(*a**a+*b**b); if(s>1){double z=s+(spd-s)*dt*4; *a*=z/s;*b*=z/s;} }
+    for(int i=0;i<k;i++)for(int j=i+1;j<k;j++){ if(!in[i]||!in[j])continue; double nx=p[2*j]-p[2*i],ny=p[2*j+1]-p[2*i+1],d=sqrt(nx*nx+ny*ny); if(d>=2*r||d<1e-9)continue; nx/=d;ny/=d; double o=(2*r-d)/2;
+      p[2*i]-=nx*o;p[2*i+1]-=ny*o;p[2*j]+=nx*o;p[2*j+1]+=ny*o; double rv=(v[2*j]-v[2*i])*nx+(v[2*j+1]-v[2*i+1])*ny; if(rv<0){double J=-.98*rv; v[2*i]-=J*nx;v[2*i+1]-=J*ny;v[2*j]+=J*nx;v[2*j+1]+=J*ny; if(t-last[i]>.06){last[i]=t;EV(t,1,i,p[2*i]+nx*r,p[2*i+1]+ny*r,-rv);}}}
+   }} *left=n; return ne; }
