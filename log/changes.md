@@ -68,3 +68,6 @@
   - Titel-Dubletten (<= 14 Tage) in 5 geplanten Posts per postSettingsTool ersetzt: Bounce 19.12. 13:20, Marble 19./20./21.12. 12:40, Kingdom 22.12. 17:00 (nur Titel).
   - tools/videodb.py: Bugfix – Mittags-Shorts ab 22.12. (Dateiname ohne «_v12») wurden als «neu» statt «alt_v12» gezählt, hätte die A/B-Auswertung verfälscht; REPLACED-Einträge zählen nicht mehr, Titel werden aufgefrischt.
   - data/skip_slots.json: trackball 26./27.12. 17:30 (schon geplant) ergänzt. Which Is More «Ocean Animals»: Pottwal-Runde (Wert zu tief für einen Rekordvergleich) aus den 3 gezeigten Runden verschoben. Brain Weather Abend +4 Challenge-Folgen (Reserve 5).
+- 2026-12-19 (Nutzer: Limits sinnvoll nutzen für mehr Daten, Maximum nie überschreiten):
+  - produce.py: 3. Slot für Kingdom, Marble, Track The Ball, Spot It Fast ab 27.12.; harte Grenzen 4/Kanal/Tag und 90/Tag total (limit_hit).
+  - produce.py + tools/videodb.py: ab 28.12. A/B-Versionen tauschen jeden zweiten Tag den Slot (Which Is More ab 31.12.); Report um «Kanal+Slot+Variante» ergänzt. Test-Render der 4 neuen Slots ok (nicht geplant).

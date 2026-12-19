@@ -17,6 +17,8 @@ SLOT2 = {"11:00", "11:20", "11:40", "12:00", "12:20", "12:40", "13:00", "13:20",
 
 AB_OLD = {"kingdom", "bounce", "marble", "country", "whichismore"}  # wie produce.py AB_OLD
 
+AB_SWAP_FROM = {"kingdom": "2026-12-28", "bounce": "2026-12-28", "marble": "2026-12-28", "country": "2026-12-28", "whichismore": "2026-12-31"}  # wie produce.py
+
 def parse(d): return dt.datetime.fromisoformat(d.replace("Z", "+00:00"))
 
 def features(e):
@@ -27,6 +29,11 @@ def features(e):
     var = "alt_v12" if "_v12" in f else ("1pct_test" if "brainweather_mid" in f else ("grow" if "grow" in f else ("special" if "special" in f else "neu")))
     # A/B: seit 22.12. heissen die Mittags-Dateien (alte Version, produce.py AB_OLD) nicht mehr "_v12" -> über Slot+Datum erkennen
     if var == "neu" and slot == "mittag" and e["date"] >= "2026-12-22" and e["channel"] in AB_OLD: var = "alt_v12"
+    # Ab 28.12. tauschen alt/neu jeden zweiten Tag den Slot (gleiche Regel wie produce.py uses_old)
+    sw = AB_SWAP_FROM.get(e["channel"])
+    if sw and e["date"][:10] >= sw and slot != "slot3" and var in ("neu", "alt_v12"):
+        swap = dt.date.fromisoformat(e["date"][:10]).toordinal() % 2 == 1
+        var = "alt_v12" if (slot == "mittag") != swap else "neu"
     if var == "1pct_test" and e["date"] >= "2026-12-26": var = "selftest"  # 18.12.: neutral, ohne 1%-Behauptung
     return dict(date=e["date"], channel=e["channel"], slot=slot, variant=var, title=t, len_title=len(t),
                 has_number=int(bool(re.search(r"\d", t))), is_question=int("?" in t),
@@ -71,6 +78,7 @@ def report():
         return sorted(((k, len(v), int(st.median(v))) for k, v in g.items()), key=lambda x: -x[2])
     for name, key in (("Kanal", lambda r: r["channel"]), ("Kanal+Slot", lambda r: r["channel"] + "/" + r["slot"]),
                       ("Kanal+Variante", lambda r: r["channel"] + "/" + r["variant"]),
+                      ("Kanal+Slot+Variante", lambda r: r["channel"] + "/" + r["slot"] + "/" + r["variant"]),
                       ("Zahl im Titel", lambda r: r["has_number"]), ("Frage im Titel", lambda r: r["is_question"]),
                       ("Emoji im Titel", lambda r: r["emoji"])):
         print(f"\n## Median Aufrufe nach 1 Tag – {name} (n)")

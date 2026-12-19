@@ -39,8 +39,31 @@ SLOT2 = {"whichismore": "11:00", "twopaths": "11:20", "kingdom": "11:40", "track
          "marble": "12:40", "country": "13:00", "bounce": "13:20", "pixelcut": "13:40", "spotit": "14:00"}  # UTC, second daily slot
 # third daily slot (Sonntagsentscheid 13.12.: only channels listed here get 3 Shorts/day). 08:00-09:30 UTC, 10 min apart.
 # 15:00-15:59 UTC stays free for long videos (VPS RAM).
-SLOT3 = {"bounce": "08:40", "pixelcut": "08:00", "country": "08:20"}
-SLOT3_FROM = {"pixelcut": "2026-12-24", "country": "2026-12-24"}  # 18.12. Fable 5.2: 3/Tag erst nach dem A/B-Test
+SLOT3 = {"bounce": "08:40", "pixelcut": "08:00", "country": "08:20",
+         "kingdom": "08:10", "marble": "08:30", "trackball": "08:50", "spotit": "09:00"}  # 19.12. (Nutzer): mehr Daten sammeln
+SLOT3_FROM = {"pixelcut": "2026-12-24", "country": "2026-12-24", "kingdom": "2026-12-27", "marble": "2026-12-27",
+              "trackball": "2026-12-27", "spotit": "2026-12-27"}  # 18.12. Fable 5.2: 3/Tag erst nach dem A/B-Test
+
+# Harte Obergrenzen (Nutzer 19.12.2026: "das max soll nicht überschritten werden"). Gilt auch, wenn neue Kanäle dazukommen.
+MAX_PER_CHANNEL_DAY = 4   # Shorts + lange Videos pro Kanal und UTC-Tag
+MAX_TOTAL_DAY = 90        # alle YouTube-Uploads zusammen (YouTube-Projekt erlaubt 100)
+
+def limit_hit(ch, day, entries):
+    """Grund als Text, falls ein weiteres Video an diesem Tag eine Obergrenze überschreiten würde, sonst None."""
+    seen = {(e["channel"], e["date"]) for e in entries
+            if e.get("date", "").startswith(day) and e.get("channel") != "instagram"}  # REPLACED-... zählt nicht
+    if len(seen) >= MAX_TOTAL_DAY: return f"Gesamtlimit {MAX_TOTAL_DAY}/Tag erreicht"
+    if sum(c == ch for c, _ in seen) >= MAX_PER_CHANNEL_DAY: return f"Kanallimit {MAX_PER_CHANNEL_DAY}/Tag erreicht"
+    return None
+
+# Sauberer A/B-Test (19.12.): bis 27.12. lief alt = immer mittags, neu = immer abends (Version und Uhrzeit nicht trennbar).
+# Ab 28.12. tauschen die Versionen jeden zweiten Tag den Slot. Which Is More bleibt bis zur Messlatte 30.12. unverändert.
+AB_SWAP_FROM = {"kingdom": "2026-12-28", "bounce": "2026-12-28", "marble": "2026-12-28", "country": "2026-12-28", "whichismore": "2026-12-31"}
+
+def uses_old(ch, day, slot2, slot3=False):
+    if ch not in AB_OLD or slot3: return False
+    swap = day >= AB_SWAP_FROM.get(ch, "9999") and dt.date.fromisoformat(day).toordinal() % 2 == 1
+    return bool(slot2) != swap
 
 def load(p, default):
     try: return json.load(open(os.path.join(ROOT, p)))
@@ -88,7 +111,7 @@ def main():
                 if d == 0: print(f"[{ch}] no Postiz integration id yet – skipped")
                 continue
             if a.slot2: hhmm = SLOT2[ch]
-            if a.slot2 and ch in AB_OLD: mod = AB_OLD[ch]
+            if uses_old(ch, day.isoformat(), a.slot2, a.slot3): mod = AB_OLD[ch]
             if a.slot3:
                 hhmm = SLOT3[ch]
                 if day.isoformat() < SLOT3_FROM.get(ch, "2000-01-01"): continue
@@ -103,6 +126,9 @@ def main():
                 when = dt.datetime(day.year, day.month, day.day, h, 0) + dt.timedelta(minutes=m + 120 * k)
                 if f"{ch}@{when:%Y-%m-%dT%H:%M}" in skip:
                     print(f"[{ch}] {when} bereits belegt (skip_slots) – übersprungen"); continue
+                why = limit_hit(ch, f"{when:%Y-%m-%d}", load("log/scheduled.json", []) + man)
+                if why:
+                    print(f"[{ch}] {when} {why} – NICHT produziert"); continue
                 ep = dict(ep, date=when.strftime("%Y-%m-%d"), slot2=bool(a.slot2), slot3=bool(a.slot3))  # series/part numbering (country)
                 meta = mod.make(ep, os.path.join(ROOT, fn))
                 # avoid repeating a title used in the last 14 days (scheduled log + this run)
