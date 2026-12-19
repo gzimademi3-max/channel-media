@@ -65,8 +65,8 @@ def mixc(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
 
 
 class Video:
-    def __init__(self, n, k=12):
-        self.n = n; self.s = s = find(n, k); self.k = k; top, bot, c0, c1, c2 = PAL[n % len(PAL)]
+    def __init__(self, n, k=None):
+        k = k or rings(n); self.n = n; self.s = s = find(n, k); self.k = k; top, bot, c0, c1, c2 = PAL[n % len(PAL)]
         self.col = [mixc(c0, c1, 2 * u) if u < .5 else mixc(c1, c2, 2 * u - 1) for u in (i / (k - 1) for i in range(k))]
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.clip(np.hypot(xx - CX, yy - CY) / 1150, 0, 1)[..., None]
         bg = np.array(top, np.float32) * (1 - d) + np.array(bot, np.float32) * d; bg += np.random.default_rng(1).uniform(-1.2, 1.2, (H, W, 1)); self.bg = np.clip(bg, 0, 255).astype(np.uint8)
@@ -98,7 +98,7 @@ class Video:
         al = sp[..., 3:].astype(np.float32) * (a / 255); R = f[y0:y0 + h, x0:x0 + w]; R[:] = (R * (1 - al) + sp[..., :3] * al).astype(np.uint8)
 
     def frame(self, t):
-        s = self.s; fi = min(len(s["path"]) - 1, int(t * FPS)); bx, by, cur = s["path"][fi]; L = np.zeros((H, W, 3), np.uint8); SH = 4; F = 1 << SH
+        s = self.s; fi = min(len(s["path"]) - 1, int(t * FPS)); bx, by, cur = s["path"][fi]; L = np.zeros((H * 2, W * 2, 3), np.uint8); SH = 4; F = 2 << SH   # 2x gezeichnet, dann verkleinert
         P = lambda x, y: (int(round((CX + x) * F)), int(round((CY + y) * F)))
         lasthit = {}
         for h in s["hits"]:
@@ -108,28 +108,29 @@ class Video:
             a = math.degrees(s["a0"][i] + s["om"][i] * t); gp = math.degrees(s["gap"][i]); fl = 0
             if i in lasthit: fl = math.exp(-(t - lasthit[i][0]) * 9)
             act = i == cur; col = mixc(self.col[i], (255, 255, 255), .75 * fl); dim = 1 if act else .74; col = tuple(v * dim for v in col); rr = s["rad"][i] + 7 * fl
-            ang = np.radians(np.linspace(a + gp, a + 360, 150)); pl = np.stack([(CX + rr * np.cos(ang)) * F, (CY + rr * np.sin(ang)) * F], 1).round().astype(np.int32)
-            cv2.polylines(L, [pl], False, col, TH + (3 if act else 0), cv2.LINE_AA, SH); cv2.polylines(L, [pl], False, mixc(col, (255, 255, 255), .5 if act else .22), 3, cv2.LINE_AA, SH)
+            ang = np.radians(np.linspace(a + gp, a + 360, 260)); pl = np.stack([(CX + rr * np.cos(ang)) * F, (CY + rr * np.sin(ang)) * F], 1).round().astype(np.int32)
+            cv2.polylines(L, [pl], False, col, 2 * (TH + (3 if act else 0)), cv2.LINE_AA, SH); cv2.polylines(L, [pl], False, mixc(col, (255, 255, 255), .5 if act else .22), 6, cv2.LINE_AA, SH)
         for t0, rad, a, w, sp, spin, life, col in self.sh:          # Splitter fliegen weg
             u = (t - t0) / life
             if 0 <= u < 1:
                 dt = t - t0; r2 = rad + sp * dt * (1 - .35 * u); mx, my = r2 * math.cos(a), r2 * math.sin(a) + 420 * dt * dt; rot = a + spin * dt; q = np.linspace(-w / 2, w / 2, 8) * (1 - .6 * u) + rot
-                pl = np.stack([(CX + mx + rad * (np.cos(q) - math.cos(rot))) * F, (CY + my + rad * (np.sin(q) - math.sin(rot))) * F], 1).round().astype(np.int32); cv2.polylines(L, [pl], False, tuple(v * (1 - u) for v in col), max(2, int(TH * (1 - .5 * u))), cv2.LINE_AA, SH)
+                pl = np.stack([(CX + mx + rad * (np.cos(q) - math.cos(rot))) * F, (CY + my + rad * (np.sin(q) - math.sin(rot))) * F], 1).round().astype(np.int32); cv2.polylines(L, [pl], False, tuple(v * (1 - u) for v in col), max(3, int(2 * TH * (1 - .5 * u))), cv2.LINE_AA, SH)
         bc = self.col[min(cur, self.k - 1)] if cur < self.k else (255, 255, 255)
         fj = 4 * fi; tr = s["fine"][max(0, fj - 48):fj + 1]; m = len(tr)  # Schweif
         if t < s["brk"][-1][0] + .6:
             for j in range(1, m):
-                u = j / m; cv2.line(L, P(*tr[j - 1][:2]), P(*tr[j][:2]), tuple(v * (.08 + .8 * u * u) for v in bc), max(2, int(2 * BR * .95 * u ** .8)), cv2.LINE_AA, SH)
+                u = j / m; cv2.line(L, P(*tr[j - 1][:2]), P(*tr[j][:2]), tuple(v * (.08 + .8 * u * u) for v in bc), max(3, int(4 * BR * .95 * u ** .8)), cv2.LINE_AA, SH)
         for t0, x, y, vx, vy, col, sz, life in self.parts:
             u = (t - t0) / life
             if 0 <= u < 1:
-                dt = t - t0; cv2.line(L, P(x + vx * dt * .9, y + vy * dt * .9 + 260 * dt * dt), P(x + vx * dt, y + vy * dt + 300 * dt * dt), tuple(v * (1 - u) for v in mixc(col, (255, 255, 255), .4)), max(1, int(sz * 1.4)), cv2.LINE_AA, SH)
+                dt = t - t0; cv2.line(L, P(x + vx * dt * .9, y + vy * dt * .9 + 260 * dt * dt), P(x + vx * dt, y + vy * dt + 300 * dt * dt), tuple(v * (1 - u) for v in mixc(col, (255, 255, 255), .4)), max(2, int(sz * 2.8)), cv2.LINE_AA, SH)
         if abs(by) < 1400 and abs(bx) < 900: cv2.circle(L, P(bx, by), BR * F, tuple(int(v) for v in mixc(bc, (255, 255, 255), .55)), -1, cv2.LINE_AA, SH); cv2.circle(L, P(bx, by), int(BR * .62 * F), (255, 255, 255), -1, cv2.LINE_AA, SH)
         kick = 0.0; wave_ = None
         for tb, c, *_ in s["brk"]:
             if 0 <= t - tb < .5: kick = math.exp(-(t - tb) * 10) * (1.8 if c == self.k - 1 else 1); wave_ = (t - tb, c)
         if wave_ and wave_[0] < .45:
-            u = wave_[0] / .45; cv2.circle(L, P(0, 0), int((s["rad"][wave_[1]] + 230 * u) * F), tuple(v * .55 * (1 - u) ** 2 for v in self.col[wave_[1]]), max(1, int(16 * (1 - u))), cv2.LINE_AA, SH)
+            u = wave_[0] / .45; cv2.circle(L, P(0, 0), int((s["rad"][wave_[1]] + 230 * u) * F), tuple(v * .55 * (1 - u) ** 2 for v in self.col[wave_[1]]), max(1, int(32 * (1 - u))), cv2.LINE_AA, SH)
+        L = cv2.resize(L, (W, H), interpolation=cv2.INTER_AREA)
         sm = cv2.resize(L, (W // 4, H // 4), interpolation=cv2.INTER_AREA); g1 = cv2.GaussianBlur(sm, (0, 0), 3.2); g2 = cv2.GaussianBlur(sm, (0, 0), 15); gl = cv2.addWeighted(g1, .75, g2, 1.05 + .9 * min(1, kick), 0); f = cv2.add(self.bg, cv2.resize(gl, (W, H), interpolation=cv2.INTER_LINEAR)); f = cv2.add(f, L)
         z = 1 + .022 * min(1.6, kick); left = self.k - cur
         if left == 1: z += .035 * C.ease_io(C.clamp((t - s["brk"][-2][0]) / 1.2))
@@ -168,9 +169,20 @@ class Video:
 
 def render(v, out):
     wav = out + ".wav"; v.audio(wav)
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out + ".tmp.mp4"], stdin=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out + ".tmp.mp4"], stdin=subprocess.PIPE)
     for i in range(int(DUR * FPS)): p.stdin.write(v.frame(i / FPS).tobytes())
     p.stdin.close(); assert p.wait() == 0; os.replace(out + ".tmp.mp4", out); os.remove(wav)
+
+
+rings = lambda n: [12, 10, 14, 11, 13][n % 5]
+
+def make(ep, out, preview=None):
+    n = ep["n"]; k = rings(n)
+    if preview is None: render(Video(n), out)
+    T = [f"Can 1 Glowing Ball Escape {k} Rings? 🔥", f"{k} Neon Rings, 1 Way Out 🌀", f"Wait For The Last Ring… {k} To Break 😱", f"Will It Find All {k} Gaps? 🟡", f"How Many Bounces To Escape {k} Rings? 🔊", f"The Last Ring Is The Hardest – {k} To Go 😬",
+         f"{k} Spinning Rings – Does It Get Out? 👀", f"Only Through The Gap: Can It Beat {k} Rings? 🌀", f"Guess The Bounces: 1 Ball vs {k} Rings 🔢", f"Escape The Glow – {k} Rings Left 🔥", f"Every Ring Plays A Higher Note 🔊 Can It Escape {k}?", f"Trapped In Neon: {k} Rings To Break 😮"]
+    d = (f"One ball, {k} spinning rings, one gap in each – and it can only leave through the gap. How many bounces does it need? Guess in the comments 👇\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab")
+    return {"title": T[(n + ep.get("tshift", 0)) % len(T)] + " #shorts", "description": d, "tags": ["satisfying", "oddly satisfying", "physics simulation", "bouncing ball", "ball escape", "simulation"], "kids": "no"}
 
 
 if __name__ == "__main__":

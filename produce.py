@@ -69,6 +69,17 @@ def uses_old(ch, day, slot2, slot3=False):
     swap = day >= AB_SWAP_FROM.get(ch, "9999") and dt.date.fromisoformat(day).toordinal() % 2 == 1
     return bool(slot2) != swap
 
+# Neue Optik als A/B (Nutzer 19.12.2026 nachmittags): täglich 1 Short pro Kanal im neuen Stil, der Slot wechselt täglich, damit die Uhrzeit das Ergebnis nicht verfälscht.
+import kingdom_relief, bounce_glow
+STYLE = {"kingdom": (kingdom_relief, "kingdom_relief", ["main", "slot3", "slot2"]), "bounce": (bounce_glow, "bounce_glow", ["main", "slot2", "slot3", "slot4"])}
+STYLE_FROM = "2026-12-20"
+
+def style_for(ch, day, slot):
+    """(Modul, Schlüssel), falls dieser Termin im neuen Stil produziert wird."""
+    if ch not in STYLE or day < STYLE_FROM: return None
+    mod, key, rot = STYLE[ch]
+    return (mod, key) if rot[(dt.date.fromisoformat(day) - dt.date(2026, 12, 20)).days % len(rot)] == slot else None
+
 def load(p, default):
     try: return json.load(open(os.path.join(ROOT, p)))
     except FileNotFoundError: return default
@@ -137,6 +148,8 @@ def main():
                     if day.isoformat() < fr.get(ch, "2000-01-01"): continue
             skip = set(load("data/skip_slots.json", []))
             sk = ch + "_mid" if (ch == "brainweather" and a.slot2) else ch
+            st = None if a.time else style_for(ch, day.isoformat(), "slot4" if a.slot4 else "slot3" if a.slot3 else "slot2" if a.slot2 else "main")
+            if st: mod, sk = st
             for k in range(a.per_day):
                 i = state.get(sk, 0); ep = episode(ch, i, a.slot2)
                 if ep is None:

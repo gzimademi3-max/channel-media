@@ -147,7 +147,7 @@ class Video:
         tgt = [rank.index(k) for k in range(K)]; self.ypos = [float(v) for v in tgt] if self.ypos is None else [p + (v - p) * .42 for p, v in zip(self.ypos, tgt)]
         for k in sorted(range(K), key=lambda k: -self.ypos[k]):
             p = self.ypos[k]; r = int(round(p)); x = 40 + (r // 3) * 506; y = 296 + int((p - 3 * (r // 3)) * 80) ; out = pc[k] <= 0; y = max(288, min(y, 296 + 160))
-            self.box(f, x, y, x + 494, y + 70, 16, dark, .72); w = int(494 * min(1, pc[k] / max(45, pc.max())))
+            self.box(f, x, y, x + 494, y + 70, 16, tuple(v + 8 for v in dark), 1); w = int(494 * min(1, pc[k] / max(45, pc.max())))
             if w > 34 and not out: self.box(f, x, y, x + w, y + 70, 16, self.col[k], .55)
             self.box(f, x + 12, y + 14, x + 54, y + 56, 10, self.col[k], .3 if out else 1); self.txt(f, self.nm[k], 44, WH, x + 68, y + 35, 3, .4 if out else 1, 1, "l", C.F_BOLD)
             self.txt(f, "OUT" if out else f"{pc[k]:.0f}%", 46, (255, 110, 104) if out else WH, x + 478, y + 35, 3, 1, 1, "r")
@@ -209,6 +209,24 @@ class Video:
         with wave.open(path, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((o * 32767).astype(np.int16).tobytes())
 
 
+def encode(v, out):
+    wav = out + ".wav"; v.audio(wav); p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out + ".tmp.mp4"], stdin=subprocess.PIPE)
+    for i in range(int(DUR * FPS)): p.stdin.write(v.frame(i / FPS).tobytes())
+    p.stdin.close(); assert p.wait() == 0; os.replace(out + ".tmp.mp4", out); os.remove(wav)
+
+
+TITLES = ["6 Kingdoms, Equal Start – Pick A Color 🗺️", "Same Size, Same Chance – Which Color Wins? ⚔️", "Who Gets Wiped Out First? Pick A Color 😱", "Pick A Color – The Crown Keeps Moving 👑", "Can The Smallest Kingdom Come Back? 👀",
+          "Plague, War, Golden Age – Does Your Color Survive? 🏰", "6 Colors, 1 New Island – Choose Fast 🏝️", "Who Wears The Crown In Year 1000? 👑", "Fair Start, Brutal Ending – Pick A Color ⚔️", "Your Color Gets 1/6 Of The Island – Enough? 🗺️",
+          "One Great General Changes Everything ⚔️ Pick A Color", "Which Kingdom Falls, Which One Rises? 🏰", "Pick A Color And Watch The Crown 👑", "New Island, 6 Kingdoms – Who Takes It All? 🏝️", "Is Your Color Out Before Year 1000? 😬", "The Leader Is Never Safe – Pick A Color 👀",
+          "Everyone Starts Equal. Who Ends On Top? 👑", "6 Equal Kingdoms Go To War – Pick Yours ⚔️", "How Long Does Your Kingdom Last? ⏳", "Last Minute Takeover? Pick A Color 🗺️"]
+
+def make(ep, out, preview=None):
+    if preview is None: encode(Video(ep["n"]), out)
+    d = ("6 fictional kingdoms start with exactly the same amount of land. Wars, plagues and golden ages decide who owns the island in year 1000. Pick your color in the first 2 seconds – did it win? Comment your color! 👇\n\n"
+         "All worlds and kingdoms are fictional and randomly simulated by Pick A Kingdom.\n\n#shorts #simulation #mapsimulation #kingdoms #pickacolor")
+    return {"title": TITLES[(ep["n"] + ep.get("tshift", 0)) % len(TITLES)] + " #shorts", "description": d, "tags": ["kingdom simulation", "map simulation", "pick a color", "fantasy map", "1000 years", "simulation"], "kids": "no"}
+
+
 if __name__ == "__main__":
     import time; t0 = time.time(); v = Video(int(sys.argv[2])); s = v.s; print("Suche", round(time.time() - t0), "s,", v.tries, "Verlaeufe; Start", s["pc"][0].round(1), "Ende", s["pc"][-1].round(1)); print("Fuehrung", [(round(a / FPS, 1), v.nm[k]) for a, k in s["lead"]], "Aus", [(round(a / FPS, 1), v.nm[k]) for a, k, _ in s["dead"]], "Ereignisse", [(round(a / FPS, 1), e, v.nm[k]) for a, e, k in s["evs"]], "Sieger", v.nm[s["win"]], v.cn[s["win"]])
     if len(sys.argv) > 3:
@@ -217,7 +235,5 @@ if __name__ == "__main__":
             if any(0 <= i / FPS - x < 1 / FPS - 1e-9 for x in T) or any(0 < x - i / FPS < .5 for x in T): fr = v.frame(i / FPS)
             if any(0 <= i / FPS - x < 1 / FPS - 1e-9 for x in T): cv2.imwrite(f"{sys.argv[1]}_{i / FPS:05.2f}.png", fr[..., ::-1])
     else:
-        out = sys.argv[1]; wav = out + ".wav"; v.audio(wav); p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out + ".tmp.mp4"], stdin=subprocess.PIPE)
-        for i in range(int(DUR * FPS)): p.stdin.write(v.frame(i / FPS).tobytes())
-        p.stdin.close(); assert p.wait() == 0; os.replace(out + ".tmp.mp4", out); os.remove(wav)
+        encode(v, sys.argv[1])
     print("gesamt", round(time.time() - t0), "s")

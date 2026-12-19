@@ -1008,11 +1008,12 @@
  {
   "channel": "kingdom",
   "file": "media/kingdom_0018.mp4",
-  "date": "2026-12-23T17:00:00Z",
+  "date": "2026-12-28T08:10:00Z",
   "title": "7 Colors, 1,000 Years – Which One Are You? 👑 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/13/b11088283d7758dc4c56137237a49da0.mp4",
-  "moved_from": "2026-12-17T11:40:00Z",
-  "ab": "new"
+  "moved_from": "2026-12-23T17:00:00Z",
+  "ab": "new",
+  "variant": "neu"
  },
  {
   "channel": "whichismore",
@@ -1190,11 +1191,12 @@
  {
   "channel": "bounce",
   "file": "media/bounce_0020.mp4",
-  "date": "2026-12-24T19:30:00Z",
+  "date": "2026-12-28T08:40:00Z",
   "title": "Will The Ball Escape All 16 Rings? 🌀 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/13/c45a514eb9669386e33567f8a10c897a5.mp4",
-  "moved_from": "2026-12-18T13:20:00Z",
-  "ab": "new"
+  "moved_from": "2026-12-24T19:30:00Z",
+  "ab": "new",
+  "variant": "neu"
  },
  {
   "channel": "pixelcut",
@@ -1381,9 +1383,11 @@
  {
   "channel": "kingdom",
   "file": "media/kingdom_0023.mp4",
-  "date": "2026-12-20T17:00:00Z",
+  "date": "2026-12-27T11:40:00Z",
   "title": "Pick A Color – Only The Biggest Survives Year 1000 ⚔️ #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/13/e95ab635f177ac3113f08214816210678.mp4"
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/13/e95ab635f177ac3113f08214816210678.mp4",
+  "variant": "neu",
+  "moved_from": "2026-12-20T17:00:00Z"
  },
  {
   "channel": "whichismore",
@@ -1409,9 +1413,11 @@
  {
   "channel": "bounce",
   "file": "media/bounce_0025.mp4",
-  "date": "2026-12-20T19:30:00Z",
+  "date": "2026-12-27T08:40:00Z",
   "title": "1 Ball Becomes 100? Every Bounce Splits It 😮 #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/13/98f8890260ef3610fd810f5a7f6ccdb67b.mp4"
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/13/98f8890260ef3610fd810f5a7f6ccdb67b.mp4",
+  "variant": "neu",
+  "moved_from": "2026-12-20T19:30:00Z"
  },
  {
   "channel": "pixelcut",
@@ -1447,11 +1453,12 @@
  {
   "channel": "kingdom",
   "file": "media/kingdom_0024.mp4",
-  "date": "2026-12-26T17:00:00Z",
+  "date": "2026-12-28T17:00:00Z",
   "title": "6 Colors, 1 Island, 1 Winner ⚔️ Pick Yours! #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/13/482a7dbde3f1b813ecdf10710175d910efb.mp4",
-  "moved_from": "2026-12-20T11:40:00Z",
-  "ab": "new"
+  "moved_from": "2026-12-26T17:00:00Z",
+  "ab": "new",
+  "variant": "neu"
  },
  {
   "channel": "whichismore",
@@ -1984,10 +1991,12 @@
  {
   "channel": "bounce",
   "file": "media/bounce_v12_0029.mp4",
-  "date": "2026-12-21T13:20:00Z",
+  "date": "2026-12-27T13:20:00Z",
   "title": "1 Ball vs The Whole Circle – Can It Fill It? 😮 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/13/1f2dca3bdb638901bef45b366ef8e2fd.mp4",
-  "ab": "old_v12"
+  "ab": "old_v12",
+  "variant": "alt_v12",
+  "moved_from": "2026-12-21T13:20:00Z"
  },
  {
   "channel": "twopaths",
@@ -2034,9 +2043,11 @@
  {
   "channel": "kingdom",
   "file": "media/kingdom_0027.mp4",
-  "date": "2026-12-22T11:40:00Z",
+  "date": "2026-12-29T08:10:00Z",
   "title": "7 Colors, 1 Island – Which Color Rules At Year 1000? 🗺️ #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/14/fb3bad1bbeab1a2dcbdd487f31512f6b.mp4"
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/14/fb3bad1bbeab1a2dcbdd487f31512f6b.mp4",
+  "variant": "alt_v12",
+  "moved_from": "2026-12-22T11:40:00Z"
  },
  {
   "channel": "whichismore",
@@ -2076,9 +2087,11 @@
  {
   "channel": "bounce",
   "file": "media/bounce_0032.mp4",
-  "date": "2026-12-22T08:40:00Z",
+  "date": "2026-12-28T13:20:00Z",
   "title": "Will The Ball Escape All 18 Rings? 🌀 #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/14/ce710f0d4942b9108cfd0eae4c965e55f1.mp4"
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/14/ce710f0d4942b9108cfd0eae4c965e55f1.mp4",
+  "variant": "neu",
+  "moved_from": "2026-12-22T08:40:00Z"
  },
  {
   "channel": "instagram",
@@ -2476,9 +2489,11 @@
  {
   "channel": "kingdom",
   "file": "media/kingdom_0030.mp4",
-  "date": "2026-12-25T11:40:00Z",
+  "date": "2026-12-29T11:40:00Z",
   "title": "5 Kingdoms, 1,000 Years – Is Your Color Still Alive? 👑 #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/17/ec89f848d6e8377843134baa1210db987.mp4"
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/17/ec89f848d6e8377843134baa1210db987.mp4",
+  "variant": "alt_v12",
+  "moved_from": "2026-12-25T11:40:00Z"
  },
  {
   "channel": "whichismore",
@@ -2504,9 +2519,11 @@
  {
   "channel": "bounce",
   "file": "media/bounce_0037.mp4",
-  "date": "2026-12-25T13:20:00Z",
+  "date": "2026-12-28T21:00:00Z",
   "title": "20 Rings, 1 Ball – Can It Escape? 😮 #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/17/10e1ff210ffd1fd8f271f781fcecf9e9bd.mp4"
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/17/10e1ff210ffd1fd8f271f781fcecf9e9bd.mp4",
+  "variant": "alt_v12",
+  "moved_from": "2026-12-25T13:20:00Z"
  },
  {
   "channel": "pixelcut",
@@ -2942,9 +2959,11 @@
  {
   "channel": "bounce",
   "file": "media/bounce_0040.mp4",
-  "date": "2026-12-26T08:40:00Z",
+  "date": "2026-12-29T08:40:00Z",
   "title": "18 Rings Left… Will It Escape? 😮 #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/18/c3a31810455c53edfdb07eb9e139468a1.mp4"
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/18/c3a31810455c53edfdb07eb9e139468a1.mp4",
+  "variant": "neu",
+  "moved_from": "2026-12-26T08:40:00Z"
  },
  {
   "channel": "pixelcut",
@@ -3054,9 +3073,11 @@
  {
   "channel": "kingdom",
   "file": "media/kingdom_0034.mp4",
-  "date": "2026-12-21T08:10:00Z",
+  "date": "2026-12-30T17:00:00Z",
   "title": "From Tiny Land To Empire – Which Color? 👑 #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/19/04be10ba968bc9efad7139e8acf7c552e.mp4"
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/19/04be10ba968bc9efad7139e8acf7c552e.mp4",
+  "variant": "neu",
+  "moved_from": "2026-12-21T08:10:00Z"
  },
  {
   "channel": "marble",
@@ -3222,9 +3243,11 @@
  {
   "channel": "bounce",
   "file": "media/bounce_0045.mp4",
-  "date": "2026-12-23T21:00:00Z",
+  "date": "2026-12-29T19:30:00Z",
   "title": "Ball Multiplier: From 1 To 50? 😮 #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/19/9c2a48ebe75b7265efa1bead9f11051080.mp4"
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/19/9c2a48ebe75b7265efa1bead9f11051080.mp4",
+  "variant": "neu",
+  "moved_from": "2026-12-23T21:00:00Z"
  },
  {
   "channel": "pixelcut",
@@ -3236,9 +3259,11 @@
  {
   "channel": "kingdom",
   "file": "media/kingdom_0037.mp4",
-  "date": "2026-12-24T08:10:00Z",
+  "date": "2026-12-30T11:40:00Z",
   "title": "Pick Your Kingdom – No Switching Sides 🤝 #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/19/41cbdbec2d310b6cbd5f54af340e75665.mp4"
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/19/41cbdbec2d310b6cbd5f54af340e75665.mp4",
+  "variant": "neu",
+  "moved_from": "2026-12-24T08:10:00Z"
  },
  {
   "channel": "marble",
