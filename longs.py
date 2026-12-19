@@ -1,0 +1,50 @@
+"""Lange Videos (Nutzer 19.12.2026: Pause aufgehoben). Höchstens 1 pro Tag über alle Kanäle, Slot 15:00 UTC.
+python3 longs.py --plan 2026-12-27         -> fehlende Tage + vorgesehener Kanal
+python3 longs.py --render 2026-12-20       -> rendert nach media/long/, Eintrag in media/long_manifest.json (ca. 10-15 Min, mit nohup starten)
+python3 longs.py --payload DATE VIDEO_URL [THUMB_URL]  -> JSON für integrationSchedulePostTool (URLs aus uploadFromUrlTool)
+python3 longs.py --done DATE VIDEO_URL     -> in log/long.json eintragen, Datei löschen
+Kanäle wechseln sich ab (nie zweimal hintereinander derselbe). Neue Formate in ROTATION ergänzen."""
+import datetime as dt, html, json, os, sys
+R = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [R, os.path.join(R, "tools")]
+import produce as P
+ROTATION = ["country", "kingdom"]          # ab 20.12.; gerade/ungerade Tage
+LOG, MAN = os.path.join(R, "log/long.json"), os.path.join(R, "media/long_manifest.json")
+THUMB_OK = {"kingdom", "trackball", "brainweather"}   # nur telefonisch verifizierte Kanäle dürfen eigene Vorschaubilder
+K_TITLES = ["12 Kingdoms, 1 Island, 1,000 Years – Pick Your Color", "Which Kingdom Rules After 1,000 Years? 12 Start, Pick One",
+            "I Simulated 12 Kingdoms For 1,000 Years – Who Survives?", "1,000 Years Of War On One Island – Choose Your Kingdom",
+            "From 12 Kingdoms To One Empire? A 1,000-Year Simulation", "Rise And Fall: 12 Kingdoms Fight For One Island"]
+rd = lambda p: json.load(open(p)) if os.path.exists(p) else []
+wr = lambda p, d: json.dump(d, open(p, "w"), ensure_ascii=False, indent=1)
+chan = lambda day: ROTATION[(dt.date.fromisoformat(day) - dt.date(2026, 12, 20)).days % len(ROTATION)]
+def guard(day, ch):
+    if sum(e["date"].startswith(day) for e in rd(LOG)) >= P.MAX_LONG_DAY: sys.exit(f"{day}: schon {P.MAX_LONG_DAY} langes Video geplant – Obergrenze, abgebrochen")
+    why = P.limit_hit(ch, day, rd(os.path.join(R, "log/scheduled.json")) + rd(LOG))
+    if why: sys.exit(f"{day} {ch}: {why}")
+def main():
+    a = sys.argv[1:]
+    if a[0] == "--plan":
+        have = {e["date"][:10] for e in rd(LOG)}; d = dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1)
+        while d.isoformat() <= a[1]:
+            if d.isoformat() not in have: print(d, chan(d.isoformat()))
+            d += dt.timedelta(days=1)
+    elif a[0] == "--render":
+        day = a[1]; ch = a[2] if len(a) > 2 else chan(day); guard(day, ch); no = sum(e["channel"] == ch for e in rd(LOG) + [m for m in rd(MAN) if m["date"][:10] != day]) + 1
+        seed = 1000 * no + int(day[5:7]) * 31 + int(day[8:]); fn = f"media/long/{ch}_long_{no:02d}.mp4"; out = os.path.join(R, fn); os.makedirs(os.path.dirname(out), exist_ok=True)
+        if ch == "country": import country_long as L; m = L.meta(L.render(out, seed, no))
+        else:
+            import kingdom_long as L; m = L.meta(L.render(out, seed)); m["title"] = K_TITLES[(no - 1) % len(K_TITLES)] + (f" #{no}" if no > len(K_TITLES) else "")
+        mb = os.path.getsize(out) / 1e6
+        if mb > 95: sys.exit(f"{fn}: {mb:.0f} MB, über 95 MB – nicht verwenden")
+        wr(MAN, [x for x in rd(MAN) if x["date"][:10] != day] + [dict(m, channel=ch, integration=P.CH[ch][0], file=fn, date=f"{day}T15:00:00Z")]); print("FERTIG", fn, f"{mb:.0f} MB", m["title"])
+    elif a[0] == "--payload":
+        e = next(x for x in rd(MAN) if x["date"][:10] == a[1]); guard(a[1], e["channel"]); att = {"path": a[2]}
+        if len(a) > 3 and e["channel"] in THUMB_OK: att["thumbnail"] = a[3]
+        print(json.dumps([{"integrationId": e["integration"], "isPremium": False, "date": e["date"], "shortLink": False, "type": "schedule",
+            "postsAndComments": [{"content": "".join(f"<p>{html.escape(l)}</p>" for l in e["description"].split("\n") if l.strip()), "attachments": [att]}],
+            "settings": [{"key": "title", "value": e["title"]}, {"key": "type", "value": "public"}, {"key": "selfDeclaredMadeForKids", "value": "no"}, {"key": "tags", "value": [{"value": t, "label": t} for t in e["tags"]]}]}], ensure_ascii=False))
+    elif a[0] == "--done":
+        m = rd(MAN); e = next(x for x in m if x["date"][:10] == a[1]); wr(LOG, rd(LOG) + [{k: e[k] for k in ("channel", "file", "date", "title")} | {"path": a[2]}]); wr(MAN, [x for x in m if x is not e])
+        for f in (e["file"], e["file"].replace(".mp4", "_thumb.png")):
+            if os.path.exists(os.path.join(R, f)): os.remove(os.path.join(R, f))
+        print("eingetragen", e["title"])
+if __name__ == "__main__": main()

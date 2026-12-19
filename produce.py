@@ -45,7 +45,7 @@ SLOT3_FROM = {c: "2026-12-20" for c in ("pixelcut", "country", "kingdom", "marbl
 
 # Harte Obergrenzen (Nutzer 19.12.2026: "das max soll nicht überschritten werden"). Gilt auch, wenn neue Kanäle dazukommen.
 MAX_PER_CHANNEL_DAY = 4   # Shorts + lange Videos pro Kanal und UTC-Tag
-MAX_LONG_DAY = 1          # lange Videos über alle Kanäle zusammen (VPS-RAM), siehe schedule_long.py
+MAX_LONG_DAY = 1          # lange Videos über alle Kanäle zusammen (VPS-RAM), siehe longs.py
 MAX_TOTAL_DAY = 90        # alle YouTube-Uploads zusammen (YouTube-Projekt erlaubt 100)
 
 def limit_hit(ch, day, entries):
@@ -146,7 +146,7 @@ def main():
                 when = dt.datetime(day.year, day.month, day.day, h, 0) + dt.timedelta(minutes=m + 120 * k)
                 if f"{ch}@{when:%Y-%m-%dT%H:%M}" in skip:
                     print(f"[{ch}] {when} bereits belegt (skip_slots) – übersprungen"); continue
-                why = limit_hit(ch, f"{when:%Y-%m-%d}", load("log/scheduled.json", []) + man)
+                why = limit_hit(ch, f"{when:%Y-%m-%d}", load("log/scheduled.json", []) + load("log/long.json", []) + man)
                 if why:
                     print(f"[{ch}] {when} {why} – NICHT produziert"); continue
                 ep = dict(ep, date=when.strftime("%Y-%m-%d"), slot2=bool(a.slot2), slot3=bool(a.slot3))  # series/part numbering (country)

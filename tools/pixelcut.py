@@ -160,6 +160,12 @@ CATEGORY = {"cat_beach": "an animal", "dog_party": "an animal", "frog": "an anim
             "saturn": "a planet", "donut": "a sweet treat", "penguin": "an animal", "lighthouse": "a building", "ice_cream": "a dessert", "balloon": "something that flies"}
 ORDER = ["saturn", "cat_beach", "donut", "lighthouse", "frog", "ice_cream", "rocket", "penguin", "pizza", "balloon", "coffee", "snowman", "whale", "cactus", "dog_party", "ghost"]
 SCENES = sorted(SCENES, key=lambda sc: ORDER.index(sc[0]))
+# 19.12.: 16 weitere Motive -> 32; Reihenfolge: 8 alte, 16 neue, 8 alte
+from pixelcut_scenes2 import SCENES2
+CATEGORY.update({x[0]: x[3] for x in SCENES2})
+SCENES = SCENES[:8] + [x[:3] for x in SCENES2] + SCENES[8:]
+NOUN = {"something in space": "Space Picture", "something wintery": "Winter Picture", "something spooky": "Spooky Picture", "something that flies": "Flying Object",
+        "something from the forest": "Forest Picture"}  # für Titel wie "Guess The <Noun>"
 THEMES = [((26, 18, 48), (36, 24, 70), (255, 205, 60)), ((10, 24, 40), (16, 46, 70), (120, 220, 255)), ((32, 12, 24), (60, 20, 40), (255, 140, 170)),
           ((14, 28, 18), (22, 52, 32), (170, 255, 120)), ((30, 22, 10), (58, 40, 16), (255, 190, 90))]
 
@@ -261,18 +267,18 @@ def make(ep, out, preview=None):
     v = Video(ep["n"])
     C.render(v.frame, DUR, out, ["playful", "tension", "nature"][ep["n"] % 3], ep["n"], preview, sfx=None if preview else v.sfx)
     # 13.12. (Fable): only concrete titles with a number or a hint (vague titles had 0-view starts)
-    cat = CATEGORY[v.name].title()
+    cat = CATEGORY[v.name].title(); noun = NOUN.get(CATEGORY[v.name], cat.split(" ", 1)[-1])
     T = ["Can You Guess It After 8 Cuts? 🔪", f"Hint: It's {cat} – Guess It 🔪", "Guess The Picture Before The Last Cut 🔪", "Can You Guess It Before Cut 10? 🔪",
          f"It's {cat}… But Which One? 🔪", "Bet You Can't Guess It By Cut 6 🔪", f"Hint: {cat} – How Many Cuts Do You Need? 🔪", "14 Cuts, 1 Picture – Guess It By Cut 7 🔪",
-         f"Guess The {cat.split(' ', 1)[-1].title()} Before Cut 9 🔪", "Can You Name It Before Cut 5? 🔪", f"Blurry {cat.split(' ', 1)[-1].title()} – Guess It In 10 Cuts 🔪",
+         f"Guess The {noun} Before Cut 9 🔪", "Can You Name It Before Cut 5? 🔪", f"Blurry {noun} – Guess It In 10 Cuts 🔪",
          "1 Pixel Becomes A Picture – Guess It By Cut 8 🔪", f"{cat}: Can You Guess It Before Cut 11? 🔪", "Name It Before Cut 6 – Comment Your Guess 🔪",
          "What Is The Knife Hiding? 🔪", "Each Cut Shows More – When Do You Know? 👀", "How Early Can You Guess This Picture? 🔪", f"Looks Like Nothing… But It's {cat} 🔪",
          "First Guess Only – What Is It? 🤔", "Guess It Before The Pixels Get Small 🔪", "Which Cut Gives It Away? 👀", f"{cat} Hidden In Pixels – Can You See It? 🔍",
-         "Keep Cutting Until You See It 🔪", "Blocks First, Picture Later – Guess It 🧩", "Did You Know It Before The End? 🔪", f"Mystery {cat.split(' ', 1)[-1].title()} – What Is It? 🔍",
+         "Keep Cutting Until You See It 🔪", "Blocks First, Picture Later – Guess It 🧩", "Did You Know It Before The End? 🔪", f"Mystery {noun} – What Is It? 🔍",
          "Big Pixels, Small Clue – Guess It 🔍", "Slice By Slice: What Is This? 🔪", "Can You Solve It With Half The Cuts? 🤔", f"One Clue: {cat}. Name It! 🔪",
-         "Say Your Guess Out Loud Before Cut 8 🔪", "The Colors Are The Clue – What Is It? 🎨", "Stop When You Know It 🔪", f"Spot The {cat.split(' ', 1)[-1].title()} In The Blur 👀",
+         "Say Your Guess Out Loud Before Cut 8 🔪", "The Colors Are The Clue – What Is It? 🎨", "Stop When You Know It 🔪", f"Spot The {noun} In The Blur 👀",
          "Would You Guess It Before Your Friends? 🔪", "From 1 Block To A Full Picture – Guess It 🧩", "What Do You See After 5 Cuts? 👀", f"Your Only Hint Is {cat} 🤔",
-         "The Knife Knows – Do You? 🔪", "Guess First, Watch Later 👀", "Too Blurry? Give It 3 More Cuts 🔪", f"Pixel Puzzle: Which {cat.split(' ', 1)[-1].title()} Is It? 🧩",
+         "The Knife Knows – Do You? 🔪", "Guess First, Watch Later 👀", "Too Blurry? Give It 3 More Cuts 🔪", f"Pixel Puzzle: Which {noun} Is It? 🧩",
          "What Is Behind The Big Pixels? 🔍", "Can You Read This Picture Early? 👀", "Cut By Cut It Gets Clearer – Guess Now 🔪", "Comment The Cut Where You Knew It 🔪",
          "Only Colors At First – Can You Tell? 🎨", "A Sharp Knife And A Blurry Picture – Guess It 🔪", "Your Best Guess At Cut 4? 🤔", "How Sharp Are Your Eyes? Guess The Picture 👀",
          "It Was There All Along – Did You See It? 👀", "Pause At Cut 6 And Guess 🔪", "What Will The Last Cut Show? 🔪", "Guess The Hidden Picture In Time ⏱️"]

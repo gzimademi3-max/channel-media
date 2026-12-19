@@ -275,7 +275,7 @@ def champion(ep):
     for fn in ("log/scheduled.json", "media/manifest.json"):
         try: rows += _json.load(open(_os.path.join(root, fn)))
         except Exception: pass
-    hit = [e for e in rows if e.get("channel") == "country" and e.get("date", "").startswith(prev) and int(e["date"][11:13]) >= 10 and (int(e["date"][11:13]) < 15) == slot2]  # 08:xx = slot3, nicht Teil der Serien
+    hit = [e for e in rows if e.get("channel") == "country" and e.get("date", "").startswith(prev) and int(e["date"][11:13]) >= 10 and e["date"][:16] != "2026-12-19T14:20" and (int(e["date"][11:13]) < 15) == slot2]  # 08:xx = slot3, nicht Teil der Serien
     res = None
     if hit:
         n = int(hit[-1]["file"].split("_")[-1].split(".")[0])
