@@ -57,13 +57,22 @@ def score(s):
     return 8 * last + .5 * min(len(L), 12) + .7 * len({k for _, k in L}) - .12 * (p[int(N * .85), 0] - p[int(N * .85), 1]) - .4 * max(0, early - 4) + .15 * (100 / K - s["pc"][:int(N * .7), s["win"]].min())
 
 
+def _try(a): s = simulate(ISL(a[0]), a[1]); return score(s), s["seed"]
+
+def island(seed): return next(q for q in (KR.Island(seed % 9973 + 301 + 10007 * z) for z in range(60)) if q.ys.min() > 4 and q.xs.min() > 4 and q.ys.max() < G - 5 and q.xs.max() < G - 5 and (q.ys <= q.ys.min() + 1).sum() < 34 and (q.xs <= q.xs.min() + 1).sum() < 34 and (q.ys >= q.ys.max() - 1).sum() < 34 and (q.xs >= q.xs.max() - 1).sum() < 34)
+_isl = {}
+def ISL(seed):
+    if seed not in _isl: _isl[seed] = island(seed)
+    return _isl[seed]
+
 class Video:
     def __init__(self, seed):
-        self.seed = seed; isl = next(q for q in (KR.Island(seed % 9973 + 301 + 10007 * z) for z in range(60)) if q.ys.min() > 4 and q.xs.min() > 4 and q.ys.max() < G - 5 and q.xs.max() < G - 5 and (q.ys <= q.ys.min() + 1).sum() < 34 and (q.xs <= q.xs.min() + 1).sum() < 34 and (q.ys >= q.ys.max() - 1).sum() < 34 and (q.xs >= q.xs.max() - 1).sum() < 34); self.isl = isl; best = None
-        for i in range(700):
-            s = simulate(isl, seed * 1009 + i); q = score(s)
-            if q is not None and (best is None or q > best[0]): best = (q, s["seed"])
+        self.seed = seed; isl = ISL(seed); self.isl = isl; best = None
+        pool = LK.pool()
+        for i, (q, sd) in enumerate(pool.imap(_try, [(seed, seed * 1009 + i) for i in range(700)], 5)):     # auf beiden Kernen, Reihenfolge bleibt
+            if q is not None and (best is None or q > best[0]): best = (q, sd)
             if best and i >= 260: break
+        pool.terminate()
         if not best: raise SystemExit("kein passender Verlauf")
         s = self.s = simulate(isl, best[1], True); print("Punkte", round(best[0], 2), "Versuche", i + 1, flush=True); rg = random.Random(seed); ix = list(range(K)); rg.shuffle(ix); self.cn = [CN[i] for i in ix]; self.col = [COL[i] for i in ix]; nm = []
         while len(nm) < K:
@@ -161,7 +170,7 @@ class Video:
         tg = self.rk[fi].astype(float); self.yp = tg.copy() if self.yp is None else self.yp + (tg - self.yp) * .16; mx = max(18, pc.max())
         for k in np.argsort(-self.yp):
             y = int(172 + self.yp[k] * 57); out = pc[k] <= 0; cv2.rectangle(f, (x0, y), (x1, y + 50), (13, 17, 30), -1); w = int((x1 - x0) * .99 * pc[k] / mx)
-            if w > 30: R = f[y:y + 50, x0:x0 + w]; cv2.addWeighted(R, .35, np.full_like(R, self.col[k]), .55, 0, dst=R)
+            if w > 30: R = f[y:y + 50, x0:x0 + w]; GK.tint(R, .35, self.col[k], .55)
             a = .35 if out else 1; cv2.rectangle(f, (x0 + 10, y + 9), (x0 + 42, y + 41), GK.ints(GK.mix((20, 22, 36), self.col[k], a)), -1, cv2.LINE_AA); cv2.rectangle(f, (x0 + 10, y + 9), (x0 + 42, y + 41), (235, 238, 250) if not out else (90, 92, 110), 2, cv2.LINE_AA)
             s = self.nm[k]; LK.left(f, s, 36, WH, x0 + 58, y + 25, 4, a, 300); LK.left(f, self.cn[k], 28, (214, 222, 240), x0 + 300, y + 25, 3, a, 200); LK.right(f, "OUT" if out else f"{pc[k]:.0f}%", 38, RED if out else WH, x1 - 14, y + 25, 4)
         # Verlauf
@@ -185,7 +194,7 @@ class Video:
         elif c in (2, 4) and 38 < lt < 45: self.band(f, 962, 1052, .72); self.put(f, "Is your color still alive? Comment it!", 56, GOLD, cx, 1008, 5, 1, 1 + .012 * math.sin(t * 6), maxw=920)
         elif u > 6 * CH - 12: self.put(f, f"{max(1, math.ceil(6 * CH - u))}", 150, GOLD, cx, 985, 9, 1, 1 + .18 * ((6 * CH - u) % 1))
 
-    def band(self, f, y0, y1, a): R = f[y0:y1, 30:MX + MS + 20]; cv2.addWeighted(R, 1 - a, np.full_like(R, (10, 12, 24)), a, 0, dst=R)
+    def band(self, f, y0, y1, a): R = f[y0:y1, 30:MX + MS + 20]; GK.tint(R, 1 - a, (10, 12, 24), a)
 
     def end(self, f, t):
         w = self.win; cx = MX + MS / 2; e = C.ease_out(min(1, t / .4)); self.band(f, 300, 830, .80 * e); self.crown(f, cx, 366, 58 * e + 1)

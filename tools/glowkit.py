@@ -8,17 +8,27 @@ D = ctypes.c_double; PD = ctypes.POINTER(D)
 ptr = lambda a: a.ctypes.data_as(PD)
 def arr(x): return np.ascontiguousarray(np.array(x, np.float64))
 
+_libs = {}
 def lib():
     src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sim2d.c"); so = os.path.join(tempfile.gettempdir(), f"sim2d_{int(os.path.getmtime(src))}.so")
-    if not os.path.exists(so): subprocess.run(["gcc", "-O2", "-ffp-contract=off", "-shared", "-fPIC", "-o", so + ".tmp", src, "-lm"], check=True); os.replace(so + ".tmp", so)
-    return ctypes.CDLL(so)
+    if not os.path.exists(so): tmp = f"{so}.{os.getpid()}"; subprocess.run(["gcc", "-O2", "-ffp-contract=off", "-shared", "-fPIC", "-o", tmp, src, "-lm"], check=True); os.replace(tmp, so)
+    if so not in _libs: _libs[so] = ctypes.CDLL(so)
+    return _libs[so]
+
+def _draw():
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "draw.c"); so = os.path.join(tempfile.gettempdir(), f"draw_{int(os.path.getmtime(src))}.so")
+    if not os.path.exists(so): tmp = f"{so}.{os.getpid()}"; subprocess.run(["gcc", "-O3", "-march=native", "-ffp-contract=off", "-shared", "-fPIC", "-o", tmp, src], check=True); os.replace(tmp, so)
+    L = ctypes.CDLL(so); V, Z, I = ctypes.c_void_p, ctypes.c_long, ctypes.c_int; L.blit_rgba.argtypes = [V, Z, V, Z, I, I, ctypes.c_float]; L.darken.argtypes = [V, Z, V, I, I]; return L
+_L = _draw()
 
 def mix(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
 def ints(c): return tuple(int(max(0, min(255, v))) for v in c)
 
-_txt = {}
+_txt, _fit = {}, {}
 def text(s, size, col, st=0, maxw=1000):
-    size = C.fit_size(s, C.F_BLACK, maxw, size, min(30, int(size * .6))); key = (s, size, col, st)
+    k = (s, maxw, size)
+    if k not in _fit: _fit[k] = C.fit_size(s, C.F_BLACK, maxw, size, min(30, int(size * .6)))
+    size = _fit[k]; key = (s, size, col, st)
     if key not in _txt: _txt[key] = np.asarray(C.text_sprite(s, C.F_BLACK, size, col, st))
     return _txt[key]
 
@@ -30,14 +40,28 @@ def blit(f, sp, cx, cy, a=1.0, sc=1.0):
     if x + w <= 0 or y + h <= 0 or x >= f.shape[1] or y >= f.shape[0]: return
     sp = sp[y0 - y:f.shape[0] - y, x0 - x:f.shape[1] - x]
     if not sp.size or sp.shape[0] < 1: return
-    R = f[y0:y0 + sp.shape[0], x0:x0 + sp.shape[1]]; al = sp[..., 3:].astype(np.float32) * (a / 255); R[:] = (R * (1 - al) + sp[..., :3] * al).astype(np.uint8)
+    R = f[y0:y0 + sp.shape[0], x0:x0 + sp.shape[1]]; _L.blit_rgba(R.ctypes.data, R.strides[0], sp.ctypes.data, sp.strides[0], R.shape[0], R.shape[1], a / 255)
 
 def put(f, s, size, col, cy, st=6, a=1.0, sc=1.0, cx=W / 2, maxw=1000): blit(f, text(s, size, col, st, maxw), cx, cy, a, sc)
 
+_pan = {}
 def panel(f, x0, y0, x1, y1, r=34, k=.45):
-    R = f[y0:y1, x0:x1]; m = np.zeros(R.shape[:2], np.uint8); cv2.rectangle(m, (r, 0), (x1 - x0 - r, y1 - y0), 255, -1); cv2.rectangle(m, (0, r), (x1 - x0, y1 - y0 - r), 255, -1)
-    for p in ((r, r), (x1 - x0 - r - 1, r), (r, y1 - y0 - r - 1), (x1 - x0 - r - 1, y1 - y0 - r - 1)): cv2.circle(m, p, r, 255, -1, cv2.LINE_AA)
-    al = (m.astype(np.float32) / 255 * (1 - k))[..., None]; R[:] = (R * (1 - al)).astype(np.uint8)
+    R = f[y0:y1, x0:x1]; key = (R.shape[0], R.shape[1], x1 - x0, y1 - y0, r, round(k, 3))
+    if key not in _pan:
+        m = np.zeros(R.shape[:2], np.uint8); cv2.rectangle(m, (r, 0), (x1 - x0 - r, y1 - y0), 255, -1); cv2.rectangle(m, (0, r), (x1 - x0, y1 - y0 - r), 255, -1)
+        for p in ((r, r), (x1 - x0 - r - 1, r), (r, y1 - y0 - r - 1), (x1 - x0 - r - 1, y1 - y0 - r - 1)): cv2.circle(m, p, r, 255, -1, cv2.LINE_AA)
+        if len(_pan) > 150: _pan.clear()
+        _pan[key] = np.ascontiguousarray(1 - m.astype(np.float32) / 255 * (1 - k)).astype(np.float32)
+    _L.darken(R.ctypes.data, R.strides[0], _pan[key].ctypes.data, R.shape[0], R.shape[1])
+
+_lut = {}
+def tint(R, a, col, b):
+    """wie addWeighted(R, a, einfarbige Flaeche, b): ueber eine Tabelle, gleiches Ergebnis"""
+    key = (a, tuple(int(c) for c in col), b)
+    if key not in _lut:
+        if len(_lut) > 2000: _lut.clear()
+        g = np.repeat(np.arange(256, dtype=np.uint8)[None, :, None], 3, 2); _lut[key] = cv2.addWeighted(g, a, np.full_like(g, col), b, 0)
+    cv2.LUT(R, _lut[key], dst=R)
 
 def sphere(tex, S, yaw=0.0):
     """Textur (S x S, RGB) als beleuchtete Kugel, RGBA."""

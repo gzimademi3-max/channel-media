@@ -10,32 +10,44 @@ INTRO, CARD, AFTER, LAST = 10.0, 4.2, 4.0, 17.0
 KIND = {"group": dict(len=(33, 46), lives=3, gap=32, ng=1, sl=0, R1=RG, title="3 lives each  ·  fall out and lose one"), "semi": dict(len=(44, 62), lives=3, gap=30, ng=1, sl=205, R1=RG, title="3 lives  ·  now with the spinner"), "final": dict(len=(72, 100), lives=5, gap=29, ng=2, sl=0, R1=345, title="5 lives  ·  two gaps  ·  the ring shrinks")}
 
 
+def sim(k, kind, adv, seed, s, quick):
+    """ein Durchgang mit Startwert s; quick: nur fuer die Suche (bricht frueh ab)"""
+    q = KIND[kind]; lo, hi = q["len"]; fr = int((hi + 6) * 30); nout = k - adv; r = random.Random(seed * 7919 + s); om = r.choice([-1, 1]) * r.uniform(.5, .8); g0 = q["gap"] * r.uniform(.85, 1.25); gap = K.arr([0] * (adv + 1) + [math.radians(g0 + 8 * (k - m) / max(1, nout - 1)) for m in range(adv + 1, k + 1)]); so = -math.copysign(r.uniform(.9, 1.3), om); a0 = r.uniform(0, math.tau); off = r.uniform(0, math.tau)
+    p = K.arr([[320 * math.cos(off + math.tau * i / k), 320 * math.sin(off + math.tau * i / k)] for i in range(k)]).ravel(); w = [r.uniform(0, math.tau) for _ in range(k)]; v = K.arr([[560 * math.cos(x), 560 * math.sin(x)] for x in w]).ravel(); out = np.zeros(fr * k * 2 + 2 * fr); ev = np.zeros(6 * 9000); left = K.ctypes.c_int()
+    m = K.lib().arena(k, K.D(R), K.D(RG - TH / 2), K.D(q["R1"] - TH / 2), K.D(hi), K.D(om), K.D(a0), q["ng"], K.ptr(gap), K.D(q["sl"]), K.D(so), adv, q["lives"], K.ctypes.c_uint(s + 1), K.ptr(p), K.ptr(v), fr, 14, K.D(90), K.D(570), K.ptr(out), K.ptr(ev), 9000, K.ctypes.byref(left), int(quick), K.D(hi))
+    if left.value != adv: return None
+    E = ev[:6 * m].reshape(-1, 6); O = E[E[:, 1] == 4]; T = O[:, 0]; dt = np.diff(T); V = E[(E[:, 1] == 2) | (E[:, 1] == 4)]
+    if not lo < T[-1] < hi or dt.min() < 1.8: return None
+    rest = [q["lives"] - int((V[:, 2] == i).sum()) for i in range(k)]; ve = np.diff(V[:, 0]); sc = dt.max() / T[-1] + .6 * abs(T[0] / T[-1] - .5) + ve.max() / 12 - .25 * (min(x for x in rest if x > 0) == 1) + .12 * (ve < .35).sum() / max(1, len(ve) / 8)
+    return float(sc) if quick else (sc, om, a0, so, out, E, O)
+
+def _block(a): k, kind, adv, seed, s0 = a; return [(q, s) for s in range(s0, s0 + BLOCK) if (q := sim(k, kind, adv, seed, s, True)) is not None]
+BLOCK = 60
+
 class Match:
-    def __init__(self, teams, kind, label, adv, seed):
-        self.teams, self.kind, self.label, self.adv = teams, kind, label, adv; q = KIND[kind]; self.q = q; k = self.k = len(teams); L = K.lib(); lo, hi = q["len"]; fr = int((hi + 6) * 30); best = None; nout = k - adv
-        for s in range(20000):
-            r = random.Random(seed * 7919 + s); om = r.choice([-1, 1]) * r.uniform(.5, .8); g0 = q["gap"] * r.uniform(.85, 1.25); gap = K.arr([0] * (adv + 1) + [math.radians(g0 + 8 * (k - m) / max(1, nout - 1)) for m in range(adv + 1, k + 1)]); so = -math.copysign(r.uniform(.9, 1.3), om); a0 = r.uniform(0, math.tau); off = r.uniform(0, math.tau)
-            p = K.arr([[320 * math.cos(off + math.tau * i / k), 320 * math.sin(off + math.tau * i / k)] for i in range(k)]).ravel(); w = [r.uniform(0, math.tau) for _ in range(k)]; v = K.arr([[560 * math.cos(x), 560 * math.sin(x)] for x in w]).ravel(); out = np.zeros(fr * k * 2 + 2 * fr); ev = np.zeros(6 * 9000); left = K.ctypes.c_int()
-            m = L.arena(k, K.D(R), K.D(RG - TH / 2), K.D(q["R1"] - TH / 2), K.D(hi), K.D(om), K.D(a0), q["ng"], K.ptr(gap), K.D(q["sl"]), K.D(so), adv, q["lives"], K.ctypes.c_uint(s + 1), K.ptr(p), K.ptr(v), fr, 14, K.D(90), K.D(570), K.ptr(out), K.ptr(ev), 9000, K.ctypes.byref(left))
-            if left.value != adv: continue
-            E = ev[:6 * m].reshape(-1, 6); O = E[E[:, 1] == 4]; T = O[:, 0]; dt = np.diff(T); V = E[(E[:, 1] == 2) | (E[:, 1] == 4)]
-            if not lo < T[-1] < hi or dt.min() < 1.8: continue
-            rest = [q["lives"] - int((V[:, 2] == i).sum()) for i in range(k)]; ve = np.diff(V[:, 0]); sc = dt.max() / T[-1] + .6 * abs(T[0] / T[-1] - .5) + ve.max() / 12 - .25 * (min(x for x in rest if x > 0) == 1) + .12 * (ve < .35).sum() / max(1, len(ve) / 8)
-            if best is None or sc < best[0]: best = (sc, om, a0, so, out, E, O)
-            if s > 3500: break
+    def __init__(self, teams, kind, label, adv, seed, pool):
+        self.teams, self.kind, self.label, self.adv = teams, kind, label, adv; q = KIND[kind]; self.q = q; k = self.k = len(teams); fr = int((q["len"][1] + 6) * 30); best = None; s0 = 0
+        while s0 < 20000 and not (best and s0 > 3500):           # blockweise auf beiden Kernen, Reihenfolge und Ergebnis wie nacheinander
+            n = 60 if s0 < 3600 else 4
+            for z in pool.map(_block, [(k, kind, adv, seed, s0 + i * BLOCK) for i in range(n)], 1):
+                for x in z:
+                    if x[1] > 3500 and best: continue
+                    if best is None or x[0] < best[0]: best = x
+            s0 += n * BLOCK
         if best is None: raise SystemExit(f"kein Verlauf {label}")
+        best = sim(k, kind, adv, seed, best[1], False)
         self.sc, self.om, self.a0, self.so, out, self.E, O = best; self.X = out[:fr * k * 2].reshape(fr, k, 2); self.gap = out[fr * k * 2:fr * k * 2 + fr]; self.ring = out[fr * k * 2 + fr:]; self.out = [(float(e[0]), int(e[2])) for e in O]; self.end = float(O[-1, 0]); self.loss = [(float(e[0]), int(e[2])) for e in self.E if e[1] in (2, 4)]; self.away = [(float(e[0]), int(e[2])) for e in self.E if e[1] == 5]
         self.thru = [teams[i] for i in range(k) if i not in [j for _, j in self.out]]; self.rank = self.thru + [teams[i] for _, i in reversed(self.out)]
 
 
 class Video:
     def __init__(self, seed, no=1):
-        self.seed, self.no = seed, no; rng = random.Random(seed); teams = list(range(30)); rng.shuffle(teams); self.names = [f[0] for f in CO.FLAGS[:30]]; self.groups = [teams[i * 5:i * 5 + 5] for i in range(6)]; self.ms = []; self.t = INTRO
+        self.seed, self.no = seed, no; rng = random.Random(seed); teams = list(range(30)); rng.shuffle(teams); self.names = [f[0] for f in CO.FLAGS[:30]]; self.groups = [teams[i * 5:i * 5 + 5] for i in range(6)]; self.ms = []; self.t = INTRO; pool = LK.pool()
         def add(kind, label, tm, adv, sd):
-            m = Match(tm, kind, label, adv, sd); m.t0 = self.t; m.start = m.t0 + CARD; m.stop = m.start + m.end; m.t1 = m.stop + (AFTER if kind != "final" else 2.4); self.t = m.t1; self.ms.append(m); print(label, round(m.end, 1), [round(a, 1) for a, _ in m.out], "weiter", [self.names[i] for i in m.thru], flush=True); return m.thru
+            m = Match(tm, kind, label, adv, sd, pool); m.t0 = self.t; m.start = m.t0 + CARD; m.stop = m.start + m.end; m.t1 = m.stop + (AFTER if kind != "final" else 2.4); self.t = m.t1; self.ms.append(m); print(label, round(m.end, 1), [round(a, 1) for a, _ in m.out], "weiter", [self.names[i] for i in m.thru], flush=True); return m.thru
         q = [add("group", f"GROUP {'ABCDEF'[g]}", self.groups[g], 2, seed * 31 + g) for g in range(6)]
         f = add("semi", "SEMI-FINAL 1", [q[0][0], q[1][1], q[2][0], q[3][1], q[4][0], q[5][1]], 3, seed * 31 + 11) + add("semi", "SEMI-FINAL 2", [q[0][1], q[1][0], q[2][1], q[3][0], q[4][1], q[5][0]], 3, seed * 31 + 12)
-        self.champ = add("final", "THE FINAL", f, 1, seed * 31 + 21)[0]; self.tend = self.t; self.dur = round(self.t + LAST); self.prep()
+        self.champ = add("final", "THE FINAL", f, 1, seed * 31 + 21)[0]; pool.terminate(); self.tend = self.t; self.dur = round(self.t + LAST); self.prep()
 
     def prep(self):
         self.tex = [CG.Video.clean(self, k, c) for _, k, c in CO.FLAGS[:30]]; self.hero = [K.sphere(cv2.resize(t, (420, 420), interpolation=cv2.INTER_AREA), 420) for t in self.tex]; z = lambda n: [cv2.resize(h, (n, n), interpolation=cv2.INTER_AREA) for h in self.hero]
@@ -98,7 +110,7 @@ class Video:
             for j in range(1, len(tr)): w = j / len(tr); cv2.line(g, G(*tr[j - 1]), G(*tr[j]), K.ints(v * .38 * w for v in c), max(1, int(20 * w)), cv2.LINE_AA)
         if m.q["sl"]:
             for s in range(3): w = m.so * t + math.tau * s / 3; e = (m.q["sl"] * math.cos(w), m.q["sl"] * math.sin(w)); cv2.line(g, G(0, 0), G(*e), K.ints(v * .6 for v in c2), 6, cv2.LINE_AA)
-        f = cv2.add(f, cv2.resize(cv2.addWeighted(cv2.GaussianBlur(g, (0, 0), 2.4), .6, cv2.GaussianBlur(g, (0, 0), 11), 1 + .5 * min(1, kick), 0), (W, H))); rr = Rg + 5 * min(1, kick)
+        g = g[:, :345]; L = f[:, :1380]; cv2.add(L, cv2.resize(cv2.addWeighted(cv2.GaussianBlur(g, (0, 0), 2.4), .6, cv2.GaussianBlur(g, (0, 0), 11), 1 + .5 * min(1, kick), 0), (1380, H)), dst=L); rr = Rg + 5 * min(1, kick)
         for A, B, b0 in arcs:
             cv2.polylines(f, [pl(rr, A, B)], False, K.ints(K.mix(col, (0, 0, 0), .35)), TH + 6, cv2.LINE_AA, SH); cv2.polylines(f, [pl(rr, A, B)], False, K.ints(col), TH - 2, cv2.LINE_AA, SH); cv2.polylines(f, [pl(rr + 3, A, B)], False, K.ints(K.mix(col, WH, .75)), 4, cv2.LINE_AA, SH)
             if gp > .06:

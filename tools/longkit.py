@@ -1,5 +1,5 @@
 """Helfer fuer lange Videos im neuen Standard (1920x1080): Hintergrund, Text, Ton in float32, Rendern in 2 Prozessen."""
-import math, os, subprocess, sys, wave
+import fcntl, math, os, subprocess, sys, wave
 import multiprocessing as mp
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -22,10 +22,12 @@ def save(S, path):
     k = int(.8 * S.sr); n[-k:] *= np.linspace(1, 0, k, dtype=np.float32)[:, None]
     with wave.open(path, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(S.sr); w.writeframes((n * 32767).astype(np.int16).tobytes())
 
+def pool(): return mp.get_context("forkserver").Pool(2)          # Suche nach Startwerten auf beiden Kernen
+
 def _part(v, a, b, out):
     cv2.setNumThreads(1); v.seek(a)
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-threads", "1", "-preset", "fast", "-crf", "23", "-maxrate", "1230k", "-bufsize", "4M", "-g", "60", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
-    for i in range(a, b): p.stdin.write(v.frame(i / FPS).tobytes())
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-threads", "1", "-preset", "fast", "-crf", "23", "-maxrate", f"{min(1350, int(92.5e6 * 8 / v.dur / 1000 - 128))}k", "-bufsize", "4M", "-g", "60", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE); fcntl.fcntl(p.stdin, 1031, 1 << 20)      # groessere Leitung zu ffmpeg
+    for i in range(a, b): p.stdin.write(v.frame(i / FPS).data)
     p.stdin.close(); sys.exit(p.wait())
 
 def render(v, out):

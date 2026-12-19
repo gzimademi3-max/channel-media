@@ -53,8 +53,8 @@ int multi(int maxb,double r,double Rg,double om,double a0,double gap,unsigned se
   } return ne; }
 // Turnier-Arena (country_long_glow.py): ng Luecken, optional Drehkreuz in der Mitte (sl>0), Ring schrumpft von R0 auf R1 bis T1. lives: Leben pro Kugel; nach Verlust Rueckkehr gegenueber der Luecke nach 0.9 s. Stoppt bei nstop uebrigen.
 // out: frames*k*2 Positionen, dann frames Lueckenbreite, dann frames Ringradius. ev: t, art (0 Ring 1 Ball-Ball 2 Leben weg 3 Kreuz 4 AUS), i, x, y, staerke (bei 2/4: Leben uebrig)
-int arena(int k,double r,double R0,double R1,double T1,double om,double a0,int ng,const double*gap,double sl,double so,int nstop,int nl,unsigned seed,double*p,double*v,int frames,int sub,double g,double spd,double*out,double*ev,int maxe,int*left){
-  double dt=1.0/(30.0*sub); int ne=0,in[32],n=k; double last[32]; int lv[32]; double back[32]; unsigned rs=seed*2654435761u+99u; for(int i=0;i<k;i++){in[i]=1;last[i]=-1;lv[i]=nl;back[i]=0;} double gp=gap[k],imp,hx,hy;
+int arena(int k,double r,double R0,double R1,double T1,double om,double a0,int ng,const double*gap,double sl,double so,int nstop,int nl,unsigned seed,double*p,double*v,int frames,int sub,double g,double spd,double*out,double*ev,int maxe,int*left,int quick,double hi){   // quick=1: nur Suche – sofort abbrechen, wenn der Verlauf unbrauchbar (<1.8 s zwischen zwei AUS, spaeter als hi) oder entschieden ist
+  double dt=1.0/(30.0*sub),lo4=-9; int ne=0,in[32],n=k; double last[32]; int lv[32]; double back[32]; unsigned rs=seed*2654435761u+99u; for(int i=0;i<k;i++){in[i]=1;last[i]=-1;lv[i]=nl;back[i]=0;} double gp=gap[k],imp,hx,hy;
   for(int f=0;f<frames;f++){ double Rg=R0+(R1-R0)*(f/30.0<T1?f/30.0/T1:1); for(int i=0;i<k;i++){out[(f*k+i)*2]=p[2*i];out[(f*k+i)*2+1]=p[2*i+1];} out[frames*k*2+f]=gp; out[frames*k*2+frames+f]=Rg;
    for(int q=0;q<sub;q++){ double t=(f*sub+q+1)*dt; double tg=n<=nstop?0:gap[n]; gp+=(tg-gp)*dt*3;
     for(int i=0;i<k;i++){ double*x=p+2*i,*y=x+1,*a=v+2*i,*b=a+1; *b+=(in[i]?g:1900)*dt; *x+=*a*dt;*y+=*b*dt;
@@ -63,7 +63,7 @@ int arena(int k,double r,double R0,double R1,double T1,double om,double a0,int n
       if(sl>0)for(int s=0;s<3;s++){double w=so*t+2.0943951*s; if(caps(x,y,a,b,r,0,0,sl*cos(w),sl*sin(w),11,.95,so,0,0,&imp,&hx,&hy)&&t-last[i]>.06){last[i]=t;EV(t,3,i,hx,hy,imp);}}
       d=sqrt(*x**x+*y**y);
       if(d+r>Rg){ double per=6.283185307/ng,th=fmod(atan2(*y,*x)-a0-om*t,per); if(th<0)th+=per; double m=asin(r/Rg)*.8;
-        if(th>m&&th<gp-m&&n>nstop){ if(d>Rg+r*.2){in[i]=0;lv[i]--;back[i]=t+.9; if(lv[i]==0){n--;EV(t,4,i,*x,*y,0);} else EV(t,2,i,*x,*y,lv[i]);} }
+        if(th>m&&th<gp-m&&n>nstop){ if(d>Rg+r*.2){in[i]=0;lv[i]--;back[i]=t+.9; if(lv[i]==0){n--;EV(t,4,i,*x,*y,0); if(quick){ if(t-lo4<1.8||t>hi){*left=-1;return ne;} lo4=t; if(n==nstop){*left=n;return ne;} } } else EV(t,2,i,*x,*y,lv[i]);} }
         else { double nx=*x/d,ny=*y/d,vn=*a*nx+*b*ny; if(vn>0){*a-=2*vn*nx;*b-=2*vn*ny; double w=om*Rg*.22; *a+=-ny*w;*b+=nx*w; if(t-last[i]>.06){last[i]=t;EV(t,0,i,*x+nx*r,*y+ny*r,vn);}} *x=nx*(Rg-r);*y=ny*(Rg-r);} }
       double s=sqrt(*a**a+*b**b); if(s>1){double z=s+(spd-s)*dt*4; *a*=z/s;*b*=z/s;} }
     for(int i=0;i<k;i++)for(int j=i+1;j<k;j++){ if(!in[i]||!in[j])continue; double nx=p[2*j]-p[2*i],ny=p[2*j+1]-p[2*i+1],d=sqrt(nx*nx+ny*ny); if(d>=2*r||d<1e-9)continue; nx/=d;ny/=d; double o=(2*r-d)/2;
