@@ -226,7 +226,15 @@ def make(ep, out, preview=None):
          "Pick A Marble – The Ending Is Crazy 😱", "Marble Race: Only The Fast Survive 🔴",
          f"{k} Colors, 1 Finish Line – Pick Your Marble 🏁", "Last Place Is Out At Every Checkpoint – Pick One 🔴🔵", "Is Your Marble Still In? Elimination Race 🏁",
          f"Pick 1 Of {k} Marbles – Who Survives The Cuts? 😮", "Marble Race: Who Makes It To The Final? 🟡", "Your Color vs Traps & Boosts – Pick A Marble 🏁",
-         "Marble Knockout Race – Pick Your Color 🔴", f"{k} Marbles Enter, 1 Wins – Pick Fast! 😱"]
+         "Marble Knockout Race – Pick Your Color 🔴", f"{k} Marbles Enter, 1 Wins – Pick Fast! 😱",
+         "Which Marble Avoids Last Place? 🏁", "Don't Finish Last – Pick Your Marble 😬", "Guess The Winning Marble Before The Drop 👀",
+         "Would Your Marble Survive The Traps? ⚠️", "Pick A Marble And Hope For A Boost 🚀", "Who Crosses The Line First? Choose A Color 🏁",
+         "From Last To First? Pick A Marble 🤔", "Every Checkpoint Cuts One – Is It Yours? ✂️", "Pick A Color – The Track Decides 🎢",
+         "Which Color Has The Luck Today? 🍀", "One Wrong Trap And It's Over – Pick A Marble 😱", "Trust Your Marble To The Finish? 🤞",
+         "Choose Fast: The Marbles Are Already Rolling 🔴", "Is The First Leader Ever The Winner? Pick One 🏁", "Guess The Top 3 Of This Marble Race 🥇",
+         "New Track, New Traps – Pick Your Color 🎢", "How Far Does Your Marble Get? 👀", "Marble Race: Can You Call The Winner? 🏆",
+         "Pick Your Marble – No Changing Your Mind 😅", "Which Marble Would You Trust? 🔵", "The Slowest Marble Goes Home – Pick Yours 🏠",
+         "Boost Or Trap? Your Marble's Fate 🎲", "Who Gets Cut Next? Marble Race 😮", "Watch Your Color, Not The Leader 👀"]
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     desc = (f"{k} marbles, one winding track full of boosts and traps – and last place gets eliminated. Pick your color in the first 3 seconds – did your marble win? Comment your color! 👇\n\n"
             "All races are computer simulations made by Pick A Marble.\n\n#shorts #marblerace #marblerun #pickacolor #simulation")

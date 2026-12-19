@@ -188,7 +188,13 @@ def make(ep, out, preview=None):
          "Track The Red Ball – Can You Get 3/3? 👀", "Cup Game: Where Did The Ball Go? 👀", "Can You Follow 3 Cups? Then 5? 👀", "Keep Your Eyes On The Red Ball 👀",
          "The Cups Get Faster – Can You Keep Up? 👀", "3 Levels Of The Cup Game – Score Yourself 👀", "Ball Under Which Cup? Level 3 Is Fast 👀",
          "Can You Track It To The End? Cup Game 👀", "Cup Shuffle Challenge: 3 Levels 👀", "Is Your Eye Faster Than The Cups? 👀",
-         "Where's The Ball? 3 Levels, No Rewind 👀", "Cup Game Speed Test – How Far Do You Get? 👀"]
+         "Where's The Ball? 3 Levels, No Rewind 👀", "Cup Game Speed Test – How Far Do You Get? 👀",
+         "Where Did You Lose The Ball? 👀", "Stay Focused: 3 Rounds Of Cups 👀", "Which Level Beats You? Cup Game 👀", "Follow One Ball Through The Chaos 👀",
+         "Left, Middle Or Right? Find The Ball 👀", "Your Eyes vs 3 Levels Of Cups 👀", "Can You Keep Track When It Speeds Up? 👀", "Pick A Cup Before The Reveal 👀",
+         "Did You Get All 3 Cups Right? 👀", "Swap After Swap – Is The Ball Still There? 👀", "Focus Test: Follow The Red Ball 👀", "How Good Is Your Focus? 3 Cup Levels 👀",
+         "One Ball, Too Many Swaps 👀", "Guess The Cup – Level 3 Is The Real Test 👀", "Look Away And You Lose The Ball 👀", "Final Level: Which Cup Is It? 👀",
+         "Can You Win 3 Rounds In A Row? 👀", "Slow At First… Then Not 👀 Track The Ball", "Are You Sure It's That Cup? 👀", "The Ball Is Under One Of These Cups 👀",
+         "Follow It With Your Finger – Does It Help? 👀", "Try It With A Friend: Who Tracks Longer? 👀"]
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     desc = ("Follow the red ball through 3 levels – each one faster than the last. Which cup was it? Comment your score (1/3, 2/3 or 3/3)! 👇\n\n"
             "Answers are revealed at the end of each level.\n\n#shorts #cupgame #eyetest #challenge #puzzle")

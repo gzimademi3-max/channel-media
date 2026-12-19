@@ -297,8 +297,12 @@ def make(ep, out, preview=None):
         cn = b.f[b.champ][0].title(); T = [f"Can {cn} Defend The Title? {b.ser_t} Part {b.part} {em}", f"{b.ser_t} Part {b.part}: {cn} Returns As Champion {em}"]
     if ep.get("slot3"):
         T = [f"Pick A Country – Last One Standing Wins 🏆 {em}", f"{b.k} Countries, 1 Survivor – Pick Yours! {em}",
-             f"Pick Your Country Before The Battle Starts {em}", f"Which Country Survives? {b.k} Flags Battle {em}"]
-    title = T[(ep["n"] // 2 + ep.get("tshift", 0)) % len(T)] + " #shorts"
+             f"Pick Your Country Before The Battle Starts {em}", f"Which Country Survives? {b.k} Flags Battle {em}",
+             f"Is Your Country The Last One Left? {em}", f"{b.k} Flags In 1 Arena – Who Stays? {em}", f"Guess The Last Flag Standing {em}",
+             f"How Long Does Your Country Survive? {em}", f"Pick A Flag – Only 1 Stays In {em}", f"Who Gets Knocked Out First? {em}",
+             f"Your Country vs {b.k - 1} Others – Can It Win? {em}", f"Pick A Country Before The First Knockout {em}", f"Which Flag Wins This Round? {em}",
+             f"Flags Collide – Who Survives? {em}", f"Choose Your Flag: Last One Wins {em}"]
+    title = T[((ep["n"] if ep.get("slot3") else ep["n"] // 2) + ep.get("tshift", 0)) % len(T)] + " #shorts"
     names = ", ".join(x[0].title() for x in b.f)
     if ep.get("slot3"):
         desc = (f"{b.k} countries enter the arena – only one survives. Pick your country in the first 2 seconds and comment where it finished! 👇\n\n"

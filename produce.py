@@ -41,11 +41,11 @@ SLOT2 = {"whichismore": "11:00", "twopaths": "11:20", "kingdom": "11:40", "track
 # 15:00-15:59 UTC stays free for long videos (VPS RAM).
 SLOT3 = {"bounce": "08:40", "pixelcut": "08:00", "country": "08:20",
          "kingdom": "08:10", "marble": "08:30", "trackball": "08:50", "spotit": "09:00"}  # 19.12. (Nutzer): mehr Daten sammeln
-SLOT3_FROM = {"pixelcut": "2026-12-24", "country": "2026-12-24", "kingdom": "2026-12-27", "marble": "2026-12-27",
-              "trackball": "2026-12-27", "spotit": "2026-12-27"}  # 18.12. Fable 5.2: 3/Tag erst nach dem A/B-Test
+SLOT3_FROM = {c: "2026-12-20" for c in ("pixelcut", "country", "kingdom", "marble", "trackball", "spotit")}  # Nutzer 19.12.: sofort  # 18.12. Fable 5.2: 3/Tag erst nach dem A/B-Test
 
 # Harte Obergrenzen (Nutzer 19.12.2026: "das max soll nicht überschritten werden"). Gilt auch, wenn neue Kanäle dazukommen.
 MAX_PER_CHANNEL_DAY = 4   # Shorts + lange Videos pro Kanal und UTC-Tag
+MAX_LONG_DAY = 1          # lange Videos über alle Kanäle zusammen (VPS-RAM), siehe schedule_long.py
 MAX_TOTAL_DAY = 90        # alle YouTube-Uploads zusammen (YouTube-Projekt erlaubt 100)
 
 def limit_hit(ch, day, entries):
@@ -59,6 +59,10 @@ def limit_hit(ch, day, entries):
 # Sauberer A/B-Test (19.12.): bis 27.12. lief alt = immer mittags, neu = immer abends (Version und Uhrzeit nicht trennbar).
 # Ab 28.12. tauschen die Versionen jeden zweiten Tag den Slot. Which Is More bleibt bis zur Messlatte 30.12. unverändert.
 AB_SWAP_FROM = {"kingdom": "2026-12-28", "bounce": "2026-12-28", "marble": "2026-12-28", "country": "2026-12-28", "whichismore": "2026-12-31"}
+
+# 4. Slot (Nutzer 19.12.): zuerst nur Bounce + Pixel Cut als Test für 4/Tag. 21:00 UTC = Nachmittag/Abend in den USA.
+SLOT4 = {"bounce": "21:00", "pixelcut": "21:10"}
+SLOT4_FROM = {"bounce": "2026-12-19", "pixelcut": "2026-12-19"}
 
 def uses_old(ch, day, slot2, slot3=False):
     if ch not in AB_OLD or slot3: return False
@@ -91,11 +95,24 @@ def main():
     ap.add_argument("--only", default=""); ap.add_argument("--per-day", type=int, default=1)
     ap.add_argument("--slot2", action="store_true", help="render only the second daily slot (SLOT2 times)")
     ap.add_argument("--slot3", action="store_true", help="render only the third daily slot (SLOT3 times; channels not in SLOT3 are skipped)")
+    ap.add_argument("--slot4", action="store_true", help="render only the fourth daily slot (SLOT4 times)")
+    ap.add_argument("--time", default="", help="Uhrzeit UTC HH:MM[,HH:MM] je Kanal in --only (einmalige Nachträge, zählt als 3. Slot)")
+    ap.add_argument("--plan", default="", help="listet alle noch fehlenden Slots ab morgen bis zu diesem Datum, rendert nichts")
     ap.add_argument("--test", action="store_true", help="render episode 0 of --only channels to media/test_<ch>.mp4 (no manifest/state)")
     a = ap.parse_args()
     state = load("state.json", {c: 0 for c in CH})
     only = [x for x in a.only.split(",") if x] or list(CH)
-    if a.slot3: only = [c for c in only if c in SLOT3]
+    if a.slot3 and not a.time: only = [c for c in only if c in SLOT3]
+    if a.slot4: a.slot3 = True; only = [c for c in only if c in SLOT4]
+    if a.plan:
+        have = {(e["channel"], e["date"][:16]) for e in load("log/scheduled.json", [])}; skip = set(load("data/skip_slots.json", []))
+        day = dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1)
+        while day.isoformat() <= a.plan:
+            for nm, sl, fr in (("abend", {c: v[1] for c, v in CH.items()}, {}), ("slot2", SLOT2, {}), ("slot3", SLOT3, SLOT3_FROM), ("slot4", SLOT4, SLOT4_FROM)):
+                miss = [c for c, t in sl.items() if day.isoformat() >= fr.get(c, "2000") and (c, f"{day}T{t}") not in have and f"{c}@{day}T{t}" not in skip]
+                if miss: print(day, nm, ",".join(miss))
+            day += dt.timedelta(days=1)
+        return
     if a.test:
         for ch in only:
             print("test", ch, CH[ch][2].make({"n": 0}, os.path.join(ROOT, f"media/test_{ch}.mp4"))["title"])
@@ -113,8 +130,11 @@ def main():
             if a.slot2: hhmm = SLOT2[ch]
             if uses_old(ch, day.isoformat(), a.slot2, a.slot3): mod = AB_OLD[ch]
             if a.slot3:
-                hhmm = SLOT3[ch]
-                if day.isoformat() < SLOT3_FROM.get(ch, "2000-01-01"): continue
+                sl, fr = (SLOT4, SLOT4_FROM) if a.slot4 else (SLOT3, SLOT3_FROM)
+                if a.time: hhmm = a.time.split(",")[only.index(ch)]
+                else:
+                    hhmm = sl[ch]
+                    if day.isoformat() < fr.get(ch, "2000-01-01"): continue
             skip = set(load("data/skip_slots.json", []))
             sk = ch + "_mid" if (ch == "brainweather" and a.slot2) else ch
             for k in range(a.per_day):
@@ -134,7 +154,7 @@ def main():
                 # avoid repeating a title used in the last 14 days (scheduled log + this run)
                 recent = {e["title"] for e in load("log/scheduled.json", []) if e.get("date", "") >= (day - dt.timedelta(days=14)).isoformat()} | {e["title"] for e in man}
                 sh = 0
-                while meta["title"] in recent and sh < 16:
+                while meta["title"] in recent and sh < 90:
                     sh += 1; meta = mod.make(dict(ep, tshift=sh), "/tmp/_meta_only", preview=[])
                 man.append(dict(channel=ch, integration=pid, file=fn, url=RAW + fn, date=when.strftime("%Y-%m-%dT%H:%M:00Z"), **meta))
                 state[sk] = i + 1

@@ -202,7 +202,17 @@ def make(ep, out, preview=None):
          f"Your Color Has 2 Seconds To Choose 🎨", f"Pick A Color Before The War Starts ⚔️",
          f"Pick A Color – Who Leads At Year 1000? 😱", f"{k} Colors, 1,000 Years – Which One Are You? 👑", f"Pick Your Color: Only 1 Rules The Island 🏰",
          f"Which Color Survives 1,000 Years? Pick Now 🎨", f"Pick A Color – Only The Biggest Survives Year 1000 ⚔️",
-         f"{k} Colors Start, 1 Rules – Which Is Yours? 🗺️", f"Your Color vs 1,000 Years Of War – Pick One 🎨", f"Choose A Color Before Year 0 Ends ⏳"]
+         f"{k} Colors Start, 1 Rules – Which Is Yours? 🗺️", f"Your Color vs 1,000 Years Of War – Pick One 🎨", f"Choose A Color Before Year 0 Ends ⏳",
+         "Would Your Color Make It To Year 1000? 🏰", "Small Kingdom, Big Comeback? Pick A Color 👀", "Which Kingdom Falls First? Pick Your Color 💥",
+         f"{k} Kingdoms Share 1 Island – Who Takes It? 🏝️", "Pick The Color That Wins The Last War ⚔️", "Can The Leader Be Stopped? Pick A Color 😮",
+         "Pick A Color And Defend It For 1,000 Years 🛡️", "Who Owns The Map In Year 1000? 🗺️", "Your Kingdom, Your Color – How Long Does It Last? ⏳",
+         f"Guess The Winner: {k} Colors On 1 Map 👑", "Trust Your Color Until Year 1000? 🤞", "One Map, Endless War – Pick A Side 🎨",
+         "Which Color Do You Believe In? 👑", "Does The Biggest Start Win? Pick A Color 🤔", "Watch The Borders Move – Pick A Color 🗺️",
+         f"{k} Banners, 1 Throne – Choose Yours 🚩", "Will Your Color Be Wiped Out? Pick One 😬", "The Map Changes Every Second – Pick A Color ⚡",
+         "Rise Or Fall? Choose Your Kingdom 🏰", "Pick A Kingdom Before The First Border Breaks ⚔️", "Who Wins The Island? Pick Your Color Now 🏝️",
+         "Guess Which Color Is Left At The End 👀", "From Tiny Land To Empire – Which Color? 👑", "Is Your Color Strong Enough? Kingdom War 💪",
+         "Choose A Banner – Can It Last 1,000 Years? ⏳", "Pick Your Kingdom – No Switching Sides 🤝", "Which Color Takes Over The Map? 🎨",
+         "Every Border Is A Battle – Pick A Color ⚔️", "Surrounded By Rivals – Can Your Color Win? 😱", "Pick A Color: Empire Or Extinct? 🏰"]
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     desc = (f"{k} fictional kingdoms, one island, 1,000 years of wars, plagues and golden ages. The biggest kingdom at year 1000 wins. Pick your color in the first 2 seconds – did your kingdom win? Comment your color! 👇\n\n"
             "All worlds and kingdoms are fictional and simulated by Pick A Kingdom.\n\n#shorts #simulation #mapsimulation #kingdoms #pickacolor")

@@ -113,7 +113,13 @@ def make(ep, out, preview=None):
          "Which Emoji Doesn't Belong? 3 Rounds 🔍", "Find The 1 Different Emoji Fast ⏱️", "Odd One Out: Can You Beat The Timer? ⏱️",
          "Spot The Different Emoji – Score Yourself /3 👀", "Hidden In Plain Sight: Find The Odd Emoji 🔍", "Can Your Eyes Find It First? Odd One Out 👀",
          "Emoji Eye Test – 3 Rounds, Getting Harder 🔍", "Find It Before The Timer Hits Zero ⏱️", "1 Emoji Is Not Like The Others 👀",
-         "Quick Eyes Test: Find The Odd Emoji 🔍", "Spot It Fast: 3 Grids, 3 Odd Emojis ⏱️", "Look Closely – Which Emoji Is Different? 👀"]
+         "Quick Eyes Test: Find The Odd Emoji 🔍", "Spot It Fast: 3 Grids, 3 Odd Emojis ⏱️", "Look Closely – Which Emoji Is Different? 👀",
+         "Where Is It? One Emoji Breaks The Pattern 🔍", "Scan The Grid: Find The Stranger 👀", "Did You Find All 3 In Time? ⏱️", "The Third Grid Is The Hard One 🔍",
+         "Almost The Same… Find The Difference 👀", "Who Finds It First – You Or Your Friend? ⏱️", "Can You See It Without Pausing? 👀", "One Of These Emojis Is An Impostor 🔍",
+         "Your Eyes Will Skip Right Over It 👀", "Find The Odd Emoji, No Pausing ⏱️", "3 Grids To Solve – Where Do You Get Stuck? 🔍", "Top Left? Bottom Right? Find It Fast 👀",
+         "Small Difference, Big Grid 🔍", "Is It Easier Than It Looks? Odd One Out 👀", "Race The Timer: 3 Emoji Grids ⏱️", "Which One Is Wrong? Emoji Puzzle 🔍",
+         "Find The Odd One In The Crowd 👀", "The Answer Is Right In Front Of You 🔍", "Beat Round 3 If You Can ⏱️", "Puzzle Break: Find 3 Odd Emojis 🔍",
+         "Too Easy? Wait For The Last Grid 👀", "Spot The Outsider In Every Grid 🔍"]
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     desc = ("One emoji in the grid is different. Can you find it before the timer runs out? 3 rounds, each one bigger. Comment your score (1/3, 2/3 or 3/3)! 👇\n\n"
             "Emoji: Noto Color Emoji (SIL Open Font License).\n\n#shorts #oddoneout #findthedifference #eyetest #puzzle")

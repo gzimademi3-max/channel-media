@@ -265,7 +265,17 @@ def make(ep, out, preview=None):
     T = ["Can You Guess It After 8 Cuts? 🔪", f"Hint: It's {cat} – Guess It 🔪", "Guess The Picture Before The Last Cut 🔪", "Can You Guess It Before Cut 10? 🔪",
          f"It's {cat}… But Which One? 🔪", "Bet You Can't Guess It By Cut 6 🔪", f"Hint: {cat} – How Many Cuts Do You Need? 🔪", "14 Cuts, 1 Picture – Guess It By Cut 7 🔪",
          f"Guess The {cat.split(' ', 1)[-1].title()} Before Cut 9 🔪", "Can You Name It Before Cut 5? 🔪", f"Blurry {cat.split(' ', 1)[-1].title()} – Guess It In 10 Cuts 🔪",
-         "1 Pixel Becomes A Picture – Guess It By Cut 8 🔪", f"{cat}: Can You Guess It Before Cut 11? 🔪", "Name It Before Cut 6 – Comment Your Guess 🔪"]
+         "1 Pixel Becomes A Picture – Guess It By Cut 8 🔪", f"{cat}: Can You Guess It Before Cut 11? 🔪", "Name It Before Cut 6 – Comment Your Guess 🔪",
+         "What Is The Knife Hiding? 🔪", "Each Cut Shows More – When Do You Know? 👀", "How Early Can You Guess This Picture? 🔪", f"Looks Like Nothing… But It's {cat} 🔪",
+         "First Guess Only – What Is It? 🤔", "Guess It Before The Pixels Get Small 🔪", "Which Cut Gives It Away? 👀", f"{cat} Hidden In Pixels – Can You See It? 🔍",
+         "Keep Cutting Until You See It 🔪", "Blocks First, Picture Later – Guess It 🧩", "Did You Know It Before The End? 🔪", f"Mystery {cat.split(' ', 1)[-1].title()} – What Is It? 🔍",
+         "Big Pixels, Small Clue – Guess It 🔍", "Slice By Slice: What Is This? 🔪", "Can You Solve It With Half The Cuts? 🤔", f"One Clue: {cat}. Name It! 🔪",
+         "Say Your Guess Out Loud Before Cut 8 🔪", "The Colors Are The Clue – What Is It? 🎨", "Stop When You Know It 🔪", f"Spot The {cat.split(' ', 1)[-1].title()} In The Blur 👀",
+         "Would You Guess It Before Your Friends? 🔪", "From 1 Block To A Full Picture – Guess It 🧩", "What Do You See After 5 Cuts? 👀", f"Your Only Hint Is {cat} 🤔",
+         "The Knife Knows – Do You? 🔪", "Guess First, Watch Later 👀", "Too Blurry? Give It 3 More Cuts 🔪", f"Pixel Puzzle: Which {cat.split(' ', 1)[-1].title()} Is It? 🧩",
+         "What Is Behind The Big Pixels? 🔍", "Can You Read This Picture Early? 👀", "Cut By Cut It Gets Clearer – Guess Now 🔪", "Comment The Cut Where You Knew It 🔪",
+         "Only Colors At First – Can You Tell? 🎨", "A Sharp Knife And A Blurry Picture – Guess It 🔪", "Your Best Guess At Cut 4? 🤔", "How Sharp Are Your Eyes? Guess The Picture 👀",
+         "It Was There All Along – Did You See It? 👀", "Pause At Cut 6 And Guess 🔪", "What Will The Last Cut Show? 🔪", "Guess The Hidden Picture In Time ⏱️"]
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     desc = ("A knife slices one blurry pixel again and again – can you guess the picture before the last cut? Comment after which cut you knew it! 👇\n\n"
             "Original artwork made by Pixel Cut.\n\n#shorts #satisfying #pixelart #guessthepicture #waitforit")

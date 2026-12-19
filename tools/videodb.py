@@ -25,13 +25,13 @@ def features(e):
     t = e["title"].replace(" #shorts", "")
     f = e.get("file", "")
     hm = e["date"][11:16]
-    slot = "slot3" if hm in {"08:00", "08:10", "08:20", "08:30", "08:40", "08:50", "09:00"} else ("mittag" if hm in SLOT2 else "abend")
+    slot = "slot4" if hm in {"21:00", "21:10"} else "slot3" if hm in {"14:05", "14:10", "14:20", "14:30", "14:40", "14:50", "08:00", "08:10", "08:20", "08:30", "08:40", "08:50", "09:00"} else ("mittag" if hm in SLOT2 else "abend")
     var = "alt_v12" if "_v12" in f else ("1pct_test" if "brainweather_mid" in f else ("grow" if "grow" in f else ("special" if "special" in f else "neu")))
     # A/B: seit 22.12. heissen die Mittags-Dateien (alte Version, produce.py AB_OLD) nicht mehr "_v12" -> über Slot+Datum erkennen
     if var == "neu" and slot == "mittag" and e["date"] >= "2026-12-22" and e["channel"] in AB_OLD: var = "alt_v12"
     # Ab 28.12. tauschen alt/neu jeden zweiten Tag den Slot (gleiche Regel wie produce.py uses_old)
     sw = AB_SWAP_FROM.get(e["channel"])
-    if sw and e["date"][:10] >= sw and slot != "slot3" and var in ("neu", "alt_v12"):
+    if sw and e["date"][:10] >= sw and slot not in ("slot3", "slot4") and var in ("neu", "alt_v12"):
         swap = dt.date.fromisoformat(e["date"][:10]).toordinal() % 2 == 1
         var = "alt_v12" if (slot == "mittag") != swap else "neu"
     if var == "1pct_test" and e["date"] >= "2026-12-26": var = "selftest"  # 18.12.: neutral, ohne 1%-Behauptung

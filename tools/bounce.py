@@ -251,16 +251,24 @@ def make(ep, out, preview=None):
     C.render(v.frame, DUR, out, ["playful", "nature", "dark"][ep["n"] % 3], ep["n"], preview, sfx=None if preview else s.sfx)
     if s.mode == "escape":
         T = [f"Can 1 Ball Escape {s.k} Spinning Rings? 🟡", f"{s.k} Rings, 1 Ball – Can It Escape? 😮", f"Will The Ball Escape All {s.k} Rings? 🌀",
-             f"1 Ball, {s.k} Rings – How Many Can It Break? 🔊", f"Can It Break {s.k} Rings Before Time Runs Out? 🟡", f"{s.k} Rings Left… Will It Escape? 😮"]
+             f"1 Ball, {s.k} Rings – How Many Can It Break? 🔊", f"Can It Break {s.k} Rings Before Time Runs Out? 🟡", f"{s.k} Rings Left… Will It Escape? 😮",
+             f"How Many Of {s.k} Rings Can It Break? 🤔", f"Find The Gap: 1 Ball vs {s.k} Rings 👀", f"Trapped Behind {s.k} Rings – Any Way Out? 🌀",
+             f"Guess: Does It Get Through {s.k} Rings? 🟡", f"Ring By Ring – Can It Clear All {s.k}? 🔊", f"The Ball Wants Out: {s.k} Rings To Go 😬",
+             f"{s.k} Gaps To Find Before The End ⏱️", f"Will The Last Of {s.k} Rings Hold? 😱"]
         desc = f"One ball, {s.k} spinning rings, one gap in each. Can it break out? Watch till the end 👇\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
     elif s.mode == "split":
         T = [f"Every Bounce Makes 1 New Ball – Can It Reach {s.target}? 🟡", f"1 Ball Becomes {s.target}? Every Bounce Splits It 😮",
-             f"How Fast Does 1 Ball Become {s.target}? 🌀", f"Each Bounce = New Ball – {s.target} Before Time Runs Out? 🔊"]
+             f"How Fast Does 1 Ball Become {s.target}? 🌀", f"Each Bounce = New Ball – {s.target} Before Time Runs Out? 🔊",
+             f"1 Ball, Then 2, Then… {s.target}? 👀", f"Guess How Many Balls At The End – {s.target}? 🤔", f"It Starts With 1 Ball – Does It Hit {s.target}? 🟡",
+             f"Count The Balls: Can They Reach {s.target}? 🔢", f"When Will There Be {s.target} Balls? ⏱️", f"Ball Multiplier: From 1 To {s.target}? 😮",
+             f"More Bounces, More Balls – Goal: {s.target} 🌀", f"Too Many Balls? Target {s.target} 😬"]
         desc = f"Every time a ball hits the wall, a new ball is born. Can 1 ball become {s.target} before time runs out? Guess in the comments 👇\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
     else:
         T = ["Every Bounce Makes It Bigger – Can It Fill The Circle? 🟡", "Can 1 Ball Fill The Whole Circle? 😮", "It Grows With Every Bounce – Will It Fill 100%? 🌀", "How Many Bounces To Fill The Circle? 🔊",
              "Bigger After Every Bounce – Can It Reach 100%? 🟡", "Guess The Bounce Count Before It Fills Up 😮", "1 Tiny Ball, 1 Huge Circle – Will It Fill It? 🌀",
-             "Each Bounce = Bigger Ball – How Long Until It's Full? 🔊", "Can A Growing Ball Fill The Circle In 20 Seconds? 🟡", "From Tiny To Full – Count The Bounces 😮"]
+             "Each Bounce = Bigger Ball – How Long Until It's Full? 🔊", "Can A Growing Ball Fill The Circle In 20 Seconds? 🟡", "From Tiny To Full – Count The Bounces 😮", "How Big Can 1 Ball Get? Watch Every Bounce 😮", "Guess: Full Circle Or Not? 🟡", "The Ball Never Stops Growing – What Happens? 🌀",
+             "Less Space After Every Bounce 😬 Will It Fill Up?", "Count Along: Bounces Until It's Full 🔢", "Small Ball, Big Plan – Can It Fill The Ring? 🟡",
+             "Watch The Space Disappear – Full Or Not? 🌀", "When Does The Ball Touch Every Side? 🤔", "It Gets Faster To Fill… Or Does It? 👀", "Does It Reach The Edge? Growing Ball 🔊"]
         desc = (f"Every bounce makes the ball's radius grow by exactly {s.step:g} px. " if getattr(s, "step", None) else "Every bounce makes the ball grow. ") + "How many bounces until it fills the circle? Guess in the comments 👇\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     return {"title": title[:100], "description": desc,
