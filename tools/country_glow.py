@@ -11,7 +11,7 @@ SHORT = {"NETHERLANDS": "NETHERLANDS", "SWITZERLAND": "SWITZERLAND"}
 
 class Battle:
     def __init__(self, n, ep=None):
-        ser = CO.series_for(ep or {"n": n}); pool = [f for f in CO.FLAGS if f[0] in CO.EUROPE] if ser[3] else CO.FLAGS; rng = random.Random(6100 + n); fl = rng.sample(pool, KN); ep = ep or {}; self.champ = None
+        ser = CO.series_for(ep or {"n": n}); self.kn = KN = [12, 10, 14, 11, 13][n % 5]; pool = [f for f in CO.FLAGS if f[0] in CO.EUROPE] if ser[3] else CO.FLAGS; rng = random.Random(6100 + n); fl = rng.sample(pool, KN); ep = ep or {}; self.champ = None
         for key in ("champ", "guest"):
             if ep.get(key):
                 g = next((f for f in CO.FLAGS if f[0] == ep[key]), None)
@@ -21,14 +21,15 @@ class Battle:
         self.ser = ser; self.f = fl; self.k = k = KN; om = rng.choice([-1, 1]) * rng.uniform(.75, .95); L = K.lib(); fr = T_MAX * 30; best = None
         gap = K.arr([0, 0] + [math.radians(46 + 26 * (k - m) / (k - 2)) for m in range(2, k + 1)])       # feste Regel: je weniger uebrig, desto groesser
         for s in range(9000):
-            r2 = random.Random(n * 10007 + s); a = [math.tau * i / 9 + .2 for i in range(9)] + [math.tau * i / 3 for i in range(3)]; rad = [325] * 9 + [140] * 3; ix = list(range(k)); r2.shuffle(ix); p = np.zeros((k, 2)); v = np.zeros((k, 2)); a0 = r2.uniform(0, math.tau)
+            r2 = random.Random(n * 10007 + s); a = [math.tau * i / 9 + .2 for i in range(9)] + [math.tau * i / (KN - 9) for i in range(KN - 9)]; rad = [325] * 9 + [150] * (KN - 9); ix = list(range(k)); r2.shuffle(ix); p = np.zeros((k, 2)); v = np.zeros((k, 2)); a0 = r2.uniform(0, math.tau)
             for q, i in enumerate(ix): p[i] = rad[q] * math.cos(a[q]), rad[q] * math.sin(a[q]); w = r2.uniform(0, math.tau); v[i] = 600 * math.cos(w), 600 * math.sin(w)
             p = K.arr(p).ravel(); v = K.arr(v).ravel(); out = np.zeros(fr * k * 2 + fr); ev = np.zeros(6 * 6000); left = K.ctypes.c_int()
             m = L.country(k, K.D(R), K.D(RG - TH / 2), K.D(om), K.D(a0), K.ptr(gap), K.ptr(p), K.ptr(v), fr, SUB, K.D(GRAV), K.ptr(out), K.ptr(ev), 6000, K.ctypes.byref(left))
             if left.value != 1: continue
             E = ev[:6 * m].reshape(-1, 6); O = E[E[:, 1] == 2]; T = O[:, 0]; dt = np.diff(T)
-            if not 15 < T[-1] < 18.5 or not .8 < T[0] < 2.8 or dt.max() > 4.2 or not 2.0 < dt[-1] < 4.2: continue
-            sc = np.std(dt[:-1]) + (dt < .25).sum() * .45 + abs(dt[-1] - 2.9) * .4
+            soft = not 15 < T[-1] < 18.5 or not .8 < T[0] < 2.8 or dt.max() > 4.2 or not 2.0 < dt[-1] < 4.2
+            if soft and (not 13 < T[-1] < 20 or dt[-1] < 1): continue
+            sc = 10 * soft + dt.max() * .1 * soft + np.std(dt[:-1]) + (dt < .25).sum() * .45 + abs(dt[-1] - 2.9) * .4
             if best is None or sc < best[0]: best = (sc, a0, out, E, O)
         if best is None: raise SystemExit("kein passender Ablauf")
         self.score, self.a0, out, self.E, O = best; self.om = om; self.X = out[:fr * k * 2].reshape(fr, k, 2); self.gap = out[fr * k * 2:]; self.out = {int(e[2]): float(e[0]) for e in O}; self.end = float(O[-1, 0]); self.win = next(i for i in range(k) if i not in self.out); self.winner = self.win
@@ -100,7 +101,7 @@ class Video:
         if not won:
             K.panel(f, 40, 120, W - 40, 226, 40, .38); pw = (W - 110) / b.k
             for i in range(b.k):
-                x = 55 + pw * (i + .5); K.blit(f, self.mini[i], x, 173, .22 if i in gone else 1)
+                x = 55 + pw * (i + .5); K.blit(f, self.mini[i], x, 173, .22 if i in gone else 1, min(1, 12 / b.k))
                 if i in gone: cv2.line(f, (int(x - 24), 149), (int(x + 24), 197), (255, 60, 70), 8, cv2.LINE_AA); cv2.line(f, (int(x + 24), 149), (int(x - 24), 197), (255, 60, 70), 8, cv2.LINE_AA)
             lo = max([o for o in b.out.values() if o <= t], default=-9); d = t - lo
             if t < 1.9 and d > 5: K.put(f, "PICK A COUNTRY!", 112, Wt, 318, 8, 1, 1 + .025 * math.sin(t * 9)); K.put(f, "Last one inside wins", 66, Y, 418, 6)
@@ -121,6 +122,38 @@ class Video:
             elif a == 1: S.bell(t, K.note(int(i) % 5 + 5 + min(6, o // 2)), .16, .02 + .06 * g, pan, .5)
             else: o += 1; S.down(t, .24); S.thump(t, .55); S.bell(t + .02, K.note(o + 2), .7, .16, pan)
         S.thump(b.end + .05, .7); S.fanfare(b.end + .1); S.save(path)
+
+
+WIN = {}   # (Datum, Mittag) -> Sieger, innerhalb eines Laufs
+
+def champion(ep):
+    """Sieger der gestrigen Folge derselben Serie: aus dem Log ("winner") (wird beim Produzieren gespeichert; nie neu berechnen, das ergab falsche Sieger)"""
+    if "date" not in ep or ep.get("slot3"): return None
+    import datetime as dt, json, os
+    prev = (dt.date.fromisoformat(ep["date"][:10]) - dt.timedelta(days=1)).isoformat(); s2 = bool(ep.get("slot2"))
+    if (prev, s2) in WIN: return WIN[(prev, s2)]
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for fn in ("media/manifest.json", "log/scheduled.json"):
+        try: rows = json.load(open(os.path.join(root, fn)))
+        except FileNotFoundError: continue
+        for e in rows:
+            if e.get("channel") == "country" and e["date"].startswith(prev) and 10 <= int(e["date"][11:13]) and (int(e["date"][11:13]) < 15) == s2 and e.get("winner"): return e["winner"]
+    return None
+
+
+def make(ep, out, preview=None):
+    n = ep["n"]; ep = ep if "champ" in ep else dict(ep, champ=champion(ep)); b = Battle(n, ep); ser, sert, part, _ = b.ser; order = [x[0] for x in b.f]; win = order[b.win]
+    if preview is None: K.render(Video(n, ep), out)
+    if not ep.get("slot3") and "date" in ep: WIN[(ep["date"][:10], bool(ep.get("slot2")))] = win
+    em = "".join(CO.emoji(x) for x in sorted(order, key=lambda x: (x != "SWITZERLAND", order.index(x)))[:3]); names = ", ".join(x.title() for x in order)
+    if ep.get("slot3") or not part:
+        T = [f"Last Country Inside The Ring Wins 🏆 {em}", f"{b.k} Countries, 1 Gap – Who Stays In? {em}", f"Don't Fall Out! Pick Your Country {em}", f"Which Country Survives The Ring? {em}", f"Pick A Flag Before The First One Falls {em}", f"The Gap Gets Bigger… Who's Left? {em}",
+             f"Is Your Country The Last One Inside? {em}", f"{b.k} Flags, 1 Way Out – Pick Yours {em}", f"Guess The Last Flag In The Ring {em}", f"Who Falls Out First? {em}", f"Your Country vs {b.k - 1} Others In The Ring {em}", f"Pick A Country – Final 2 Is Intense {em}"]; nx = "Only the last one inside the ring wins."
+    else:
+        T = [f"{sert} Part {part}: {b.k} Flags, 1 Gap {em}", f"{sert} – Part {part} {em} Who Stays In?"]; nx = f"{sert} – Part {part}. The winner returns in Part {part + 1} tomorrow."
+        if b.champ is not None: cn = order[b.champ].title(); T = [f"Can {cn} Defend The Title? {sert} Part {part} {em}", f"{sert} Part {part}: {cn} Returns As Champion {em}"]
+    d = f"{b.k} countries in a spinning ring with one gap. Fall out and you're gone. {nx} Pick your country in the first 2 seconds and comment where it finished! 👇\n\nIn this battle: {names}.\n\nRandom computer simulation just for fun – no political meaning. Made by Pick A Country.\n\n#shorts #countryballs #flags #battleroyale #simulation"
+    return {"title": (T[(n + ep.get("tshift", 0)) % len(T)] + " #shorts")[:100], "description": d, "tags": ["country battle", "countryballs", "flag battle", "pick a country", "battle royale", "simulation"], "kids": "no", "winner": win}
 
 
 if __name__ == "__main__": K.cli(Video, lambda v: dict(sieger=v.b.f[v.b.win][0], dauer=v.dur, raus=[round(o, 1) for o in sorted(v.b.out.values())], punkte=round(v.b.score, 2)))

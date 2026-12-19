@@ -8,7 +8,7 @@ if "--done" in sys.argv:
     os.makedirs(f"{R}/log", exist_ok=True)
     lp = f"{R}/log/scheduled.json"; log = json.load(open(lp)) if os.path.exists(lp) else []
     upp = f"{R}/media/uploaded.json"; up = json.load(open(upp)) if os.path.exists(upp) else {}
-    log += [{**{k: e[k] for k in ("channel", "file", "date", "title")}, "path": up.get(e["file"])} for e in man]
+    log += [{**{k: e[k] for k in ("channel", "file", "date", "title")}, **({"winner": e["winner"]} if e.get("winner") else {}), "path": up.get(e["file"])} for e in man]
     json.dump(log, open(lp, "w"), ensure_ascii=False, indent=1)
     for f in glob.glob(f"{R}/media/*"):
         if os.path.isfile(f): os.remove(f)  # keep sub-folders (e.g. media/podcast)

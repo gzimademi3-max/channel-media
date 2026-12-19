@@ -98,4 +98,9 @@ class Video:
         S.save(path)
 
 
+def make(ep, out, preview=None):
+    if preview is None: K.render(Video(ep["n"]), out)
+    m = SP.make(ep, "/tmp/_meta_only", preview=[]); m["title"] = m["title"].replace("117 Emojis", "80 Emojis"); return m
+
+
 if __name__ == "__main__": K.cli(Video, lambda v: dict(dauer=v.dur, paare=[(r["a"], r["b"], r["fl"], r["odd"]) for r in v.rounds], rang=[(round(x[0], 1), x[1] + ("↔" if x[3] else x[2])) for x in ranked()]))

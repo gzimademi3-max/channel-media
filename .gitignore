@@ -5,3 +5,7 @@ __pycache__/
 *.tmp.mp4
 media/**/*.wav
 media/long_manifest.json
+
+media/*.mp4
+media/*.wav
+__pycache__/

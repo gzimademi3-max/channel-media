@@ -69,16 +69,16 @@ def uses_old(ch, day, slot2, slot3=False):
     swap = day >= AB_SWAP_FROM.get(ch, "9999") and dt.date.fromisoformat(day).toordinal() % 2 == 1
     return bool(slot2) != swap
 
-# Neue Optik als A/B (Nutzer 19.12.2026 nachmittags): täglich 1 Short pro Kanal im neuen Stil, der Slot wechselt täglich, damit die Uhrzeit das Ergebnis nicht verfälscht.
-import kingdom_relief, bounce_glow
-STYLE = {"kingdom": (kingdom_relief, "kingdom_relief", ["main", "slot3", "slot2"]), "bounce": (bounce_glow, "bounce_glow", ["main", "slot2", "slot3", "slot4"])}
-STYLE_FROM = "2026-12-20"
+# NEUER STANDARD (Nutzer 19.12.2026: "ab heute mit der neuen Qualität, merk dir diesen Standard"): alle Slots dieser 7 Kanäle im neuen Stil, kein A/B alt/neu mehr.
+import kingdom_relief, bounce_glow, bounce_glow2, marble_glow, country_glow, trackball_glow, spotit_glow, pixelcut_glow
+STYLE = {"kingdom": [(kingdom_relief, "kingdom_relief")], "bounce": [(bounce_glow, "bounce_glow"), (bounce_glow2, "bounce_glow2")], "marble": [(marble_glow, "marble_glow")], "country": [(country_glow, "country_glow")],
+         "trackball": [(trackball_glow, "trackball_glow")], "spotit": [(spotit_glow, "spotit_glow")], "pixelcut": [(pixelcut_glow, "pixelcut_glow")]}
+STYLE_FROM = "2026-12-19"
 
 def style_for(ch, day, slot):
-    """(Modul, Schlüssel), falls dieser Termin im neuen Stil produziert wird."""
+    """(Modul, Schlüssel) im neuen Standard; bei mehreren Abläufen (Bounce) wechseln sie je Tag und Slot."""
     if ch not in STYLE or day < STYLE_FROM: return None
-    mod, key, rot = STYLE[ch]
-    return (mod, key) if rot[(dt.date.fromisoformat(day) - dt.date(2026, 12, 20)).days % len(rot)] == slot else None
+    v = STYLE[ch]; return v[(dt.date.fromisoformat(day).toordinal() + ["main", "slot2", "slot3", "slot4"].index(slot)) % len(v)]
 
 def load(p, default):
     try: return json.load(open(os.path.join(ROOT, p)))

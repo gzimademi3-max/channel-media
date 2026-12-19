@@ -215,4 +215,16 @@ class Video:
         S.thump(self.tf, .7); S.fanfare(self.tf); S.save(path)
 
 
+TITLES = ["Pick A Marble – 3 Get Knocked Out 🏁", "18 Lead Changes? Pick A Color 😱", "Which Marble Survives The Spinners? 🌀", "Last Place Is OUT – Pick Your Color 🔴🔵", "Pegs, Ramps, Bumpers – Which Color Wins? 🎢", "Photo Finish! Did You Pick Right? 📸", "Choose A Color Before They Drop 👀", "Can Your Marble Beat The Red Lines? 🚨", "The Leader Never Feels Safe 😬 Pick A Marble",
+ "6 Marbles Fall, 1 Wins – Pick Yours 🏆", "Don't Be Last At The Red Line ✂️", "New Track, New Chaos – Pick A Color 🎢", "Your Marble Is Leading… For Now 😅", "Who Gets Stuck In The Pegs? Pick A Marble 🤔", "Marble Drop: Guess The Winner 🥇", "Bumpers Decide Everything – Pick A Color 💥", "From Last To First? Marble Drop 🚀", "Pick One Color. No Changing. 🤝", "Slow Motion Finish – Who Gets It? 🏁", "The Marble You Pick Will Be… 👀",
+ "Red, Blue, Green, Yellow, Purple Or White? 🎨", "3 Knockouts, 1 Winner – Marble Drop 🔥", "Is Your Color Fast Enough? 🏁", "Watch The Arrow: Who Leads Now? 🔻", "This Marble Race Is So Close 😮"]
+TITLES[1] = "The Lead Keeps Changing – Pick A Color 😱"
+
+
+def make(ep, out, preview=None):
+    if preview is None: K.render(Video(ep["n"]), out)
+    d = "6 marbles drop through pegs, ramps, spinners and bumpers – and last place is out at every red line. Pick your color in the first 2 seconds – did your marble win? Comment your color! 👇\n\nAll races are computer physics simulations made by Pick A Marble.\n\n#shorts #marblerace #marblerun #pickacolor #simulation"
+    return {"title": TITLES[(ep["n"] + ep.get("tshift", 0)) % len(TITLES)] + " #shorts", "description": d, "tags": ["marble race", "marble run", "pick a color", "marble simulation", "satisfying", "race"], "kids": "no"}
+
+
 if __name__ == "__main__": K.cli(Video, lambda v: dict(sieger=MARB[v.r.win][0], zeit=round(v.r.tw, 1), dauer=v.dur, raus={MARB[i][0]: round(o, 1) for i, o in v.r.outs.items()}, wechsel=v.r.ch, abstand=round(v.r.mar, 2), feld=round(v.r.gap), rang70=v.r.pos70, punkte=round(v.r.score, 2), folge=[m[1] for m in v.r.marks]))

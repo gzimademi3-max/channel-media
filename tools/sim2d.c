@@ -39,3 +39,15 @@ int country(int k,double r,double Rg,double om,double a0,const double*gap,double
     for(int i=0;i<k;i++)for(int j=i+1;j<k;j++){ if(!in[i]||!in[j])continue; double nx=p[2*j]-p[2*i],ny=p[2*j+1]-p[2*i+1],d=sqrt(nx*nx+ny*ny); if(d>=2*r||d<1e-9)continue; nx/=d;ny/=d; double o=(2*r-d)/2;
       p[2*i]-=nx*o;p[2*i+1]-=ny*o;p[2*j]+=nx*o;p[2*j+1]+=ny*o; double rv=(v[2*j]-v[2*i])*nx+(v[2*j+1]-v[2*i+1])*ny; if(rv<0){double J=-.98*rv; v[2*i]-=J*nx;v[2*i+1]-=J*ny;v[2*j]+=J*nx;v[2*j+1]+=J*ny; if(t-last[i]>.06){last[i]=t;EV(t,1,i,p[2*i]+nx*r,p[2*i+1]+ny*r,-rv);}}}
    }} *left=n; return ne; }
+// Vermehrung: Ball, der durch die Luecke entkommt, kommt als 2 neue in der Mitte zurueck. out: frames*maxb*2 (NaN = nicht da); cnt[f] = Baelle bisher gesamt
+int multi(int maxb,double r,double Rg,double om,double a0,double gap,unsigned seed,int frames,int sub,double g,double tend,double*out,int*cnt,double*ev,int maxe){
+  static double p[4096],v[4096]; static int in[2048]; double dt=1.0/(30.0*sub); int n=1,ne=0; unsigned s=seed*2654435761u+12345u;
+  #define RND ((s=s*1664525u+1013904223u),(double)(s>>8)/16777216.0)
+  for(int i=0;i<maxb;i++)in[i]=0; double w=RND*6.2831853; p[0]=p[1]=0; v[0]=620*cos(w);v[1]=620*sin(w);in[0]=1;
+  for(int f=0;f<frames;f++){ for(int i=0;i<maxb;i++){out[(f*maxb+i)*2]=in[i]?p[2*i]:1e9;out[(f*maxb+i)*2+1]=in[i]?p[2*i+1]:1e9;} cnt[f]=n;
+   for(int q=0;q<sub;q++){double t=(f*sub+q+1)*dt; if(t<.25)continue; int m=n; for(int i=0;i<m;i++){ if(!in[i])continue; double*x=p+2*i,*y=x+1,*a=v+2*i,*b=a+1; *b+=g*dt;*x+=*a*dt;*y+=*b*dt; double d=sqrt(*x**x+*y**y);
+     if(in[i]==2){ if(d>1300)in[i]=0; continue; }
+     if(d+r>Rg){double th=fmod(atan2(*y,*x)-a0-om*t,6.283185307); if(th<0)th+=6.283185307; double e=asin(r/Rg)*.7;
+       if(th>e&&th<gap-e&&t<tend){ if(d>Rg){in[i]=2; EV(t,1,i,*x,*y,n); for(int j=0;j<2&&n<maxb;j++){double z=RND*6.2831853; p[2*n]=8*cos(z);p[2*n+1]=8*sin(z);v[2*n]=640*cos(z);v[2*n+1]=640*sin(z);in[n]=1;n++;}} }
+       else{double nx=*x/d,ny=*y/d,vn=*a*nx+*b*ny; if(vn>0){*a-=2*vn*nx;*b-=2*vn*ny;*a+=-ny*om*60;*b+=nx*om*60;double z=sqrt(*a**a+*b**b);*a*=700/z;*b*=700/z; EV(t,0,i,*x,*y,vn);} *x=nx*(Rg-r);*y=ny*(Rg-r);}}}}
+  } return ne; }

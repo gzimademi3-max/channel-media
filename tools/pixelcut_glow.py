@@ -113,4 +113,9 @@ class Video:
         G.thump(TR + .1, .6); G.fanfare(TR + .25); G.save(path)
 
 
+def make(ep, out, preview=None):
+    if preview is None: K.render(Video(ep["n"]), out)
+    m = PX.make(ep, "/tmp/_meta_only", preview=[]); return m
+
+
 if __name__ == "__main__": K.cli(Video, lambda v: dict(dauer=v.dur, motiv=v.name))

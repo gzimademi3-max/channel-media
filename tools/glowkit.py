@@ -10,7 +10,7 @@ def arr(x): return np.ascontiguousarray(np.array(x, np.float64))
 
 def lib():
     src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sim2d.c"); so = os.path.join(tempfile.gettempdir(), f"sim2d_{int(os.path.getmtime(src))}.so")
-    if not os.path.exists(so): subprocess.run(["gcc", "-O3", "-march=native", "-shared", "-fPIC", "-o", so + ".tmp", src, "-lm"], check=True); os.replace(so + ".tmp", so)
+    if not os.path.exists(so): subprocess.run(["gcc", "-O2", "-ffp-contract=off", "-shared", "-fPIC", "-o", so + ".tmp", src, "-lm"], check=True); os.replace(so + ".tmp", so)
     return ctypes.CDLL(so)
 
 def mix(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))

@@ -88,4 +88,9 @@ class Video(TB.Video):
         S.save(path)
 
 
+def make(ep, out, preview=None):
+    if preview is None: K.render(Video(ep["n"]), out)
+    m = TB.make(ep, "/tmp/_meta_only", preview=[]); return m
+
+
 if __name__ == "__main__": K.cli(Video, lambda v: dict(dauer=v.dur, loesung=[l["final"] + 1 for l in v.levels]))
