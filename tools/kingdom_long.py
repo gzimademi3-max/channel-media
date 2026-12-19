@@ -300,10 +300,10 @@ class Video:
         sh = Image.new("RGBA", th.size, (0, 0, 0, 0)); d = ImageDraw.Draw(sh)
         for x in range(0, 1000): d.line([(x, 0), (x, 1080)], fill=(8, 12, 26, int(255 * C.clamp(1 - (x - 650) / 350))))
         th.alpha_composite(sh)
-        C.paste(th, C.shadowed(C.text_sprite("PICK 1", C.F_BLACK, 290, WHITE, 8)), 440, 420)
-        C.paste(th, C.shadowed(C.text_sprite("1,000 YEARS", C.F_BLACK, 120, GOLD, 6)), 440, 650)
+        C.paste(th, C.shadowed(C.text_sprite("PICK 1", C.F_BLACK, 235, WHITE, 8)), 460, 420)
+        C.paste(th, C.shadowed(C.text_sprite("1,000 YEARS", C.F_BLACK, 112, GOLD, 6)), 460, 640)
         for i in range(K):
-            C.rrect(th, [90 + i * 58, 790, 90 + i * 58 + 46, 836], 10, fill=COLS[i] + (255,), outline=(255, 255, 255, 230), width=3)
+            C.rrect(th, [112 + i * 58, 790, 112 + i * 58 + 46, 836], 10, fill=COLS[i] + (255,), outline=(255, 255, 255, 230), width=3)
         th.convert("RGB").resize((1280, 720), Image.LANCZOS).save(out)
 
 
