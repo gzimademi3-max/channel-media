@@ -30,6 +30,8 @@ Vorgabe des Nutzers: «Es soll noch beim Thema bleiben, also nicht komplett was 
 7. Kanäle, deren Messlatte noch läuft (Two Paths/Brain Weather bis 23.12., Which Is More bis 30.12.), bis dahin nicht verändern – nur Ideen notieren.
 8. Ergebnis unten als «### <Datum>» anhängen.
 
+9. Einmal pro Woche einen eigenen Short pro starkem Kanal (Einzelbilder) kritisch gegen die Nische prüfen: Optik, Lesbarkeit am Handy, freie untere 20 %, Fairness, Spannung bis zum Schluss. Grösste Schwäche als nächste A/B-Idee notieren.
+
 ## Beobachtete Kanäle
 (wird beim ersten Lauf gefüllt)
 
