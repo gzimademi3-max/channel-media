@@ -6,7 +6,7 @@ import glowkit as K, pixelcut as PX
 from glowkit import W, H, FPS, C
 S = 960; X0, Y0 = (W - S) // 2, 440; NC = 14; DT = [.80] * 4 + [1.08] * 6 + [.62] * 4; T0 = .35; CUT = .46; Q = 4
 TS = [T0 + sum(DT[:i]) for i in range(NC + 1)]; TR = TS[-1] + .15; DUR = TR + 3.5
-NAME = {"cat_beach": "A COOL CAT", "dog_party": "A PARTY DOG", "ice_cream": "ICE CREAM", "alarm_clock": "AN ALARM CLOCK", "owl": "AN OWL", "octopus": "AN OCTOPUS", "umbrella": "AN UMBRELLA", "pizza": "PIZZA", "coffee": "COFFEE", "balloon": "A HOT AIR BALLOON", "frog": "A FROG KING", "watermelon": "WATERMELON"}
+NAME = {"saturn": "SATURN", "cat_beach": "A COOL CAT", "dog_party": "A PARTY DOG", "ice_cream": "ICE CREAM", "alarm_clock": "AN ALARM CLOCK", "owl": "AN OWL", "octopus": "AN OCTOPUS", "umbrella": "AN UMBRELLA", "pizza": "PIZZA", "coffee": "COFFEE", "balloon": "A HOT AIR BALLOON", "frog": "A FROG KING", "watermelon": "WATERMELON"}
 
 
 class Smooth:
