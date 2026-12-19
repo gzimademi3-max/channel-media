@@ -159,6 +159,8 @@ def main():
                 when = dt.datetime(day.year, day.month, day.day, h, 0) + dt.timedelta(minutes=m + 120 * k)
                 if f"{ch}@{when:%Y-%m-%dT%H:%M}" in skip:
                     print(f"[{ch}] {when} bereits belegt (skip_slots) – übersprungen"); continue
+                if any(e["channel"] == ch and e["date"][:16] == f"{when:%Y-%m-%dT%H:%M}" for e in load("log/scheduled.json", []) + man):  # 19.12.: nie doppelt planen
+                    print(f"[{ch}] {when} schon geplant – übersprungen"); continue
                 why = limit_hit(ch, f"{when:%Y-%m-%d}", load("log/scheduled.json", []) + load("log/long.json", []) + man)
                 if why:
                     print(f"[{ch}] {when} {why} – NICHT produziert"); continue

@@ -102,5 +102,57 @@
    "No phone first hour"
   ],
   "question": "Comment your score out of 5 👇"
+ },
+ {
+  "n": 43,
+  "title": "Are You A Good Listener?",
+  "emoji": "👂",
+  "facts": [
+   "You let people finish",
+   "You ask follow-up questions",
+   "Your phone stays away",
+   "You remember small details",
+   "You don't rush to advise"
+  ],
+  "question": "Comment your score out of 5 👇"
+ },
+ {
+  "n": 44,
+  "title": "Small Signs Of A Calm Mind",
+  "emoji": "🌊",
+  "facts": [
+   "You pause before you reply",
+   "You can sit in silence",
+   "You let small things go",
+   "You finish one thing first",
+   "You laugh at your mistakes"
+  ],
+  "question": "Which one is hardest for you? 👇"
+ },
+ {
+  "n": 45,
+  "title": "The Focus Check",
+  "emoji": "🔎",
+  "facts": [
+   "One tab open while working",
+   "Phone in another room",
+   "You plan the day first",
+   "You take real breaks",
+   "You finish what you start"
+  ],
+  "question": "Comment your score out of 5 👇"
+ },
+ {
+  "n": 46,
+  "title": "Signs You're A Reliable Friend",
+  "emoji": "🫶",
+  "facts": [
+   "You keep their secrets",
+   "You show up on time",
+   "You celebrate their wins",
+   "You tell them the truth kindly",
+   "You check in first"
+  ],
+  "question": "Which one matters most to you? 👇"
  }
 ]

@@ -54,7 +54,7 @@ def wrap(text, path, size, max_w):
 def block_sprite(text, path, max_w, start, minimum, color, max_lines=2, stroke=0, align="center", lh=1.05):
     for s in range(int(start), int(minimum) - 1, -2):
         lines = wrap(text, path, s, max_w)
-        if len(lines) <= max_lines: break
+        if len(lines) <= max_lines and max(font(path, s).getlength(l) for l in lines) <= max_w: break  # 19.12.: auch lange Einzelwörter müssen passen
     f = font(path, s); h = int(s * lh)
     img = Image.new("RGBA", (max_w + 20, h * len(lines) + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     for i, ln in enumerate(lines):

@@ -80,3 +80,9 @@
 - 2026-12-19 nachmittags: Neuer Qualitätsstandard auf allen Slots von 7 Kanälen (Nutzerentscheid). 156 Shorts 19.–26.12. ausgetauscht/neu geplant, 5 neue Generatoren + bounce_glow2, gemeinsame Physik sim2d.c. Spot It: Paare nach gemessener Ähnlichkeit. Hochladen über Zweig media-tmp. Country: Sieger werden gespeichert.
 - 2026-12-19 abends: Lange Videos auf neuen Standard umgestellt (country_long_glow.py, kingdom_long_relief.py, longkit.py; arena-Funktion in sim2d.c). Geplante Longs 20.12. (Country, 8:07) und 21.12. (Kingdom, 8:20) ersetzt, alte Posts danach gelöscht. Auswertung: Aufrufe nach 7 Tagen gegen die Longs vom 16./19.12. (alter Stil).
 - 2026-12-19 spätabends: Rendern beschleunigt bei bitgleichem Ergebnis: tools/draw.c (Einblenden/Abdunkeln in C), Schriftgrössen/Tafeln gemerkt, Startwert-Suche auf 2 Kernen mit frühem Abbruch. Country lang 721 → 460 s, Kingdom lang 448 → 314 s. Geprüft: Einzelbilder, Ton und Kingdom-Videospur identisch, 6 Short-Generatoren identisch. Kodier-Einstellungen bewusst NICHT schneller gestellt (kostet Schärfe); grösster Rest der Zeit ist das Kodieren.
+
+- 2026-12-19 (Tageslauf):
+  - produce.py: Termine, die in log/scheduled.json oder im laufenden Manifest schon stehen, werden beim Rendern übersprungen. Vorher prüfte das nur data/skip_slots.json; der Abend-Durchlauf hätte Track The Ball 17:30 und Marble 18:30 am 27.12. doppelt geplant.
+  - tools/common.py block_sprite: Schrift wird jetzt auch verkleinert, wenn ein einzelnes langes Wort zu breit ist (vorher links/rechts abgeschnitten, z. B. «Leatherback», «Liechtenstein», früher «Earth's circumference»). Betroffene geplante Which-Is-More-Videos 23.12. und 24.12. 11:00 neu gerendert und ausgetauscht.
+  - tools/kingdom_relief.py: Titel «Two Kingdoms Left… Is Yours One?» → «Can Your Color Outlast The Others?» (am Schluss waren noch 3 Reiche übrig).
+  - data/brainweather_mid.json: +4 neutrale Selbsttests.

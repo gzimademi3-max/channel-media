@@ -1,5 +1,21 @@
 # Statistik-Log (wird täglich vom Statistik-Check ergänzt)
 
+### 19.12.2026 (täglicher Check, ~20:45 UTC) – Tagesproduktion 27.12.
+- Shorts veröffentlicht 13.–19.12. (145 Shorts): 113'327 Aufrufe. Vom 18.12. (21): 11'922, von heute (27 bei der Messung): 17'443. Öffentliche Kanal-Totale: 157'127 Aufrufe, 81 Abos (am Vormittag 151'713 / 71).
+- Pro Kanal (ab 12.12. abends, kumuliert): Bounce 22'667, Pixel Cut 18'291, Country 16'623, Kingdom 16'207, Marble 14'855, Two Paths 7'370, WIM 6'784, Spot It 4'875 (nur 4 Shorts), BW 3'213, JarWorld 3'174, Track The Ball 2'090 (3), Money Fork 188.
+- Kanal-Analytics 12.–17.12. (Abos +/−): Kingdom 18/9, Bounce 14/3, Country 11/5, Pixel Cut 8/1, Marble 7/3, BW 4/1, WIM 2/0, JarWorld 2/0, Two Paths 1/0, Spot It 0/0 → netto +45.
+- NEUE FORMATE: Spot It Fast 1'940 (nach 24 h), 1'417, 1'325, 193 (15 Min alt). Track The Ball 1'015, 1'069, 6 (17:30, nach 3 h). Beide an Tag 1 klar über den alten Formaten (Money Fork Median 30, JarWorld 191).
+- Beste vom 18./19.12.: Spot It "Odd One In 5 Seconds" 1'940, Bounce "Every Bounce Makes It Bigger" 1'279, Kingdom "Biggest Kingdom…" 1'204. Schwächste: siehe Null-Starts.
+- NULL-STARTS NEHMEN ZU (Shorts < 10 Aufrufe, öffentlich, veröffentlicht): 12.–15.12. 0 von 73, 16.12. 1/21, 17.12. 0/21, 18.12. 4/21, 19.12. 8/27. Heute: WIM 11:00 + 16:00, Two Paths 11:20 + 16:30, BW 12:20 + 18:00, Pixel Cut 14:05, Track The Ball 17:30. Median pro Short nach Veröffentlichungstag: 1'190 / 1'211 / 1'158 / 1'036 / 839 / 537 / 415 / 818 (12.–19.12.; jüngere Tage hatten weniger Zeit). Der Rückgang begann vor der Erhöhung auf 29/Tag; Ursache offen. Nicht weiter erhöhen, bevor das geklärt ist.
+- Messlatten-Zwischenstand (Median 1 Tag): Two Paths 294 (n=8, Ziel 600), BW 35 (n=8, Ziel 500), WIM 421 (n=8, Ziel 800) – alle drei klar darunter.
+- Video-DB: 81 Videos mit Wert nach 1 Tag. Median: Bounce 1'167 (11), Kingdom 1'043 (8), Pixel Cut 1'042 (8), Country 992 (8), Marble 970 (8), WIM 421 (8), Two Paths 294 (8), BW 35 (8). Mittag vs. Abend (n=4 je Kanal): Mittag in 10 von 10 Kanälen vorn (z. B. Pixel Cut 1'161/498, Marble 1'084/331, Two Paths 659/170). Uhrzeit, Version und Alter bei der Messung sind vermischt; Pixel Cut, Two Paths und BW hatten aber mittags und abends keinen Versionsunterschied bzw. anderes Format nur bei BW → Hinweis, dass die Uhrzeit mitspielt. Frage im Titel 878 (45) vs. 340 (36), stark kanalabhängig.
+- Neuer Qualitätsstandard: erste Werte von heute (nur Stunden alt) 14:10–14:50 UTC: Kingdom 1'130, Country 1'045, Marble 1'062, Track The Ball 1'069, Spot It 1'325, Pixel Cut 0. Auswertung wie geplant ab 27.12.
+- Lange Videos: Kingdom #2 (19.12.) 8 Aufrufe nach 6 h, Kingdom #1 (16.12.) 1.
+- Instagram (HEALTHY): 10 Reels veröffentlicht, 15 Likes, 0 Kommentare. Neu: 22.12. 19:00 CH Spot It Fast, 20:00 CH Bounce → 6 geplant bis 22.12.
+- Produktion: 27.12. ergänzt (25 Shorts) → komplett mit 29, Vorrat bis 27.12. (8 Tage). Backlog-Reserve: Two Paths 9, WIM 10, BW Abend 5, BW Mittag 6. LONGSTATUS
+- Korrekturen: abgeschnittene Wörter bei WIM (siehe changes.md); Videos vom 23. und 24.12. 11:00 ausgetauscht. Kingdom-Titel «Two Kingdoms Left…» ersetzt (passte nicht zum Verlauf).
+- Kommentare: 4 neue (log/comments_2026-12-19.md), keine Fragen oder Wünsche.
+
 ### 18.12.2026 (täglicher Check, ~20:45 UTC) – Tagesproduktion 26.12.
 - Quelle Aufrufe: TubeAlfred videos_batch (öffentliche YouTube-Zahlen, ~4 Aufrufe statt ~150), Lücken via postAnalytics. Passt zu den Postiz-Werten.
 - Aufrufe Shorts seit 10.12. 19:30 (159 Videos, kumulativ, ohne 2 nicht abrufbare): 129'139. Bounce 25'018 (19), Country 19'172, Pixel Cut 19'078, Kingdom 17'360, Marble 17'073, WIM 10'581, Two Paths 9'521, JarWorld 5'573, BW 5'455, Money Fork 184, Spot It Fast 124 (1).
