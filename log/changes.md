@@ -71,3 +71,8 @@
 - 2026-12-19 (Nutzer: Limits sinnvoll nutzen für mehr Daten, Maximum nie überschreiten):
   - produce.py: 3. Slot für Kingdom, Marble, Track The Ball, Spot It Fast ab 27.12.; harte Grenzen 4/Kanal/Tag und 90/Tag total (limit_hit).
   - produce.py + tools/videodb.py: ab 28.12. A/B-Versionen tauschen jeden zweiten Tag den Slot (Which Is More ab 31.12.); Report um «Kanal+Slot+Variante» ergänzt. Test-Render der 4 neuen Slots ok (nicht geplant).
+- 2026-12-19 nachmittags (Nutzer: «ab heute», Stop für lange Videos aufgehoben):
+  - 8 Zusatz-Shorts heute + 50 für 20.–26.12. geplant; Slot 4 (Bounce, Pixel Cut); --plan/--slot4/--time in produce.py.
+  - longs.py + tools/country_long.py (World Flag Championship, 30 Länder, 9 Kämpfe, 8:20); Kingdom lang #2 (19.12.) und Country lang #1 (20.12.) geplant.
+  - Pixel Cut: 16 neue Motive (tools/pixelcut_scenes2.py, total 32); viele neue Titel für alle 7 Kanäle; Titel-Fehler bei Kategorien («Which That Flies») behoben.
+  - Country: Titelverteidiger-Kette ignoriert jetzt Zusatz-Shorts auch in country_v12.py (Fehler hätte falsche Champions ergeben).

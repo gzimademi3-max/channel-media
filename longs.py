@@ -1,6 +1,6 @@
 """Lange Videos (Nutzer 19.12.2026: Pause aufgehoben). Höchstens 1 pro Tag über alle Kanäle, Slot 15:00 UTC.
 python3 longs.py --plan 2026-12-27         -> fehlende Tage + vorgesehener Kanal
-python3 longs.py --render 2026-12-20       -> rendert nach media/long/, Eintrag in media/long_manifest.json (ca. 10-15 Min, mit nohup starten)
+python3 longs.py --render 2026-12-20       -> rendert nach media/long/, Eintrag in log/long_manifest.json (ca. 10-15 Min, mit nohup starten)
 python3 longs.py --payload DATE VIDEO_URL [THUMB_URL]  -> JSON für integrationSchedulePostTool (URLs aus uploadFromUrlTool)
 python3 longs.py --done DATE VIDEO_URL     -> in log/long.json eintragen, Datei löschen
 Kanäle wechseln sich ab (nie zweimal hintereinander derselbe). Neue Formate in ROTATION ergänzen."""
@@ -8,7 +8,7 @@ import datetime as dt, html, json, os, sys
 R = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [R, os.path.join(R, "tools")]
 import produce as P
 ROTATION = ["country", "kingdom"]          # ab 20.12.; gerade/ungerade Tage
-LOG, MAN = os.path.join(R, "log/long.json"), os.path.join(R, "media/long_manifest.json")
+LOG, MAN = os.path.join(R, "log/long.json"), os.path.join(R, "log/long_manifest.json")
 THUMB_OK = {"kingdom", "trackball", "brainweather"}   # nur telefonisch verifizierte Kanäle dürfen eigene Vorschaubilder
 K_TITLES = ["12 Kingdoms, 1 Island, 1,000 Years – Pick Your Color", "Which Kingdom Rules After 1,000 Years? 12 Start, Pick One",
             "I Simulated 12 Kingdoms For 1,000 Years – Who Survives?", "1,000 Years Of War On One Island – Choose Your Kingdom",

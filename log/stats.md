@@ -363,16 +363,17 @@ Total 9 Shorts-Kanäle: 34'334 → 94'555 Aufrufe (28T), +50 Abos. Top-Shorts: P
 - Produktion: 25.12. ergänzt (15 Shorts: 10 Mittag inkl. Money Fork, Abend Two Paths/Country/Pixel Cut/Money Fork, Bounce 08:40) → 25.12. komplett mit 21 Shorts, Vorrat bis 25.12. (8 Tage). Backlog-Reserve: Money Fork 6, Two Paths 13, WIM 12, BW Mittag 4.
 - Kommentare: 2 neue (Pixel Cut, Ratespiel), log/comments_2026-12-17.md.
 
-## AKTUELLE FREQUENZ (Stand 18.12.2026, Fable 5.2 + Nutzer; ergänzt 19.12. durch Nutzer: Limits sinnvoll nutzen, um mehr Daten zu bekommen)
-- 3/Tag: Bounce (08:40), Pixel Cut (08:00, ab 24.12.), Pick A Country (08:20, ab 24.12., Einzelfolgen «Last One Standing»); ab 27.12. zusätzlich Kingdom (08:10), Marble (08:30), Track The Ball (08:50), Spot It Fast (09:00). Total ab 28.12.: 27/Tag.
-- 2/Tag: Which Is More, Two Paths, Brain Weather (bis zur Messlatte unverändert).
-- HARTE OBERGRENZEN (Nutzer 19.12.: «das max soll nicht überschritten werden»), in produce.py erzwungen (limit_hit): 4 Videos pro Kanal und Tag, 90 YouTube-Uploads pro Tag total (auch mit neuen Kanälen), höchstens 1 langes Video pro Tag über alle Kanäle. Diese Werte nie ohne Entscheid des Nutzers erhöhen. Meldet YouTube bei einem Kanal ein Upload-Limit: für diesen Kanal sofort auf 2/Tag zurück und melden.
-- A/B sauber getrennt: ab 28.12. tauschen alte und neue Version jeden zweiten Tag den Slot (produce.py uses_old/AB_SWAP_FROM; Which Is More ab 31.12.). Vorher waren Uhrzeit und Version nicht trennbar. Auswertung: videodb.py --report, «Kanal+Slot+Variante», ab ca. 04.01.
-- Stufenplan: Auswertung am 04.01. (7 Tage mit 27/Tag). Median pro Short nach 1 Tag ≥ 80 % des eigenen Werts vorher → für die stärksten Kanäle 4/Tag vorschlagen. Darunter → zurück auf 2/Tag.
-- Neue Kanäle: Nutzer ist offen dafür (19.12.), zählen in die 90/Tag. Claude schlägt sie vor, wenn die Daten es stützen; der Nutzer erstellt sie.
+## AKTUELLE FREQUENZ (Stand 19.12.2026 abends, Entscheid Nutzer: mehr Daten, sofort, Pause für lange Videos aufgehoben) – GILT VOR ALLEM ANDEREN, auch vor den Aufgaben-Texten
+- 4 Shorts/Tag: Bounce, Pixel Cut. 3/Tag: Kingdom, Country, Marble, Track The Ball, Spot It Fast. 2/Tag: Which Is More, Two Paths, Brain Weather (bis zur Messlatte unverändert). Total 29 Shorts/Tag seit 19.12., bis 26.12. geplant.
+- Slots: abend = CH, slot2, slot3 (--slot3, 08:00–09:00 UTC), slot4 (--slot4: Bounce 21:00, Pixel Cut 21:10 UTC). Fehlendes anzeigen: `python3 produce.py --plan <Datum>`. Beim Produzieren eines Tages IMMER alle vier Durchläufe: ohne Option, --slot2, --slot3, --slot4.
+- LANGE VIDEOS: wieder aktiv, höchstens 1 pro Tag über alle Kanäle, 15:00 UTC, Country (country_long.py) und Kingdom (kingdom_long.py) im Wechsel. Ablauf mit longs.py: `--plan <heute+8>` zeigt fehlende Tage → pro Abend 1–2 fehlende Tage (frühester zuerst) mit `nohup python3 longs.py --render <Datum>` rendern (ca. 8–10 Min) → mp4 (und bei Kingdom _thumb.png) committen/pushen, uploadFromUrlTool mit SHA-URL → `--payload <Datum> <Video-URL> [Thumb-URL]` → integrationSchedulePostTool → `--done <Datum> <Video-URL>` → committen. Eigene Vorschaubilder nur auf verifizierten Kanälen (Kingdom ja, Country nein).
+- HARTE OBERGRENZEN (Nutzer 19.12.: «das max soll nicht überschritten werden»), in produce.py/longs.py erzwungen: 4 Videos pro Kanal und Tag (Shorts + lang zusammen), 90 YouTube-Uploads pro Tag total (auch mit neuen Kanälen), 1 langes Video pro Tag. Nie ohne Entscheid des Nutzers erhöhen. Meldet YouTube bei einem Kanal ein Upload-Limit: Kanal sofort auf 2/Tag zurück und melden.
+- A/B sauber getrennt: ab 28.12. tauschen alte und neue Version jeden zweiten Tag den Slot (uses_old/AB_SWAP_FROM; Which Is More ab 31.12.). Auswertung videodb.py --report «Kanal+Slot+Variante» ab ca. 04.01.
+- Auswertung 27.12.: Bounce + Pixel Cut mit 4/Tag: Median pro Short nach 1 Tag ≥ 80 % von vorher (Bounce 1'186, Pixel Cut 1'146) → Kingdom/Country/Marble ebenfalls auf 4/Tag vorschlagen (an Tagen mit langem Video zählt dieses mit). Darunter → zurück auf 3.
+- Auswertung 04.01.: gleiche Regel für die 3/Tag-Kanäle. Lange Videos: Aufrufe und Wiedergabezeit prüfen; haben nach 7 Videos alle < 50 Aufrufe, dem Nutzer Reduktion vorschlagen (Risiko vorlagenhafter Inhalte).
+- Neue Kanäle: Nutzer ist offen dafür (19.12.); zählen in die 90/Tag. Claude schlägt sie vor, wenn die Daten es stützen; der Nutzer erstellt sie.
 - Pausiert (nie löschen): JarWorld-Format, Money-Fork-Format.
 - Messlatten: Two Paths + Brain Weather am 23.12. (Median 1 Tag ≥ 600 + ≥3 Abos bzw. ≥ 500) → sonst Ersatz auf demselben Kanal: Two Paths → «Guess The Country Shape», Brain Weather → «Eyes Lie»; WIM am 30.12. (≥ 800). Entscheid jeweils dem Nutzer vorlegen, Fable-Datei log/fable_2026-12-18.md.
-- Lange Videos: vorerst keine (Kingdom-Langvideo 0 Aufrufe nach 30 h).
 - 18.12. (Nutzer): Kandidaten werden bei Verfehlen der Messlatte AUSGETAUSCHT (nicht nur gemeldet). Umsetzung über Erinnerungen im Chat am 23.12. 22:30 (Two Paths, Brain Weather) und 30.12. 22:30 (Which Is More; Ersatz-Idee dann von Fable). Der Abendlauf meldet nur die Zahlen.
 
 

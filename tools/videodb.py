@@ -25,13 +25,13 @@ def features(e):
     t = e["title"].replace(" #shorts", "")
     f = e.get("file", "")
     hm = e["date"][11:16]
-    slot = "slot4" if hm in {"21:00", "21:10"} else "slot3" if hm in {"14:05", "14:10", "14:20", "14:30", "14:40", "14:50", "08:00", "08:10", "08:20", "08:30", "08:40", "08:50", "09:00"} else ("mittag" if hm in SLOT2 else "abend")
+    slot = "lang" if hm == "15:00" else "slot4" if hm in {"21:00", "21:10"} else "slot3" if hm in {"14:05", "14:10", "14:20", "14:30", "14:40", "14:50", "08:00", "08:10", "08:20", "08:30", "08:40", "08:50", "09:00"} else ("mittag" if hm in SLOT2 else "abend")
     var = "alt_v12" if "_v12" in f else ("1pct_test" if "brainweather_mid" in f else ("grow" if "grow" in f else ("special" if "special" in f else "neu")))
     # A/B: seit 22.12. heissen die Mittags-Dateien (alte Version, produce.py AB_OLD) nicht mehr "_v12" -> über Slot+Datum erkennen
     if var == "neu" and slot == "mittag" and e["date"] >= "2026-12-22" and e["channel"] in AB_OLD: var = "alt_v12"
     # Ab 28.12. tauschen alt/neu jeden zweiten Tag den Slot (gleiche Regel wie produce.py uses_old)
     sw = AB_SWAP_FROM.get(e["channel"])
-    if sw and e["date"][:10] >= sw and slot not in ("slot3", "slot4") and var in ("neu", "alt_v12"):
+    if sw and e["date"][:10] >= sw and slot not in ("slot3", "slot4", "lang") and var in ("neu", "alt_v12"):
         swap = dt.date.fromisoformat(e["date"][:10]).toordinal() % 2 == 1
         var = "alt_v12" if (slot == "mittag") != swap else "neu"
     if var == "1pct_test" and e["date"] >= "2026-12-26": var = "selftest"  # 18.12.: neutral, ohne 1%-Behauptung
@@ -44,7 +44,7 @@ def load():
     if os.path.exists(DB):
         for r in csv.DictReader(open(DB, encoding="utf-8")): rows[(r["date"], r["channel"])] = r
     seen = set()
-    for e in json.load(open(os.path.join(R, "log/scheduled.json"))):
+    for e in json.load(open(os.path.join(R, "log/scheduled.json"))) + json.load(open(os.path.join(R, "log/long.json"))):  # inkl. lange Videos
         if "REPLACED" in e["date"]: continue
         k = (e["date"], e["channel"]); seen.add(k)
         rows[k] = rows.get(k, {c: "" for c in COLS}) | features(e)  # Titel/Variante auffrischen, Zahlen behalten
@@ -72,6 +72,8 @@ def update(stats, now):
 
 def report():
     rows = [r for r in load().values() if r.get("views_1d")]
+    longs = [r for r in rows if r["slot"] == "lang"]; rows = [r for r in rows if r["slot"] != "lang"]  # lange Videos getrennt, sonst verfälschen sie die Mediane
+    if longs: print("\n## Lange Videos – Aufrufe nach 1 Tag"); [print(f"- {r['date'][:10]} {r['channel']}: {r['views_1d']} – {r['title']}") for r in longs]
     def grp(key):
         g = {}
         for r in rows: g.setdefault(key(r), []).append(int(r["views_1d"]))
