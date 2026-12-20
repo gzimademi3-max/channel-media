@@ -92,3 +92,6 @@
   - Dritte Radar-Idee (Pixel Cut «bei welchem Schnitt?») nicht als A/B: Schlussbild «Which cut did you know it?» und Titel «Comment The Cut Where You Knew It» gibt es schon.
   - Marble «Glasboden» und Kingdom «Insel schrumpft» zurückgestellt bis nach dem 27.12. (Stil-Auswertung nicht vermischen). Two Paths / Brain Weather / Which Is More: nur Ideen notiert.
   - data/whichismore.json +2 Sets (Melting Points, Waterfalls), Zahlen auf den Quellseiten nachgelesen; Rest 12. Two Paths 9, Brain Weather 5/6: reicht bis zum Entscheid am 23.12., nicht aufgefüllt.
+- 2026-12-20 vormittags (Nutzer):
+  - Lange Videos nur noch 1 pro Woche (sonntags). Vier geplante Termine 21.–24.12. verschoben: 27.12. und 03.01. neu geplant, 10.01. und 17.01. in log/long_vorrat.json. longs.py angepasst.
+  - Fünf unbelegte Titel per postSettingsTool ersetzt (nur Titel, Video und Beschreibung unverändert): Brain Weather 20./21./23.12. 12:20, Which Is More 21./25.12. 11:00. tools/whichismore_v12.py: Titel «Only Smart People Get 3/3» durch «Can You Get 3/3?» ersetzt.

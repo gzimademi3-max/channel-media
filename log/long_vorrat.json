@@ -1,0 +1,140 @@
+[
+ {
+  "channel": "kingdom",
+  "file": "media/long/kingdom_long_04.mp4",
+  "date": "2027-01-10T15:00:00Z",
+  "title": "1,000 Years Of War On One Island – Choose Your Kingdom",
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/19/47fdacda6aefeb2d7f8eff6f4b3b5f70.mp4",
+  "winner": "ELDFELL (Yellow)",
+  "moved_from": "2026-12-23",
+  "payload": {
+   "integrationId": "cmxkbyhbm000jlm7pwsat2yjk",
+   "isPremium": false,
+   "date": "2027-01-10T15:00:00Z",
+   "shortLink": false,
+   "type": "schedule",
+   "postsAndComments": [
+    {
+     "content": "<p>12 fictional kingdoms start with exactly the same amount of land on one island. 1,000 years of wars, plagues and golden ages decide who owns it in year 1000.</p><p>Pick your color before the war starts and comment it! Did your kingdom survive?</p><p>0:00 Pick your color</p><p>0:15 Years 0–150: Land Grab</p><p>1:33 Years 150–300: First Wars</p><p>2:51 Years 300–500: Old Rivals</p><p>4:09 Years 500–700: The Great Collapse</p><p>5:27 Years 700–850: Kingdoms Fall</p><p>6:45 Years 850–1000: The Last War</p><p>8:03 The winner &amp; stats</p><p>All kingdoms, names and events are fictional – a random computer simulation made by Pick A Kingdom. New kingdom wars every day.</p><p>#mapsimulation #pickacolor #simulation</p>",
+     "attachments": [
+      {
+       "path": "https://postiz.pickasim.tech/uploads/2026/12/19/47fdacda6aefeb2d7f8eff6f4b3b5f70.mp4"
+      }
+     ]
+    }
+   ],
+   "settings": [
+    {
+     "key": "title",
+     "value": "1,000 Years Of War On One Island – Choose Your Kingdom"
+    },
+    {
+     "key": "type",
+     "value": "public"
+    },
+    {
+     "key": "selfDeclaredMadeForKids",
+     "value": "no"
+    },
+    {
+     "key": "tags",
+     "value": [
+      {
+       "label": "kingdom simulation",
+       "value": "kingdom simulation"
+      },
+      {
+       "label": "map simulation",
+       "value": "map simulation"
+      },
+      {
+       "label": "pick a color",
+       "value": "pick a color"
+      },
+      {
+       "label": "1000 years",
+       "value": "1000 years"
+      },
+      {
+       "label": "fantasy map",
+       "value": "fantasy map"
+      },
+      {
+       "label": "simulation",
+       "value": "simulation"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "channel": "country",
+  "file": "media/long/country_long_03.mp4",
+  "date": "2027-01-17T15:00:00Z",
+  "title": "World Flag Championship: Can Your Country Survive The Groups?",
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/20/fd1f61cff171110ee10b15328367459046.mp4",
+  "winner": "GERMANY",
+  "moved_from": "2026-12-24",
+  "payload": {
+   "integrationId": "cmxkbzegl000nlm7pzktpgj5v",
+   "isPremium": false,
+   "date": "2027-01-17T15:00:00Z",
+   "shortLink": false,
+   "type": "schedule",
+   "postsAndComments": [
+    {
+     "content": "<p>30 countries in a spinning ring with a gap. Fall out and you lose a life – no lives left and you&#x27;re gone. The last two in each group go through to the semi-finals, then only six reach the final. Pick your country and comment where it finished!</p><p>0:00 Pick your country</p><p>0:10 Group A</p><p>0:52 Group B</p><p>1:39 Group C</p><p>2:22 Group D</p><p>3:05 Group E</p><p>3:49 Group F</p><p>4:32 Semi-Final 1</p><p>5:27 Semi-Final 2</p><p>6:24 The Final</p><p>7:50 Champion &amp; final ranking</p><p>Countries: Albania, Argentina, Austria, Bangladesh, Belgium, Brazil, Bulgaria, Chile, Colombia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Indonesia, Ireland, Italy, Japan, Mexico, Netherlands, Nigeria, Norway, Peru, Poland, Spain, Sweden, Switzerland, Thailand.</p><p>Random computer simulation just for fun – no political meaning. Made by Pick A Country.</p><p>#countryballs #flags #simulation</p>",
+     "attachments": [
+      {
+       "path": "https://postiz.pickasim.tech/uploads/2026/12/20/fd1f61cff171110ee10b15328367459046.mp4"
+      }
+     ]
+    }
+   ],
+   "settings": [
+    {
+     "key": "title",
+     "value": "World Flag Championship: Can Your Country Survive The Groups?"
+    },
+    {
+     "key": "type",
+     "value": "public"
+    },
+    {
+     "key": "selfDeclaredMadeForKids",
+     "value": "no"
+    },
+    {
+     "key": "tags",
+     "value": [
+      {
+       "label": "country battle",
+       "value": "country battle"
+      },
+      {
+       "label": "countryballs",
+       "value": "countryballs"
+      },
+      {
+       "label": "flag battle",
+       "value": "flag battle"
+      },
+      {
+       "label": "flag tournament",
+       "value": "flag tournament"
+      },
+      {
+       "label": "pick a country",
+       "value": "pick a country"
+      },
+      {
+       "label": "simulation",
+       "value": "simulation"
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

@@ -1,4 +1,5 @@
-"""Lange Videos (Nutzer 19.12.2026: Pause aufgehoben). Höchstens 1 pro Tag über alle Kanäle, Slot 15:00 UTC.
+"""Lange Videos. ENTSCHEID NUTZER 20.12.2026: nur noch 1 pro WOCHE (sonntags 15:00 UTC), Country und Kingdom im Wechsel.
+Zuerst fertige Videos aus log/long_vorrat.json verwenden: python3 longs.py --vorrat zeigt, was wann hochzuladen ist; erst ohne Vorrat neu rendern.
 python3 longs.py --plan 2026-12-27         -> fehlende Tage + vorgesehener Kanal
 python3 longs.py --render 2026-12-20       -> rendert nach media/long/, Eintrag in log/long_manifest.json (ca. 10-15 Min, mit nohup starten)
 python3 longs.py --payload DATE VIDEO_URL [THUMB_URL]  -> JSON für integrationSchedulePostTool (URLs aus uploadFromUrlTool)
@@ -7,7 +8,8 @@ Kanäle wechseln sich ab (nie zweimal hintereinander derselbe). Neue Formate in 
 import datetime as dt, html, json, os, sys
 R = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [R, os.path.join(R, "tools")]
 import produce as P
-ROTATION = ["country", "kingdom"]          # ab 20.12.; gerade/ungerade Tage
+ROTATION = ["country", "kingdom"]          # ab 20.12.; wechselt jede Woche
+VOR = os.path.join(R, "log/long_vorrat.json")   # fertig gerendert, noch nicht geplant (weiter als 14 Tage weg)
 LOG, MAN = os.path.join(R, "log/long.json"), os.path.join(R, "log/long_manifest.json")
 THUMB_OK = {"kingdom", "trackball", "brainweather"}   # nur telefonisch verifizierte Kanäle dürfen eigene Vorschaubilder
 K_TITLES = ["12 Kingdoms, 1 Island, 1,000 Years – Pick Your Color", "Which Kingdom Rules After 1,000 Years? 12 Start, Pick One",
@@ -15,8 +17,10 @@ K_TITLES = ["12 Kingdoms, 1 Island, 1,000 Years – Pick Your Color", "Which Kin
             "From 12 Kingdoms To One Empire? A 1,000-Year Simulation", "Rise And Fall: 12 Kingdoms Fight For One Island"]
 rd = lambda p: json.load(open(p)) if os.path.exists(p) else []
 wr = lambda p, d: json.dump(d, open(p, "w"), ensure_ascii=False, indent=1)
-chan = lambda day: ROTATION[(dt.date.fromisoformat(day) - dt.date(2026, 12, 20)).days % len(ROTATION)]
+chan = lambda day: ROTATION[(dt.date.fromisoformat(day) - dt.date(2026, 12, 20)).days // 7 % len(ROTATION)]
+sunday = lambda day: dt.date.fromisoformat(day).weekday() == 6
 def guard(day, ch):
+    if not sunday(day): sys.exit(f"{day} ist kein Sonntag – nur 1 langes Video pro Woche (Nutzer 20.12.2026)")
     if sum(e["date"].startswith(day) for e in rd(LOG)) >= P.MAX_LONG_DAY: sys.exit(f"{day}: schon {P.MAX_LONG_DAY} langes Video geplant – Obergrenze, abgebrochen")
     why = P.limit_hit(ch, day, rd(os.path.join(R, "log/scheduled.json")) + rd(LOG))
     if why: sys.exit(f"{day} {ch}: {why}")
@@ -25,10 +29,18 @@ def main():
     if a[0] == "--plan":
         have = {e["date"][:10] for e in rd(LOG)}; d = dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1)
         while d.isoformat() <= a[1]:
-            if d.isoformat() not in have: print(d, chan(d.isoformat()))
+            if sunday(d.isoformat()) and d.isoformat() not in have: print(d, chan(d.isoformat()), "– fertig in log/long_vorrat.json, NICHT neu rendern" if any(v["date"][:10] == d.isoformat() for v in rd(VOR)) else "")
             d += dt.timedelta(days=1)
+    elif a[0] == "--vorrat":   # ohne Datum: Liste; mit DATE NEUE_URL: Payload; mit DATE NEUE_URL done: eintragen
+        v = rd(VOR)
+        if len(a) == 1:
+            for e in v: print(e["date"][:10], e["channel"], e["title"], "| Datei zuerst neu hochladen (uploadFromUrlTool), sie wird 16 Tage nach dem ersten Hochladen gelöscht:", e["path"])
+            return
+        e = next(x for x in v if x["date"][:10] == a[1]); guard(a[1], e["channel"]); e["path"] = a[2]; e["payload"]["postsAndComments"][0]["attachments"][0]["path"] = a[2]
+        if len(a) > 3: wr(LOG, rd(LOG) + [{k: x for k, x in e.items() if k != "payload"}]); wr(VOR, [x for x in v if x["date"] != e["date"]]); print("eingetragen", e["title"])
+        else: print(json.dumps([e["payload"]], ensure_ascii=False))
     elif a[0] == "--render":
-        day = a[1]; ch = a[2] if len(a) > 2 else chan(day); guard(day, ch); no = sum(e["channel"] == ch for e in rd(LOG) + [m for m in rd(MAN) if m["date"][:10] != day]) + 1
+        day = a[1]; ch = a[2] if len(a) > 2 else chan(day); guard(day, ch); no = sum(e["channel"] == ch for e in rd(LOG) + rd(VOR) + [m for m in rd(MAN) if m["date"][:10] != day]) + 1
         seed = 1000 * no + int(day[5:7]) * 31 + int(day[8:]); fn = f"media/long/{ch}_long_{no:02d}.mp4"; out = os.path.join(R, fn); os.makedirs(os.path.dirname(out), exist_ok=True)
         if ch == "country": import country_long_glow as L; m = L.meta(L.render(out, seed, no))
         else:

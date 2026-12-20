@@ -93,5 +93,5 @@ def make(ep, out, preview=None):
     desc = (f"Higher or lower – {NR} rounds: {s['cat']}. Guess which is more before the timer runs out – how many did you get right? Comment your score! 👇\n\n"
             f"Sources: {s['src']}. Numbers are rounded.\n\n#shorts #quiz #trivia #higherorlower #whichismore")
     T = [f"Higher Or Lower: {s['cat']} – Can You Get 3/3? 🤔", f"Which Is More? {s['cat']} – 3 Seconds Each ⏱️",
-         f"Only Smart People Get 3/3: {s['cat']} 🤔", f"Guess Fast: {s['cat']} Higher Or Lower ⏱️"]
+         f"{s['cat']}: Can You Get 3/3? 🤔", f"Guess Fast: {s['cat']} Higher Or Lower ⏱️"]
     return {"title": (T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts")[:100], "description": desc, "tags": ["quiz", "trivia", "higher or lower", "which is more", "general knowledge", s["cat"].lower()], "kids": "no"}

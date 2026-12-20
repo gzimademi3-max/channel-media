@@ -24,34 +24,20 @@
  {
   "channel": "kingdom",
   "file": "media/long/kingdom_long_03.mp4",
-  "date": "2026-12-21T15:00:00Z",
+  "date": "2026-12-27T15:00:00Z",
   "title": "I Simulated 12 Kingdoms For 1,000 Years – Who Survives?",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/19/ac010610a6fae1d60985ff379102b74943b.mp4",
   "winner": "GALHOLT (Teal)",
-  "seed": 3393
+  "seed": 3393,
+  "moved_from": "2026-12-21"
  },
  {
   "channel": "country",
   "file": "media/long/country_long_02.mp4",
-  "date": "2026-12-22T15:00:00Z",
+  "date": "2027-01-03T15:00:00Z",
   "title": "Which Country Wins The Flag Championship? 30 Enter, 1 Survives",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/19/38ee5f0d910b59f108d24710b4bc42692d1.mp4",
-  "winner": "FINLAND"
- },
- {
-  "channel": "kingdom",
-  "file": "media/long/kingdom_long_04.mp4",
-  "date": "2026-12-23T15:00:00Z",
-  "title": "1,000 Years Of War On One Island – Choose Your Kingdom",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/19/47fdacda6aefeb2d7f8eff6f4b3b5f70.mp4",
-  "winner": "ELDFELL (Yellow)"
- },
- {
-  "channel": "country",
-  "file": "media/long/country_long_03.mp4",
-  "date": "2026-12-24T15:00:00Z",
-  "title": "World Flag Championship: Can Your Country Survive The Groups?",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/20/fd1f61cff171110ee10b15328367459046.mp4",
-  "winner": "GERMANY"
+  "winner": "FINLAND",
+  "moved_from": "2026-12-22"
  }
 ]
