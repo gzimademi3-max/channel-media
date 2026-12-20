@@ -12,12 +12,14 @@
  "moneyfork": 20,
  "trackball": 25,
  "spotit": 25,
- "kingdom_relief": 33,
- "bounce_glow": 17,
- "trackball_glow": 35,
- "spotit_glow": 35,
- "pixelcut_glow": 55,
- "marble_glow": 33,
- "country_glow": 32,
- "bounce_glow2": 17
+ "kingdom_relief": 36,
+ "bounce_glow": 18,
+ "trackball_glow": 38,
+ "spotit_glow": 38,
+ "pixelcut_glow": 59,
+ "marble_glow": 37,
+ "country_glow": 36,
+ "bounce_glow2": 19,
+ "bounce_rings": 1,
+ "spotit_flip": 1
 }

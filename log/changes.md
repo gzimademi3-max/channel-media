@@ -162,3 +162,5 @@
   - Two Paths 42 → 12 s: Weichzeichner nur noch um die Kurve.
   - Gesamt pro Tag (rund 34 Shorts): etwa 14,5 → 9,3 Minuten reine Rechenzeit.
   - Gefunden, schon vorher so: Bounce «glow2» (multi) ist nicht ganz bitgleich wiederholbar (einige Bilder kurz vor Schluss, kleine Pixelunterschiede). Folge: tools/nochmal.py liefert dort ein fast gleiches Video. Ursache noch offen.
+
+- 20.12.2026 21:37-Lauf: 28.12. für die 7 Spielkanäle produziert (26 Shorts), Track The Ball erstmals im täglichen Lauf über Google (3/3 hochgeladen, Lauf 1 von 3 für «stabil»). Instagram 23.12. geplant (Kingdom, Spot It). Webseite-Prüfung nicht möglich (pickasim.tech im Netz dieses Laufs gesperrt).

@@ -2,6 +2,16 @@
 
 **GÜLTIGE REGELN STEHEN SEIT 20.12.2026 ABENDS IN log/regeln.md.** Sie gehen allem in dieser Datei vor. Rhythmus: täglich 21:37 still prüfen und einen Tag produzieren, Bericht nur mittwochs und sonntags oder bei Fehlern.
 
+### 20.12.2026 abends (täglicher Lauf 21:37, Zahlen-Datei 17:58 UTC) – Tagesproduktion 28.12.
+- Kanal-Totale: 187'489 Aufrufe (19.12. abends 157'127, +30'362), 102 Abos (heute früh 88, 19.12. abends 81). Spot It Fast seit 19.12. vormittags +12'703 Aufrufe, 2 → 16 Abos: bester Kanal.
+- Shorts 19.12. 12:00 – 20.12. 15:00, Median: Spot It 1'571 (n=5, 3 über 1'500, «Find The Different Emoji» 8'998), Country 1'081, Kingdom 1'071, Track The Ball 1'036, Pixel Cut 994, Marble 964, Bounce 813. Which Is More, Two Paths, Brain Weather: alle 7 Shorts 0–2 Aufrufe (Kanäle praktisch tot, Gesamtaufrufe seit 19.12. +5 / +100 / +24).
+- Null-Starts (<10): 7 Spielkanäle 2 von 37 (Track The Ball 8, Spot It 7), übrige 3 Kanäle 7 von 7.
+- Erkenntnisse: (1) Spot It bringt die meisten Abos pro Aufruf und den ersten echten Ausreisser. (2) Bei WIM/Two Paths/Brain Weather kommt keine Ausspielung mehr; Entscheid am 23.12. dürfte auf Ersetzen hinauslaufen.
+- Produktion 28.12.: 26 Shorts der 7 Spielkanäle (23 Postiz, 3 Track The Ball über Google: 1. Lauf ohne Rückfall). Tests rings (Bounce 08:40) und flip (Spot It 09:00) laufen ab 28.12. Vorrat bis 28.12.
+- Instagram: 23.12. Kingdom 19:00 + Spot It 20:00 (Test neuer Stil, mit nochmal.py neu hergestellt; Kingdom/Spot It im aktuellen Schnitt, Titel gleich). Geplant bis 23.12.
+- Kommentare: 6 neue, keine Fragen (log/comments_2026-12-20.md).
+- Offen: pickasim.tech nicht prüfbar (Netzsperre in diesem Lauf). Speicher 2,83 GB.
+
 ### 20.12.2026 – Sonntagslauf (Zahlen log/weekly_2026-12-20.md, Radar log/viral_radar.md, Fable log/fable_2026-12-20.md)
 - 147 Shorts 13.–19.12.: 120'489 Aufrufe, öffentliche Abos total 88 (19.12. vormittags 71). Median/Short: Bounce 1'246, Kingdom 1'134, Pixel Cut 1'122, Country 1'089, Marble 1'067, Two Paths 382, WIM 422, Brain Weather 44. Neue Formate: Spot It 2'031 / 1'471 / 1'880 / 2'593, Track The Ball 1'025 / 1'118 / 8.
 - KERNBEFUND: Die 7 Spielkanäle blieben trotz 29 statt 21 Shorts/Tag stabil (Median 1'055–1'071, 16.–19.12.). Der gemeldete Rückgang kam von WIM, Two Paths und Brain Weather: am 19.12. alle 6 Shorts bei 0–2 Aufrufen, obwohl ihre Frequenz nie erhöht wurde. Hypothese Kanal-/Formatproblem; Bremse auf Konto-Ebene nicht ausgeschlossen. Täglicher Check 20.–22.12.: Null-Starts getrennt nach diesen 3 und den 7 Spielkanälen ausweisen.
