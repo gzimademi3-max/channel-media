@@ -145,3 +145,4 @@
 - Die drei Kanäle mit offenem Entscheid: ab 24.12. eigener Ablauf (vorher widersprachen sich regeln.md und die Erinnerung vom 23.12.).
 - bounce_rings: endete erst 2,9 s nach dem Ergebnis → 1,35 s. spotit_flip: eigene 5 Farbwelten (nie gleich wie die Nachbarn), 18 statt 12 Titel.
 - produce.py: ab 28.12. keine *_v12-Versionen mehr (auch Which Is More). videodb.py: Slots 09:10–09:30 = slot3 und 21:20–22:30 = slot4 (zählten als «abend»), Which Is More ab 28.12. nicht mehr als «alt_v12».
+- 20.12.2026 abends: Webseite pickasim.tech vom VPS zu GitHub Pages umgezogen (Details log/regeln.md Abschnitt 9, Punkt 7).
