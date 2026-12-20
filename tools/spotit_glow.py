@@ -1,5 +1,6 @@
 """Spot It Fast – neuer Stil (Probe 19.12.2026): grosse Emojis auf glaenzenden Tasten, wirklich aehnliche Paare (gemessen), Kamerafahrt zur Loesung.
 Emojis: Noto Color Emoji (SIL Open Font License)."""
+import json, os
 import functools, math, random
 import cv2, numpy as np
 import glowkit as K, spotit as SP
@@ -18,6 +19,9 @@ def raw(ch): return np.asarray(SP.emoji(ch, 150))
 TURN = ["🐌", "🐟", "🐢", "🦆", "🚗", "🐘", "🐊", "🐇", "🐎", "🚲", "🍌", "🦜", "🚀", "🦔", "🐓", "🍄", "🏠", "🐧", "🍦", "🎸", "🍍", "🪁", "⛵", "🍉", "🧦", "🐙", "🍔", "🔑", "🏆", "☕", "🌵"]
 SAY = {1: "Looking the other way!", 2: "Upside down!", 3: "Tipped over!"}
 
+PAL2 = PAL + [((255, 90, 120), (80, 10, 50), (255, 240, 120)), ((250, 180, 40), (110, 40, 0), (255, 255, 255)), ((90, 200, 60), (10, 60, 30), (255, 235, 90)), ((110, 90, 255), (25, 10, 100), (120, 255, 210))]
+DA = ["HERE IT IS!", "FOUND IT!", "RIGHT HERE!", "THERE IT IS!", "GOT IT?"]; FRAGE = ["Did you find it?", "Were you fast enough?", "Was it easy?", "Did you see it?"]
+
 def em(ch, size, flip=False):
     a = raw(ch); a = a if not flip else a[:, ::-1] if flip == 1 else a[::-1, ::-1] if flip == 2 else np.rot90(a); s = size / max(a.shape[:2]); p = a.astype(np.float32); p[..., :3] *= p[..., 3:] / 255; p = cv2.resize(p, None, fx=s, fy=s, interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC); al = np.clip(p[..., 3:], 1, 255) / 255; return np.dstack([np.clip(p[..., :3] / al, 0, 255), np.clip(p[..., 3], 0, 255)]).astype(np.uint8)
 
@@ -31,12 +35,42 @@ def ranked(turn=False):
     return sorted([x for x in r if (9 if turn else 7) < x[0] < (40 if turn else 34)], reverse=True)
 
 
+NEU = [["🙂", "😶"], ["😃", "😆"], ["😀", "😅"], ["😯", "😲"], ["😒", "😟"], ["😐", "😕"], ["😙", "🙁"], ["😔", "😞"], ["🌧", "🌩"], ["🐪", "🐫"], ["😏", "😌"], ["😖", "😣"], ["⛅", "🌥"], ["😛", "😝"], ["⭐", "🌟"], ["😄", "😊"], ["😘", "😚"], ["🖊", "🖋"], ["😨", "😰"], ["😦", "😢"], ["🐁", "🐀"], ["🐭", "🐨"], ["🙄", "😳"], ["✏", "📏"], ["🔨", "🔧"], ["🌙", "🌛"], ["🌤", "🌦"], ["🐅", "🐆"], ["😜", "🤪"], ["🦌", "🦒"], ["🐷", "🐖"], ["🥜", "🥖"], ["🧡", "💛"], ["🦛", "🦔"], ["🥺", "😓"], ["🏓", "📌"], ["🍏", "🟢"], ["😍", "🤩"], ["🐰", "🏐"], ["🤔", "🥱"], ["🐍", "🍐"], ["🟠", "🔸"], ["🐈", "🐤"], ["☘", "🍀"], ["😇", "😴"], ["❤", "🤎"], ["📙", "📔"], ["🚑", "🚐"], ["🐟", "👟"], ["🥐", "🥯"], ["🌵", "🍈"], ["🛳", "🚢"], ["🏀", "🔴"], ["🐬", "🦈"], ["🍟", "🍿"], ["🎸", "🎻"], ["💙", "💜"]]
+SPIEGEL = list("🐪🐫🦌🐖🐑🐐🦒🦏🦛🐅🐆🐕🐈🐩🦘🦢🦆🦉🦩🦜🦚🐧🦎🦕🦖🐋🐬🦈🐟🐌🦂🦐🚜🛵🚲🚚🚑🚒🚓🏎🚁🛶⛵🎺🎸🎻🔦🔨🔧✂🥾👠👟🧦🍌🥕🌶🥐🍕🍦🥄🍄🌵🌴🎷🦇")
+
+@functools.lru_cache(None)
+def folge():
+    """20.12.2026 (Nutzer: fast gleiche Folgen hintereinander): grosser Vorrat an Paaren, je Runde (leicht/mittel/schwer) gemischt; Smileys nie zweimal hintereinander, ein Paar kommt erst wieder, wenn der Vorrat durch ist"""
+    def flat(ch, fl=False): o = np.full((64, 64, 3), 245, np.uint8); K.blit(o, em(ch, 60, fl), 32, 32); return cv2.GaussianBlur(cv2.cvtColor(o, cv2.COLOR_RGB2LAB).astype(np.float32), (0, 0), 1.2)
+    q = []; seen = set()
+    for a, b, fl in [(a, b, False) for a, b in SP.PAIRS + MORE + NEU] + [(a, a, True) for a in dict.fromkeys(FLIP + SPIEGEL)]:
+        if frozenset((a, b)) in seen: continue
+        seen.add(frozenset((a, b))); d = float(np.linalg.norm(flat(a) - flat(b, fl), axis=2).mean())
+        if 7.4 < d < 34: q.append((d, a, b, fl))
+    q.sort(reverse=True); m = len(q); out = []
+    for i in range(3):
+        B = q[i * m // 3:(i + 1) * m // 3]; rnd = random.Random(77 + i); g = lambda x: 0x1F600 <= ord(x[1][0]) <= 0x1F64F or 0x1F910 <= ord(x[1][0]) <= 0x1F97A and ord(x[1][0]) not in range(0x1F93A, 0x1F970) or ord(x[1][0]) in (0x1F9D0, 0x263A)
+        A = [x for x in B if g(x)]; N = [x for x in B if not g(x)]; rnd.shuffle(A); rnd.shuffle(N); F = []; k = max(2, math.ceil(len(B) / max(1, len(A))))
+        while N or A:
+            if A and len(F) % k == i % k and (not F or not g(F[-1])): F.append(A.pop())
+            elif N: F.append(N.pop())
+            else: A.clear()                                      # lieber Smileys weglassen als zwei hintereinander
+        out.append(F)
+    return out
+
+def rang(n):
+    """Platz in der Sendereihenfolge (data/spotit_order.json); None = alte Folge mit alter Auswahl"""
+    try: o = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data/spotit_order.json")))
+    except FileNotFoundError: return None
+    return o["plan"].get(str(n), n + o["ab"] if n >= o["von"] else None)
+
 class Video:
     def __init__(self, n, turn=False):
-        self.n = n; self.turn = turn; rnd = random.Random((9100 if turn else 7300) + n); top, bot, self.ac = PAL[n % len(PAL)]; bg = K.background(K.mix(top, bot, .35), K.mix(bot, (0, 0, 0), .35), .3); R = ranked(turn); m = len(R); self.rounds = []; t = 0.0; used = set()
+        self.n = n; self.turn = turn; rnd = random.Random((9100 if turn else 7300) + n); pl = None if turn else rang(n); self.pl = pl; top, bot, self.ac = PAL[n % len(PAL)] if pl is None else PAL2[pl * 3 % len(PAL2)]; bg = K.background(K.mix(top, bot, .35), K.mix(bot, (0, 0, 0), .35), .3); R = ranked(turn); m = len(R); self.rounds = []; t = 0.0; used = set()
         for ri, (co, ro, se) in enumerate(ROUNDS):
-            band = R[[0, m // 3, 2 * m // 3][ri]:[m // 3, 2 * m // 3, m][ri]]; st = next(q for q in (7, 5, 3, 1) if math.gcd(q, len(band)) == 1); j = (n * st + ri + ri * (n // len(band))) % len(band)
-            while band[j][1] in used or band[j][2] in used: j = (j + 1) % len(band)
+            band = R[[0, m // 3, 2 * m // 3][ri]:[m // 3, 2 * m // 3, m][ri]]; st = next(q for q in (7, 5, 3, 1) if math.gcd(q, len(band)) == 1); z = n; j = (z * st + ri + ri * (z // len(band))) % len(band)
+            if pl is not None: band = folge()[ri]; j = pl % len(band)
+            while band[j][1] in used or band[j][2] in used: j = (j + (1 if pl is None else 19)) % len(band)
             _, a, b, fl = band[j]; used |= {a, b}
             if not fl and rnd.random() < .5: a, b = b, a
             cw, ch = (W - 2 * GX) / co, (GB - GT) / ro; ce = min(cw, ch); gx, gy = (W - ce * co) / 2, GT + (GB - GT - ce * ro) / 2; oc, orr = rnd.randrange(co), rnd.randrange(ro)
@@ -47,7 +81,7 @@ class Video:
             f = bg.copy(); r["bg"] = bg
             for y in range(r["ro"]):
                 for x in range(r["co"]): self.tile(f, r, x, y, 1)
-            r["board"] = f; q = cv2.GaussianBlur(cv2.resize(f, (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), 2.5); r["dark"] = (cv2.resize(q, (W, H)).astype(np.float32) * .28).astype(np.uint8)
+            r["board"] = f; q = cv2.GaussianBlur(cv2.resize(f, (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), 2.5); r["dark"] = (cv2.resize(q, (W, H)).astype(np.float32) * .28 + (0 if pl is None else bg.astype(np.float32) * .5)).clip(0, 255).astype(np.uint8)
             S = 420; e = em(r["b"], 300, r["fl"]); o = np.zeros((S, S, 4), np.uint8); k = self.key(S - 20); K_ = (S - k.shape[0]) // 2; o[K_:K_ + k.shape[0], K_:K_ + k.shape[1]] = k; rgb = o[..., :3].copy(); K.blit(rgb, e, S / 2, S / 2); o[..., :3] = rgb; r["hero"] = o
         rg = random.Random(n); self.parts = []
         for r in self.rounds:
@@ -87,7 +121,7 @@ class Video:
         for i in range(3): x = W // 2 + (i - 1) * 84; cv2.circle(f, (x, 132), 20, self.ac if i <= ri else tuple(int(v * .5) for v in (200, 200, 220)), -1, cv2.LINE_AA); cv2.circle(f, (x, 132), 22, (0, 0, 0), 4, cv2.LINE_AA)
         if t < r["tr"]:
             left = r["tr"] - t; p = left / r["se"]; hot = left < 1.6; col = (255, 70, 80) if hot else self.ac; K.put(f, "ONE IS TURNED!" if self.turn else "FIND THE ODD ONE", 104, Wt, 228, 8, 1, 1 + (.12 * math.exp(-u * 8) if ri else 0)); cv2.line(f, (110, 352), (830, 352), (0, 0, 0), 50, cv2.LINE_AA); cv2.line(f, (110, 352), (830, 352), (70, 60, 95), 36, cv2.LINE_AA); cv2.line(f, (110, 352), (110 + int(720 * p), 352), col, 36, cv2.LINE_AA); K.put(f, str(math.ceil(left)), 170, col, 352, 9, 1, 1 + .22 * max(0, (left % 1) - .7) / .3, cx=950)
-        else: q = C.ease_out((t - r["tr"] - .1) / .3); K.put(f, "HERE IT IS!", 150, G, 262, 9, q, .7 + .3 * q); K.put(f, SAY[int(r["fl"])] if r["fl"] else "Did you find it?", 76, Wt, 388, 6, q)
+        else: q = C.ease_out((t - r["tr"] - .1) / .3); K.put(f, "HERE IT IS!" if self.pl is None else DA[(self.pl * 2 + ri) % len(DA)], 150, G, 262, 9, q, .7 + .3 * q); K.put(f, SAY[int(r["fl"])] if r["fl"] else ("Did you find it?" if self.pl is None else FRAGE[(self.pl + ri) % len(FRAGE)]), 76, Wt, 388, 6, q)
         return f
 
     def audio(self, path):
