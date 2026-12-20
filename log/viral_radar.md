@@ -67,3 +67,5 @@ Technik-Hinweis: Am 20.12. lieferten alle TubeAlfred-Listen (Kanal-Shorts, Suche
 | brainweather | «Motivation vs Ego vs Anger vs Obsession vs Discipline: Who Holds On the Longest?» @dailymindset49 (…/n6XBbXyhZT4), 715'255, 31 s, 11.12. | 213× (dazu 42×, 23×, 17×, 11×) | Charaktereigenschaften treten als Figuren gegeneinander an | nur notiert: Messlatte bis 23.12. | Thema Mindset passt, das Spielprinzip «Selbsttest» wäre aber neu → Nutzerentscheid am 23.12. (Alternative zu «Eyes Lie») |
 
 Nicht passend (verworfen): Automarken- und Luxusmarken-Rennen (Marken), Fotos von Tieren (Stil), Messi vs Ronaldo (echte Personen), Planeten-Rennen (anderes Thema).
+
+Gewählt für A/B ab 28.12. (nach Fable-Prüfung): bounce → Variante «rings», spotit → Variante «flip». Zurückgestellt: marble, kingdom (nach 27.12.). pixelcut: Baustein ist schon vorhanden.

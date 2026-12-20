@@ -1976,5 +1976,97 @@
     "1.23 m"
    ]
   ]
+ },
+ {
+  "cat": "Melting Points",
+  "src": "Wikipedia, Melting points of the elements (recommended values)",
+  "rounds": [
+   [
+    "Iron melts at (°C)",
+    1538,
+    "1,538 °C",
+    "Gold melts at (°C)",
+    1064,
+    "1,064 °C"
+   ],
+   [
+    "Copper melts at (°C)",
+    1085,
+    "1,085 °C",
+    "Silver melts at (°C)",
+    962,
+    "962 °C"
+   ],
+   [
+    "Tungsten melts at (°C)",
+    3422,
+    "3,422 °C",
+    "Titanium melts at (°C)",
+    1668,
+    "1,668 °C"
+   ],
+   [
+    "Aluminum melts at (°C)",
+    660,
+    "660 °C",
+    "Lead melts at (°C)",
+    327,
+    "327 °C"
+   ],
+   [
+    "Zinc melts at (°C)",
+    420,
+    "420 °C",
+    "Tin melts at (°C)",
+    232,
+    "232 °C"
+   ]
+  ]
+ },
+ {
+  "cat": "Waterfalls",
+  "src": "Encyclopedia.com, Highest Waterfalls (total height)",
+  "rounds": [
+   [
+    "Angel Falls, Venezuela (m)",
+    980,
+    "980 m",
+    "Yosemite Falls, USA (m)",
+    739,
+    "739 m"
+   ],
+   [
+    "Tugela Falls, South Africa (m)",
+    947,
+    "947 m",
+    "Sutherland Falls, NZ (m)",
+    580,
+    "580 m"
+   ],
+   [
+    "Yosemite Falls, USA (m)",
+    739,
+    "739 m",
+    "Takakkaw Falls, Canada (m)",
+    502,
+    "502 m"
+   ],
+   [
+    "Utigård Falls, Norway (m)",
+    800,
+    "800 m",
+    "Cuquenán Falls, Venezuela (m)",
+    610,
+    "610 m"
+   ],
+   [
+    "Sutherland Falls, NZ (m)",
+    580,
+    "580 m",
+    "Ribbon Fall, USA (m)",
+    491,
+    "491 m"
+   ]
+  ]
  }
 ]

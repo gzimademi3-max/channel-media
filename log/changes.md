@@ -86,3 +86,9 @@
   - tools/common.py block_sprite: Schrift wird jetzt auch verkleinert, wenn ein einzelnes langes Wort zu breit ist (vorher links/rechts abgeschnitten, z. B. «Leatherback», «Liechtenstein», früher «Earth's circumference»). Betroffene geplante Which-Is-More-Videos 23.12. und 24.12. 11:00 neu gerendert und ausgetauscht.
   - tools/kingdom_relief.py: Titel «Two Kingdoms Left… Is Yours One?» → «Can Your Color Outlast The Others?» (am Schluss waren noch 3 Reiche übrig).
   - data/brainweather_mid.json: +4 neutrale Selbsttests.
+
+- 2026-12-20 (Sonntagslauf):
+  - Neu tools/bounce_rings.py (Variante «rings») und tools/spotit_flip.py (Variante «flip», nutzt spotit_glow mit turn=True) als A/B aus dem Viral Radar, ab 28.12. je 1 Slot/Tag (produce.py AB_TEST). tools/videodb.py erkennt beide. spotit_glow unverändert für alle übrigen Folgen (4 Einzelbilder bitgleich geprüft). glowkit.render hat neu einen optionalen Wert crf (Standard 20 wie bisher; bounce_rings 25, sonst über 20 MB).
+  - Dritte Radar-Idee (Pixel Cut «bei welchem Schnitt?») nicht als A/B: Schlussbild «Which cut did you know it?» und Titel «Comment The Cut Where You Knew It» gibt es schon.
+  - Marble «Glasboden» und Kingdom «Insel schrumpft» zurückgestellt bis nach dem 27.12. (Stil-Auswertung nicht vermischen). Two Paths / Brain Weather / Which Is More: nur Ideen notiert.
+  - data/whichismore.json +2 Sets (Melting Points, Waterfalls), Zahlen auf den Quellseiten nachgelesen; Rest 12. Two Paths 9, Brain Weather 5/6: reicht bis zum Entscheid am 23.12., nicht aufgefüllt.
