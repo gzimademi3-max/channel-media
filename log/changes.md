@@ -148,3 +148,5 @@
 - 20.12.2026 abends: Webseite pickasim.tech vom VPS zu GitHub Pages umgezogen (Details log/regeln.md Abschnitt 9, Punkt 7).
 
 - 20.12.2026 abends (Nutzer): Instagram-Test «neuer Stil» 23.12.–05.01.: 19:00 Kingdom/Marble, 20:00 Spot It/Bounce, nur Varianten relief/glow/glow2/rings/flip. Auswertung 06.01. (Median ≥ 300 oder neue Follower, sonst 1 Reel pro Tag). Regeln: log/regeln.md Abschnitt 8.
+
+- 20.12.2026 abends: google/Code.gs + tools/google_upload.py gebaut (Upload über Apps Script des Nutzers, nimmt nur Videos mit Fingerabdruck aus lager/google.json an). Lokal gegen nachgebautes YouTube geprüft, echter Test steht aus. Läufe benutzen es noch nicht (log/regeln.md 9.9).
