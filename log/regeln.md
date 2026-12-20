@@ -4,6 +4,7 @@ Gilt vor allen älteren Angaben in log/stats.md, vor «jeden Abend»-Texten und 
 
 ## 1. Rhythmus (Nutzer 20.12.2026 abends: Produktion gleichmässig verteilen, jeden Tag prüfen, nur Fehler melden, sonst bleibt es bei Mittwoch und Sonntag)
 - EINE Aufgabe, täglich 21:37 Zürich.
+- SPRACHE (Nutzer 20.12.2026): Push-Meldungen UND die Zusammenfassung am Ende jedes Laufs im Chat immer auf Deutsch, kurz und einfach. Englisch nur für Instagram-Texte, YouTube-Texte und Antwortvorschläge zu Kommentaren.
 - JEDEN TAG, still: prüfen (Abschnitt 1a) und einen Tag produzieren (heute + 8). Keine Meldung, ausser es gibt einen Fehler.
 - MITTWOCH und SONNTAG zusätzlich: Zahlen auswerten, Instagram füllen, Kommentare, Bericht an den Nutzer. SONNTAG zusätzlich: Wochenanalyse, Viral Radar, Tests.
 - Ohne Claude laufen täglich bei GitHub: «YouTube-Zahlen» (17:20 UTC → Zweig yt-status, zahlen/<Tag>.json) und «YouTube-Tagesupload» (18:10, nachholen 20:10 und 03:10 UTC → uploads/<Tag>.json). GitHub startet oft verspätet.
