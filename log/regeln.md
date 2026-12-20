@@ -7,7 +7,7 @@ Gilt vor allen älteren Angaben in log/stats.md, vor «jeden Abend»-Texten und 
 - JEDEN TAG, still: prüfen (Abschnitt 1a) und einen Tag produzieren (heute + 8). Keine Meldung, ausser es gibt einen Fehler.
 - MITTWOCH und SONNTAG zusätzlich: Zahlen auswerten, Instagram füllen, Kommentare, Bericht an den Nutzer. SONNTAG zusätzlich: Wochenanalyse, Viral Radar, Tests.
 - Ohne Claude laufen täglich bei GitHub: «YouTube-Zahlen» (17:20 UTC → Zweig yt-status, zahlen/<Tag>.json) und «YouTube-Tagesupload» (18:10, nachholen 20:10 und 03:10 UTC → uploads/<Tag>.json). GitHub startet oft verspätet.
-- VORRAT gleichmässig: alle Kanäle immer bis heute + 8 gefüllt, jeden Abend genau der eine fehlende Tag. Sind mehrere Tage offen: höchstens 2 pro Abend, frühester zuerst, für alle Kanäle gleich weit, bis wieder heute + 8 erreicht ist. Nie weiter als 14 Tage (der VPS löscht nach 16 Tagen).
+- VORRAT gleichmässig: alle Kanäle immer bis heute + 8 gefüllt, jeden Abend genau der eine fehlende Tag. Sind mehrere Tage offen: höchstens 2 pro Abend, frühester zuerst, für alle Kanäle gleich weit, bis wieder heute + 8 erreicht ist. Die drei Kanäle mit offenem Entscheid (Abschnitt 4) zählen dabei nicht mit, auch nicht für die Vorrats-Meldung. Nie weiter als 14 Tage (der VPS löscht nach 16 Tagen).
 
 ### 1a. Tägliche Prüfung
 1. Postiz (postsListTool, gestern bis heute + 8): kein Post mit Fehler, kein vergangener Termin noch in der Warteschlange, nichts doppelt (gleicher Kanal + Termin, auch nicht gleichzeitig direkt hochgeladen).
@@ -18,6 +18,7 @@ Gilt vor allen älteren Angaben in log/stats.md, vor «jeden Abend»-Texten und 
 MELDEN, wenn: ein Video nicht erschienen ist, eine Verbindung getrennt ist, ein Upload-Limit oder eine Sperre gemeldet wird, Postiz nicht erreichbar ist, GitHub-Läufe auch nach einem Neustart fehlschlagen, der Vorrat unter 6 Tage fällt oder die Produktion abbricht. Was sich selbst beheben lässt, zuerst beheben und dann in einem Satz mitmelden, was war. Kein Fehler: KEINE Meldung. Einzelne Shorts mit wenig Aufrufen sind kein Fehler. Derselbe ungelöste Fehler wird nicht jeden Abend neu gemeldet, sondern erst wieder am Mittwoch oder Sonntag (log/fehler.json: {"<kurzer Schlüssel>": "<gemeldet am>"}; behobene löschen).
 
 ## 2. Feste Regeln des Nutzers
+- ZIEL: möglichst viele Kanäle monetarisieren, die Daten aller Kanäle nutzen, mehr Aufrufe und Abos. Schwellen: log/stats.md «MONETARISIERUNGS-ZIEL». Fehlende Ressourcen beim Nutzer anfragen.
 - YouTube-/Instagram-Richtlinien immer einhalten. Nie bezahlen, keine Credits kaufen (Nutzungslimit → warten). Keine Passwörter. Nie kommentieren oder antworten, nur Antworten vorschlagen.
 - Veröffentlichte Videos nie löschen. Produzierte Videos verschieben statt löschen. Geplante Posts erst löschen, wenn der Ersatz für denselben Termin steht.
 - Titel ohne unbelegte Behauptungen («Only 1%», «Only Smart People» nicht verwenden). Kein Titel innerhalb 14 Tagen doppelt (4 pro Tag braucht rund 56 Titel), kein Thema/Frage-Set innerhalb von 4 Wochen doppelt, benachbarte Shorts nie gleiche Farbwelt.
@@ -27,12 +28,18 @@ MELDEN, wenn: ein Video nicht erschienen ist, eine Verbindung getrennt ist, ein 
 ## 3. Mengen
 - 4 Shorts pro Tag auf allen Kanälen, Durchläufe: ohne Option, --slot2, --slot3, --slot4. Which Is More, Two Paths, Brain Weather: Slot 3 + 4 nur bis 24.12. (SLOT34_BIS).
 - HARTE OBERGRENZEN, nie erhöhen oder umgehen: 4 Videos pro Kanal und Tag, 90 Uploads pro Tag total. Meldet YouTube ein Upload-Limit: Kanal sofort auf 2 pro Tag und melden.
-- KEINE langen Videos, bis Abos da sind. «Ähnliches Video» entfällt.
+- KEINE langen Videos, bis Abos da sind (Entscheid des Nutzers). «Ähnliches Video» entfällt. Fertige Folgen: log/long_vorrat.json.
+- Frühere Regeln «zurück auf 3», «80 % → 4 pro Tag» und die Fable-Empfehlung zur Frequenz sind hinfällig. Weniger als 4 nur bei Upload-Limit oder nach Entscheid des Nutzers.
 
 ## 4. Formate
-- Spielkanäle (kingdom, bounce, marble, country, trackball, spotit, pixelcut): neuer Stil auf allen Slots, prozedural, produce.py regelt Stil, Farbwelt und A/B automatisch. Alte Generatoren *_v12 nicht mehr verwenden. Qualitätsstandard: log/stats.md «NEUER QUALITÄTSSTANDARD» und Projekt-Dokument claude/qualitaetsstandard.md.
-- A/B ab 28.12.: Bounce «rings», Spot It «flip», je 1 von 4 Slots, Auswertung ab ~7 Videos (Sonntag 03.01. oder Mittwoch 06.01.).
-- Which Is More, Two Paths, Brain Weather: Entscheid am 23.12. 22:30 über eine eigene Erinnerung (Messlatte Median nach 1 Tag: 800 / 600 und ≥ 3 neue Abos / 500). Bis dahin für Tage ab 28.12. NICHTS für diese drei produzieren und keine Folgen nachfüllen. Am 27.12. nachholen: neues Format, falls der Nutzer den Kanal umgestellt hat, sonst altes Format mit 2 pro Tag.
+- Spielkanäle (kingdom, bounce, marble, country, trackball, spotit, pixelcut): neuer Stil auf allen Slots, prozedural, produce.py regelt Stil, Farbwelt und A/B automatisch. Alte Generatoren *_v12 nicht mehr verwenden.
+- QUALITÄTSSTANDARD für alle Formate und neuen Kanäle (Nutzer 19.12.2026): räumliche, beleuchtete Optik mit Leuchten und Schatten; grosse Schrift (Titelzeile ≥ 100 px), am Handy lesbar, untere 20 % frei; ehrliche Simulation (nur den Startwert aussuchen, nichts nachhelfen); sichtbarer Grund, warum jemand ausscheidet; Spannung bis kurz vor Schluss; eigener Klang; jede Folge anders.
+- AUS DER ZUSCHAUERBINDUNG (Nutzer 20.12.2026, auf allen Shorts): kein Vorspiel, Handlung ab dem ersten Bild; harter Schnitt rund 1,3 s nach dem Ergebnis, kein Abspann; Bounce «wächst»: jeder Aufprall füllt gleich viel Fläche, 12–15 % voll nach 4 s; Spot It: Auflösung nach Runde 1 und 2 nur 0,9 s. Neue Varianten müssen das auch einhalten.
+- ABWECHSLUNG (Nutzer 20.12.2026): 8 Farbwelten nach Sendereihenfolge (glowkit.merke/farbe), Spot It 41 Paare pro Runde (data/spotit_order.json).
+- COUNTRY-SERIEN: Der gezeigte Sieger steht als «winner» in log/scheduled.json. Nie alte Folgen nachrechnen.
+- TESTS ab 28.12.: Bounce «rings», Spot It «flip», je 1 von 4 Slots, gegen die übrigen Shorts desselben Kanals derselben Tage, ab 7 Videos (im Bericht vom 06.01.). Übernehmen: Bounce bei Median ≥ 120 % oder mindestens 2 Shorts über 2'000; Spot It bei Median ≥ 100 % und mindestens 1 Short über 3'000. Nicht in den Stil-Vergleich vom 27.12. einrechnen.
+- Pausiert, nie löschen: JarWorld-Format, Money-Fork-Format.
+- Which Is More, Two Paths, Brain Weather: geplant bis 27.12., Entscheid am 23.12. 22:30 über eine eigene Erinnerung (Median nach 1 Tag: 800 / 600 und ≥ 3 neue Abos / 500; wer verfehlt, wird ersetzt). Bis und mit 23.12. für diese drei NICHTS produzieren und nichts nachfüllen. Ab 24.12. täglich nach Stand in log/changes.md: (a) Kanal bleibt → Folgen nachfüllen, 4 pro Tag, höchstens 2 Tage pro Abend nachholen; (b) ersetzt und vom Nutzer umgestellt → neues Format, 4 pro Tag; (c) ersetzt, aber noch nicht bestätigt → altes Format mit 2 pro Tag, immer nur die nächsten 3 Tage, damit keine Lücke entsteht. Alte Versionen *_v12 ab 28.12. auch bei Which Is More nicht mehr (produce.py).
 
 ## 5. Hochladen
 - `python3 payload.py` trennt automatisch. Kanäle mit aktiv_ab in lager/kanaele.json (zurzeit nur trackball) gehen ins Lager, alle anderen nach Postiz (Connector Pickasim MCP, NICHT der alte «Postiz»).
@@ -44,12 +51,14 @@ MELDEN, wenn: ein Video nicht erschienen ist, eine Verbindung getrennt ist, ein 
 
 ## 6. Zahlen
 - `python3 tools/zahlen_db.py` trägt alle Tageszahlen seit dem letzten Lauf in log/videos.csv ein, dann `python3 tools/videodb.py --report`. Fehlende Tage meldet es. Nicht mehr einzeln über postAnalyticsTool holen.
-- `python3 tools/auswertung.py <zahlen-Datei>` nennt pro Kanal die schwächste Stelle (Start / Halten / Gesehen / Abos). Immer relativ zum Median des eigenen Kanals, mindestens ~5 Videos pro Gruppe.
+- `python3 tools/auswertung.py <zahlen-Datei>` nennt pro Kanal die schwächste Stelle: Start (Ziel ≥ 45 % schauen weiter), Halten (von Sekunde 4 sind bei Sekunde 9 noch ≥ 75 % da), Gesehen (≥ 70 %), Abos (≥ 1 pro 1'000 Aufrufe). Mittwochs und sonntags, nicht täglich. Der Knick bei Sekunde 4 kommt überall vor und ist normal. Immer relativ zum Median des eigenen Kanals, mindestens ~5 Videos pro Gruppe.
+- AUSGANGSWERTE alter Stil, Abos pro 1'000 Aufrufe: Kingdom 1.33, Brain Weather 0.76, Country 0.57, Marble 0.54, Bounce 0.52, Pixel Cut 0.50, Which Is More 0.20, Two Paths 0.11. Zusätzlich den Anteil der Shorts ≥ 1'500 Aufrufe nennen: Fast jeder Short bekommt rund 1'000 oder nichts, wichtig sind die, die darüber kommen.
 - Melden: 27.12. neuer Stil (ab 19.12. 14:30 UTC) gegen 12.–18.12., unter 80 % Rückkehr vorschlagen; 27.12. und 03.01. Aufrufe pro Short UND pro Tag. Null-Starts (< 10 Aufrufe) getrennt nach den 7 Spielkanälen und den 3 übrigen.
 
 ## 7. Verbesserungen
 - Nur sonntags: höchstens EINE Änderung pro Kanal, an der schwächsten Stelle, als Test auf 1 von 4 Slots. Ab 7 Videos pro Seite entscheiden: besser → alle Slots, sonst verwerfen. Läuft auf einem Kanal schon ein Test, keinen zweiten starten. Für den neuen Stil gibt es Werte ab 22.12.
-- Viral Radar nur sonntags nach log/viral_radar.md: Thema und Spielprinzip des Kanals bleiben, nie kopieren.
+- AUSNAHME: Ist etwas über viele Videos und Kanäle eindeutig (wie die Schnitt-Regeln vom 20.12.), dem Nutzer vorschlagen, es ohne Test überall umzusetzen. Klar besser laufende Elemente zuerst auf 2 ähnlichen Kanälen testen.
+- Viral Radar nur sonntags nach log/viral_radar.md, höchstens 3 Kanäle pro Woche, zählt als die eine Änderung des Kanals: Thema und Spielprinzip des Kanals bleiben, nie kopieren.
 - Klar fehlerhafte Titel oder Videos dürfen jederzeit ersetzt werden.
 
 ## 8. Instagram «Pick A Sim» (Nimply, Kanal 812168d3-8f6f-417e-b0d6-90784ccbf7f8)
@@ -72,5 +81,5 @@ ABLAUF, sobald stabil (es braucht kein Löschen und keine Doppel):
 3. Spätestens am 02.01. muss alles umgestellt sein (dann ist der letzte Postiz-Termin der 10.01.). Ist es bis 30.12. nicht stabil: dem Nutzer als Fehler melden und vorschlagen, den VPS zu verlängern (bezahlen tut nur der Nutzer).
 4. Geht auf einem Kanal etwas schief: aktiv_ab dort zurück auf null, die betroffenen Tage über Postiz planen, melden.
 5. Instagram: Dateien kommen für umgestellte Kanäle nicht mehr vom VPS. Video neu rendern (gleicher Generator + Nummer aus dem Log), tools/push_media.sh, jsDelivr-Adresse an Nimply upload_media. Vor Stufe 2 an einem Reel testen.
-6. Wenn der letzte Postiz-Post veröffentlicht ist: prüfen, dass Postiz leer ist, und dem Nutzer melden, dass er den VPS auslaufen lassen kann. Nichts selbst kündigen.
+6. Wenn der letzte Postiz-Post veröffentlicht ist: prüfen, dass Postiz leer ist, und es dem Nutzer melden. ACHTUNG: Auf dem VPS läuft neben Postiz auch eine Webseite. Den Nutzer darauf hinweisen, bevor er ihn auslaufen lässt. Nichts selbst kündigen.
 Jede Stufe im nächsten Bericht (Mittwoch/Sonntag) in einem Satz melden und in log/changes.md notieren.

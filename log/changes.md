@@ -139,3 +139,9 @@
 - Track The Ball 21.12. 21:50 UTC gesperrt (skip_slots): an diesem Tag läuft schon das Testvideo qE0sLSSqtB0 um 19:00 UTC als viertes.
 - 20.12.2026 abends (Nutzer, Anpassung): Aufgabe läuft wieder täglich 21:37, aber still: prüfen + genau einen Tag produzieren. Bericht, Instagram und Kommentare nur Mi + So, Analyse nur So. Meldung sonst nur bei Fehlern (log/regeln.md Abschnitt 1 und 1a, log/fehler.json).
 - 20.12.2026 abends (Nutzer): Umzug weg von Postiz darf der Lauf selbst planen, sobald stabil. Bedingungen und Ablauf: log/regeln.md Abschnitt 9. Die frühere Vorgabe «nur mit Ja des Nutzers» pro Kanal entfällt damit. 5 erledigte Aufgaben gelöscht.
+
+## 20.12.2026 19:00–19:20 Widersprüche bereinigt (Nutzer: «gibt es Überschneidungen oder Widersprüche»)
+- log/regeln.md ergänzt: Qualitätsstandard, Schnitt-Regeln, Abwechslung, Zielwerte, Erfolgskriterien der Tests, Country-Sieger, VPS-Webseite. Alte Regelblöcke aus stats.md nach log/archiv_regeln_bis_2026-12-20.md verschoben.
+- Die drei Kanäle mit offenem Entscheid: ab 24.12. eigener Ablauf (vorher widersprachen sich regeln.md und die Erinnerung vom 23.12.).
+- bounce_rings: endete erst 2,9 s nach dem Ergebnis → 1,35 s. spotit_flip: eigene 5 Farbwelten (nie gleich wie die Nachbarn), 18 statt 12 Titel.
+- produce.py: ab 28.12. keine *_v12-Versionen mehr (auch Which Is More). videodb.py: Slots 09:10–09:30 = slot3 und 21:20–22:30 = slot4 (zählten als «abend»), Which Is More ab 28.12. nicht mehr als «alt_v12».

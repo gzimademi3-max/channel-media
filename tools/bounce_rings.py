@@ -60,7 +60,7 @@ class Video(B.Video):
     def __init__(self, n, k=None):
         self.n = n; k = k or number(n)
         self.s = s = find(n, k)
-        self.k = k; self.end = s["trap"] or s["hits"][-1][0]; self.dur = round((self.end + 2.9) * FPS) / FPS
+        self.k = k; self.end = s["trap"] or s["hits"][-1][0]; self.dur = round((self.end + 1.35) * FPS) / FPS
         top, bot, c0, c1, c2 = B.PAL[K.farbe(n + 2, len(B.PAL))]; cyc = [K.mix(c1, c0, .25), c1, c2, K.mix(c1, c2, .5)]
         self.col = [K.mix(cyc[int(i / 12) % 4], cyc[(int(i / 12) + 1) % 4], i / 12 % 1) for i in range(k)]
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.clip(np.hypot(xx - CX, yy - CY) / 1150, 0, 1)[..., None]
@@ -108,8 +108,7 @@ class Video(B.Video):
         else:
             u = t - self.end; e = C.ease_out(min(1, u / .3)); ok = s["free"]
             self.put(f, "IT'S OUT!" if ok else "TRAPPED!", 176, (120, 255, 165) if ok else (255, 80, 80), 268, 8, e, .6 + .4 * e)
-            if u > .5: self.put(f, f"ALL {k} RINGS BROKEN" if ok else f"{todo} HIT{'S' * (todo != 1)} SHORT!" if left == 1 else f"{left} RINGS LEFT", 80, Wt, 1500, 6, C.clamp((u - .5) * 4))
-            if u > 1.1: self.put(f, "Was your guess right?", 62, (235, 235, 245), 1602, 4, C.clamp((u - 1.1) * 4))
+            if u > .25: self.put(f, f"ALL {k} RINGS BROKEN" if ok else f"{todo} HIT{'S' * (todo != 1)} SHORT!" if left == 1 else f"{left} RINGS LEFT", 80, Wt, 1500, 6, C.clamp((u - .25) * 6))
         return f
 
     def audio(self, path):

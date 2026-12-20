@@ -70,7 +70,7 @@ SLOT4_FROM = {"bounce": "2026-12-19", "pixelcut": "2026-12-19", **{c: "2026-12-2
 SLOT34_BIS = {"whichismore": "2026-12-24", "twopaths": "2026-12-24", "brainweather": "2026-12-24"}
 
 def uses_old(ch, day, slot2, slot3=False):
-    if ch not in AB_OLD or slot3: return False
+    if ch not in AB_OLD or slot3 or day >= "2026-12-28": return False  # ab 28.12. keine alten Versionen (*_v12) mehr, auch nicht bei Which Is More
     swap = day >= AB_SWAP_FROM.get(ch, "9999") and dt.date.fromisoformat(day).toordinal() % 2 == 1
     return bool(slot2) != swap
 

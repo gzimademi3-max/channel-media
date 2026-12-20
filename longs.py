@@ -1,4 +1,4 @@
-"""Lange Videos. ENTSCHEID NUTZER 20.12.2026: nur noch 1 pro WOCHE (sonntags 15:00 UTC), Country und Kingdom im Wechsel.
+"""GESPERRT seit 20.12.2026 17:09 (Nutzer: keine langen Videos, bis Abos da sind; produce.py MAX_LONG_DAY = 0). Früher: ENTSCHEID NUTZER 20.12.2026: nur noch 1 pro WOCHE (sonntags 15:00 UTC), Country und Kingdom im Wechsel.
 Zuerst fertige Videos aus log/long_vorrat.json verwenden: python3 longs.py --vorrat zeigt, was wann hochzuladen ist; erst ohne Vorrat neu rendern.
 python3 longs.py --plan 2026-12-27         -> fehlende Tage + vorgesehener Kanal
 python3 longs.py --render 2026-12-20       -> rendert nach media/long/, Eintrag in log/long_manifest.json (ca. 10-15 Min, mit nohup starten)

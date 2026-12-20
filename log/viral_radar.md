@@ -26,8 +26,8 @@ Vorgabe des Nutzers: «Es soll noch beim Thema bleiben, also nicht komplett was 
 3. Outlier = mindestens 3× Median der Shorts dieses Kanals, möglichst neu (≤ 30 Tage, falls das Datum ersichtlich ist). Bei höchstens 1 Outlier pro eigenem Kanal Details/Transkript holen.
 4. Themen-Regel prüfen, dann höchstens 1 Idee pro Kanal: Vorbild (Link, Aufrufe, Faktor), welcher Baustein, wie er in unser Prinzip passt, was anders ist. Lieber keine Idee als eine unpassende.
 5. Nie kopieren: keine gleichen Titel, Bilder, Sounds, Figuren oder Marken. Was nicht gesehen wurde (nur Titel/Text ausgewertet), auch so vermerken.
-6. Umsetzung nur als A/B (bestehende Version läuft weiter), höchstens 3 Kanäle pro Woche, damit die Wirkung messbar bleibt. In log/changes.md notieren. Bewertung ab ca. 5 Videos pro Gruppe, relativ zum eigenen Kanal-Median.
-7. Kanäle, deren Messlatte noch läuft (Two Paths/Brain Weather bis 23.12., Which Is More bis 30.12.), bis dahin nicht verändern – nur Ideen notieren.
+6. Umsetzung nur als Test auf 1 von 4 Slots, höchstens 3 Kanäle pro Woche und 1 Test pro Kanal gleichzeitig (log/regeln.md Abschnitt 7). In log/changes.md notieren. Bewertung ab 7 Videos, relativ zum eigenen Kanal-Median.
+7. Two Paths, Brain Weather und Which Is More bis zum Entscheid am 23.12. nicht verändern – nur Ideen notieren.
 8. Ergebnis unten als «### <Datum>» anhängen.
 
 9. Einmal pro Woche einen eigenen Short pro starkem Kanal (Einzelbilder) kritisch gegen die Nische prüfen: Optik, Lesbarkeit am Handy, freie untere 20 %, Fairness, Spannung bis zum Schluss. Grösste Schwäche als nächste A/B-Idee notieren.
@@ -62,7 +62,7 @@ Technik-Hinweis: Am 20.12. lieferten alle TubeAlfred-Listen (Kanal-Shorts, Suche
 | kingdom | «Which Planet Keeps Bouncing Past Neptune?» @BouncyPhysics (…/H0Hs4A_f4X0), 458'154, 35 s, 18.12. | 11,8× | Schauplatz wird laufend kleiner | Meer steigt, Insel schrumpft bis Jahr 1000 | Land, Farben, Königreiche bleiben; keine Planeten |
 | country | – | – | «String Battle Royale» nur 2,6× | keine Idee (unter 3×) | |
 | trackball | «Find It Under The Cup (EASY) #15» @FindTheBallGames, 1'223 | 3,7×, aber Median nur 330 | Stufen-Label im Titel | keine Idee: absolute Zahlen nicht besser als unsere | |
-| whichismore | – | – | – | keine Idee (kein Outlier); Messlatte bis 30.12. | |
+| whichismore | – | – | – | keine Idee (kein Outlier); Messlatte bis 23.12. (vorgezogen) | |
 | twopaths | «1% Better vs 1% Worse, 365 days» @BaderFilms-n8x (…/WlaT45TsCxI), 43'732, 16 s, 14.12. | 3,4× | Zwei Figuren, 1 Gewohnheit, Tageszähler statt Geldbeträge | nur notiert: Messlatte bis 23.12. | Figuren und Szenen selbst gezeichnet |
 | brainweather | «Motivation vs Ego vs Anger vs Obsession vs Discipline: Who Holds On the Longest?» @dailymindset49 (…/n6XBbXyhZT4), 715'255, 31 s, 11.12. | 213× (dazu 42×, 23×, 17×, 11×) | Charaktereigenschaften treten als Figuren gegeneinander an | nur notiert: Messlatte bis 23.12. | Thema Mindset passt, das Spielprinzip «Selbsttest» wäre aber neu → Nutzerentscheid am 23.12. (Alternative zu «Eyes Lie») |
 

@@ -17,6 +17,8 @@ def raw(ch): return np.asarray(SP.emoji(ch, 150))
 
 # A/B «flip» (Viral Radar 20.12.2026): gleiches Emoji, eines ist gespiegelt (1), auf dem Kopf (2) oder gekippt (3)
 TURN = ["🐌", "🐟", "🐢", "🦆", "🚗", "🐘", "🐊", "🐇", "🐎", "🚲", "🍌", "🦜", "🚀", "🦔", "🐓", "🍄", "🏠", "🐧", "🍦", "🎸", "🍍", "🪁", "⛵", "🍉", "🧦", "🐙", "🍔", "🔑", "🏆", "☕", "🌵"]
+# eigene 5 Farbwelten fuer «flip»: nie gleich wie die benachbarten normalen Folgen (PAL2)
+PAL3 = [((240, 240, 250), (40, 60, 90), (255, 190, 60)), ((0, 150, 220), (0, 60, 60), (255, 160, 190)), ((170, 110, 70), (40, 20, 10), (140, 255, 230)), ((230, 40, 70), (20, 10, 60), (160, 240, 255)), ((70, 80, 100), (10, 14, 24), (190, 255, 70))]
 SAY = {1: "Looking the other way!", 2: "Upside down!", 3: "Tipped over!"}
 
 PAL2 = PAL + [((255, 90, 120), (80, 10, 50), (255, 240, 120)), ((250, 180, 40), (110, 40, 0), (255, 255, 255)), ((90, 200, 60), (10, 60, 30), (255, 235, 90)), ((110, 90, 255), (25, 10, 100), (120, 255, 210))]
@@ -66,7 +68,7 @@ def rang(n):
 
 class Video:
     def __init__(self, n, turn=False):
-        self.n = n; self.turn = turn; rnd = random.Random((9100 if turn else 7300) + n); pl = None if turn else rang(n); self.pl = pl; top, bot, self.ac = PAL[n % len(PAL)] if pl is None else PAL2[pl * 3 % len(PAL2)]; bg = K.background(K.mix(top, bot, .35), K.mix(bot, (0, 0, 0), .35), .3); R = ranked(turn); m = len(R); self.rounds = []; t = 0.0; used = set()
+        self.n = n; self.turn = turn; rnd = random.Random((9100 if turn else 7300) + n); pl = None if turn else rang(n); self.pl = pl; top, bot, self.ac = PAL3[n % len(PAL3)] if turn else PAL[n % len(PAL)] if pl is None else PAL2[pl * 3 % len(PAL2)]; bg = K.background(K.mix(top, bot, .35), K.mix(bot, (0, 0, 0), .35), .3); R = ranked(turn); m = len(R); self.rounds = []; t = 0.0; used = set()
         for ri, (co, ro, se) in enumerate(ROUNDS):
             band = R[[0, m // 3, 2 * m // 3][ri]:[m // 3, 2 * m // 3, m][ri]]; st = next(q for q in (7, 5, 3, 1) if math.gcd(q, len(band)) == 1); z = n; j = (z * st + ri + ri * (z // len(band))) % len(band)
             if pl is not None: band = folge()[ri]; j = pl % len(band)
