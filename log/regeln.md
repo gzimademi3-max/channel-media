@@ -62,6 +62,11 @@ MELDEN, wenn: ein Video nicht erschienen ist, eine Verbindung getrennt ist, ein 
 - AUSNAHME: Ist etwas über viele Videos und Kanäle eindeutig (wie die Schnitt-Regeln vom 20.12.), dem Nutzer vorschlagen, es ohne Test überall umzusetzen. Klar besser laufende Elemente zuerst auf 2 ähnlichen Kanälen testen.
 - Viral Radar nur sonntags nach log/viral_radar.md, höchstens 3 Kanäle pro Woche, zählt als die eine Änderung des Kanals: Thema und Spielprinzip des Kanals bleiben, nie kopieren.
 - Klar fehlerhafte Titel oder Videos dürfen jederzeit ersetzt werden.
+- SCHNELLER PRODUZIEREN, schrittweise (Nutzer 20.12.2026: «mit der Zeit umsetzen, über Tage und Wochen»). Nur sonntags, höchstens EIN Schritt pro Sonntag, der Reihe nach. Ein Schritt gilt erst, wenn alle Videos eines Probetages neu gegen alt BITGLEICH sind (gleiche Datei; bei Bounce glow2 gleiche Titel und Ablauf) und Titel, Termine, state.json und Manifest gleich herauskommen. Sonst verwerfen, nichts davon in die Produktion. Zeiten vorher/nachher in log/changes.md und einen Satz im Sonntagsbericht.
+  1. (27.12.) Bounce glow2 «multi» ist nicht ganz wiederholbar (einige Bilder kurz vor Schluss): Ursache finden und beheben, damit tools/nochmal.py auch dort das gleiche Video liefert. Ändert sich dadurch das Aussehen sichtbar: nicht übernehmen, dem Nutzer melden.
+  2. (03.01.) Zwei Kanäle gleichzeitig herstellen (2 Rechenkerne; Schätzung rund 25 % schneller): produce.py so umbauen, dass jeder Kanal in einem eigenen Prozess mit eigenem Zwischen-Manifest läuft und am Ende in der bisherigen Reihenfolge zusammengeführt wird (Titel-Doppelprüfung, state.json, Manifest wie bisher). Erst nach einem bitgleichen Probetag im täglichen Lauf benutzen.
+  3. (10.01.) Marble-Suche (rund 20 s pro Short) und Bounce-Zeichnen (Ringe, Linien) beschleunigen.
+  4. Danach: neu messen (Zeit pro Kanal) und den nächsten grössten Brocken nehmen, bis ein Tag unter 6 Minuten Rechenzeit liegt.
 
 ## 8. Instagram «Pick A Sim» (Nimply, Kanal 812168d3-8f6f-417e-b0d6-90784ccbf7f8)
 - 2 Reels pro Tag, 19:00 und 20:00 Zürich. Höchstens 10 gleichzeitig geplant (Gratisplan). Mittwoch füllt Donnerstag bis Sonntag (8), Sonntag füllt Montag bis Mittwoch (6).
