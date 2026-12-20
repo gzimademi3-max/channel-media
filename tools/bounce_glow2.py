@@ -104,9 +104,9 @@ class Video:
 
 
 TG = ["Every Bounce Makes It Bigger – Does It Fill 100%? 🟡", "It Grows With Every Hit… Until It's Stuck 😮", "Guess The Bounces Until It's 100% Full 🔢", "From Tiny To 100% – Watch It Grow 🌈", "How Many Bounces Fill The Circle? 🤔", "It Can't Stop Growing 😱 Bounce By Bounce",
-      "1 Small Ball vs 1 Big Circle 🟠", "The Bigger It Gets, The Faster It Goes 🔊", "Wait Until It Has No Space Left 😬", "Bounce, Grow, Repeat – To 100% 🔁", "Watch It Run Out Of Space 😮", "Guess The Number: Bounces To Fill It 🎯"]
+      "1 Small Ball vs 1 Big Circle 🟠", "The Bigger It Gets, The Faster It Goes 🔊", "Wait Until It Has No Space Left 😬", "Bounce, Grow, Repeat – To 100% 🔁", "Watch It Run Out Of Space 😮", "Guess The Number: Bounces To Fill It 🎯", "Too Big To Bounce? 🟡", "It Fills The Circle Faster Than You Think 😳", "Half Full Already? Keep Watching 👀", "One More Bounce… And Then? 😬", "Does It Fit? Ball vs Circle 🟠", "Every Wall Hit Feeds The Ball 🔊"]
 TM = ["1 Escapes, 2 Come Back 😱", "Every Ball That Escapes Comes Back Twice 🌀", "It Starts With 1 Ball… How Many At The End? 🤔", "Don't Let It Escape – It Doubles 😮", "Guess How Many Balls After 16 Seconds 🔢", "1 Ball Turns Into Chaos 🌈",
-      "Escape = 2 New Balls. How Many Do We Get? 👀", "Is It More Than 100 Balls At The End? 🤔", "One Little Gap, Way Too Many Balls 😱", "It Doubles Every Time One Gets Out 🔥", "From 1 Ball To Total Chaos In 16 Seconds 🌀", "Guess The Final Ball Count 🎯"]
+      "Escape = 2 New Balls. How Many Do We Get? 👀", "Is It More Than 100 Balls At The End? 🤔", "One Little Gap, Way Too Many Balls 😱", "It Doubles Every Time One Gets Out 🔥", "From 1 Ball To Total Chaos In 16 Seconds 🌀", "Guess The Final Ball Count 🎯", "One Got Out. Now There Are Two. 😳", "Try To Count Them At The End 🔢", "The Gap Is Small – The Chaos Isn't 🌈", "Who Let The Balls Out? 😂", "How Long Until The Circle Is Full Of Balls? ⏳", "Double Trouble: Every Escape Counts 🌀"]
 
 
 def make(ep, out, preview=None):

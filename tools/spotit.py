@@ -119,7 +119,8 @@ def make(ep, out, preview=None):
          "Your Eyes Will Skip Right Over It 👀", "Find The Odd Emoji, No Pausing ⏱️", "3 Grids To Solve – Where Do You Get Stuck? 🔍", "Top Left? Bottom Right? Find It Fast 👀",
          "Small Difference, Big Grid 🔍", "Is It Easier Than It Looks? Odd One Out 👀", "Race The Timer: 3 Emoji Grids ⏱️", "Which One Is Wrong? Emoji Puzzle 🔍",
          "Find The Odd One In The Crowd 👀", "The Answer Is Right In Front Of You 🔍", "Beat Round 3 If You Can ⏱️", "Puzzle Break: Find 3 Odd Emojis 🔍",
-         "Too Easy? Wait For The Last Grid 👀", "Spot The Outsider In Every Grid 🔍"]
+         "Too Easy? Wait For The Last Grid 👀", "Spot The Outsider In Every Grid 🔍",
+         "One Tile Is Lying To You 🔍", "Scan Left To Right Or Just Stare? 👀", "Grid 3 Takes Longer Than You Think ⏱️", "Your First Look Is Probably Wrong 👀", "Same, Same, Same… Different 🔍", "Which Row Is It In? Find The Odd One 🔍", "Tap The Odd Emoji Before The Timer ⏱️", "How Many Seconds Did Grid 3 Take You? ⏱️", "Corner, Edge Or Middle? Find It 👀", "Everyone Finds Round 1. Round 3? 🔍", "Two Look Alike – One Grid, One Stranger 👀", "Zoom With Your Eyes: Odd One Out 🔍"]
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     desc = ("One emoji in the grid is different. Can you find it before the timer runs out? 3 rounds, each one bigger. Comment your score (1/3, 2/3 or 3/3)! 👇\n\n"
             "Emoji: Noto Color Emoji (SIL Open Font License).\n\n#shorts #oddoneout #findthedifference #eyetest #puzzle")

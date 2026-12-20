@@ -194,7 +194,8 @@ def make(ep, out, preview=None):
          "Did You Get All 3 Cups Right? 👀", "Swap After Swap – Is The Ball Still There? 👀", "Focus Test: Follow The Red Ball 👀", "How Good Is Your Focus? 3 Cup Levels 👀",
          "One Ball, Too Many Swaps 👀", "Guess The Cup – Level 3 Is The Real Test 👀", "Look Away And You Lose The Ball 👀", "Final Level: Which Cup Is It? 👀",
          "Can You Win 3 Rounds In A Row? 👀", "Slow At First… Then Not 👀 Track The Ball", "Are You Sure It's That Cup? 👀", "The Ball Is Under One Of These Cups 👀",
-         "Follow It With Your Finger – Does It Help? 👀", "Try It With A Friend: Who Tracks Longer? 👀"]
+         "Follow It With Your Finger – Does It Help? 👀", "Try It With A Friend: Who Tracks Longer? 👀",
+         "The Ball Moves, Your Eyes Follow 👀", "Which Cup Would You Bet Your Pride On? 👀", "3 Cups Feel Easy. 5 Cups Don't. 👀", "Lost It At Level 2? Be Honest 👀", "The Red Ball Never Leaves The Cups 👀", "Can You Call It Before The Cup Lifts? 👀", "Every Swap Is A Chance To Lose It 👀", "Quick Hands, Quick Eyes – Cup Game 👀", "Middle Cup… Or Is It? 👀", "One Look Away Costs You The Round 👀", "How Long Can You Keep The Ball In Sight? 👀", "Cup Game: Trust Your Eyes Or Your Gut? 👀"]
     title = T[(ep["n"] + ep.get("tshift", 0)) % len(T)] + " #shorts"
     desc = ("Follow the red ball through 3 levels – each one faster than the last. Which cup was it? Comment your score (1/3, 2/3 or 3/3)! 👇\n\n"
             "Answers are revealed at the end of each level.\n\n#shorts #cupgame #eyetest #challenge #puzzle")

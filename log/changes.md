@@ -129,3 +129,4 @@
 - 52 zusätzliche Shorts 21.–27.12.: 46 in Postiz, 6 Track The Ball im Lager (nur dort, KEIN Zwilling in Postiz: fällt der Direkt-Upload aus, diese 21:50-Shorts von Hand nach Postiz planen).
 - Vorrat: Which Is More 0, Two Paths 3, Brain Weather 2 + 3 (mid).
 - tools/auswertung.py neu (Regelkreis).
+- Titellisten erweitert (4/Tag braucht ~56 Titel in 14 Tagen): Marble 60, Kingdom 57, Track The Ball 58, Spot It 58, Bounce 2x18. 7 doppelte Marble-Titel 21.–27.12. ersetzt. Nach jeder Produktion Titel auf Doppel pruefen; produce.py meldet es nicht, wenn die Liste leer ist.
