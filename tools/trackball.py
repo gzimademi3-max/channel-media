@@ -12,7 +12,7 @@ THEMES = [  # bg top, bg bottom, table, cup main, cup dark, accent
     ((60, 28, 14), (24, 10, 6), (120, 60, 30), (40, 150, 230), (20, 85, 150), (255, 230, 120)),
 ]
 LEVELS = [(3, 6, 0.50), (4, 9, 0.40), (5, 13, 0.30)]  # cups, swaps, seconds per swap
-SHOW, GUESS, REVEAL, END = 1.0, 1.7, 0.9, 1.6
+SHOW, GUESS, REVEAL, END = 1.0, 1.7, 0.9, 1.0  # 20.12. Nutzer: harter Schnitt max ~1.3 s nach dem Ergebnis (Retention-Analyse)
 BASE_Y = 1130
 
 def cup_sprite(w, main, dark):

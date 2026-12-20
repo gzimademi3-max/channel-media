@@ -6,7 +6,7 @@ import common as C
 from common import W, H
 
 GREEN, RED, GOLD, WHITE, MUTED = (46,220,140), (255,92,92), (255,200,70), (242,245,250), (175,185,215)
-DUR, T0, T1 = 14.0, 0.0, 9.4
+DUR, T0, T1 = 11.3, 0.0, 9.4  # 20.12. Nutzer: harter Schnitt max ~1.3 s nach dem Ergebnis (Retention-Analyse)
 
 def series(p, years):
     vals, v = [0.0], 0.0

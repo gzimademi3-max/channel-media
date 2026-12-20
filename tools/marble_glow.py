@@ -66,7 +66,7 @@ class Race:
                 st['d'] += 1; w = int(F[0, 2]); j0 = int(tw * 30); lead = np.argmax(X[:j0, :, 1], 1); ch = int((np.diff(lead) != 0).sum())
                 outs = {int(e[2]): float(e[0]) for e in O}; al = [i for i in range(k) if i not in outs or outs[i] > .7 * tw]; pos70 = sorted(al, key=lambda i: -X[int(.7 * tw * 30), i, 1]).index(w)
                 gap = np.mean([np.ptp(X[q, [i for i in range(k) if i not in outs or outs[i] * 30 > q], 1]) for q in range(0, j0, 10)])
-                sc = min(ch, 14) * .25 + min(pos70, 2) * 1.2 - mar * 1.5 - gap / 260 - abs(O[0, 0] - 5.2) * .25
+                sc = min(ch, 14) * .25 + min(pos70, 2) * 1.2 - mar * 1.5 - gap / 260 - abs(O[0, 0] - 3.6) * .25
                 if best is None or sc > best[0]: best = (sc, dict(S=S, P=P, Rr=Rr, G=G, fin=fin, floor=floor, marks=marks, X=X, E=E, win=w, tw=tw, outs=outs, ch=ch, mar=mar, second=int(F[1, 2]), gap=gap, pos70=pos70))
             if best and trk >= 1 and best[0] > 2.5: break
         if not best: raise SystemExit(f"kein passendes Rennen gefunden {st}")
@@ -75,8 +75,8 @@ class Race:
 
 class Video:
     def __init__(self, n):
-        self.n = n; self.r = r = Race(n); self.col = [c for _, c in MARB]; self.T0 = .45; self.SL0 = r.tw - .42; self.SLX = 2.1       # Zeitlupe auf den letzten Metern
-        self.tf = self.T0 + self.SL0 + .42 * self.SLX; self.dur = round((self.tf + 3.6) * FPS) / FPS
+        self.n = n; self.r = r = Race(n); self.col = [c for _, c in MARB]; self.T0 = 0.0; self.SL0 = r.tw - .42; self.SLX = 2.1       # Zeitlupe auf den letzten Metern
+        self.tf = self.T0 + self.SL0 + .42 * self.SLX; self.dur = round((self.tf + 1.3) * FPS) / FPS  # 20.12. Nutzer: harter Schnitt max ~1.3 s nach dem Ergebnis (Retention-Analyse)
         top, bot, self.hue = PAL[n % len(PAL)]; self.bg = K.background(top, bot); self.world()
         # Murmeln: Glas mit farbigem Wirbel, 48 Drehstufen
         S = 144; yy, xx = (np.mgrid[0:S, 0:S].astype(np.float32) + .5) / S * 2 - 1; self.spr = []

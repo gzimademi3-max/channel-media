@@ -147,7 +147,7 @@ class Video:
         return f
 
     def audio(self, path, sr=44100):
-        N = int(DUR * sr); o = np.zeros((N + sr * 3, 2)); s = self.s; rg = np.random.default_rng(self.n)
+        N = int(min(DUR, s0["brk"][-1][0] + 1.3) * sr) if (s0 := self.s) else 0; o = np.zeros((N + sr * 3, 2)); s = self.s; rg = np.random.default_rng(self.n)
         def add(t, w, pan=0.0):
             i = int(t * sr); o[i:i + len(w), 0] += w * math.cos((pan + 1) * math.pi / 4); o[i:i + len(w), 1] += w * math.sin((pan + 1) * math.pi / 4)
         def bell(f, d, v, hard=1.0):
@@ -163,14 +163,15 @@ class Video:
         for f in (65.4, 98.0, 130.8, 164.8, 196.0): pad += np.sin(math.tau * f * x + f) * (1 + .3 * np.sin(math.tau * .13 * x + f))
         o[:N] += (pad * lev * .018)[:, None]; o = o[:N]
         for d, g in ((.19, .2), (.31, .12)): k = int(d * sr); o[k:, 0] += g * o[:-k, 1]; o[k:, 1] += g * o[:-k, 0]   # Raum
-        o = np.tanh(o * 1.5); o *= .93 / np.abs(o).max(); o[-int(.12 * sr):] *= np.linspace(1, 0, int(.12 * sr))[:, None]
+        o = np.tanh(o * 1.5); o *= .93 / np.abs(o).max(); o[-int(.05 * sr):] *= np.linspace(1, 0, int(.05 * sr))[:, None]
         with wave.open(path, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((o * 32767).astype(np.int16).tobytes())
 
 
 def render(v, out):
     wav = out + ".wav"; v.audio(wav)
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out + ".tmp.mp4"], stdin=subprocess.PIPE)
-    for i in range(int(DUR * FPS)): p.stdin.write(v.frame(i / FPS).tobytes())
+    D = min(DUR, v.s["brk"][-1][0] + 1.3)  # 20.12. Nutzer: harter Schnitt max ~1.3 s nach dem Ergebnis (Retention-Analyse)
+    for i in range(int(D * FPS)): p.stdin.write(v.frame(i / FPS).tobytes())
     p.stdin.close(); assert p.wait() == 0; os.replace(out + ".tmp.mp4", out); os.remove(wav)
 
 

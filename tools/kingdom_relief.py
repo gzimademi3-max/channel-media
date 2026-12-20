@@ -6,7 +6,7 @@ import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 from kingdom import SYL1, SYL2
-W, H, FPS, DUR = 1080, 1920, 30, 20.0
+W, H, FPS, DUR = 1080, 1920, 30, 18.3  # 20.12. Nutzer: harter Schnitt max ~1.3 s nach dem Ergebnis (Retention-Analyse)
 G, PX = 160, 6; MS = G * PX; MX, MY = 60, 590; SIM = int(17.0 * FPS); END = SIM / FPS; K = 6
 COLS = {"Red": (232, 62, 72), "Orange": (248, 140, 40), "Yellow": (246, 208, 52), "Green": (58, 196, 100), "Teal": (36, 200, 206), "Blue": (64, 122, 246), "Purple": (168, 88, 240), "Pink": (246, 104, 176), "White": (232, 236, 240)}
 SETS = [["Red", "Blue", "Yellow", "Green", "Purple", "Orange"], ["Teal", "Pink", "Yellow", "Red", "Blue", "White"], ["Orange", "Purple", "Green", "White", "Blue", "Pink"], ["Red", "Teal", "Yellow", "Purple", "Orange", "Blue"]]

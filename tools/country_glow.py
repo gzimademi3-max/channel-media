@@ -37,7 +37,7 @@ class Battle:
 
 class Video:
     def __init__(self, n, ep=None):
-        self.n = n; self.b = b = Battle(n, ep); self.dur = round((b.end + 3.9) * FPS) / FPS; top, bot, self.c1, self.c2 = PAL[n % len(PAL)]; self.bg = K.background(top, bot, .5); self.tex = []
+        self.n = n; self.b = b = Battle(n, ep); self.dur = round((b.end + 1.5) * FPS) / FPS; top, bot, self.c1, self.c2 = PAL[n % len(PAL)]; self.bg = K.background(top, bot, .5); self.tex = []
         for _, kind, cols in b.f: t = np.asarray(CO.flag_img(kind, cols, 420).convert("RGBA")); rgb = t[..., :3].copy(); rgb[t[..., 3] < 250] = 0; self.tex.append(self.clean(kind, cols))
         self.hero = [K.sphere(cv2.resize(t, (420, 420), interpolation=cv2.INTER_AREA), 420) for t in self.tex]; self.spr = [cv2.resize(h, (2 * R, 2 * R), interpolation=cv2.INTER_AREA) for h in self.hero]; self.mini = [cv2.resize(h, (74, 74), interpolation=cv2.INTER_AREA) for h in self.hero]; self.sh = K.shadow(R)
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.hypot(xx - CX, yy - CY); fl = np.clip((RG - d) / 3, 0, 1); lum = (.10 + .16 * (d / RG) ** 3) * fl; c = np.array(self.c1, np.float32); bg = self.bg.astype(np.float32) * (1 - .35 * fl[..., None]) + c * lum[..., None] * .8; self.bg = np.clip(bg, 0, 255).astype(np.uint8)

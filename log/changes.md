@@ -95,3 +95,7 @@
 - 2026-12-20 vormittags (Nutzer):
   - Lange Videos nur noch 1 pro Woche (sonntags). Vier geplante Termine 21.–24.12. verschoben: 27.12. und 03.01. neu geplant, 10.01. und 17.01. in log/long_vorrat.json. longs.py angepasst.
   - Fünf unbelegte Titel per postSettingsTool ersetzt (nur Titel, Video und Beschreibung unverändert): Brain Weather 20./21./23.12. 12:20, Which Is More 21./25.12. 11:00. tools/whichismore_v12.py: Titel «Only Smart People Get 3/3» durch «Can You Get 3/3?» ersetzt.
+- 2026-12-20 (Nutzer, nach Retention-Analyse log/retention_2026-12-20.md): «auf alle Shorts umsetzen», kein A/B (Daten aus 14 Kurven eindeutig). Regeln:
+  1. Harter Schnitt max. ~1.3 s nach dem Ergebnis (Kingdom 20→18.3 s, Bounce letzter Ring +1.3 s, Marble/Bounce-grow/split Ende +1.3 s, Country +1.5 s, Pixel Cut +1.5 s, Spot It Ende 1.0 s, Track The Ball Ende 1.0 s, Two Paths 14→11.3 s, Which Is More Outro 0.5 s, Brain Weather 24→19.4 s).
+  2./3. Marble: Rennen startet ohne Wartezeit (T0 0), Suche bevorzugt das erste Aus bei ~3.6 s statt 5.2 s.
+  Alle geplanten Shorts ab 20.12. 11:00 UTC mit rr3.py neu gerendert und per postAttachmentsTool ausgetauscht (Titel, Beschreibung, Uhrzeit unverändert; log/scheduled.json "rr"). Ausnahme: Country-Serienfolgen, bei denen die heutige Simulation einen anderen Sieger ergibt als beim Erstrender (Serienkette/Folgetitel) – diese bleiben im alten Schnitt.

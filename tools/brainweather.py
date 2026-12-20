@@ -348,7 +348,7 @@ def make(ep, out, preview=None):
     global DUR, REV_DT, T_RES, T_LOOP
     ch = "challenge" in ep["title"].lower() or "7 days" in ep["title"].lower()
     # v4 (13.12., Fable): 7-day challenge format, shorter (16 s) – old 1% test stays 24 s
-    DUR, REV_DT = (16.0, 2.6) if ch else (24.0, 3.3)
+    DUR, REV_DT = (16.0, 2.6) if ch else (19.4, 3.3)  # 20.12. Nutzer: harter Schnitt max ~1.3 s nach dem Ergebnis (Retention-Analyse)
     T_RES = REV0 + 5 * REV_DT; T_LOOP = DUR - 0.6
     ep = dict(ep, style="animated", challenge=ch)
     e = Episode(ep, _BG)

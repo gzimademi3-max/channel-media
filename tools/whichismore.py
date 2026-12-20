@@ -6,7 +6,7 @@ import common as C
 from common import W, H
 
 OR_, PU, YEL, WHITE, DARK = (255,140,60), (140,90,255), (255,222,60), (255,255,255), (20,14,40)
-INTRO, ROUND, OUTRO = 0.0, 3.8, 1.0  # 13.12. (Fable): shorter outro -> faster loop
+INTRO, ROUND, OUTRO = 0.0, 3.8, 0.5  # 20.12. Nutzer: harter Schnitt max ~1.3 s nach dem Ergebnis (Retention-Analyse)  # 13.12. (Fable): shorter outro -> faster loop
 NR = 3            # v3 (11.12.): 3 fast rounds (~13 s total)
 CD0, CD_END = 0.0, 1.8
 

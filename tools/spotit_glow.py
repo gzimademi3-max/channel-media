@@ -4,7 +4,7 @@ import functools, math, random
 import cv2, numpy as np
 import glowkit as K, spotit as SP
 from glowkit import W, H, FPS, C
-ROUNDS = [(5, 6, 4.0), (7, 8, 5.0), (8, 10, 6.0)]; REVEAL, END = 1.7, 1.5; GT, GB, GX = 470, 1500, 34
+ROUNDS = [(5, 6, 4.0), (7, 8, 5.0), (8, 10, 6.0)]; REVEAL, END = 1.7, 1.0; GT, GB, GX = 470, 1500, 34  # 20.12. Nutzer: harter Schnitt max ~1.3 s nach dem Ergebnis (Retention-Analyse)
 PAL = [((255, 120, 60), (90, 10, 60), (255, 225, 80)), ((40, 130, 255), (40, 10, 110), (255, 230, 90)), ((0, 190, 160), (4, 40, 90), (255, 235, 100)), ((200, 60, 230), (50, 8, 80), (130, 240, 255))]
 # zusaetzlich: gleiches Emoji, nur gespiegelt ("schaut in die andere Richtung")
 FLIP = ["🐌", "🐟", "🐢", "🦆", "🚗", "🐘", "🦖", "🐬", "🐊", "🐇", "🐎", "🚲", "🦀", "🍌", "🦜", "🐿", "🚀", "🐁", "🦔", "🐓"]
