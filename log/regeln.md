@@ -1,0 +1,48 @@
+# REGELN – einzige gültige Regeldatei (Stand 20.12.2026 abends)
+
+Gilt vor allen älteren Angaben in log/stats.md, vor «jeden Abend»-Texten und vor den Aufgaben-Texten. Neue Entscheide des Nutzers HIER eintragen (mit Datum) und Überholtes hier ersetzen, nicht anhängen. log/stats.md ist das Zahlen-Protokoll, log/changes.md das Änderungs-Protokoll.
+
+## 1. Rhythmus (Nutzer 20.12.2026: «einmal am Mittwoch und einmal am Sonntag, nicht jeden Tag»)
+- EINE Aufgabe, mittwochs und sonntags 21:37 Zürich. Sie ersetzt den täglichen Lauf und den Sonntagslauf von 8:13.
+- Ohne Claude laufen täglich bei GitHub: «YouTube-Zahlen» (17:20 UTC → Zweig yt-status, zahlen/<Tag>.json) und «YouTube-Tagesupload» (18:10, nachholen 20:10 und 03:10 UTC → uploads/<Tag>.json).
+- VORRAT: Jeder Lauf füllt alle fehlenden Tage bis heute + 8 (`python3 produce.py --plan <heute+8>`). Mittwoch meist 3, Sonntag 4 Tage. So übersteht der Vorrat einen ausgefallenen Lauf. Reicht er nach dem Lauf weniger als 7 Tage: melden. Nie weiter als 14 Tage (der VPS löscht nach 16 Tagen).
+
+## 2. Feste Regeln des Nutzers
+- YouTube-/Instagram-Richtlinien immer einhalten. Nie bezahlen, keine Credits kaufen (Nutzungslimit → warten). Keine Passwörter. Nie kommentieren oder antworten, nur Antworten vorschlagen.
+- Veröffentlichte Videos nie löschen. Produzierte Videos verschieben statt löschen. Geplante Posts erst löschen, wenn der Ersatz für denselben Termin steht.
+- Titel ohne unbelegte Behauptungen («Only 1%», «Only Smart People» nicht verwenden). Kein Titel innerhalb 14 Tagen doppelt (4 pro Tag braucht rund 56 Titel), kein Thema/Frage-Set innerhalb von 4 Wochen doppelt, benachbarte Shorts nie gleiche Farbwelt.
+- Formate/Kanäle pausieren oder ersetzen nur nach Entscheid des Nutzers. Neue Kanäle nur vorschlagen, Anzahl nicht unter 10.
+- YouTube Studio wird in diesem Lauf nicht bedient (kein Browser). Zahlen kommen über die offizielle Schnittstelle.
+
+## 3. Mengen
+- 4 Shorts pro Tag auf allen Kanälen, Durchläufe: ohne Option, --slot2, --slot3, --slot4. Which Is More, Two Paths, Brain Weather: Slot 3 + 4 nur bis 24.12. (SLOT34_BIS).
+- HARTE OBERGRENZEN, nie erhöhen oder umgehen: 4 Videos pro Kanal und Tag, 90 Uploads pro Tag total. Meldet YouTube ein Upload-Limit: Kanal sofort auf 2 pro Tag und melden.
+- KEINE langen Videos, bis Abos da sind. «Ähnliches Video» entfällt.
+
+## 4. Formate
+- Spielkanäle (kingdom, bounce, marble, country, trackball, spotit, pixelcut): neuer Stil auf allen Slots, prozedural, produce.py regelt Stil, Farbwelt und A/B automatisch. Alte Generatoren *_v12 nicht mehr verwenden. Qualitätsstandard: log/stats.md «NEUER QUALITÄTSSTANDARD» und Projekt-Dokument claude/qualitaetsstandard.md.
+- A/B ab 28.12.: Bounce «rings», Spot It «flip», je 1 von 4 Slots, Auswertung ab ~7 Videos (Sonntag 03.01. oder Mittwoch 06.01.).
+- Which Is More, Two Paths, Brain Weather: Entscheid am 23.12. 22:30 über eine eigene Erinnerung (Messlatte Median nach 1 Tag: 800 / 600 und ≥ 3 neue Abos / 500). Bis dahin für Tage ab 28.12. NICHTS für diese drei produzieren und keine Folgen nachfüllen. Am 27.12. nachholen: neues Format, falls der Nutzer den Kanal umgestellt hat, sonst altes Format mit 2 pro Tag.
+
+## 5. Hochladen
+- `python3 payload.py` trennt automatisch. Kanäle mit aktiv_ab in lager/kanaele.json (zurzeit nur trackball) gehen ins Lager, alle anderen nach Postiz (Connector Pickasim MCP, NICHT der alte «Postiz»).
+- LAGER-KANÄLE (zwei Läufe pro Woche, darum sofort hochladen statt erst am Vorabend): `python3 tools/lager.py put media/lager_neu.json`, dann für jeden Tag nacheinander `gh api -X POST repos/gzimademi3-max/channel-media/actions/workflows/yt-upload.yml/dispatches -f ref=main -f 'inputs[tag]=<Tag>'`, jeweils warten bis fertig, in yt-status uploads/<Tag>.json prüfen («hochgeladen» oder «schon da»). YouTube veröffentlicht zum Termin selbst. Diese Videos nie zusätzlich in Postiz planen. Schlägt ein Upload zweimal fehl: melden, der Zeitplan versucht es am Vorabend nochmals.
+- Lager-Tage in der Vergangenheit, die laut yt-status hochgeladen sind, mit `python3 tools/lager.py weg <Tag>` leeren.
+- POSTIZ: mp4 NIE nach main committen. `tools/push_media.sh <dateien>` druckt einen SHA → uploadFromUrlTool mit https://raw.githubusercontent.com/gzimademi3-max/channel-media/<SHA>/media/<datei> → Pfade in media/uploaded.json ({"media/x.mp4": "<postiz-pfad>"}) → payload.py → integrationSchedulePostTool. Erst wenn eine Portion ganz hochgeladen ist, die nächste pushen.
+- Danach `python3 payload.py --done`, committen, pushen.
+- Umzug weg von Postiz: Der VPS läuft am 11.01.2027 aus. Weitere Kanäle erst nach 2 guten Tagen mit Track The Ball (22. und 23.12.) und mit Ja des Nutzers umstellen. Instagram holt seine Dateien noch vom VPS und braucht bis dahin eine Lösung.
+
+## 6. Zahlen
+- `python3 tools/zahlen_db.py` trägt alle Tageszahlen seit dem letzten Lauf in log/videos.csv ein, dann `python3 tools/videodb.py --report`. Fehlende Tage meldet es. Nicht mehr einzeln über postAnalyticsTool holen.
+- `python3 tools/auswertung.py <zahlen-Datei>` nennt pro Kanal die schwächste Stelle (Start / Halten / Gesehen / Abos). Immer relativ zum Median des eigenen Kanals, mindestens ~5 Videos pro Gruppe.
+- Melden: 27.12. neuer Stil (ab 19.12. 14:30 UTC) gegen 12.–18.12., unter 80 % Rückkehr vorschlagen; 27.12. und 03.01. Aufrufe pro Short UND pro Tag. Null-Starts (< 10 Aufrufe) getrennt nach den 7 Spielkanälen und den 3 übrigen.
+
+## 7. Verbesserungen
+- Nur sonntags: höchstens EINE Änderung pro Kanal, an der schwächsten Stelle, als Test auf 1 von 4 Slots. Ab 7 Videos pro Seite entscheiden: besser → alle Slots, sonst verwerfen. Läuft auf einem Kanal schon ein Test, keinen zweiten starten. Für den neuen Stil gibt es Werte ab 22.12.
+- Viral Radar nur sonntags nach log/viral_radar.md: Thema und Spielprinzip des Kanals bleiben, nie kopieren.
+- Klar fehlerhafte Titel oder Videos dürfen jederzeit ersetzt werden.
+
+## 8. Instagram «Pick A Sim» (Nimply, Kanal 812168d3-8f6f-417e-b0d6-90784ccbf7f8)
+- 2 Reels pro Tag, 19:00 und 20:00 Zürich. Höchstens 10 gleichzeitig geplant (Gratisplan). Mittwoch füllt Donnerstag bis Sonntag (8), Sonntag füllt Montag bis Mittwoch (6).
+- Nur die besten schon veröffentlichten Shorts der letzten 14 Tage (log/videos.csv), kein Video doppelt, nie zweimal hintereinander derselbe Kanal. Datei: «path» aus log/scheduled.json an upload_media; kommt Typ DOCUMENT zurück, Video neu rendern, push_media.sh und jsDelivr-Adresse verwenden. In log/instagram.json bzw. wie bisher notieren.
+- Link-Seite https://nimply.link/pickasims (pageId 2c0474b6-d90b-42bd-aa1c-6443fa3fbadd) bei umbenannten Kanälen anpassen und veröffentlichen.

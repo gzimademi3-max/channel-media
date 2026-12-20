@@ -131,3 +131,8 @@
 - tools/auswertung.py neu (Regelkreis).
 - Titellisten erweitert (4/Tag braucht ~56 Titel in 14 Tagen): Marble 60, Kingdom 57, Track The Ball 58, Spot It 58, Bounce 2x18. 7 doppelte Marble-Titel 21.–27.12. ersetzt. Nach jeder Produktion Titel auf Doppel pruefen; produce.py meldet es nicht, wenn die Liste leer ist.
 - 20.12. 17:45: Prüfung Which Is More vom 30.12. auf den 23.12. vorgezogen (Nutzer).
+
+## 20.12.2026 18:40–19:10 Ein Lauf statt zwei (Nutzer: «einmal am Mittwoch und einmal am Sonntag»)
+- Täglicher Lauf und Sonntagslauf zu EINER Aufgabe zusammengelegt (Mi + So 21:37 Zürich). Gültige Regeln neu in log/regeln.md, dort neue Entscheide eintragen.
+- tools/zahlen_db.py neu: trägt alle Tageszahlen aus yt-status in log/videos.csv nach (Werte nach 1/3/7 Tagen bleiben richtig, auch ohne täglichen Lauf).
+- Track The Ball 22.–27.12.: alle 24 Shorts schon heute direkt zu YouTube hochgeladen (privat mit Termin), danach die 18 Zwillinge in Postiz (Kanal JarWorld) gelöscht. Die 3 vom 21.12. (08:50, 12:00, 17:30 UTC) laufen noch über Postiz. Die tägliche «Abendkontrolle» entfällt damit.
