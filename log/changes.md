@@ -138,3 +138,4 @@
 - Track The Ball 22.–27.12.: alle 24 Shorts schon heute direkt zu YouTube hochgeladen (privat mit Termin), danach die 18 Zwillinge in Postiz (Kanal JarWorld) gelöscht. Die 3 vom 21.12. (08:50, 12:00, 17:30 UTC) laufen noch über Postiz. Die tägliche «Abendkontrolle» entfällt damit.
 - Track The Ball 21.12. 21:50 UTC gesperrt (skip_slots): an diesem Tag läuft schon das Testvideo qE0sLSSqtB0 um 19:00 UTC als viertes.
 - 20.12.2026 abends (Nutzer, Anpassung): Aufgabe läuft wieder täglich 21:37, aber still: prüfen + genau einen Tag produzieren. Bericht, Instagram und Kommentare nur Mi + So, Analyse nur So. Meldung sonst nur bei Fehlern (log/regeln.md Abschnitt 1 und 1a, log/fehler.json).
+- 20.12.2026 abends (Nutzer): Umzug weg von Postiz darf der Lauf selbst planen, sobald stabil. Bedingungen und Ablauf: log/regeln.md Abschnitt 9. Die frühere Vorgabe «nur mit Ja des Nutzers» pro Kanal entfällt damit. 5 erledigte Aufgaben gelöscht.

@@ -40,7 +40,7 @@ MELDEN, wenn: ein Video nicht erschienen ist, eine Verbindung getrennt ist, ein 
 - Lager-Tage in der Vergangenheit, die laut yt-status hochgeladen sind, mit `python3 tools/lager.py weg <Tag>` leeren.
 - POSTIZ: mp4 NIE nach main committen. `tools/push_media.sh <dateien>` druckt einen SHA → uploadFromUrlTool mit https://raw.githubusercontent.com/gzimademi3-max/channel-media/<SHA>/media/<datei> → Pfade in media/uploaded.json ({"media/x.mp4": "<postiz-pfad>"}) → payload.py → integrationSchedulePostTool. Erst wenn eine Portion ganz hochgeladen ist, die nächste pushen.
 - Danach `python3 payload.py --done`, committen, pushen.
-- Umzug weg von Postiz: Der VPS läuft am 11.01.2027 aus. Weitere Kanäle erst nach 2 guten Tagen mit Track The Ball (22. und 23.12.) und mit Ja des Nutzers umstellen. Instagram holt seine Dateien noch vom VPS und braucht bis dahin eine Lösung.
+- Umzug weg von Postiz: Abschnitt 9.
 
 ## 6. Zahlen
 - `python3 tools/zahlen_db.py` trägt alle Tageszahlen seit dem letzten Lauf in log/videos.csv ein, dann `python3 tools/videodb.py --report`. Fehlende Tage meldet es. Nicht mehr einzeln über postAnalyticsTool holen.
@@ -56,3 +56,21 @@ MELDEN, wenn: ein Video nicht erschienen ist, eine Verbindung getrennt ist, ein 
 - 2 Reels pro Tag, 19:00 und 20:00 Zürich. Höchstens 10 gleichzeitig geplant (Gratisplan). Mittwoch füllt Donnerstag bis Sonntag (8), Sonntag füllt Montag bis Mittwoch (6).
 - Nur die besten schon veröffentlichten Shorts der letzten 14 Tage (log/videos.csv), kein Video doppelt, nie zweimal hintereinander derselbe Kanal. Datei: «path» aus log/scheduled.json an upload_media; kommt Typ DOCUMENT zurück, Video neu rendern, push_media.sh und jsDelivr-Adresse verwenden. In log/scheduled.json mit channel «instagram» und Quelle-Datei notieren.
 - Link-Seite https://nimply.link/pickasims (pageId 2c0474b6-d90b-42bd-aa1c-6443fa3fbadd) bei umbenannten Kanälen anpassen und veröffentlichen.
+
+## 9. Umzug weg von Postiz (Nutzer 20.12.2026: «den Umzug kannst du planen, wenn du genügend Infos hast, dass es stabil läuft»)
+Frist: Der VPS läuft am 11.01.2027 aus. Danach darf nichts mehr in Postiz geplant sein. Der tägliche Lauf prüft die Bedingungen ab 24.12. und entscheidet selbst, wann es losgeht. Kein festes Datum vorher.
+
+STABIL heisst (alles muss zutreffen):
+- Track The Ball 22., 23. und 24.12.: alle 12 Shorts sind zum geplanten Termin (höchstens 15 Minuten Abweichung) von selbst öffentlich geworden, keiner doppelt, keiner mit Einschränkung oder Upload-Fehler.
+- Ihre Aufrufe liegen im üblichen Rahmen: nicht auffällig mehr Null-Starts als bei den anderen Spielkanälen in denselben Tagen.
+- Die Zahlen-Datei kam an 3 Tagen hintereinander automatisch, ohne Neustart von Hand, für alle 10 Kanäle ohne «fehler».
+Nicht erfüllt: nicht umstellen, Ursache beheben, ab da neu zählen.
+
+ABLAUF, sobald stabil (es braucht kein Löschen und keine Doppel):
+1. Stufe 1: bei 3 Kanälen (Spot It, Pixel Cut, Bounce) in lager/kanaele.json aktiv_ab auf den ersten Tag setzen, für den in Postiz noch NICHTS geplant ist (normal heute + 8). Schon geplante Postiz-Posts laufen einfach aus. Danach produzieren wie üblich und prüfen, dass alle Videos «hochgeladen» sind (privat mit Termin).
+2. Stufe 2: nach 3 Abenden ohne Upload-Fehler die übrigen Kanäle gleich umstellen.
+3. Spätestens am 02.01. muss alles umgestellt sein (dann ist der letzte Postiz-Termin der 10.01.). Ist es bis 30.12. nicht stabil: dem Nutzer als Fehler melden und vorschlagen, den VPS zu verlängern (bezahlen tut nur der Nutzer).
+4. Geht auf einem Kanal etwas schief: aktiv_ab dort zurück auf null, die betroffenen Tage über Postiz planen, melden.
+5. Instagram: Dateien kommen für umgestellte Kanäle nicht mehr vom VPS. Video neu rendern (gleicher Generator + Nummer aus dem Log), tools/push_media.sh, jsDelivr-Adresse an Nimply upload_media. Vor Stufe 2 an einem Reel testen.
+6. Wenn der letzte Postiz-Post veröffentlicht ist: prüfen, dass Postiz leer ist, und dem Nutzer melden, dass er den VPS auslaufen lassen kann. Nichts selbst kündigen.
+Jede Stufe im nächsten Bericht (Mittwoch/Sonntag) in einem Satz melden und in log/changes.md notieren.
