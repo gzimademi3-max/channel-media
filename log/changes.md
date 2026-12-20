@@ -130,3 +130,4 @@
 - Vorrat: Which Is More 0, Two Paths 3, Brain Weather 2 + 3 (mid).
 - tools/auswertung.py neu (Regelkreis).
 - Titellisten erweitert (4/Tag braucht ~56 Titel in 14 Tagen): Marble 60, Kingdom 57, Track The Ball 58, Spot It 58, Bounce 2x18. 7 doppelte Marble-Titel 21.–27.12. ersetzt. Nach jeder Produktion Titel auf Doppel pruefen; produce.py meldet es nicht, wenn die Liste leer ist.
+- 20.12. 17:45: Prüfung Which Is More vom 30.12. auf den 23.12. vorgezogen (Nutzer).
