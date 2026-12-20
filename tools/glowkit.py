@@ -111,9 +111,9 @@ class Sound:
         o = np.tanh(o * 2.1); o *= .93 / np.abs(o).max(); k = int(.12 * self.sr); o[-k:] *= np.linspace(1, 0, k)[:, None]
         with wave.open(path, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(self.sr); w.writeframes((o * 32767).astype(np.int16).tobytes())
 
-def render(v, out):
+def render(v, out, crf=20):
     wav = out + ".wav"; v.audio(wav)
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out + ".tmp.mp4"], stdin=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", str(crf), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out + ".tmp.mp4"], stdin=subprocess.PIPE)
     for i in range(int(round(v.dur * FPS))): p.stdin.write(v.frame(i / FPS).tobytes())
     p.stdin.close(); assert p.wait() == 0; os.replace(out + ".tmp.mp4", out); os.remove(wav)
 

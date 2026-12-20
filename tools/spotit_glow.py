@@ -14,22 +14,26 @@ MORE = [("🐭", "🐹"), ("🍅", "🍎"), ("😆", "😁"), ("😙", "😚"), 
 @functools.lru_cache(None)
 def raw(ch): return np.asarray(SP.emoji(ch, 150))
 
+# A/B «flip» (Viral Radar 20.12.2026): gleiches Emoji, eines ist gespiegelt (1), auf dem Kopf (2) oder gekippt (3)
+TURN = ["🐌", "🐟", "🐢", "🦆", "🚗", "🐘", "🐊", "🐇", "🐎", "🚲", "🍌", "🦜", "🚀", "🦔", "🐓", "🍄", "🏠", "🐧", "🍦", "🎸", "🍍", "🪁", "⛵", "🍉", "🧦", "🐙", "🍔", "🔑", "🏆", "☕", "🌵"]
+SAY = {1: "Looking the other way!", 2: "Upside down!", 3: "Tipped over!"}
+
 def em(ch, size, flip=False):
-    a = raw(ch); a = a[:, ::-1] if flip else a; s = size / max(a.shape[:2]); p = a.astype(np.float32); p[..., :3] *= p[..., 3:] / 255; p = cv2.resize(p, None, fx=s, fy=s, interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC); al = np.clip(p[..., 3:], 1, 255) / 255; return np.dstack([np.clip(p[..., :3] / al, 0, 255), np.clip(p[..., 3], 0, 255)]).astype(np.uint8)
+    a = raw(ch); a = a if not flip else a[:, ::-1] if flip == 1 else a[::-1, ::-1] if flip == 2 else np.rot90(a); s = size / max(a.shape[:2]); p = a.astype(np.float32); p[..., :3] *= p[..., 3:] / 255; p = cv2.resize(p, None, fx=s, fy=s, interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC); al = np.clip(p[..., 3:], 1, 255) / 255; return np.dstack([np.clip(p[..., :3] / al, 0, 255), np.clip(p[..., 3], 0, 255)]).astype(np.uint8)
 
 @functools.lru_cache(None)
-def ranked():
+def ranked(turn=False):
     """Paare nach gemessener Aehnlichkeit: leicht -> schwer; nicht unterscheidbare und zu verschiedene fallen weg"""
     def flat(ch, fl=False):
         e = em(ch, 60, fl); o = np.full((64, 64, 3), 245, np.uint8); K.blit(o, e, 32, 32); return cv2.GaussianBlur(cv2.cvtColor(o, cv2.COLOR_RGB2LAB).astype(np.float32), (0, 0), 1.2)
-    q = [(a, b, False) for a, b in dict.fromkeys(SP.PAIRS + MORE)] + [(a, a, True) for a in FLIP]; r = []
+    q = [(a, a, m) for a in TURN for m in (1, 2, 3)] if turn else [(a, b, False) for a, b in dict.fromkeys(SP.PAIRS + MORE)] + [(a, a, True) for a in FLIP]; r = []
     for a, b, fl in q: d = np.linalg.norm(flat(a) - flat(b, fl), axis=2); r.append((float(d.mean()), a, b, fl))
-    return sorted([x for x in r if 7 < x[0] < 34], reverse=True)
+    return sorted([x for x in r if (9 if turn else 7) < x[0] < (40 if turn else 34)], reverse=True)
 
 
 class Video:
-    def __init__(self, n):
-        self.n = n; rnd = random.Random(7300 + n); top, bot, self.ac = PAL[n % len(PAL)]; bg = K.background(K.mix(top, bot, .35), K.mix(bot, (0, 0, 0), .35), .3); R = ranked(); m = len(R); self.rounds = []; t = 0.0; used = set()
+    def __init__(self, n, turn=False):
+        self.n = n; self.turn = turn; rnd = random.Random((9100 if turn else 7300) + n); top, bot, self.ac = PAL[n % len(PAL)]; bg = K.background(K.mix(top, bot, .35), K.mix(bot, (0, 0, 0), .35), .3); R = ranked(turn); m = len(R); self.rounds = []; t = 0.0; used = set()
         for ri, (co, ro, se) in enumerate(ROUNDS):
             band = R[[0, m // 3, 2 * m // 3][ri]:[m // 3, 2 * m // 3, m][ri]]; st = next(q for q in (7, 5, 3, 1) if math.gcd(q, len(band)) == 1); j = (n * st + ri + ri * (n // len(band))) % len(band)
             while band[j][1] in used or band[j][2] in used: j = (j + 1) % len(band)
@@ -82,8 +86,8 @@ class Video:
         if last: q = C.ease_out((t - self.rounds[-1]["end"]) / .3); K.put(f, "HOW MANY?", 160, Wt, 260, 9, q, .8 + .2 * q); K.put(f, "1/3   2/3   3/3", 110, self.ac, 410, 7, q); return f
         for i in range(3): x = W // 2 + (i - 1) * 84; cv2.circle(f, (x, 132), 20, self.ac if i <= ri else tuple(int(v * .5) for v in (200, 200, 220)), -1, cv2.LINE_AA); cv2.circle(f, (x, 132), 22, (0, 0, 0), 4, cv2.LINE_AA)
         if t < r["tr"]:
-            left = r["tr"] - t; p = left / r["se"]; hot = left < 1.6; col = (255, 70, 80) if hot else self.ac; K.put(f, "FIND THE ODD ONE", 104, Wt, 228, 8, 1, 1 + (.12 * math.exp(-u * 8) if ri else 0)); cv2.line(f, (110, 352), (830, 352), (0, 0, 0), 50, cv2.LINE_AA); cv2.line(f, (110, 352), (830, 352), (70, 60, 95), 36, cv2.LINE_AA); cv2.line(f, (110, 352), (110 + int(720 * p), 352), col, 36, cv2.LINE_AA); K.put(f, str(math.ceil(left)), 170, col, 352, 9, 1, 1 + .22 * max(0, (left % 1) - .7) / .3, cx=950)
-        else: q = C.ease_out((t - r["tr"] - .1) / .3); K.put(f, "HERE IT IS!", 150, G, 262, 9, q, .7 + .3 * q); K.put(f, "Looking the other way!" if r["fl"] else "Did you find it?", 76, Wt, 388, 6, q)
+            left = r["tr"] - t; p = left / r["se"]; hot = left < 1.6; col = (255, 70, 80) if hot else self.ac; K.put(f, "ONE IS TURNED!" if self.turn else "FIND THE ODD ONE", 104, Wt, 228, 8, 1, 1 + (.12 * math.exp(-u * 8) if ri else 0)); cv2.line(f, (110, 352), (830, 352), (0, 0, 0), 50, cv2.LINE_AA); cv2.line(f, (110, 352), (830, 352), (70, 60, 95), 36, cv2.LINE_AA); cv2.line(f, (110, 352), (110 + int(720 * p), 352), col, 36, cv2.LINE_AA); K.put(f, str(math.ceil(left)), 170, col, 352, 9, 1, 1 + .22 * max(0, (left % 1) - .7) / .3, cx=950)
+        else: q = C.ease_out((t - r["tr"] - .1) / .3); K.put(f, "HERE IT IS!", 150, G, 262, 9, q, .7 + .3 * q); K.put(f, SAY[int(r["fl"])] if r["fl"] else "Did you find it?", 76, Wt, 388, 6, q)
         return f
 
     def audio(self, path):

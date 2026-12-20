@@ -75,9 +75,15 @@ STYLE = {"kingdom": [(kingdom_relief, "kingdom_relief")], "bounce": [(bounce_glo
          "trackball": [(trackball_glow, "trackball_glow")], "spotit": [(spotit_glow, "spotit_glow")], "pixelcut": [(pixelcut_glow, "pixelcut_glow")]}
 STYLE_FROM = "2026-12-19"
 
+# A/B aus dem Viral Radar 20.12.2026: genau 1 Slot pro Tag und Kanal läuft in der Testvariante, der Slot wandert täglich weiter.
+# Auswertung: videodb.py --report «Kanal+Variante» (rings / flip) gegen die übrigen Shorts desselben Kanals, ab ~7 Videos (ca. 04.01.2027).
+import bounce_rings, spotit_flip
+AB_TEST = {"bounce": (bounce_rings, "bounce_rings", "2026-12-28", 4), "spotit": (spotit_flip, "spotit_flip", "2026-12-28", 3)}  # Modul, Schlüssel, ab Tag, Anzahl Slots
+
 def style_for(ch, day, slot):
-    """(Modul, Schlüssel) im neuen Standard; bei mehreren Abläufen (Bounce) wechseln sie je Tag und Slot."""
+    """(Modul, Schlüssel) im neuen Standard; bei mehreren Abläufen (Bounce) wechseln sie je Tag und Slot. AB_TEST belegt 1 Slot pro Tag."""
     if ch not in STYLE or day < STYLE_FROM: return None
+    if ch in AB_TEST and day >= AB_TEST[ch][2] and dt.date.fromisoformat(day).toordinal() % AB_TEST[ch][3] == ["main", "slot2", "slot3", "slot4"].index(slot): return AB_TEST[ch][:2]
     v = STYLE[ch]; return v[(dt.date.fromisoformat(day).toordinal() + ["main", "slot2", "slot3", "slot4"].index(slot)) % len(v)]
 
 def load(p, default):
