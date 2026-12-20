@@ -5,7 +5,7 @@
 - KERNBEFUND: Die 7 Spielkanäle blieben trotz 29 statt 21 Shorts/Tag stabil (Median 1'055–1'071, 16.–19.12.). Der gemeldete Rückgang kam von WIM, Two Paths und Brain Weather: am 19.12. alle 6 Shorts bei 0–2 Aufrufen, obwohl ihre Frequenz nie erhöht wurde. Hypothese Kanal-/Formatproblem; Bremse auf Konto-Ebene nicht ausgeschlossen. Täglicher Check 20.–22.12.: Null-Starts getrennt nach diesen 3 und den 7 Spielkanälen ausweisen.
 - Fast jeder Short bekommt rund 1'000 Aufrufe oder nichts; über 1'500 kamen nur wenige (Spot It, Bounce, Pixel Cut, siehe Fable). Darum zusätzlich den Anteil ≥ 1'500 auswerten, nicht nur den Median.
 - Abos: Kingdom 0,79 und Bounce 0,54 netto pro 1'000 Aufrufe (13.–17.12.); Spot It von 2 auf 8 Abos seit dem Formatstart (rund 0,75 pro 1'000). Country nur 0,16 (+7/−5).
-- Lange Videos: Kingdom #1 (16.12.) 1 Aufruf, #2 (19.12.) 9 Aufrufe nach 16 h.
+- Lange Videos: Kingdom #1 (16.12.) 1 Aufruf, #2 (19.12.) 9 Aufrufe nach 16 h. Neu geplant: 24.12. Country #3 (8:08, −15,2 LUFS). Es fehlen 25.–28.12.
 - Instagram: 10 Reels seit 15.12., je 126–186 Aufrufe (eines nur 15), keine Ausreisser mehr wie vor dem 15.12. (Kingdom/Marble 1'200–1'550).
 - DATENQUELLE: TubeAlfred-Listen (Kanal-Shorts, Suche) zeigten heute überall 0 Aufrufe. Für Zahlen NUR youtube_videos_batch verwenden (IDs aus der Kanal-Liste, Zuordnung über den Titel); stehen plötzlich alle Werte auf 0, nicht in videos.csv übernehmen.
 
