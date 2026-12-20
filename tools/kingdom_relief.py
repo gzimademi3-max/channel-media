@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 from kingdom import SYL1, SYL2
 W, H, FPS, DUR = 1080, 1920, 30, 18.3  # 20.12. Nutzer: harter Schnitt max ~1.3 s nach dem Ergebnis (Retention-Analyse)
-G, PX = 160, 6; MS = G * PX; MX, MY = 60, 590; SIM = int(17.0 * FPS); END = SIM / FPS; K = 6
+G, PX = 160, 6; MS = G * PX; MX, MY = 60, 590; SIM = int(17.0 * FPS); END = SIM / FPS; K = 6; OFF = 2.0  # 20.12. Nutzer: Video startet mitten in der Action (Simulationsjahr ~118), Overlays laufen in Videozeit
 COLS = {"Red": (232, 62, 72), "Orange": (248, 140, 40), "Yellow": (246, 208, 52), "Green": (58, 196, 100), "Teal": (36, 200, 206), "Blue": (64, 122, 246), "Purple": (168, 88, 240), "Pink": (246, 104, 176), "White": (232, 236, 240)}
 SETS = [["Red", "Blue", "Yellow", "Green", "Purple", "Orange"], ["Teal", "Pink", "Yellow", "Red", "Blue", "White"], ["Orange", "Purple", "Green", "White", "Blue", "Pink"], ["Red", "Teal", "Yellow", "Purple", "Orange", "Blue"]]
 SEA = [((14, 46, 78), (6, 20, 40), (70, 196, 214)), ((10, 62, 66), (4, 24, 32), (104, 226, 196)), ((34, 34, 84), (12, 12, 36), (126, 160, 250)), ((16, 40, 56), (6, 14, 24), (120, 200, 230))]
@@ -136,13 +136,14 @@ class Video:
         return np.clip(rgb, 0, 255), g
 
     def frame(self, t):
+        vt = t; t = t + OFF
         s = self.s; fi = min(SIM, int(round(t * FPS))); f = self.bg.copy(); rgb, g = self.mapimg(fi); R = f[MY:MY + MS, MX:MX + MS]; R[:] = (R * (1 - self.mask) + rgb * self.mask).astype(np.uint8)
         pc = s["pc"][fi]; rank = self.ranks[fi]; yr = int(round(1000 * fi / SIM)); WH = (255, 255, 255); won = t >= END
         dark = tuple(int(v * .35) for v in SEA[self.n % 4][1])
-        if t < 2.1:
-            a = 1 - C.clamp((t - 1.8) / .3); self.txt(f, "PICK A COLOR!", 138, WH, 540, 148, 7, a, 1 + .03 * math.sin(t * 8)); self.txt(f, "Biggest kingdom in year 1000 wins", 50, (255, 214, 84), 540, 248, 4, a)
-        if t >= 1.8: self.txt(f, f"YEAR {yr}", 150, WH, 540, 160, 7, C.clamp((t - 1.8) / .3))
-        if t >= 1.8: self.box(f, 140, 252, 940, 266, 7, WH, .22); self.box(f, 140, 252, 154 + int(786 * fi / SIM), 266, 7, (255, 214, 84), 1)
+        if vt < 2.1:
+            a = 1 - C.clamp((vt - 1.8) / .3); self.txt(f, "PICK A COLOR!", 138, WH, 540, 148, 7, a, 1 + .03 * math.sin(t * 8)); self.txt(f, "Biggest kingdom in year 1000 wins", 50, (255, 214, 84), 540, 248, 4, a)
+        if vt >= 1.8: self.txt(f, f"YEAR {yr}", 150, WH, 540, 160, 7, C.clamp((vt - 1.8) / .3))
+        if vt >= 1.8: self.box(f, 140, 252, 940, 266, 7, WH, .22); self.box(f, 140, 252, 154 + int(786 * fi / SIM), 266, 7, (255, 214, 84), 1)
         # Rangliste 2 x 3, gross; Plaetze gleiten
         tgt = [rank.index(k) for k in range(K)]; self.ypos = [float(v) for v in tgt] if self.ypos is None else [p + (v - p) * .42 for p, v in zip(self.ypos, tgt)]
         for k in sorted(range(K), key=lambda k: -self.ypos[k]):
@@ -152,7 +153,7 @@ class Video:
             self.box(f, x + 12, y + 14, x + 54, y + 56, 10, self.col[k], .3 if out else 1); self.txt(f, self.nm[k], 44, WH, x + 68, y + 35, 3, .4 if out else 1, 1, "l", C.F_BOLD)
             self.txt(f, "OUT" if out else f"{pc[k]:.0f}%", 46, (255, 110, 104) if out else WH, x + 478, y + 35, 3, 1, 1, "r")
         # Namen auf der Karte, Krone beim Fuehrenden
-        if not won and t > 1.9:
+        if not won and vt > 1.9:
             for k in rank:
                 if pc[k] < 7: continue
                 m = (g == k).astype(np.uint8); m[0] = m[-1] = 0; dt = cv2.distanceTransform(m, cv2.DIST_L2, 3); j = cv2.GaussianBlur(dt, (0, 0), 3); cy, cx = np.unravel_index(int(j.argmax()), j.shape); q = self.sp.setdefault(("pos", k), [cx, cy]); q[0] += (cx - q[0]) * .12; q[1] += (cy - q[1]) * .12
@@ -210,8 +211,8 @@ class Video:
 
 
 def encode(v, out):
-    wav = out + ".wav"; v.audio(wav); p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav, "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out + ".tmp.mp4"], stdin=subprocess.PIPE)
-    for i in range(int(DUR * FPS)): p.stdin.write(v.frame(i / FPS).tobytes())
+    wav = out + ".wav"; v.audio(wav); p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-ss", str(OFF), "-i", wav, "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out + ".tmp.mp4"], stdin=subprocess.PIPE)
+    for i in range(int((DUR - OFF) * FPS)): p.stdin.write(v.frame(i / FPS).tobytes())
     p.stdin.close(); assert p.wait() == 0; os.replace(out + ".tmp.mp4", out); os.remove(wav)
 
 
