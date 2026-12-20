@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw
 import common as C
 
 W, H, FPS = C.W, C.H, C.FPS
-DUR, T0, T_END = 18.5, 0.5, 14.6  # 13.12. (Fable): 22.5 -> 18.5 s (faster playback)
+DUR, T0, T_END = 18.5, 0.15, 14.6  # 13.12. (Fable): 22.5 -> 18.5 s (faster playback)  # 20.12. Nutzer: Hook sofort, kein Vorspiel
 CX, CY, AR = W // 2, 1020, 470
 RB = 58  # ball radius
 

@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
 DUR = 24.0
-REV0, REV_DT = 0.6, 3.3      # test: each statement gets 3.3 s with a timer
+REV0, REV_DT = 0.15, 3.3     # test: each statement gets 3.3 s with a timer  # 20.12. Nutzer: Hook sofort, kein Vorspiel
 T_RES = REV0 + 5 * REV_DT    # result scale
 T_LOOP = DUR - 0.6
 F = "/usr/share/fonts/opentype/inter/"
