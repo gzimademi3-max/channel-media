@@ -1,0 +1,29 @@
+name: Webseite
+# pickasim.tech ueber GitHub Pages (Quelle: website/). Name und E-Mail kommen aus den Repo-Variablen SITE_OWNER und SITE_EMAIL, damit sie nicht im Code stehen.
+on:
+  workflow_dispatch: {}
+permissions: {contents: read, pages: write, id-token: write}
+concurrency: {group: pages, cancel-in-progress: false}
+jobs:
+  seite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: website, fetch-depth: 1}
+      - name: Name und E-Mail einsetzen
+        env: {OWNER: "${{ vars.SITE_OWNER }}", EMAIL: "${{ vars.SITE_EMAIL }}"}
+        run: |
+          [ -n "$OWNER" ] && [ -n "$EMAIL" ] || { echo "FEHLER: Variablen SITE_OWNER und SITE_EMAIL fehlen"; exit 1; }
+          python3 - <<'PY'
+          import glob, html, os
+          for f in glob.glob("website/*.html"):
+              s = open(f, encoding="utf-8").read().replace("__OWNER__", html.escape(os.environ["OWNER"])).replace("__EMAIL__", html.escape(os.environ["EMAIL"]))
+              open(f, "w", encoding="utf-8").write(s)
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: website}
+      - id: d
+        uses: actions/deploy-pages@v4
