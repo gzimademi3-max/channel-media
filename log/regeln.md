@@ -2,10 +2,20 @@
 
 Gilt vor allen älteren Angaben in log/stats.md, vor «jeden Abend»-Texten und vor den Aufgaben-Texten. Neue Entscheide des Nutzers HIER eintragen (mit Datum) und Überholtes hier ersetzen, nicht anhängen. log/stats.md ist das Zahlen-Protokoll, log/changes.md das Änderungs-Protokoll.
 
-## 1. Rhythmus (Nutzer 20.12.2026: «einmal am Mittwoch und einmal am Sonntag, nicht jeden Tag»)
-- EINE Aufgabe, mittwochs und sonntags 21:37 Zürich. Sie ersetzt den täglichen Lauf und den Sonntagslauf von 8:13.
-- Ohne Claude laufen täglich bei GitHub: «YouTube-Zahlen» (17:20 UTC → Zweig yt-status, zahlen/<Tag>.json) und «YouTube-Tagesupload» (18:10, nachholen 20:10 und 03:10 UTC → uploads/<Tag>.json).
-- VORRAT: Jeder Lauf füllt alle fehlenden Tage bis heute + 8 (`python3 produce.py --plan <heute+8>`). Mittwoch meist 3, Sonntag 4 Tage. So übersteht der Vorrat einen ausgefallenen Lauf. Reicht er nach dem Lauf weniger als 7 Tage: melden. Nie weiter als 14 Tage (der VPS löscht nach 16 Tagen).
+## 1. Rhythmus (Nutzer 20.12.2026 abends: Produktion gleichmässig verteilen, jeden Tag prüfen, nur Fehler melden, sonst bleibt es bei Mittwoch und Sonntag)
+- EINE Aufgabe, täglich 21:37 Zürich.
+- JEDEN TAG, still: prüfen (Abschnitt 1a) und einen Tag produzieren (heute + 8). Keine Meldung, ausser es gibt einen Fehler.
+- MITTWOCH und SONNTAG zusätzlich: Zahlen auswerten, Instagram füllen, Kommentare, Bericht an den Nutzer. SONNTAG zusätzlich: Wochenanalyse, Viral Radar, Tests.
+- Ohne Claude laufen täglich bei GitHub: «YouTube-Zahlen» (17:20 UTC → Zweig yt-status, zahlen/<Tag>.json) und «YouTube-Tagesupload» (18:10, nachholen 20:10 und 03:10 UTC → uploads/<Tag>.json). GitHub startet oft verspätet.
+- VORRAT gleichmässig: alle Kanäle immer bis heute + 8 gefüllt, jeden Abend genau der eine fehlende Tag. Sind mehrere Tage offen: höchstens 2 pro Abend, frühester zuerst, für alle Kanäle gleich weit, bis wieder heute + 8 erreicht ist. Nie weiter als 14 Tage (der VPS löscht nach 16 Tagen).
+
+### 1a. Tägliche Prüfung
+1. Postiz (postsListTool, gestern bis heute + 8): kein Post mit Fehler, kein vergangener Termin noch in der Warteschlange, nichts doppelt (gleicher Kanal + Termin, auch nicht gleichzeitig direkt hochgeladen).
+2. Direkt-Upload: uploads/<morgen>.json vollständig «hochgeladen» oder «schon da»; die letzten 24 h sind öffentlich (zahlen-Datei oder TubeAlfred youtube_videos_batch).
+3. GitHub-Läufe: Zahlen-Datei von heute (nach 21:00 Zürich) oder gestern vorhanden, kein Kanal mit «fehler». Fehlt sie: Workflow yt-stats.yml einmal selbst starten.
+4. Verbindungen: integrationList zeigt alle 10 Kanäle; Nimply list_channels tokenStatus HEALTHY und kein FAILED-Post der letzten 24 h.
+5. Vorrat: `python3 produce.py --plan <heute+8>` nach der Produktion leer (Ausnahmen Abschnitt 4).
+MELDEN, wenn: ein Video nicht erschienen ist, eine Verbindung getrennt ist, ein Upload-Limit oder eine Sperre gemeldet wird, Postiz nicht erreichbar ist, GitHub-Läufe auch nach einem Neustart fehlschlagen, der Vorrat unter 6 Tage fällt oder die Produktion abbricht. Was sich selbst beheben lässt, zuerst beheben und dann in einem Satz mitmelden, was war. Kein Fehler: KEINE Meldung. Einzelne Shorts mit wenig Aufrufen sind kein Fehler. Derselbe ungelöste Fehler wird nicht jeden Abend neu gemeldet, sondern erst wieder am Mittwoch oder Sonntag (log/fehler.json: {"<kurzer Schlüssel>": "<gemeldet am>"}; behobene löschen).
 
 ## 2. Feste Regeln des Nutzers
 - YouTube-/Instagram-Richtlinien immer einhalten. Nie bezahlen, keine Credits kaufen (Nutzungslimit → warten). Keine Passwörter. Nie kommentieren oder antworten, nur Antworten vorschlagen.
@@ -26,7 +36,7 @@ Gilt vor allen älteren Angaben in log/stats.md, vor «jeden Abend»-Texten und 
 
 ## 5. Hochladen
 - `python3 payload.py` trennt automatisch. Kanäle mit aktiv_ab in lager/kanaele.json (zurzeit nur trackball) gehen ins Lager, alle anderen nach Postiz (Connector Pickasim MCP, NICHT der alte «Postiz»).
-- LAGER-KANÄLE (zwei Läufe pro Woche, darum sofort hochladen statt erst am Vorabend): `python3 tools/lager.py put media/lager_neu.json`, dann für jeden Tag nacheinander `gh api -X POST repos/gzimademi3-max/channel-media/actions/workflows/yt-upload.yml/dispatches -f ref=main -f 'inputs[tag]=<Tag>'`, jeweils warten bis fertig, in yt-status uploads/<Tag>.json prüfen («hochgeladen» oder «schon da»). YouTube veröffentlicht zum Termin selbst. Diese Videos nie zusätzlich in Postiz planen. Schlägt ein Upload zweimal fehl: melden, der Zeitplan versucht es am Vorabend nochmals.
+- LAGER-KANÄLE (sofort hochladen statt erst am Vorabend, damit Fehler früh auffallen): `python3 tools/lager.py put media/lager_neu.json`, dann für jeden Tag nacheinander `gh api -X POST repos/gzimademi3-max/channel-media/actions/workflows/yt-upload.yml/dispatches -f ref=main -f 'inputs[tag]=<Tag>'`, jeweils warten bis fertig, in yt-status uploads/<Tag>.json prüfen («hochgeladen» oder «schon da»). YouTube veröffentlicht zum Termin selbst. Diese Videos nie zusätzlich in Postiz planen. Schlägt ein Upload zweimal fehl: melden, der Zeitplan versucht es am Vorabend nochmals.
 - Lager-Tage in der Vergangenheit, die laut yt-status hochgeladen sind, mit `python3 tools/lager.py weg <Tag>` leeren.
 - POSTIZ: mp4 NIE nach main committen. `tools/push_media.sh <dateien>` druckt einen SHA → uploadFromUrlTool mit https://raw.githubusercontent.com/gzimademi3-max/channel-media/<SHA>/media/<datei> → Pfade in media/uploaded.json ({"media/x.mp4": "<postiz-pfad>"}) → payload.py → integrationSchedulePostTool. Erst wenn eine Portion ganz hochgeladen ist, die nächste pushen.
 - Danach `python3 payload.py --done`, committen, pushen.

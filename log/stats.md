@@ -1,6 +1,6 @@
 # Statistik-Log
 
-**GÜLTIGE REGELN STEHEN SEIT 20.12.2026 ABENDS IN log/regeln.md.** Sie gehen allem in dieser Datei vor. Der Lauf ist nicht mehr täglich, sondern mittwochs und sonntags 21:37; alles mit «jeden Abend» ist überholt.
+**GÜLTIGE REGELN STEHEN SEIT 20.12.2026 ABENDS IN log/regeln.md.** Sie gehen allem in dieser Datei vor. Rhythmus: täglich 21:37 still prüfen und einen Tag produzieren, Bericht nur mittwochs und sonntags oder bei Fehlern.
 
 ### 20.12.2026 – Sonntagslauf (Zahlen log/weekly_2026-12-20.md, Radar log/viral_radar.md, Fable log/fable_2026-12-20.md)
 - 147 Shorts 13.–19.12.: 120'489 Aufrufe, öffentliche Abos total 88 (19.12. vormittags 71). Median/Short: Bounce 1'246, Kingdom 1'134, Pixel Cut 1'122, Country 1'089, Marble 1'067, Two Paths 382, WIM 422, Brain Weather 44. Neue Formate: Spot It 2'031 / 1'471 / 1'880 / 2'593, Track The Ball 1'025 / 1'118 / 8.
