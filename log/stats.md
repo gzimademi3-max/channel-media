@@ -466,3 +466,6 @@ Engpass: Abos (ca. 1 pro 2'100 Aufrufe) und fehlende Wiedergabestunden, nicht nu
 
 ### Offen beim Nutzer
 - Langformat-Test auf einem Kanal (Wiedergabestunden-Weg). Vorher klären, warum das lange Kingdom-Video nach 30 h 0 Aufrufe hatte.
+- 20.12. (Chat, Nutzer: «Links setzt du selbst»): Claude HAT Studio-Zugang über den eingebauten Browser der Desktop-App (nur im Chat, nicht in den geplanten Läufen). «Ähnliches Video» bei allen 25 veröffentlichten Kingdom-Shorts gesetzt → langes Video «Which Kingdom Rules After 1,000 Years? 12 Start, Pick One» (GhN3N9gxn-g). Wichtig: Studio zuerst über die Inhaltsliste des Kanals öffnen, sonst zeigt die Auswahl nur Videos von Brain Weather.
+- 20.12. Studio-Check: beide langen Kingdom-Videos öffentlich, keine Einschränkungen (G7eR5_c1iaI 1 Aufruf, GhN3N9gxn-g 9 Aufrufe). Die 0-Aufrufe-Shorts vom 19.12. (Two Paths 2×, Which Is More 2×) sind öffentlich, ohne Einschränkung, ohne Kinder-Markierung – YouTube hat sie schlicht nicht ausgespielt (0 Aufrufe, «nicht genügend Daten» zu Impressionen). Also kein Einstellungsfehler, sondern fehlende Ausspielung.
+- Country-Shorts bekommen den Link nach dem Langvideo heute 16:00 (Erinnerung im Chat 16:40, danach jeden Sonntag).
