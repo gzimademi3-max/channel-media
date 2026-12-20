@@ -17,7 +17,7 @@ a = argparse.ArgumentParser(); a.add_argument("ordner"); a.add_argument("--nur",
 P = json.load(open(os.path.join(a.ordner, "plan.json"))); nur = [x for x in a.nur.split(",") if x]; G = collections.defaultdict(list); R = []; schlecht = 0; now = dt.datetime.now(dt.timezone.utc)
 for j in sorted(P, key=lambda j: j["date"]): G[j["channel"]].append(j)
 for ch, L in G.items():
-    ab = Y.KAN[ch].get("aktiv_ab"); L = [j for j in L if ab and j["date"][:10] >= ab]
+    ab = Y.KAN[ch].get("aktiv_ab"); L = [j for j in L if j.get("sofort") or (ab and j["date"][:10] >= ab)]   # sofort = einzelnes Video trotz noch nicht umgestelltem Kanal
     if not L or (nur and ch not in nur): print(f"{ch}: nicht aktiv, uebersprungen"); continue
     try: H, pl, _ = Y.login(ch); da = Y.letzte(H, pl)
     except Y.Fehler as e: print(f"{ch}: FEHLER {e}"); schlecht += 1; continue
