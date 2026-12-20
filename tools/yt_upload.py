@@ -1,36 +1,36 @@
 #!/usr/bin/env python3
-"""Direkt zu YouTube hochladen (ohne Postiz/VPS). Laeuft in GitHub Actions, Schluessel kommen nur aus den Repository-Secrets.
-Auftrag: uploads/<name>.json = {channel, channel_id, url, title, description, tags, publishAt, thumbnail?}. Ergebnis steht im Protokoll des Laufs (Video-ID, Status).
-Sicherungen: Kanal muss stimmen, Termin in der Zukunft, kein zweites Video mit gleichem Titel unter den letzten 50."""
-import datetime as dt, json, os, sys, time, urllib.error, urllib.parse, urllib.request
-API = "https://www.googleapis.com/youtube/v3/"
+"""Laedt die Videos eines Lager-Tages direkt zu YouTube (privat mit Termin, YouTube veroeffentlicht selbst). Laeuft in GitHub Actions.
+  python3 tools/yt_upload.py ORDNER [--nur kanal,kanal] [--pruefen]     ORDNER enthaelt plan.json und die mp4
+Mehrfach startbar: Was auf dem Kanal schon liegt (gleicher Titel und gleicher Termin bzw. < 3 Tage alt), wird uebersprungen. Nur Kanaele, die laut lager/kanaele.json aktiv sind. Hoechstens 4 Videos pro Kanal und Tag."""
+import argparse, collections, datetime as dt, json, os, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ytapi as Y
+Z = lambda s: dt.datetime.fromisoformat(s.replace("Z", "+00:00")); MAX = 4
 
-def call(url, data=None, head=None, method=None, raw=False):
-    r = urllib.request.Request(url, data=data, headers=head or {}, method=method)
-    try:
-        with urllib.request.urlopen(r, timeout=600) as a: b = a.read(); return (a, b) if raw else json.loads(b or b"{}")
-    except urllib.error.HTTPError as e: sys.exit(f"FEHLER {e.code} bei {url.split('?')[0]}: {e.read().decode(errors='replace')[:600]}")
+def hoch(H, j, f):
+    v = open(f, "rb").read(); meta = dict(snippet=dict(title=j["title"], description=j["description"], tags=j.get("tags", []), categoryId=j.get("category", "24"), defaultLanguage="en"), status=dict(privacyStatus="private", publishAt=j["date"], selfDeclaredMadeForKids=False, embeddable=True))
+    r, _ = Y.call("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", json.dumps(meta).encode(), {**H, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(v))}, "POST", True)
+    o = Y.call(r.headers["Location"], v, {**H, "Content-Type": "video/mp4"}, "PUT")
+    if j.get("thumb"): Y.call("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + o["id"], open(os.path.join(os.path.dirname(f), j["thumb"]), "rb").read(), {**H, "Content-Type": "image/png"}, "POST")
+    return o["id"], o["status"]
 
-def main(p):
-    j = json.load(open(p, encoding="utf-8")); E = os.environ; tok = E.get("YT_TOKEN_" + j["channel"].upper())
-    if not (E.get("YT_CLIENT_ID") and E.get("YT_CLIENT_SECRET") and tok): sys.exit("Secrets fehlen: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_TOKEN_" + j["channel"].upper())
-    when = dt.datetime.fromisoformat(j["publishAt"].replace("Z", "+00:00"))
-    if when < dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=15): sys.exit("Termin liegt nicht mindestens 15 Minuten in der Zukunft")
-    a = call("https://oauth2.googleapis.com/token", urllib.parse.urlencode(dict(client_id=E["YT_CLIENT_ID"].strip(), client_secret=E["YT_CLIENT_SECRET"].strip(), refresh_token=tok.strip(), grant_type="refresh_token")).encode())["access_token"]
-    H = {"Authorization": "Bearer " + a}; me = call(API + "channels?part=snippet,contentDetails&mine=true", head=H).get("items", [])
-    if len(me) != 1 or me[0]["id"] != j["channel_id"]: sys.exit(f"Falscher Kanal: {[(m['id'], m['snippet']['title']) for m in me]}, erwartet {j['channel_id']}")
-    up = me[0]["contentDetails"]["relatedPlaylists"]["uploads"]; last = call(API + "playlistItems?part=snippet&maxResults=50&playlistId=" + up, head=H).get("items", [])
-    if any(x["snippet"]["title"] == j["title"] for x in last): sys.exit("Titel gibt es auf dem Kanal schon, nichts hochgeladen")
-    v = call(j["url"], raw=True)[1]; print("Kanal:", me[0]["snippet"]["title"], "| Datei", len(v) // 1024, "KB")
-    meta = dict(snippet=dict(title=j["title"], description=j["description"], tags=j.get("tags", []), categoryId=j.get("category", "24"), defaultLanguage="en"), status=dict(privacyStatus="private", publishAt=j["publishAt"], selfDeclaredMadeForKids=False, embeddable=True))
-    r, _ = call("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", json.dumps(meta).encode(), {**H, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(v))}, "POST", True)
-    o = call(r.headers["Location"], v, {**H, "Content-Type": "video/mp4"}, "PUT"); print("VIDEO-ID:", o["id"])
-    if j.get("thumbnail"): call("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + o["id"], call(j["thumbnail"], raw=True)[1], {**H, "Content-Type": "image/png"}, "POST")
-    for _ in range(12):
-        s = call(API + "videos?part=status&id=" + o["id"], head=H)["items"][0]["status"]
-        if s.get("uploadStatus") != "uploaded": break
-        time.sleep(15)
-    print("STATUS:", json.dumps(s))
-
-if __name__ == "__main__":
-    for p in sys.argv[1:]: main(p)
+a = argparse.ArgumentParser(); a.add_argument("ordner"); a.add_argument("--nur", default=""); a.add_argument("--pruefen", action="store_true"); a = a.parse_args()
+P = json.load(open(os.path.join(a.ordner, "plan.json"))); nur = [x for x in a.nur.split(",") if x]; G = collections.defaultdict(list); R = []; schlecht = 0; now = dt.datetime.now(dt.timezone.utc)
+for j in sorted(P, key=lambda j: j["date"]): G[j["channel"]].append(j)
+for ch, L in G.items():
+    ab = Y.KAN[ch].get("aktiv_ab"); L = [j for j in L if ab and j["date"][:10] >= ab]
+    if not L or (nur and ch not in nur): print(f"{ch}: nicht aktiv, uebersprungen"); continue
+    try: H, pl, _ = Y.login(ch); da = Y.letzte(H, pl)
+    except Y.Fehler as e: print(f"{ch}: FEHLER {e}"); schlecht += 1; continue
+    wann = lambda v: v["status"].get("publishAt") or v["snippet"]["publishedAt"]; tag = collections.Counter(wann(v)[:10] for v in da)
+    for j in L:
+        alt = [v for v in da if v["snippet"]["title"] == j["title"] and (Z(wann(v)) == Z(j["date"]) or abs(Z(wann(v)) - Z(j["date"])) < dt.timedelta(days=3))]; e = dict(channel=ch, date=j["date"], title=j["title"]); f = os.path.join(a.ordner, j["file"])
+        if alt: e.update(id=alt[0]["id"], stand="schon da")
+        elif Z(j["date"]) < now + dt.timedelta(minutes=16): e["stand"] = "FEHLER zu spaet"
+        elif tag[j["date"][:10]] >= MAX: e["stand"] = f"FEHLER Obergrenze {MAX} pro Tag"
+        elif not os.path.exists(f): e["stand"] = "FEHLER Datei fehlt"
+        elif a.pruefen: e["stand"] = "bereit"
+        else:
+            try: e["id"], s = hoch(H, j, f); e["stand"] = "hochgeladen" if s["privacyStatus"] == "private" and s.get("publishAt") else "FEHLER Termin nicht gesetzt"; tag[j["date"][:10]] += 1; time.sleep(2)
+            except Y.Fehler as x: e["stand"] = f"FEHLER {x}"
+        schlecht += e["stand"].startswith("FEHLER"); R.append(e); print(ch, j["date"][11:16], e["stand"], e.get("id", ""), j["title"])
+json.dump(R, open(os.path.join(a.ordner, "ergebnis.json"), "w"), ensure_ascii=False, indent=1); sys.exit(1 if schlecht else 0)

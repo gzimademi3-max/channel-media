@@ -1,21 +1,52 @@
-name: YouTube-Upload
+name: YouTube-Tagesupload
+# Laedt am Vorabend die Shorts des naechsten Tages aus dem Zweig lager-<Tag> hoch. Spaetere Laeufe holen nur Fehlendes nach.
 on:
+  schedule: [{cron: "10 18 * * *"}, {cron: "10 20 * * *"}, {cron: "10 3 * * *"}]
   workflow_dispatch:
     inputs:
-      auftrag: {description: "Datei in uploads/, z. B. test.json", required: true, default: "test.json"}
-permissions: {contents: read}
+      tag: {description: "JJJJ-MM-TT (leer = naechster Tag)", default: ""}
+      nur: {description: "Kanaele, mit Komma (leer = alle aktiven)", default: ""}
+      pruefen: {description: "nur pruefen, nichts hochladen", type: boolean, default: false}
+permissions: {contents: write}
 concurrency: {group: yt-upload, cancel-in-progress: false}
 jobs:
   upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: "tools\nuploads", fetch-depth: 1}
+        with: {ref: main, filter: "blob:none", sparse-checkout: "tools\nlager", fetch-depth: 1}
       - name: Hochladen
         env:
+          TAG: ${{ inputs.tag }}
+          NUR: ${{ inputs.nur }}
+          PRUEFEN: ${{ inputs.pruefen }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_TOKEN_TRACKBALL: ${{ secrets.YT_TOKEN_TRACKBALL }}
-          AUFTRAG: ${{ inputs.auftrag }}
-        run: python3 tools/yt_upload.py "uploads/$AUFTRAG"
+          YT_TOKEN_BOUNCE: ${{ secrets.YT_TOKEN_BOUNCE }}
+          YT_TOKEN_PIXELCUT: ${{ secrets.YT_TOKEN_PIXELCUT }}
+          YT_TOKEN_KINGDOM: ${{ secrets.YT_TOKEN_KINGDOM }}
+          YT_TOKEN_COUNTRY: ${{ secrets.YT_TOKEN_COUNTRY }}
+          YT_TOKEN_MARBLE: ${{ secrets.YT_TOKEN_MARBLE }}
+          YT_TOKEN_SPOTIT: ${{ secrets.YT_TOKEN_SPOTIT }}
+          YT_TOKEN_TWOPATHS: ${{ secrets.YT_TOKEN_TWOPATHS }}
+          YT_TOKEN_BRAINWEATHER: ${{ secrets.YT_TOKEN_BRAINWEATHER }}
+          YT_TOKEN_WHICHISMORE: ${{ secrets.YT_TOKEN_WHICHISMORE }}
+        run: |
+          [ -n "$TAG" ] || { if [ $(date -u +%-H) -lt 12 ]; then TAG=$(date -u +%F); else TAG=$(date -u -d tomorrow +%F); fi; }
+          echo "Tag $TAG"
+          if ! git ls-remote --exit-code --heads origin "lager-$TAG" >/dev/null; then
+            if python3 -c "import json,sys;sys.exit(0 if any(k['aktiv_ab'] and k['aktiv_ab']<='$TAG' for k in json.load(open('lager/kanaele.json')).values()) else 1)"; then echo "FEHLER: kein Lager fuer $TAG"; exit 1; else echo "Noch kein Kanal aktiv"; exit 0; fi
+          fi
+          git clone -q --depth 1 --branch "lager-$TAG" "https://github.com/$GITHUB_REPOSITORY" /tmp/lager
+          O=""; [ "$PRUEFEN" = "true" ] && O="--pruefen"
+          python3 tools/yt_upload.py /tmp/lager --nur "$NUR" $O || E=1
+          mkdir -p neu/uploads; cp /tmp/lager/ergebnis.json "neu/uploads/$TAG.json"; exit ${E:-0}
+      - name: Ergebnis ablegen
+        if: always()
+        run: |
+          [ -d neu ] || exit 0
+          git config user.name upload-bot; git config user.email bot@users.noreply.github.com
+          rm -rf st; if git ls-remote --exit-code --heads origin yt-status >/dev/null; then git fetch -q --depth 1 origin yt-status; git worktree add -q st FETCH_HEAD; else git worktree add -q --detach st; cd st; git checkout -q --orphan yt-status; git rm -rfq .; cd ..; fi
+          cp -r neu/. st/; cd st; git add -A; git diff --cached --quiet || { git commit -qm "Stand $(date -u +%FT%H:%M)"; git push -q origin HEAD:refs/heads/yt-status; }
