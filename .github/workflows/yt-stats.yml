@@ -32,4 +32,4 @@ jobs:
           [ -d neu ] || exit 0
           git config user.name upload-bot; git config user.email bot@users.noreply.github.com
           rm -rf st; if git ls-remote --exit-code --heads origin yt-status >/dev/null; then git fetch -q --depth 1 origin yt-status; git worktree add -q st FETCH_HEAD; else git worktree add -q --detach st; cd st; git checkout -q --orphan yt-status; git rm -rfq .; cd ..; fi
-          cp -r neu/. st/; cd st; git add -A; git diff --cached --quiet || { git commit -qm "Stand $(date -u +%FT%H:%M)"; git push -q origin HEAD:refs/heads/yt-status; }
+          cp -r neu/. st/; cd st; git add -A --sparse; git diff --cached --quiet || { git commit -qm "Stand $(date -u +%FT%H:%M)"; git push -q origin HEAD:refs/heads/yt-status; }
