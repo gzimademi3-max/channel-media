@@ -1,0 +1,21 @@
+name: YouTube-Upload
+on:
+  workflow_dispatch:
+    inputs:
+      auftrag: {description: "Datei in uploads/, z. B. test.json", required: true, default: "test.json"}
+permissions: {contents: read}
+concurrency: {group: yt-upload, cancel-in-progress: false}
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "tools\nuploads", fetch-depth: 1}
+      - name: Hochladen
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKEN_TRACKBALL: ${{ secrets.YT_TOKEN_TRACKBALL }}
+          AUFTRAG: ${{ inputs.auftrag }}
+        run: python3 tools/yt_upload.py "uploads/$AUFTRAG"
