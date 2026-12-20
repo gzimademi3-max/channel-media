@@ -146,3 +146,5 @@
 - bounce_rings: endete erst 2,9 s nach dem Ergebnis → 1,35 s. spotit_flip: eigene 5 Farbwelten (nie gleich wie die Nachbarn), 18 statt 12 Titel.
 - produce.py: ab 28.12. keine *_v12-Versionen mehr (auch Which Is More). videodb.py: Slots 09:10–09:30 = slot3 und 21:20–22:30 = slot4 (zählten als «abend»), Which Is More ab 28.12. nicht mehr als «alt_v12».
 - 20.12.2026 abends: Webseite pickasim.tech vom VPS zu GitHub Pages umgezogen (Details log/regeln.md Abschnitt 9, Punkt 7).
+
+- 20.12.2026 abends (Nutzer): Instagram-Test «neuer Stil» 23.12.–05.01.: 19:00 Kingdom/Marble, 20:00 Spot It/Bounce, nur Varianten relief/glow/glow2/rings/flip. Auswertung 06.01. (Median ≥ 300 oder neue Follower, sonst 1 Reel pro Tag). Regeln: log/regeln.md Abschnitt 8.

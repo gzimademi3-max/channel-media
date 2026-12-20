@@ -63,7 +63,12 @@ MELDEN, wenn: ein Video nicht erschienen ist, eine Verbindung getrennt ist, ein 
 
 ## 8. Instagram «Pick A Sim» (Nimply, Kanal 812168d3-8f6f-417e-b0d6-90784ccbf7f8)
 - 2 Reels pro Tag, 19:00 und 20:00 Zürich. Höchstens 10 gleichzeitig geplant (Gratisplan). Mittwoch füllt Donnerstag bis Sonntag (8), Sonntag füllt Montag bis Mittwoch (6).
-- Nur die besten schon veröffentlichten Shorts der letzten 14 Tage (log/videos.csv), kein Video doppelt, nie zweimal hintereinander derselbe Kanal. Datei: «path» aus log/scheduled.json an upload_media; kommt Typ DOCUMENT zurück, Video neu rendern, push_media.sh und jsDelivr-Adresse verwenden. In log/scheduled.json mit channel «instagram» und Quelle-Datei notieren.
+- TEST NEUER STIL, Reels vom 23.12.2026 bis 05.01.2027 (Nutzer 20.12.: «ok setze das so um»). Grund: alle Reels vom 15.–20.12. waren alter Stil und kamen auf nur 126–186 Aufrufe, 0 Follower.
+  - Nur Shorts im neuen Stil: in log/videos.csv Spalte variant = relief, glow, glow2, rings oder flip. Nie alt_*, nie neu.
+  - 19:00: abwechselnd Kingdom und Marble. 20:00: abwechselnd Spot It Fast und Bounce. Keine anderen Kanäle, vor allem nicht Two Paths, Brain Weather, Which Is More.
+  - Die schon geplanten Reels vom 21. und 22.12. bleiben stehen und zählen nicht zum Test.
+  - AUSWERTUNG im Bericht vom Mittwoch 06.01.2027: Median der Aufrufe aller Test-Reels mit mindestens 1 Tag Laufzeit (Nimply get_analytics scope=post), dazu Follower (Stand 20.12.: 0, vom Nutzer bestätigt). Median ≥ 300 ODER neue Follower: so weitermachen. Sonst ab dann 1 Reel pro Tag um 19:00. Zahlen pro Kanal nennen. Bis zur Auswertung am 06.01. mit denselben Test-Regeln weiter füllen.
+- Aus den erlaubten Kanälen immer die besten schon veröffentlichten Shorts der letzten 14 Tage (log/videos.csv), kein Video doppelt, nie zweimal hintereinander derselbe Kanal. Datei: «path» aus log/scheduled.json an upload_media; kommt Typ DOCUMENT zurück, Video neu rendern, push_media.sh und jsDelivr-Adresse verwenden. In log/scheduled.json mit channel «instagram» und Quelle-Datei notieren.
 - Link-Seite https://nimply.link/pickasims (pageId 2c0474b6-d90b-42bd-aa1c-6443fa3fbadd) bei umbenannten Kanälen anpassen und veröffentlichen.
 
 ## 9. Umzug weg von Postiz (Nutzer 20.12.2026: «den Umzug kannst du planen, wenn du genügend Infos hast, dass es stabil läuft»)
