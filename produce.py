@@ -170,7 +170,7 @@ def main():
                 why = limit_hit(ch, f"{when:%Y-%m-%d}", load("log/scheduled.json", []) + load("log/long.json", []) + man)
                 if why:
                     print(f"[{ch}] {when} {why} – NICHT produziert"); continue
-                ep = dict(ep, date=when.strftime("%Y-%m-%d"), slot2=bool(a.slot2), slot3=bool(a.slot3))  # series/part numbering (country)
+                ep = dict(ep, date=when.strftime("%Y-%m-%d"), slot2=bool(a.slot2), slot3=bool(a.slot3), slot4=bool(a.slot4))  # series/part numbering (country)
                 meta = mod.make(ep, os.path.join(ROOT, fn))
                 # avoid repeating a title used in the last 14 days (scheduled log + this run)
                 recent = {e["title"] for e in load("log/scheduled.json", []) if e.get("date", "") >= (day - dt.timedelta(days=14)).isoformat()} | {e["title"] for e in man}

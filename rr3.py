@@ -15,7 +15,7 @@ def ep_for(e):
     ep = {"n": i}
     if ch == "twopaths": ep["scenario"] = D("data/twopaths.json")[i]
     if ch == "whichismore": ep["set"] = D("data/whichismore.json")[i]
-    return stem, dict(ep, date=e["date"][:10], slot2=s2, slot3=s3)
+    return stem, dict(ep, date=e["date"][:10], slot2=s2, slot3=s3, slot4=hm == produce.SLOT4.get(ch))
 
 def job(e):
     stem, ep = ep_for(e); out = os.path.join(R, "media/new", os.path.basename(e["file"]))

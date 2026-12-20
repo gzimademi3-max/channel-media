@@ -13,7 +13,7 @@ def hue(h, s=.75): c = cv2.cvtColor(np.uint8([[[int(h * 180) % 180, int(255 * s)
 
 class Video:
     def __init__(self, n):
-        self.n = n; self.mode = "multi" if n % 2 else "grow"; top, bot, self.c0, self.c1, self.c2 = PAL[(n // 2) % len(PAL)]; self.bg = K.background(top, bot, .5); self.h0 = random.Random(n).random(); rg = random.Random(n); self.parts = []
+        self.n = n; self.mode = "multi" if n % 2 else "grow"; top, bot, self.c0, self.c1, self.c2 = PAL[K.farbe(n // 2, len(PAL))]; self.bg = K.background(top, bot, .5); self.h0 = random.Random(n).random(); rg = random.Random(n); self.parts = []
         (self.grow if self.mode == "grow" else self.multi)(); e = self.end; self.dur = round((e + 1.3) * FPS) / FPS  # 20.12. Nutzer: harter Schnitt max ~1.3 s nach dem Ergebnis (Retention-Analyse)
         for w in (0, .5, 1.1):
             for j in range(110): a = rg.uniform(0, math.tau); sp = rg.uniform(150, 1000); self.parts.append((e + w, rg.uniform(-200, 200), rg.uniform(-300, 200), sp * math.cos(a), sp * math.sin(a) - 200, hue(rg.random()), rg.uniform(.7, 1.4), 7))
@@ -110,6 +110,7 @@ TM = ["1 Escapes, 2 Come Back 😱", "Every Ball That Escapes Comes Back Twice �
 
 
 def make(ep, out, preview=None):
+    K.merke(ep)
     n = ep["n"]; gr = n % 2 == 0
     if preview is None: K.render(Video(n), out)
     d = ("One ball inside a circle – and every bounce makes it bigger. How many bounces until it fills 100%? Guess in the comments 👇" if gr else "One ball, one gap – and every ball that escapes comes back as two. How many balls are there at the end? Guess in the comments 👇") + "\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab"

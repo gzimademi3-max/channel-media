@@ -1,5 +1,6 @@
 """The Bounce Lab – Leucht-Stil (Probe 19.12.2026), Modus "escape".
 Ehrliche Physik: Der Ball kommt NUR durch die Lücke weiter. Es wird ein Startwert gesucht, bei dem die Spannung stimmt (kein Tricksen im Ablauf)."""
+import glowkit as GKF
 import math, os, random, subprocess, sys, wave
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -11,7 +12,9 @@ SUB = 10; DT = 1 / (FPS * SUB); T0 = .25
 PAL = [((26, 8, 30), (8, 4, 14), (255, 236, 130), (255, 96, 70), (214, 40, 190)),     # Glut
        ((4, 24, 26), (3, 8, 14), (230, 255, 150), (40, 225, 160), (20, 130, 235)),     # Lagune
        ((30, 18, 4), (10, 6, 4), (255, 255, 235), (255, 190, 50), (240, 80, 30)),      # Gold
-       ((14, 10, 40), (5, 4, 16), (255, 190, 235), (165, 110, 255), (60, 190, 255))]   # Violett
+       ((14, 10, 40), (5, 4, 16), (255, 190, 235), (165, 110, 255), (60, 190, 255)),
+       ((70, 12, 34), (18, 4, 14), (255, 220, 240), (255, 70, 130), (255, 150, 60)), ((8, 40, 96), (3, 8, 30), (220, 250, 255), (60, 200, 255), (90, 110, 255)),
+       ((20, 62, 20), (4, 16, 8), (250, 255, 170), (130, 230, 60), (20, 190, 120)), ((74, 40, 8), (20, 10, 4), (255, 250, 200), (255, 140, 40), (255, 70, 90))]   # Violett
 SCALE = [261.63, 293.66, 329.63, 392.0, 440.0]   # C-Dur-Pentatonik, steigt mit jedem Ring
 note = lambda i: SCALE[i % 5] * 2 ** (i // 5)
 
@@ -66,7 +69,7 @@ def mixc(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
 
 class Video:
     def __init__(self, n, k=None):
-        k = k or rings(n); self.n = n; self.s = s = find(n, k); self.k = k; top, bot, c0, c1, c2 = PAL[n % len(PAL)]
+        k = k or rings(n); self.n = n; self.s = s = find(n, k); self.k = k; top, bot, c0, c1, c2 = PAL[GKF.farbe(n, len(PAL))]
         self.col = [mixc(c0, c1, 2 * u) if u < .5 else mixc(c1, c2, 2 * u - 1) for u in (i / (k - 1) for i in range(k))]
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.clip(np.hypot(xx - CX, yy - CY) / 1150, 0, 1)[..., None]
         bg = np.array(top, np.float32) * (1 - d) + np.array(bot, np.float32) * d; bg += np.random.default_rng(1).uniform(-1.2, 1.2, (H, W, 1)); self.bg = np.clip(bg, 0, 255).astype(np.uint8)
@@ -178,6 +181,7 @@ def render(v, out):
 rings = lambda n: [12, 10, 14, 11, 13][n % 5]
 
 def make(ep, out, preview=None):
+    GKF.merke(ep)
     n = ep["n"]; k = rings(n)
     if preview is None: render(Video(n), out)
     T = [f"Can 1 Glowing Ball Escape {k} Rings? 🔥", f"{k} Neon Rings, 1 Way Out 🌀", f"Wait For The Last Ring… {k} To Break 😱", f"Will It Find All {k} Gaps? 🟡", f"How Many Bounces To Escape {k} Rings? 🔊", f"The Last Ring Is The Hardest – {k} To Go 😬",

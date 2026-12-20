@@ -5,7 +5,7 @@ import cv2, numpy as np
 import country as CO, glowkit as K
 from glowkit import W, H, FPS, C
 CX, CY, RG, R, TH = 540, 965, 468, 67, 18; KN = 12; T_MAX = 24; SUB = 16; GRAV = 260.0
-PAL = [((16, 40, 78), (5, 8, 22), (90, 190, 255), (120, 110, 255)), ((54, 18, 60), (12, 5, 20), (255, 110, 210), (150, 100, 255)), ((8, 52, 48), (3, 12, 16), (70, 240, 190), (60, 170, 255)), ((62, 34, 12), (16, 8, 6), (255, 190, 80), (255, 100, 80))]
+PAL = [((16, 40, 78), (5, 8, 22), (90, 190, 255), (120, 110, 255)), ((54, 18, 60), (12, 5, 20), (255, 110, 210), (150, 100, 255)), ((8, 52, 48), (3, 12, 16), (70, 240, 190), (60, 170, 255)), ((62, 34, 12), (16, 8, 6), (255, 190, 80), (255, 100, 80)), ((26, 66, 22), (6, 16, 6), (150, 235, 80), (40, 200, 140)), ((78, 14, 26), (20, 5, 9), (255, 90, 100), (255, 170, 70)), ((34, 24, 92), (9, 6, 26), (140, 130, 255), (90, 220, 255)), ((70, 58, 10), (18, 15, 4), (255, 230, 90), (255, 150, 50))]
 SHORT = {"NETHERLANDS": "NETHERLANDS", "SWITZERLAND": "SWITZERLAND"}
 
 
@@ -37,7 +37,7 @@ class Battle:
 
 class Video:
     def __init__(self, n, ep=None):
-        self.n = n; self.b = b = Battle(n, ep); self.dur = round((b.end + 1.5) * FPS) / FPS; top, bot, self.c1, self.c2 = PAL[n % len(PAL)]; self.bg = K.background(top, bot, .5); self.tex = []
+        self.n = n; self.b = b = Battle(n, ep); self.dur = round((b.end + 1.5) * FPS) / FPS; top, bot, self.c1, self.c2 = PAL[K.farbe(n, len(PAL))]; self.bg = K.background(top, bot, .5); self.tex = []
         for _, kind, cols in b.f: t = np.asarray(CO.flag_img(kind, cols, 420).convert("RGBA")); rgb = t[..., :3].copy(); rgb[t[..., 3] < 250] = 0; self.tex.append(self.clean(kind, cols))
         self.hero = [K.sphere(cv2.resize(t, (420, 420), interpolation=cv2.INTER_AREA), 420) for t in self.tex]; self.spr = [cv2.resize(h, (2 * R, 2 * R), interpolation=cv2.INTER_AREA) for h in self.hero]; self.mini = [cv2.resize(h, (74, 74), interpolation=cv2.INTER_AREA) for h in self.hero]; self.sh = K.shadow(R)
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.hypot(xx - CX, yy - CY); fl = np.clip((RG - d) / 3, 0, 1); lum = (.10 + .16 * (d / RG) ** 3) * fl; c = np.array(self.c1, np.float32); bg = self.bg.astype(np.float32) * (1 - .35 * fl[..., None]) + c * lum[..., None] * .8; self.bg = np.clip(bg, 0, 255).astype(np.uint8)
@@ -142,6 +142,7 @@ def champion(ep):
 
 
 def make(ep, out, preview=None):
+    K.merke(ep)
     n = ep["n"]; ep = ep if "champ" in ep else dict(ep, champ=champion(ep)); b = Battle(n, ep); ser, sert, part, _ = b.ser; order = [x[0] for x in b.f]; win = order[b.win]
     if preview is None: K.render(Video(n, ep), out)
     if not ep.get("slot3") and "date" in ep: WIN[(ep["date"][:10], bool(ep.get("slot2")))] = win

@@ -6,7 +6,9 @@ from glowkit import W, H, FPS, C
 BY = 1195
 #        Hintergrund oben/unten, Becher, Band, Akzent
 PAL = [((52, 18, 92), (8, 5, 24), (150, 60, 255), (255, 205, 90), (120, 230, 255)), ((12, 50, 98), (4, 8, 26), (20, 130, 255), (255, 215, 110), (255, 220, 80)),
-       ((92, 20, 42), (18, 5, 16), (240, 50, 80), (255, 220, 140), (255, 220, 80)), ((8, 76, 70), (3, 14, 20), (0, 190, 150), (255, 225, 130), (255, 235, 110))]
+       ((92, 20, 42), (18, 5, 16), (240, 50, 80), (255, 220, 140), (255, 220, 80)), ((8, 76, 70), (3, 14, 20), (0, 190, 150), (255, 225, 130), (255, 235, 110)),
+       ((120, 62, 8), (26, 12, 4), (255, 150, 30), (255, 250, 230), (255, 240, 140)), ((24, 84, 30), (5, 18, 8), (70, 200, 60), (255, 240, 150), (190, 255, 120)),
+       ((110, 20, 90), (24, 5, 22), (255, 80, 190), (255, 230, 200), (255, 190, 240)), ((58, 66, 84), (12, 14, 22), (205, 215, 235), (230, 60, 70), (130, 220, 255))]
 
 
 def cup(w, col, band):
@@ -26,7 +28,7 @@ def cup(w, col, band):
 
 class Video(TB.Video):
     def __init__(self, n):
-        TB.Video.__init__(self, n); top, bot, self.cc, self.bd, self.ac = PAL[n % len(PAL)]; bg = K.background(top, bot, .5).astype(np.float32); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        TB.Video.__init__(self, n); top, bot, self.cc, self.bd, self.ac = PAL[K.farbe(n, len(PAL))]; bg = K.background(top, bot, .5).astype(np.float32); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
         d = np.sqrt(((xx - W / 2) / 590) ** 2 + ((yy - BY - 10) / 215) ** 2); tab = np.clip((1 - d) * 60, 0, 1)[..., None]; c = np.array(self.cc, np.float32); surf = c * .16 + c * .30 * np.exp(-d[..., None] ** 2 * 1.6) + np.array(bot, np.float32) * .8; bg = bg * (1 - tab) + surf * tab
         rim = np.exp(-(np.abs(d - 1) * 130) ** 1.3)[..., None] + .45 * np.exp(-(np.abs(d - 1) * 16))[..., None]; bg += (np.array(self.ac, np.float32) * .75) * rim * np.clip((yy - BY + 260) / 300, .15, 1)[..., None]
         for x0 in (W * .22, W * .78): be = np.exp(-((xx - (x0 + (W / 2 - x0) * (yy / BY))) / (40 + yy * .13)) ** 2) * np.clip(1 - yy / (BY + 60), 0, 1) ** .6; bg += c * .20 * be[..., None]      # Scheinwerfer
@@ -89,6 +91,7 @@ class Video(TB.Video):
 
 
 def make(ep, out, preview=None):
+    K.merke(ep)
     if preview is None: K.render(Video(ep["n"]), out)
     m = TB.make(ep, "/tmp/_meta_only", preview=[]); return m
 

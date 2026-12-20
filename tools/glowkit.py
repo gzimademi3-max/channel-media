@@ -21,6 +21,16 @@ def _draw():
     L = ctypes.CDLL(so); V, Z, I = ctypes.c_void_p, ctypes.c_long, ctypes.c_int; L.blit_rgba.argtypes = [V, Z, V, Z, I, I, ctypes.c_float]; L.darken.argtypes = [V, Z, V, I, I]; return L
 _L = _draw()
 
+REIHE = None
+def merke(ep):
+    """20.12.2026 (Nutzer: fast gleiche Folgen hintereinander): Platz in der Sendereihenfolge aus Datum + Slot, damit aufeinanderfolgende Shorts nie dieselbe Farbwelt haben"""
+    global REIHE
+    import datetime as dt
+    REIHE = None if len(ep.get("date", "")) < 10 else dt.date.fromisoformat(ep["date"][:10]).toordinal() * 4 + (3 if ep.get("slot4") else 0 if ep.get("slot3") else 1 if ep.get("slot2") else 2)
+def farbe(n, m):
+    """Farbwelt 0..m-1: nach Sendereihenfolge, sonst nach Nummer"""
+    return n % m if REIHE is None else REIHE * 3 % m
+
 def mix(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
 def ints(c): return tuple(int(max(0, min(255, v))) for v in c)
 

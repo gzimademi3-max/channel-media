@@ -7,7 +7,9 @@ from glowkit import W, H, FPS, C
 R = 40; X0, X1 = 46, 1034; START = 900; SUB = 24; GRAV = 1150.0
 MARB = [("RED", (255, 52, 66)), ("BLUE", (40, 120, 255)), ("GREEN", (38, 214, 96)), ("YELLOW", (255, 208, 30)), ("PURPLE", (176, 76, 255)), ("WHITE", (240, 244, 255))]
 PAL = [((20, 26, 64), (6, 7, 22), [(70, 170, 255), (150, 100, 255), (255, 90, 170), (255, 170, 60)]), ((8, 48, 50), (4, 12, 18), [(60, 235, 190), (60, 180, 255), (140, 120, 255), (255, 110, 160)]),
-       ((56, 20, 34), (16, 6, 14), [(255, 120, 90), (255, 190, 60), (255, 90, 150), (170, 110, 255)]), ((34, 20, 66), (9, 5, 20), [(190, 110, 255), (255, 100, 190), (255, 160, 80), (90, 220, 220)])]
+       ((56, 20, 34), (16, 6, 14), [(255, 120, 90), (255, 190, 60), (255, 90, 150), (170, 110, 255)]), ((34, 20, 66), (9, 5, 20), [(190, 110, 255), (255, 100, 190), (255, 160, 80), (90, 220, 220)]),
+       ((72, 40, 10), (18, 10, 4), [(255, 190, 60), (255, 120, 60), (255, 90, 120), (120, 220, 200)]), ((14, 58, 24), (4, 14, 8), [(130, 230, 80), (40, 210, 160), (250, 220, 80), (90, 170, 255)]),
+       ((10, 44, 92), (4, 9, 28), [(60, 210, 255), (90, 130, 255), (255, 220, 90), (255, 110, 110)]), ((80, 14, 60), (20, 5, 18), [(255, 100, 190), (255, 150, 90), (180, 120, 255), (90, 230, 200)])]
 
 
 def track(rng):
@@ -77,7 +79,7 @@ class Video:
     def __init__(self, n):
         self.n = n; self.r = r = Race(n); self.col = [c for _, c in MARB]; self.T0 = 0.0; self.SL0 = r.tw - .42; self.SLX = 2.1       # Zeitlupe auf den letzten Metern
         self.tf = self.T0 + self.SL0 + .42 * self.SLX; self.dur = round((self.tf + 1.3) * FPS) / FPS  # 20.12. Nutzer: harter Schnitt max ~1.3 s nach dem Ergebnis (Retention-Analyse)
-        top, bot, self.hue = PAL[n % len(PAL)]; self.bg = K.background(top, bot); self.world()
+        top, bot, self.hue = PAL[K.farbe(n, len(PAL))]; self.bg = K.background(top, bot); self.world()
         # Murmeln: Glas mit farbigem Wirbel, 48 Drehstufen
         S = 144; yy, xx = (np.mgrid[0:S, 0:S].astype(np.float32) + .5) / S * 2 - 1; self.spr = []
         for c in self.col:
@@ -222,6 +224,7 @@ TITLES[1] = "The Lead Keeps Changing – Pick A Color 😱"
 
 
 def make(ep, out, preview=None):
+    K.merke(ep)
     if preview is None: K.render(Video(ep["n"]), out)
     d = "6 marbles drop through pegs, ramps, spinners and bumpers – and last place is out at every red line. Pick your color in the first 2 seconds – did your marble win? Comment your color! 👇\n\nAll races are computer physics simulations made by Pick A Marble.\n\n#shorts #marblerace #marblerun #pickacolor #simulation"
     return {"title": TITLES[(ep["n"] + ep.get("tshift", 0)) % len(TITLES)] + " #shorts", "description": d, "tags": ["marble race", "marble run", "pick a color", "marble simulation", "satisfying", "race"], "kids": "no"}

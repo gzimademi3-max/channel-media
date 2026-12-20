@@ -61,7 +61,7 @@ class Video(B.Video):
         self.n = n; k = k or number(n)
         self.s = s = find(n, k)
         self.k = k; self.end = s["trap"] or s["hits"][-1][0]; self.dur = round((self.end + 2.9) * FPS) / FPS
-        top, bot, c0, c1, c2 = B.PAL[(n + 2) % len(B.PAL)]; cyc = [K.mix(c1, c0, .25), c1, c2, K.mix(c1, c2, .5)]
+        top, bot, c0, c1, c2 = B.PAL[K.farbe(n + 2, len(B.PAL))]; cyc = [K.mix(c1, c0, .25), c1, c2, K.mix(c1, c2, .5)]
         self.col = [K.mix(cyc[int(i / 12) % 4], cyc[(int(i / 12) + 1) % 4], i / 12 % 1) for i in range(k)]
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.clip(np.hypot(xx - CX, yy - CY) / 1150, 0, 1)[..., None]
         bg = np.array(top, np.float32) * (1 - d) + np.array(bot, np.float32) * d; bg += np.random.default_rng(1).uniform(-1.2, 1.2, (H, W, 1)); self.bg = np.clip(bg, 0, 255).astype(np.uint8)
@@ -127,6 +127,7 @@ class Video(B.Video):
 
 
 def make(ep, out, preview=None):
+    K.merke(ep)
     n = ep["n"]; k = number(n)
     if preview is None: K.render(Video(n), out, 25)   # viele feine Linien: sonst über 20 MB
     T = [f"Can 1 Ball Break {k} Rings? 😳", f"{k} Rings, 1 Ball – Does It Get Out? 🌀", f"{k} Rings Are Closing In On 1 Ball 😬", f"{k} Rings To Break, And The Last One Is Silver 🔊", f"1 Ball vs {k} Closing Rings 🟡",
