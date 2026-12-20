@@ -67,7 +67,7 @@ MELDEN, wenn: ein Video nicht erschienen ist, eine Verbindung getrennt ist, ein 
 - Link-Seite https://nimply.link/pickasims (pageId 2c0474b6-d90b-42bd-aa1c-6443fa3fbadd) bei umbenannten Kanälen anpassen und veröffentlichen.
 
 ## 9. Umzug weg von Postiz (Nutzer 20.12.2026: «den Umzug kannst du planen, wenn du genügend Infos hast, dass es stabil läuft»)
-Frist: Der VPS läuft am 11.01.2027 aus. Danach darf nichts mehr in Postiz geplant sein. Der tägliche Lauf prüft die Bedingungen ab 24.12. und entscheidet selbst, wann es losgeht. Kein festes Datum vorher.
+Frist: Der VPS läuft am 11.01.2027 aus. Die automatische Verlängerung ist seit 20.12. AUS (vom Nutzer bestätigt), der VPS geht also sicher aus. Letzter erlaubter Postiz-Termin: 10.01.2027. Danach darf nichts mehr in Postiz geplant sein. Der tägliche Lauf prüft die Bedingungen ab 24.12. und entscheidet selbst, wann es losgeht. Kein festes Datum vorher.
 
 STABIL heisst (alles muss zutreffen):
 - Track The Ball 22., 23. und 24.12.: alle 12 Shorts sind zum geplanten Termin (höchstens 15 Minuten Abweichung) von selbst öffentlich geworden, keiner doppelt, keiner mit Einschränkung oder Upload-Fehler.
