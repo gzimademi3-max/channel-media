@@ -13,9 +13,15 @@ if "--done" in sys.argv:
     for f in glob.glob(f"{R}/media/*"):
         if os.path.isfile(f): os.remove(f)  # keep sub-folders (e.g. media/podcast)
     print("logged", len(man)); sys.exit()
-up = json.load(open(f"{R}/media/uploaded.json"))
+upp = f"{R}/media/uploaded.json"; up = json.load(open(upp)) if os.path.exists(upp) else {}
 posts = []
+# Direkt-Upload (20.12.2026): Kanaele mit aktiv_ab in lager/kanaele.json gehen NICHT mehr zu Postiz, sondern ins Lager (tools/lager.py put media/lager_neu.json)
+KAN = json.load(open(f"{R}/lager/kanaele.json")); lager = [e for e in man if KAN.get(e["channel"], {}).get("aktiv_ab") and e["date"][:10] >= KAN[e["channel"]]["aktiv_ab"]]
+if lager:
+    json.dump([{k: e[k] for k in ("channel", "date", "title", "description", "tags", "file")} for e in lager], open(f"{R}/media/lager_neu.json", "w"), ensure_ascii=False)
+    print(f"ACHTUNG: {len(lager)} Videos NICHT in Postiz planen, sondern: python3 tools/lager.py put media/lager_neu.json", file=sys.stderr)
 for e in man:
+    if e in lager: continue
     if e["file"] not in up: continue
     content = "".join(f"<p>{html.escape(l)}</p>" for l in e["description"].split("\n") if l.strip())
     posts.append({"integrationId": e["integration"], "isPremium": False, "date": e["date"], "shortLink": False, "type": "schedule",
