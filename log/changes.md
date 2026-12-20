@@ -152,3 +152,5 @@
 - 20.12.2026 abends: google/Code.gs + tools/google_upload.py gebaut (Upload über Apps Script des Nutzers, nimmt nur Videos mit Fingerabdruck aus lager/google.json an). Lokal gegen nachgebautes YouTube geprüft, echter Test steht aus. Läufe benutzen es noch nicht (log/regeln.md 9.9).
 
 - 20.12.2026 20:25: Google-Upload echt getestet: Track The Ball 28.12. 17:30 UTC (J45i4ixqGzw) privat mit Termin hochgeladen, zweiter Aufruf «schon da». Ab dem Lauf vom 20.12. 21:37 nimmt Track The Ball diesen Weg, GitHub-Lager ist Ersatz. yt-upload.yml: fehlendes Lager ist kein Fehler mehr.
+
+- 20.12.2026 21:00: Instagram ohne VPS: tools/nochmal.py (gleiches Video nochmals herstellen, bitgleich bei trackball_glow_0025/0033) + direkter Upload zu Nimply getestet (Testdatei test_direkt.mp4 liegt ungenutzt in der Nimply-Mediathek). Regeln Abschnitt 8 und 9.5.
