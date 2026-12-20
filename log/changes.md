@@ -115,3 +115,10 @@
 - 2026-12-20 16:00: Alle 10 Kanäle für Direkt-Upload + Statistik freigegeben (Nutzer). Lager, Tagesupload und Zahlen laufen über GitHub Actions. Track The Ball ab 22.12. umgestellt (18 Shorts 22.–27.12. im Lager), Regeln in log/stats.md «DIREKT-UPLOAD OHNE POSTIZ».
 - 2026-12-20 16:10 (Nutzer: «Shorts für heute schon umstellen»): 5 Shorts von heute Abend direkt zu YouTube geladen und danach aus Postiz gelöscht: Kingdom 17:00, Track The Ball 17:30, Bounce 19:30, Spot It 20:30, Pixel Cut 21:10 UTC (Felder via/youtube_id im Log). Abendlauf: prüfen, dass sie öffentlich sind (TubeAlfred youtube_videos_batch); sie fehlen in Postiz absichtlich, NICHT neu planen.
 - 2026-12-20 16:30 (Nutzer: fast gleiche Folgen hintereinander): Spot It Fast hatte nur 10 Paare je Runde; Folge 20.12. 09:00 (4 Aufrufe) teilte 2 von 3 Runden mit der Folge davor (7'415). Neu 41 Paare je Runde, Auswahl nach Sendereihenfolge (data/spotit_order.json), Smileys nie zweimal hintereinander, 8 Farbwelten, wechselnde Texte. Alle 21 geplanten Shorts 21.–27.12. sind ersetzt. Vermutung, kein Beweis: Beinahe-Doppelgänger werden nicht ausgespielt.
+
+## 20.12.2026 17:00 Ähnliche Folgen hintereinander: alle Kanäle geprüft (Chat «Youtube Kanal»)
+- Track The Ball: nur 4 Farbwelten, 7-mal gleiche Farbe in benachbarten Shorts -> 8 Farbwelten, Wahl nach Sendereihenfolge (glowkit.farbe/merke, aus Datum + Slot). 21 Shorts 21.–27.12. ersetzt (Postiz UND Lager 22.–27.12.). Ablauf der Becher unverändert.
+- Marble, Country, Bounce (rings/grow/multi/119+): ebenfalls 8 Farbwelten nach Sendereihenfolge, wirkt ab der nächsten Produktion. Geplante Shorts bis 27.12. NICHT getauscht (keine gleichen Nachbarn).
+- Which Is More: 6 Sets (16,18,20,22,24,26) waren durch den A/B-Tausch doppelt geplant (gleiche Fragen nach 6 Tagen) -> ersetzt durch Sets 33–38, Stil unverändert (ab=new), state whichismore=39. Vorrat: Sets 39–44, vor dem 30.12. auffüllen, falls der Kanal bleibt.
+- REGEL: Beim Einplanen prüfen: kein Thema/Set doppelt innerhalb von 4 Wochen, keine gleiche Farbwelt in benachbarten Shorts.
+- Pixel Cut, Kingdom, Spot It (heute schon), Two Paths, Brain Weather: in Ordnung, unverändert.
