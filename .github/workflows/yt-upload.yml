@@ -37,7 +37,7 @@ jobs:
           [ -n "$TAG" ] || { if [ $(date -u +%-H) -lt 12 ]; then TAG=$(date -u +%F); else TAG=$(date -u -d tomorrow +%F); fi; }
           echo "Tag $TAG"
           if ! git ls-remote --exit-code --heads origin "lager-$TAG" >/dev/null; then
-            if python3 -c "import json,sys;sys.exit(0 if any(k['aktiv_ab'] and k['aktiv_ab']<='$TAG' for k in json.load(open('lager/kanaele.json')).values()) else 1)"; then echo "FEHLER: kein Lager fuer $TAG"; exit 1; else echo "Noch kein Kanal aktiv"; exit 0; fi
+            if python3 -c "import json,sys;sys.exit(0 if any(k['aktiv_ab'] and k['aktiv_ab']<='$TAG' for k in json.load(open('lager/kanaele.json')).values()) else 1)"; then echo "Kein Lager fuer $TAG (Upload laeuft ueber Google)"; exit 0; else echo "Noch kein Kanal aktiv"; exit 0; fi
           fi
           git clone -q --depth 1 --branch "lager-$TAG" "https://github.com/$GITHUB_REPOSITORY" /tmp/lager
           O=""; [ "$PRUEFEN" = "true" ] && O="--pruefen"

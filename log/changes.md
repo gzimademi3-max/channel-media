@@ -150,3 +150,5 @@
 - 20.12.2026 abends (Nutzer): Instagram-Test «neuer Stil» 23.12.–05.01.: 19:00 Kingdom/Marble, 20:00 Spot It/Bounce, nur Varianten relief/glow/glow2/rings/flip. Auswertung 06.01. (Median ≥ 300 oder neue Follower, sonst 1 Reel pro Tag). Regeln: log/regeln.md Abschnitt 8.
 
 - 20.12.2026 abends: google/Code.gs + tools/google_upload.py gebaut (Upload über Apps Script des Nutzers, nimmt nur Videos mit Fingerabdruck aus lager/google.json an). Lokal gegen nachgebautes YouTube geprüft, echter Test steht aus. Läufe benutzen es noch nicht (log/regeln.md 9.9).
+
+- 20.12.2026 20:25: Google-Upload echt getestet: Track The Ball 28.12. 17:30 UTC (J45i4ixqGzw) privat mit Termin hochgeladen, zweiter Aufruf «schon da». Ab dem Lauf vom 20.12. 21:37 nimmt Track The Ball diesen Weg, GitHub-Lager ist Ersatz. yt-upload.yml: fehlendes Lager ist kein Fehler mehr.
