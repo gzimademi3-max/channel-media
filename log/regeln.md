@@ -44,5 +44,5 @@ Gilt vor allen älteren Angaben in log/stats.md, vor «jeden Abend»-Texten und 
 
 ## 8. Instagram «Pick A Sim» (Nimply, Kanal 812168d3-8f6f-417e-b0d6-90784ccbf7f8)
 - 2 Reels pro Tag, 19:00 und 20:00 Zürich. Höchstens 10 gleichzeitig geplant (Gratisplan). Mittwoch füllt Donnerstag bis Sonntag (8), Sonntag füllt Montag bis Mittwoch (6).
-- Nur die besten schon veröffentlichten Shorts der letzten 14 Tage (log/videos.csv), kein Video doppelt, nie zweimal hintereinander derselbe Kanal. Datei: «path» aus log/scheduled.json an upload_media; kommt Typ DOCUMENT zurück, Video neu rendern, push_media.sh und jsDelivr-Adresse verwenden. In log/instagram.json bzw. wie bisher notieren.
+- Nur die besten schon veröffentlichten Shorts der letzten 14 Tage (log/videos.csv), kein Video doppelt, nie zweimal hintereinander derselbe Kanal. Datei: «path» aus log/scheduled.json an upload_media; kommt Typ DOCUMENT zurück, Video neu rendern, push_media.sh und jsDelivr-Adresse verwenden. In log/scheduled.json mit channel «instagram» und Quelle-Datei notieren.
 - Link-Seite https://nimply.link/pickasims (pageId 2c0474b6-d90b-42bd-aa1c-6443fa3fbadd) bei umbenannten Kanälen anpassen und veröffentlichen.
