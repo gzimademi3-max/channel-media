@@ -4,7 +4,7 @@ import functools, math, random
 import cv2, numpy as np
 import glowkit as K, spotit as SP
 from glowkit import W, H, FPS, C
-ROUNDS = [(5, 6, 4.0), (7, 8, 5.0), (8, 10, 6.0)]; REVEAL, END = 1.7, 1.0; GT, GB, GX = 470, 1500, 34  # 20.12. Nutzer: harter Schnitt max ~1.3 s nach dem Ergebnis (Retention-Analyse)
+ROUNDS = [(5, 6, 4.0), (7, 8, 5.0), (8, 10, 6.0)]; REVEAL, END = (.9, .9, 1.7), 1.0; GT, GB, GX = 470, 1500, 34  # 20.12.: Auflösung nach Runde 1+2 nur 0.9 s (Absprung in der Pause); harter Schnitt max ~1.3 s nach dem Ergebnis (Retention-Analyse)
 PAL = [((255, 120, 60), (90, 10, 60), (255, 225, 80)), ((40, 130, 255), (40, 10, 110), (255, 230, 90)), ((0, 190, 160), (4, 40, 90), (255, 235, 100)), ((200, 60, 230), (50, 8, 80), (130, 240, 255))]
 # zusaetzlich: gleiches Emoji, nur gespiegelt ("schaut in die andere Richtung")
 FLIP = ["🐌", "🐟", "🐢", "🦆", "🚗", "🐘", "🦖", "🐬", "🐊", "🐇", "🐎", "🚲", "🦀", "🍌", "🦜", "🐿", "🚀", "🐁", "🦔", "🐓"]
@@ -41,7 +41,7 @@ class Video:
             if not fl and rnd.random() < .5: a, b = b, a
             cw, ch = (W - 2 * GX) / co, (GB - GT) / ro; ce = min(cw, ch); gx, gy = (W - ce * co) / 2, GT + (GB - GT - ce * ro) / 2; oc, orr = rnd.randrange(co), rnd.randrange(ro)
             while ri and (oc, orr) == (co // 2, ro // 2): oc, orr = rnd.randrange(co), rnd.randrange(ro)
-            tile = self.key(int(ce) - 8); ea, eb = em(a, ce * .72), em(b, ce * .72, fl); self.rounds.append(dict(co=co, ro=ro, se=se, ce=ce, gx=gx, gy=gy, odd=(oc, orr), a=a, b=b, fl=fl, tile=tile, ea=ea, eb=eb, start=t, tr=t + se, end=t + se + REVEAL, cx=gx + (oc + .5) * ce, cy=gy + (orr + .5) * ce)); t += se + REVEAL
+            tile = self.key(int(ce) - 8); ea, eb = em(a, ce * .72), em(b, ce * .72, fl); self.rounds.append(dict(co=co, ro=ro, se=se, ce=ce, gx=gx, gy=gy, odd=(oc, orr), a=a, b=b, fl=fl, tile=tile, ea=ea, eb=eb, start=t, tr=t + se, end=t + se + REVEAL[ri], cx=gx + (oc + .5) * ce, cy=gy + (orr + .5) * ce)); t += se + REVEAL[ri]
         self.dur = round((t + END) * FPS) / FPS
         for r in self.rounds:
             f = bg.copy(); r["bg"] = bg
@@ -51,7 +51,7 @@ class Video:
             S = 420; e = em(r["b"], 300, r["fl"]); o = np.zeros((S, S, 4), np.uint8); k = self.key(S - 20); K_ = (S - k.shape[0]) // 2; o[K_:K_ + k.shape[0], K_:K_ + k.shape[1]] = k; rgb = o[..., :3].copy(); K.blit(rgb, e, S / 2, S / 2); o[..., :3] = rgb; r["hero"] = o
         rg = random.Random(n); self.parts = []
         for r in self.rounds:
-            for j in range(80): a = rg.uniform(0, math.tau); sp = rg.uniform(250, 1100); self.parts.append((r["tr"] + .28, W / 2, 960, sp * math.cos(a), sp * math.sin(a) - 200, [self.ac, (255, 255, 255), (110, 255, 160)][j % 3], rg.uniform(.6, 1.2)))
+            for j in range(80): a = rg.uniform(0, math.tau); sp = rg.uniform(250, 1100); self.parts.append((r["tr"] + (.28 if r is self.rounds[-1] else .18), W / 2, 960, sp * math.cos(a), sp * math.sin(a) - 200, [self.ac, (255, 255, 255), (110, 255, 160)][j % 3], rg.uniform(.6, 1.2)))
 
     def key(self, s):
         """glaenzende weisse Taste"""
@@ -77,7 +77,7 @@ class Video:
                     if p > 0: p = min(1, p); self.tile(f, r, x, y, (1 + .25 * math.sin(p * math.pi) * (1 - p)) * C.ease_out(p) if p < 1 else 1)
         elif t < r["tr"]: f = r["board"].copy()
         else:
-            e = C.ease_io((t - r["tr"]) / .4); f = cv2.addWeighted(r["board"], 1 - e, r["dark"], e, 0); x, y = r["cx"] + (W / 2 - r["cx"]) * e, r["cy"] + (960 - r["cy"]) * e; s = (r["ce"] - 8) / 400 + ((1.2 + .03 * math.sin(t * 6)) - (r["ce"] - 8) / 400) * e
+            e = C.ease_io((t - r["tr"]) / (.4 if ri == 2 else .26)); f = cv2.addWeighted(r["board"], 1 - e, r["dark"], e, 0); x, y = r["cx"] + (W / 2 - r["cx"]) * e, r["cy"] + (960 - r["cy"]) * e; s = (r["ce"] - 8) / 400 + ((1.2 + .03 * math.sin(t * 6)) - (r["ce"] - 8) / 400) * e
             g = np.zeros((H // 8, W // 8, 3), np.uint8); cv2.circle(g, (int(x / 8), int(y / 8)), int(36 * s), K.ints(v * .9 for v in self.ac), -1); f = cv2.add(f, cv2.resize(cv2.GaussianBlur(g, (0, 0), 10), (W, H)))
             cv2.circle(f, (int(r["cx"]), int(r["cy"])), int(r["ce"] * .78), self.ac, 10, cv2.LINE_AA); self.tile(f, r, *r["odd"], 1); K.blit(f, r["hero"], x, y, 1, s)
             for t0, px, py, vx, vy, c, life in self.parts:

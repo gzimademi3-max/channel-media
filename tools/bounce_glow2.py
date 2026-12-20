@@ -19,23 +19,22 @@ class Video:
             for j in range(110): a = rg.uniform(0, math.tau); sp = rg.uniform(150, 1000); self.parts.append((e + w, rg.uniform(-200, 200), rg.uniform(-300, 200), sp * math.cos(a), sp * math.sin(a) - 200, hue(rg.random()), rg.uniform(.7, 1.4), 7))
 
     def grow(self):
+        """20.12. (Retention): jeder Aufprall fuellt gleich viel FLAECHE dazu -> am Anfang waechst der Ball sichtbar, nicht erst ab Sekunde 8. Erster Aufprall < 0.5 s, ~10 % voll nach 4 s, voll bei ~16.6 s."""
         rnd = random.Random(self.n * 31 + 5); best = None; R = RG - TH / 2
-        for q in range(400):
-            inc = rnd.uniform(5.0, 10.5); r = 24.0; a = rnd.uniform(0, math.tau); x = y = 0.0; vx, vy = 620 * math.cos(a), 620 * math.sin(a); path = []; hits = []; t = 0.0; dt = 1 / 240; end = None
-            while t < 18.5:
+        for q in range(600):
+            inc = rnd.uniform(.007, .016) * R * R; sp = rnd.uniform(760, 1150); r = R * .17; a = rnd.uniform(0, math.tau); x, y = -.35 * R * math.cos(a + 2.2), -.35 * R * math.sin(a + 2.2); vx, vy = sp * math.cos(a), sp * math.sin(a); path = []; hits = []; t = 0.0; dt = 1 / 240; end = None
+            while t < 18.2:
                 if len(path) <= t * 30: path.append((x, y, r))
-                t += dt
-                if t < .25: continue
-                vy += 420 * dt; x += vx * dt; y += vy * dt; d = math.hypot(x, y)
+                t += dt; vy += 420 * dt; x += vx * dt; y += vy * dt; d = math.hypot(x, y)
                 if d + r >= R:
                     nx, ny = (x / d, y / d) if d > 1e-6 else (0, 1); vn = vx * nx + vy * ny
-                    if vn > 0: vx -= 2 * vn * nx; vy -= 2 * vn * ny; s = 760 / math.hypot(vx, vy); a = rnd.uniform(-.12, .12); vx, vy = s * (vx * math.cos(a) - vy * math.sin(a)), s * (vx * math.sin(a) + vy * math.cos(a)); hits.append((t, x + nx * r, y + ny * r, r)); r += inc
+                    if vn > 0: vx -= 2 * vn * nx; vy -= 2 * vn * ny; s = sp / math.hypot(vx, vy); a = rnd.uniform(-.12, .12); vx, vy = s * (vx * math.cos(a) - vy * math.sin(a)), s * (vx * math.sin(a) + vy * math.cos(a)); hits.append((t, x + nx * r, y + ny * r, r)); r = math.sqrt(r * r + inc)
                     r = min(r, R); k = max(0, R - r); x, y = nx * k, ny * k
                     if r >= R - .5: end = t; break
-            if end is None: continue
-            sc = abs(end - 16.6)
+            if end is None or hits[0][0] > .5 or len(path) < 130: continue
+            p4 = (path[120][2] / R) ** 2; sc = abs(end - 16.6) + 12 * max(0, .09 - p4) + 4 * max(0, p4 - .16)
             if best is None or sc < best[0]: best = (sc, path, hits, end)
-            if sc < .5: break
+            if sc < .4: break
         _, self.path, self.hits, self.end = best; self.num = len(self.hits)
 
     def multi(self):
