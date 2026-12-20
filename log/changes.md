@@ -122,3 +122,6 @@
 - Which Is More: 6 Sets (16,18,20,22,24,26) waren durch den A/B-Tausch doppelt geplant (gleiche Fragen nach 6 Tagen) -> ersetzt durch Sets 33–38, Stil unverändert (ab=new), state whichismore=39. Vorrat: Sets 39–44, vor dem 30.12. auffüllen, falls der Kanal bleibt.
 - REGEL: Beim Einplanen prüfen: kein Thema/Set doppelt innerhalb von 4 Wochen, keine gleiche Farbwelt in benachbarten Shorts.
 - Pixel Cut, Kingdom, Spot It (heute schon), Two Paths, Brain Weather: in Ordnung, unverändert.
+
+## 20.12.2026 17:20 RESERVIERT (Chat «Youtube Kanal»): überall 4 Shorts/Tag, keine Longs
+Arbeite an produce.py (SLOT4 für alle), Slot 4 vom 21.–27.12. und an der Entfernung der Longs 27.12./3.1. Bitte dort nichts parallel ändern.

@@ -40,12 +40,13 @@ SLOT2 = {"whichismore": "11:00", "twopaths": "11:20", "kingdom": "11:40", "track
 # third daily slot (Sonntagsentscheid 13.12.: only channels listed here get 3 Shorts/day). 08:00-09:30 UTC, 10 min apart.
 # 15:00-15:59 UTC stays free for long videos (VPS RAM).
 SLOT3 = {"bounce": "08:40", "pixelcut": "08:00", "country": "08:20",
-         "kingdom": "08:10", "marble": "08:30", "trackball": "08:50", "spotit": "09:00"}  # 19.12. (Nutzer): mehr Daten sammeln
-SLOT3_FROM = {c: "2026-12-20" for c in ("pixelcut", "country", "kingdom", "marble", "trackball", "spotit")}  # Nutzer 19.12.: sofort  # 18.12. Fable 5.2: 3/Tag erst nach dem A/B-Test
+         "kingdom": "08:10", "marble": "08:30", "trackball": "08:50", "spotit": "09:00", "whichismore": "09:10", "twopaths": "09:20", "brainweather": "09:30"}  # 19.12. (Nutzer): mehr Daten sammeln
+SLOT3_FROM = {**{c: "2026-12-20" for c in ("pixelcut", "country", "kingdom", "marble", "trackball", "spotit")}, **{c: "2026-12-22" for c in ("whichismore", "twopaths", "brainweather")}}  # Nutzer 19.12.: sofort  # 18.12. Fable 5.2: 3/Tag erst nach dem A/B-Test
 
 # Harte Obergrenzen (Nutzer 19.12.2026: "das max soll nicht überschritten werden"). Gilt auch, wenn neue Kanäle dazukommen.
 MAX_PER_CHANNEL_DAY = 4   # Shorts + lange Videos pro Kanal und UTC-Tag
-MAX_LONG_DAY = 1          # lange Videos über alle Kanäle zusammen (VPS-RAM), siehe longs.py
+MAX_LONG_DAY = 0  # 20.12.2026 17:09 (Nutzer): vorerst KEINE langen Videos, erst wenn Abos da sind. Früher 1
+#         # lange Videos über alle Kanäle zusammen (VPS-RAM), siehe longs.py
 MAX_TOTAL_DAY = 90        # alle YouTube-Uploads zusammen (YouTube-Projekt erlaubt 100)
 
 def limit_hit(ch, day, entries):
@@ -61,8 +62,12 @@ def limit_hit(ch, day, entries):
 AB_SWAP_FROM = {"kingdom": "2026-12-28", "bounce": "2026-12-28", "marble": "2026-12-28", "country": "2026-12-28", "whichismore": "2026-12-31"}
 
 # 4. Slot (Nutzer 19.12.): zuerst nur Bounce + Pixel Cut als Test für 4/Tag. 21:00 UTC = Nachmittag/Abend in den USA.
-SLOT4 = {"bounce": "21:00", "pixelcut": "21:10"}
-SLOT4_FROM = {"bounce": "2026-12-19", "pixelcut": "2026-12-19"}
+# 20.12.2026 17:09 (Nutzer): "überall 4 Shorts", keine Longs -> 4. Slot für alle Kanäle
+SLOT4 = {"bounce": "21:00", "pixelcut": "21:10", "country": "21:20", "kingdom": "21:30", "marble": "21:40", "trackball": "21:50", "spotit": "22:00",
+         "whichismore": "22:10", "twopaths": "22:20", "brainweather": "22:30"}
+SLOT4_FROM = {"bounce": "2026-12-19", "pixelcut": "2026-12-19", **{c: "2026-12-21" for c in ("country", "kingdom", "marble", "trackball", "spotit")}, **{c: "2026-12-22" for c in ("whichismore", "twopaths", "brainweather")}}
+# Slot 3 + 4 dieser Formate nur bis zur Messlatte (Vorrat an Folgen knapp). Nach dem Entscheid Zeile des Kanals löschen -> sofort wieder 4/Tag.
+SLOT34_BIS = {"whichismore": "2026-12-24", "twopaths": "2026-12-24", "brainweather": "2026-12-24"}
 
 def uses_old(ch, day, slot2, slot3=False):
     if ch not in AB_OLD or slot3: return False
@@ -78,7 +83,7 @@ STYLE_FROM = "2026-12-19"
 # A/B aus dem Viral Radar 20.12.2026: genau 1 Slot pro Tag und Kanal läuft in der Testvariante, der Slot wandert täglich weiter.
 # Auswertung: videodb.py --report «Kanal+Variante» (rings / flip) gegen die übrigen Shorts desselben Kanals, ab ~7 Videos (ca. 04.01.2027).
 import bounce_rings, spotit_flip
-AB_TEST = {"bounce": (bounce_rings, "bounce_rings", "2026-12-28", 4), "spotit": (spotit_flip, "spotit_flip", "2026-12-28", 3)}  # Modul, Schlüssel, ab Tag, Anzahl Slots
+AB_TEST = {"bounce": (bounce_rings, "bounce_rings", "2026-12-28", 4), "spotit": (spotit_flip, "spotit_flip", "2026-12-28", 4)}  # Modul, Schlüssel, ab Tag, Anzahl Slots
 
 def style_for(ch, day, slot):
     """(Modul, Schlüssel) im neuen Standard; bei mehreren Abläufen (Bounce) wechseln sie je Tag und Slot. AB_TEST belegt 1 Slot pro Tag."""
@@ -126,7 +131,7 @@ def main():
         day = dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1)
         while day.isoformat() <= a.plan:
             for nm, sl, fr in (("abend", {c: v[1] for c, v in CH.items()}, {}), ("slot2", SLOT2, {}), ("slot3", SLOT3, SLOT3_FROM), ("slot4", SLOT4, SLOT4_FROM)):
-                miss = [c for c, t in sl.items() if day.isoformat() >= fr.get(c, "2000") and (c, f"{day}T{t}") not in have and f"{c}@{day}T{t}" not in skip]
+                miss = [c for c, t in sl.items() if day.isoformat() >= fr.get(c, "2000") and not (nm in ("slot3", "slot4") and day.isoformat() > SLOT34_BIS.get(c, "9999")) and (c, f"{day}T{t}") not in have and f"{c}@{day}T{t}" not in skip]
                 if miss: print(day, nm, ",".join(miss))
             day += dt.timedelta(days=1)
         return
@@ -151,13 +156,13 @@ def main():
                 if a.time: hhmm = a.time.split(",")[only.index(ch)]
                 else:
                     hhmm = sl[ch]
-                    if day.isoformat() < fr.get(ch, "2000-01-01"): continue
+                    if day.isoformat() < fr.get(ch, "2000-01-01") or day.isoformat() > SLOT34_BIS.get(ch, "9999"): continue
             skip = set(load("data/skip_slots.json", []))
-            sk = ch + "_mid" if (ch == "brainweather" and a.slot2) else ch
+            mid = a.slot2 or a.slot4; sk = ch + "_mid" if (ch == "brainweather" and mid) else ch
             st = None if a.time else style_for(ch, day.isoformat(), "slot4" if a.slot4 else "slot3" if a.slot3 else "slot2" if a.slot2 else "main")
             if st: mod, sk = st
             for k in range(a.per_day):
-                i = state.get(sk, 0); ep = episode(ch, i, a.slot2)
+                i = state.get(sk, 0); ep = episode(ch, i, mid)
                 if ep is None:
                     print(f"[{ch}] backlog empty at index {i} – skipped"); break
                 fn = f"media/{sk}_{i:04d}.mp4"
