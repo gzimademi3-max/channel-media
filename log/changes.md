@@ -136,3 +136,4 @@
 - Täglicher Lauf und Sonntagslauf zu EINER Aufgabe zusammengelegt (Mi + So 21:37 Zürich). Gültige Regeln neu in log/regeln.md, dort neue Entscheide eintragen.
 - tools/zahlen_db.py neu: trägt alle Tageszahlen aus yt-status in log/videos.csv nach (Werte nach 1/3/7 Tagen bleiben richtig, auch ohne täglichen Lauf).
 - Track The Ball 22.–27.12.: alle 24 Shorts schon heute direkt zu YouTube hochgeladen (privat mit Termin), danach die 18 Zwillinge in Postiz (Kanal JarWorld) gelöscht. Die 3 vom 21.12. (08:50, 12:00, 17:30 UTC) laufen noch über Postiz. Die tägliche «Abendkontrolle» entfällt damit.
+- Track The Ball 21.12. 21:50 UTC gesperrt (skip_slots): an diesem Tag läuft schon das Testvideo qE0sLSSqtB0 um 19:00 UTC als viertes.
