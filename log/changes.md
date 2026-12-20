@@ -1,0 +1,114 @@
+# Änderungs-Log
+
+## 08.12.2026
+- tools/jarworld.py: 4 neue Biome (swamp, cave, savanna, bamboo) → 10 Biome statt 6. Grund: bei 2 Shorts/Tag wiederholte sich dasselbe Biom nach 2–3 Tagen (Pond 08./10.12., Desert 09./11.12.) – Regel "jedes Video eigenständig". Getestet: Simulation + Frame-Render ok.
+- 2026-12-10: Hooks aller 9 Generatoren beschleunigt; 70 geplante Shorts re-rendered + ersetzt (commits f0c7571, 9ff99b6)
+- 2026-12-10: Alle 9 Kanäle auf 2 Shorts/Tag ab 11.12. (Nutzer); 29 Slot-2-Shorts für 11.–15.12. geplant; Wochenproduktion-Aufgaben auf 9 Kanäle + Frequenz-Entscheid aktualisiert
+- 2026-12-10: Nischenanalyse umgesetzt (Steckbriefe im Projekt claude/nischen/):
+  - bounce: Titel Frage + Zahl, "RINGS LEFT"-Zähler, 12–20 Ringe, 24 s, Ausbruch erst ~2–3 s vor Schluss (Zeitsteuerung), jede 5. Folge "so close", Frage bleibt sichtbar.
+  - kingdom: 24 s, Karte läuft ab Frame 1, Regel "Biggest kingdom at year 1000 wins", Welt-Auswahl mit spätem Führungswechsel/knappem Finish, "NEW LEADER"-Banner, Eroberungs-Töne pro Farbe, neue Titel mit Siegregel.
+  - marble: Elimination von Letzten an Checkpoints ("LAST PLACE OUT"), Comeback-Auswahl, ungerade Folgen 50 s (A/B-Test), neue Titel.
+  - country: Serien "Europe Battle Royale – Part X" (gerade) / "World Flag Cup – Part X" (ungerade), Flaggen-Emojis im Titel, Cliffhanger "Part X+1 tomorrow", 22.5 s.
+  - jarworld: Hook zeigt zuerst Tag 100 + Rücksprung, "{Pflanzenfresser} vs {Räuber}: who survives?", Populationszähler, 22.5 s, rotierende Titel.
+  - whichismore: 4 Runden, ~20 s, schnellerer Countdown, "Can you get 4/4?", Schluss "_ / 4", Higher-or-Lower-Titel.
+  - twopaths: 14 s, Chart ab Frame 1, "Guess the gap after X years", rotierende Titel.
+  - brainweather: interaktiver "1% Test" 24 s (5 Aussagen mit Timer, +1 Punkt, Ergebnis-Skala, Loop), neue Titel.
+  - pixelcut: "GUESS THE PICTURE!" + Kategorie-Hinweis, "Guess now!" bei Cut 6–8, Zähler "CUT k → n PIECES", kein "16,384" mehr (Abgrenzung ChopChef), Motiv-Reihenfolge rotiert Kategorien, 17 s.
+- 2026-12-10: Alle 90 geplanten YouTube-Shorts 11.–15.12. mit den neuen Generatoren neu gerendert, mit neuen Titeln neu geplant, alte Postiz-Posts gelöscht. Pick A Country nummeriert Serienteile jetzt nach Datum (Mittag = World Flag Cup, Abend = Europe Battle Royale, Part = Tag seit 11.12.). produce.py vermeidet doppelte Titel der letzten 14 Tage (tshift).
+- 2026-12-11: payload.py --done speichert jetzt den uploads.postiz.com-Pfad je Short in log/scheduled.json ("path"), damit Instagram-Reels eindeutig aus YT-Shorts gewählt werden können (postsListTool liefert keine Anhänge).
+- 2026-12-11: JarWorld v3 (Pick-a-species, 3 Artkarten mit Live-Zahlen, Aussterbe-Stempel "X … EXTINCT", Szenarien pred_dies/herb_wiped/plants_crash/balance, 17.6 s statt 22.5 s, Action ab Frame 0) und Which Is More v3 (3 Runden à 3.8 s, Zeitbalken statt Countdown, Tick/Ding-Sounds, "Can you get 3/3?" ab Frame 0, 13.2 s statt ~20 s). Alle 16 geplanten Shorts beider Kanäle (12.–15.12.) neu gerendert, neu geplant (neue Titel/Beschreibungen), alte Posts gelöscht. rr2.py = Re-Render mit neuen Metadaten.
+- 2026-12-13 (Sonntagslauf, Fable-Empfehlungen; je 1 Frame geprüft):
+  - bounce: neuer Modus "split" (jeder Aufprall = neuer Ball, Ziel 50/64/80/100, Zähler "BALLS: n"), Modus-Zyklus escape/split/grow/escape, DUR 24→20 s, "so close" jede 4. Escape-Folge, Titel "Escape Or Stuck?" ersetzt.
+  - kingdom: DUR 24→20 s (Pick-Phase bleibt 2 s), Schluss "Did your color win? Comment it!" + "NEXT ISLAND TOMORROW", nur noch Farb-/Wahl-Titel.
+  - marble: 5–6 Murmeln, erste Elimination bei ~20 % (~4 s), Banner "YOUR PICK STILL IN?" nach jeder Elimination. A/B 50 s bleibt bis Studio-Vergleich.
+  - country: DUR 22.5→18.5 s, ab 16.12. 8–10 Flaggen, echtes Turnier: Sieger des Vortags (gleiche Serie) kehrt als "CHAMP" (Goldring) zurück, "X DEFENDS THE TITLE!", Titel "Can X Defend The Title?" (Kette startet 16.12., Champion ab 17.12.).
+  - pixelcut: +6 eigene Motive (Saturn, Donut, Pinguin, Leuchtturm, Glace, Heissluftballon) → 16 Motive, neue Reihenfolge; vage Titel gestrichen.
+  - jarworld: +2 Biome (Mountain Stream, Flower Meadow) → 12; "I Sealed…"-Titel.
+  - whichismore: Outro 1.8→1.0 s, Balkenfarben rotieren (3 Paletten), Titel ohne "Only Smart People"; +14 Sets (Quellen geprüft per WebFetch, im src-Feld).
+  - twopaths: Variante "mystery" (ungerade Folgen: "$ ???" bis zum Outro + "GUESS THE GAP: $___"), Titel ohne 💸; +16 Szenarien (grosse Alltagsentscheide).
+  - brainweather: Format "7-Day Challenge" (16 s, eigenes Label/Ergebnis "ARE YOU IN?", keine 1%-Behauptungen), "Only 1% Of Men"-Titel gestrichen; +13 Challenge-Folgen vor die alten 1%-Folgen gestellt.
+  - produce.py: SLOT3 {"bounce": "08:40"} + Option --slot3. payload.py --done löscht keine Unterordner mehr (media/podcast).
+
+
+- 2026-12-13 (Nutzer): Pick A Country – Albanien in den Flaggen-Pool (Zuschauerwunsch, Twemoji CC-BY 4.0, Typ 'img'), Option ep['guest'] für Sonderfolgen ('YOU ASKED'-Ring, Schluss 'Want your country next? Comment it!'). Sonder-Short 'You Asked For Albania' 13.12. 17:15 UTC (Postiz cmxluubj00063lm7p4c7puufj). Kein Formatumbau.
+
+- 2026-12-13 (Nutzer, nach Studio-Zahlen: «Only 1% Can Pass» 561 Aufrufe in 2.5 h, «Can You Do This For 7 Days?» 1'064 + 5 Kommentare): Brain Weather Mittag (12:20 UTC) = **1%-Test**, Abend (18:00 UTC) = **7-Day Challenge**.
+  - Mittag 16.–21.12.: 6 neue 1%-Tests (Backlog-Idx 27–32) eingeplant; die 6 dort geplanten Challenges NICHT gelöscht, sondern auf Abend 22.–27.12. verschoben (gleiche Postiz-Medien).
+  - produce.py: Brain Weather slot2 nutzt data/brainweather_mid.json + state 'brainweather_mid'; data/skip_slots.json überspringt belegte Slots (brainweather 22.–27.12. 18:00).
+  - Abend-Backlog: nur noch 1 Challenge (Idx 26 → 28.12.), danach leer → im Sonntagslauf 20.12. neue Challenge-Folgen ergänzen (oder Abend auch 1%-Test), je nach Zahlen.
+
+- 2026-12-13 (Nutzer, Prinzip «nichts verlieren, was läuft»): **A/B pro Kanal** – Mittag (slot2) = Version vor dem Sonntagslauf (tools/<kanal>_v12.py aus Commit 7fc590a), Abend = neue Version vom 13.12.
+  - Kanäle: Kingdom (24 s vs 20 s), Bounce (alt vs Split/20 s), Marble (5–8 Murmeln vs 5–6 + frühe Elimination), JarWorld (alte Biome/Titel vs neu), Which Is More (alt vs Outro 1.0 s/Farben), Country (neuer Turnier-Inhalt, aber 22.5 s vs 18.5 s). Brain Weather: Mittag 1%-Test / Abend Challenge. Two Paths hat bereits A/B (gerade/ungerade «mystery»). Pixel Cut: nur neue Motive/konkrete Titel, kein A/B nötig.
+  - 36 Mittags-Shorts 16.–21.12. neu in alter Version gerendert und eingeplant; die 30 dort geplanten neuen Versionen (ohne Country) auf den Abend 22.–27.12. verschoben (nicht gelöscht). Country: die 6 neuen Mittags-Folgen ersetzt durch dieselben Folgen in 22.5 s (gleiche Turnier-Parts, sonst doppelte «Part X»).
+  - produce.py: AB_OLD – slot2 rendert mit *_v12-Modulen; data/skip_slots.json: Abend 22.–27.12. für whichismore/kingdom/jarworld/marble/bounce belegt.
+  - Auswertung: ab ~23.12. (1 Woche Daten) Mittag vs Abend pro Kanal vergleichen (Aufrufe pro Short, angesehen-statt-weggewischt, Ø Wiedergabe). Achtung: Uhrzeit ist mitvermischt (Mittag 12–14 Uhr vs Abend 17–21 Uhr) → nach 1 Woche Slots tauschen (alt abends / neu mittags) für sauberen Vergleich. Gewinner bleibt.
+- 2026-12-13 (Tageslauf): Pixel Cut 14.12. Titel geändert (vage → konkret): 13:40 "Guess Before The Knife Finishes" → "Can You Guess It By Cut 9?", 20:00 "Guess The Picture – Hint In The Video" → "How Many Cuts Do You Need? Guess Early" (Grund: 3 vage Titel = Null-Starts).
+
+- 2026-12-15 (Nutzer, Zuschauerkommentar «add by how much it increases»): The Bounce Lab, Modus «grow» in der NEUEN Version (bounce.py; Abend + 08:40-Slot): fester Zuwachs pro Aufprall (Radius +N px, N automatisch so gewählt, dass der Ball rechtzeitig voll wird), Einblendung «EVERY BOUNCE: RADIUS +N PX», Zähler FILLED in % der Fläche + BOUNCES, Schluss «Full after X bounces!», Beschreibung nennt N. Alte Mittags-Version (bounce_v12) unverändert → A/B.
+  - 5 bereits geplante neue grow-Shorts (17.12. 08:40, 19.12., 21.12. 08:40, 22.12., 26.12.) neu gerendert und ersetzt (gleiche Zeiten/Titel).
+
+- 2026-12-15 (Tageslauf): Titel-Pools Kingdom v12 und Marble v12 (Mittag/A/B alt) waren bei 2 Shorts/Tag in 14 Tagen erschöpft (Duplikat-Schutz lief ins Leere → 23.12. hätte "7 Colors, 1 Island, 1 Winner" (11.12.) bzw. "The Ending Is Crazy" (13.12.) wiederholt). Je 3 neue Titel ergänzt (nur Titel, kein Format → kein A/B nötig), 23.12.-Titel ersetzt. Pixel Cut Titelvorlage "Guess Animal Before Cut 9" → "Guess The Animal Before Cut 9".
+- 2026-12-15: Instagram läuft über Nimply. Medien-Upload nur über jsDelivr-URL (https://cdn.jsdelivr.net/gh/gzimademi3-max/channel-media@<sha>/media/<datei>); raw.githubusercontent liefert falschen Content-Type → Nimply-Typ DOCUMENT → Reel abgelehnt.
+
+- 2026-12-15 (Nutzer): **The Money Fork vorerst nur Shorts, 2/Tag** (14:00 + 20:30 UTC), keine langen Folgen, bis Abos da sind. Neuer Generator tools/moneyfork.py (Podcast-Clip ~26 s: Alex vs Sam, Kokoro-Stimmen, wachsender Chart, berechnete Zahlen, Schluss «A or B?»), Backlog data/moneyfork.json (16 Szenarien, alle für 16.–23.12. verbraucht → täglicher Lauf füllt nach). produce.py CH/SLOT2 "moneyfork". Tägliche Aufgabe angepasst.
+
+- 2026-12-16 (Tageslauf): Pick A Country – Argentinien-Flagge bekommt die "Sonne des Mai" (neuer Flaggentyp "arg" in tools/country.py + country_v12.py; Bugfix nach Zuschauerkommentar "Arg has no sun", kein Format-Wechsel → beide Versionen). Wirkt ab Produktion 24.12. abends.
+- 2026-12-16: Bounce v12 Titel-Pool (grow) erschöpft → 3 neue Titel; 24.12. 13:20 "How Many Bounces To Fill The Circle?" (Duplikat 15./19.12.) → "Guess Now: How Many Bounces Until It's Full?".
+- 2026-12-16: data/moneyfork.json +10 Szenarien (Weihnachtsgeschenke, Studienkredit, Pool, Timeshare, First Class, Tagesgeld/HYSA, Verlobungsring, Solar, Untermiete, Gaming-Setup).
+
+- 2026-12-18 (Nutzer: «so umsetzen wie Fable 5.2 gesagt hat», log/fable_2026-12-18.md):
+  - **JarWorld pausiert → derselbe YouTube-Kanal heisst jetzt «Track The Ball»** (@TrackTheBallGame, neues Profilbild, Banner entfernt). Generator tools/trackball.py (Hütchenspiel, 3 Levels 3/4/5 Becher, ~23 s). produce.py-Schlüssel "trackball" (17:30 + 12:00 UTC). 16 Shorts 19.–27.12. geplant.
+  - **The Money Fork pausiert → derselbe Kanal heisst jetzt «Spot It Fast Puzzles»** («Spot It Fast» war als Name gesperrt; Alias @SpotItFastGame-h9w, neues Profilbild, Banner entfernt). Generator tools/spotit.py (Odd-one-out-Emoji-Raster, 3 Runden, ~21 s). Schlüssel "spotit" (20:30 + 14:00 UTC). 15 Shorts 18.–25.12. geplant.
+  - Alte, noch nicht veröffentlichte JarWorld-/Money-Fork-Posts 18.–27.12. in Postiz ersetzt (neu geplant vor dem Löschen; in log/scheduled.json als REPLACED markiert). Veröffentlichte Videos bleiben online. Alte Generatoren (jarworld.py, moneyfork.py, data/moneyfork.json) bleiben im Repo.
+  - **Pixel Cut + Pick A Country ab 24.12. 3 Shorts/Tag** (SLOT3 08:00 / 08:20 UTC, SLOT3_FROM in produce.py). Country-Slot3 = Einzelfolge «Last One Standing» ohne Serie (eigene Titel; Champion-Kette ignoriert 08:xx). 24.+25.12. geplant.
+  - Beobachten mit Messlatte: Two Paths bis 23.12. (Median 1 Tag ≥ 600 + ≥3 Abos, sonst Ersatz «Guess The Country Shape»), Brain Weather bis 23.12. (Median ≥ 500, sonst «Eyes Lie»), Which Is More bis 30.12. (Median ≥ 800). Marble = Wackelkandidat (Weiterschau 32,8 %).
+
+- 2026-12-18 (Tageslauf):
+  - Brain Weather Mittag ab 26.12.: neutraler «SELF TEST» statt «THE 1% TEST» (Label, Ergebnis «5/5 = ON FIRE» statt «TOP 1%», Titel/Beschreibung/Tags ohne 1%-Behauptung); Titel der Reserve-Folgen umformuliert. Video-DB-Variante ab 26.12. «selftest». Bereits geplante 1%-Titel (20./21./23.12.) unverändert.
+  - Titel-Dubletten (<= 14 Tage) in 5 geplanten Posts per postSettingsTool ersetzt: Bounce 19.12. 13:20, Marble 19./20./21.12. 12:40, Kingdom 22.12. 17:00 (nur Titel).
+  - tools/videodb.py: Bugfix – Mittags-Shorts ab 22.12. (Dateiname ohne «_v12») wurden als «neu» statt «alt_v12» gezählt, hätte die A/B-Auswertung verfälscht; REPLACED-Einträge zählen nicht mehr, Titel werden aufgefrischt.
+  - data/skip_slots.json: trackball 26./27.12. 17:30 (schon geplant) ergänzt. Which Is More «Ocean Animals»: Pottwal-Runde (Wert zu tief für einen Rekordvergleich) aus den 3 gezeigten Runden verschoben. Brain Weather Abend +4 Challenge-Folgen (Reserve 5).
+- 2026-12-19 (Nutzer: Limits sinnvoll nutzen für mehr Daten, Maximum nie überschreiten):
+  - produce.py: 3. Slot für Kingdom, Marble, Track The Ball, Spot It Fast ab 27.12.; harte Grenzen 4/Kanal/Tag und 90/Tag total (limit_hit).
+  - produce.py + tools/videodb.py: ab 28.12. A/B-Versionen tauschen jeden zweiten Tag den Slot (Which Is More ab 31.12.); Report um «Kanal+Slot+Variante» ergänzt. Test-Render der 4 neuen Slots ok (nicht geplant).
+- 2026-12-19 nachmittags (Nutzer: «ab heute», Stop für lange Videos aufgehoben):
+  - 8 Zusatz-Shorts heute + 50 für 20.–26.12. geplant; Slot 4 (Bounce, Pixel Cut); --plan/--slot4/--time in produce.py.
+  - longs.py + tools/country_long.py (World Flag Championship, 30 Länder, 9 Kämpfe, 8:20); Kingdom lang #2 (19.12.) und Country lang #1 (20.12.) geplant.
+  - Pixel Cut: 16 neue Motive (tools/pixelcut_scenes2.py, total 32); viele neue Titel für alle 7 Kanäle; Titel-Fehler bei Kategorien («Which That Flies») behoben.
+  - Country: Titelverteidiger-Kette ignoriert jetzt Zusatz-Shorts auch in country_v12.py (Fehler hätte falsche Champions ergeben).
+- 2026-12-19 abends: Kingdom «relief» (Relief-Insel, gleicher Start, weiche Grenzen, Ereignisse, Rangliste oben) und Bounce «glow» (Leucht-Stil, Ball nur durch Lücken) als A/B ab 20.12.; 14 alte Shorts auf 27.–30.12. verschoben. Erkenntnis: eigene Vorlagen regelmässig mit den besten Videos der Nische vergleichen (Optik, Lesbarkeit, Fairness), nicht nur Menge/Titel/Uhrzeit.
+- 2026-12-19 nachmittags: Neuer Qualitätsstandard auf allen Slots von 7 Kanälen (Nutzerentscheid). 156 Shorts 19.–26.12. ausgetauscht/neu geplant, 5 neue Generatoren + bounce_glow2, gemeinsame Physik sim2d.c. Spot It: Paare nach gemessener Ähnlichkeit. Hochladen über Zweig media-tmp. Country: Sieger werden gespeichert.
+- 2026-12-19 abends: Lange Videos auf neuen Standard umgestellt (country_long_glow.py, kingdom_long_relief.py, longkit.py; arena-Funktion in sim2d.c). Geplante Longs 20.12. (Country, 8:07) und 21.12. (Kingdom, 8:20) ersetzt, alte Posts danach gelöscht. Auswertung: Aufrufe nach 7 Tagen gegen die Longs vom 16./19.12. (alter Stil).
+- 2026-12-19 spätabends: Rendern beschleunigt bei bitgleichem Ergebnis: tools/draw.c (Einblenden/Abdunkeln in C), Schriftgrössen/Tafeln gemerkt, Startwert-Suche auf 2 Kernen mit frühem Abbruch. Country lang 721 → 460 s, Kingdom lang 448 → 314 s. Geprüft: Einzelbilder, Ton und Kingdom-Videospur identisch, 6 Short-Generatoren identisch. Kodier-Einstellungen bewusst NICHT schneller gestellt (kostet Schärfe); grösster Rest der Zeit ist das Kodieren.
+
+- 2026-12-19 (Tageslauf):
+  - produce.py: Termine, die in log/scheduled.json oder im laufenden Manifest schon stehen, werden beim Rendern übersprungen. Vorher prüfte das nur data/skip_slots.json; der Abend-Durchlauf hätte Track The Ball 17:30 und Marble 18:30 am 27.12. doppelt geplant.
+  - tools/common.py block_sprite: Schrift wird jetzt auch verkleinert, wenn ein einzelnes langes Wort zu breit ist (vorher links/rechts abgeschnitten, z. B. «Leatherback», «Liechtenstein», früher «Earth's circumference»). Betroffene geplante Which-Is-More-Videos 23.12. und 24.12. 11:00 neu gerendert und ausgetauscht.
+  - tools/kingdom_relief.py: Titel «Two Kingdoms Left… Is Yours One?» → «Can Your Color Outlast The Others?» (am Schluss waren noch 3 Reiche übrig).
+  - data/brainweather_mid.json: +4 neutrale Selbsttests.
+
+- 2026-12-20 (Sonntagslauf):
+  - Neu tools/bounce_rings.py (Variante «rings») und tools/spotit_flip.py (Variante «flip», nutzt spotit_glow mit turn=True) als A/B aus dem Viral Radar, ab 28.12. je 1 Slot/Tag (produce.py AB_TEST). tools/videodb.py erkennt beide. spotit_glow unverändert für alle übrigen Folgen (4 Einzelbilder bitgleich geprüft). glowkit.render hat neu einen optionalen Wert crf (Standard 20 wie bisher; bounce_rings 25, sonst über 20 MB).
+  - Dritte Radar-Idee (Pixel Cut «bei welchem Schnitt?») nicht als A/B: Schlussbild «Which cut did you know it?» und Titel «Comment The Cut Where You Knew It» gibt es schon.
+  - Marble «Glasboden» und Kingdom «Insel schrumpft» zurückgestellt bis nach dem 27.12. (Stil-Auswertung nicht vermischen). Two Paths / Brain Weather / Which Is More: nur Ideen notiert.
+  - data/whichismore.json +2 Sets (Melting Points, Waterfalls), Zahlen auf den Quellseiten nachgelesen; Rest 12. Two Paths 9, Brain Weather 5/6: reicht bis zum Entscheid am 23.12., nicht aufgefüllt.
+- 2026-12-20 vormittags (Nutzer):
+  - Lange Videos nur noch 1 pro Woche (sonntags). Vier geplante Termine 21.–24.12. verschoben: 27.12. und 03.01. neu geplant, 10.01. und 17.01. in log/long_vorrat.json. longs.py angepasst.
+  - Fünf unbelegte Titel per postSettingsTool ersetzt (nur Titel, Video und Beschreibung unverändert): Brain Weather 20./21./23.12. 12:20, Which Is More 21./25.12. 11:00. tools/whichismore_v12.py: Titel «Only Smart People Get 3/3» durch «Can You Get 3/3?» ersetzt.
+- 2026-12-20 (Nutzer, nach Retention-Analyse log/retention_2026-12-20.md): «auf alle Shorts umsetzen», kein A/B (Daten aus 14 Kurven eindeutig). Regeln:
+  1. Harter Schnitt max. ~1.3 s nach dem Ergebnis (Kingdom 20→18.3 s, Bounce letzter Ring +1.3 s, Marble/Bounce-grow/split Ende +1.3 s, Country +1.5 s, Pixel Cut +1.5 s, Spot It Ende 1.0 s, Track The Ball Ende 1.0 s, Two Paths 14→11.3 s, Which Is More Outro 0.5 s, Brain Weather 24→19.4 s).
+  2./3. Marble: Rennen startet ohne Wartezeit (T0 0), Suche bevorzugt das erste Aus bei ~3.6 s statt 5.2 s.
+  Alle geplanten Shorts ab 20.12. 11:00 UTC mit rr3.py neu gerendert und per postAttachmentsTool ausgetauscht (Titel, Beschreibung, Uhrzeit unverändert; log/scheduled.json "rr"). Ausnahme: Country-Serienfolgen, bei denen die heutige Simulation einen anderen Sieger ergibt als beim Erstrender (Serienkette/Folgetitel) – diese bleiben im alten Schnitt.
+- 2026-12-20 (Nutzer: «Hook wie Spot It, gleich zur Sache, kein Vorspiel»): Startverzögerungen entfernt – Pixel Cut erster Schnitt 0.35→0.06 s und erste 4 Schnitte schneller (0.80→0.62 s), Track The Ball Zeigen 1.0→0.55 s, Brain Weather erste Aussage 0.6→0.15 s, Two Paths Kurve startet schon in Bewegung (T0 −0.9), Country Kampf startet 0.5→0.15 s. Bounce, Marble (seit heute), Spot It, Which Is More starten bereits sofort. Gilt für alle neu produzierten Shorts.
+- 2026-12-20: tools/retention/ neu (Zuschauerbindung aus Studio-CSV oder Screenshot auswerten, Anleitung in SKILL.md; nach yt-retention von Jake Schincariol, MIT). Nutzer liefert die Dateien.
+- 2026-12-20 13:25 ERLEDIGT (Chat «YouTube-Kanal/Zuschauerbindung», 23 Kurven: log/retention_2026-12-20.jsonl + _b.jsonl):
+  - bounce_glow2 «grow»: jeder Aufprall füllt gleich viel FLÄCHE dazu, Start grösser/schneller: erster Aufprall ~0.25 s (vorher 0.8–1.4), 12–15 % voll nach 4 s (vorher 1–2 %), Ende unverändert ~16.6 s.
+  - spotit_glow: Auflösung nach Runde 1 und 2 nur 0.9 s (vorher 1.7), Länge 21.1 → 19.5 s. Gilt automatisch auch für den A/B-Test «flip» ab 28.12.
+  - 31 geplante Shorts bis 27.12. ersetzt (8 Bounce grow, 23 Spot It), Titel/Uhrzeiten unverändert. Ringe-Format und alle anderen Kanäle nicht angefasst. Hochgeladen über eigenen Zweig media-tmp-b, damit sich parallele Chats nicht überschreiben.
+  - LESEHILFE Kurven: Der Knick bei ~4 s kommt bei fast allen Formaten an derselben Stelle (Bindung zählt nur engaged views) -> nicht als «zu wenig Action» deuten. Vergleichen: Wert bei 9 s geteilt durch Wert bei 4 s (Pixel Cut 0.80, Brain Weather 0.59). Hook = «angesehen statt weggewischt».
+  - Prüfen ab ~23.12.: neue Kurven dieser zwei Formate gegen die alten.
+- 2026-12-20 (Nutzer: «mach beides», Serie egal): Pick A Kingdom startet mitten in der Action (OFF 2.0 s: Karte schon in Bewegung, erstes Ereignis nach ~1 s, Overlays in Videozeit, Dauer 16.3 s). Alle 130 geplanten Shorts von Pixel Cut, Track The Ball, Brain Weather, Two Paths, Kingdom und Country ab 20.12. 12:20 UTC neu gerendert und ausgetauscht, Country inkl. Serienfolgen (Nutzer: fällt nicht auf). Gezeigte Sieger in log/scheduled.json "winner" nachgetragen, damit die Serienkette ab 28.12. vom tatsächlich gezeigten Sieger weiterläuft.
+- 2026-12-20 14:30: TEST Direkt-Upload ohne Postiz/VPS vorbereitet (tools/yt_upload.py, .github/workflows/yt-upload.yml, uploads/test.json; Kanal Track The Ball, 1 Short, geplant 21.12. 19:00 UTC). Wartet auf Secrets des Nutzers. Postiz läuft unverändert weiter.
+- 2026-12-20 14:42: Direkt-Upload OK (Lauf 50632625528): Video qE0sLSSqtB0 liegt privat auf Track The Ball, publishAt 21.12. 19:00 UTC. NICHT in Postiz (kein Fehler beim Abgleich). Offen: wird es um 19:00 UTC wirklich öffentlich? Start: gh api -X POST repos/<repo>/actions/workflows/yt-upload.yml/dispatches -f ref=main -f 'inputs[auftrag]=<datei>.json'. Erst nach bestandenem Test über Umstellung aller Kanäle entscheiden (Nutzer).
+- 2026-12-20 15:15: DIREKT-UPLOAD-TEST BESTANDEN: oo4EkmLaZmA (Termin 15:05 Zürich) wurde von YouTube selbst veröffentlicht, 38 Aufrufe und 1 fremder Kommentar nach ~8 Min. qE0sLSSqtB0 folgt 21.12. 20:00 als zweite Bestätigung.
+  - VORSCHLAG an den Nutzer (noch kein Entscheid): Postiz/VPS bis 11.01.2027 ablösen. Lager bei GitHub (fertige Videos 8 Tage voraus), GitHub-Zeitplan lädt jeden Abend nur die Shorts des nächsten Tages hoch. 9 weitere Kanäle freigeben, Scopes youtube.upload + youtube.readonly + yt-analytics.readonly (Zuschauerbindung automatisch holen), Track The Ball einmal neu freigeben.

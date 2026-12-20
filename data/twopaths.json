@@ -1,0 +1,827 @@
+[
+ {
+  "title": "Saver vs Spender: 40 Years",
+  "a": {
+   "name": "Saver",
+   "desc": "Invests $300/month",
+   "monthly": 300,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Spender",
+   "desc": "Spends it all",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 40,
+  "start_age": 25
+ },
+ {
+  "title": "Starts at 25 vs Starts at 35",
+  "a": {
+   "name": "Early",
+   "desc": "$300/month from age 25",
+   "monthly": 300,
+   "rate": 0.07,
+   "start": 0
+  },
+  "b": {
+   "name": "Late",
+   "desc": "$300/month from age 35",
+   "monthly": 300,
+   "rate": 0.07,
+   "start": 10
+  },
+  "years": 40,
+  "start_age": 25
+ },
+ {
+  "title": "$5 Coffee Every Day vs Investing It",
+  "a": {
+   "name": "Investor",
+   "desc": "Invests $150/month",
+   "monthly": 150,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Coffee",
+   "desc": "$5 coffee daily",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "New Car Every 5 Years vs Keeping One",
+  "a": {
+   "name": "Keeper",
+   "desc": "Drives one car 15 yrs, invests $400/mo",
+   "monthly": 400,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Upgrader",
+   "desc": "New car loan every 5 years",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Cash Under The Mattress vs Index Fund",
+  "a": {
+   "name": "Index Fund",
+   "desc": "$500/month, ~7% avg",
+   "monthly": 500,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Mattress",
+   "desc": "$500/month, 0%",
+   "monthly": 500,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 30
+ },
+ {
+  "title": "Savings Account vs Stock Market",
+  "a": {
+   "name": "Stocks",
+   "desc": "$400/month at ~7%",
+   "monthly": 400,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Savings",
+   "desc": "$400/month at 1%",
+   "monthly": 400,
+   "rate": 0.01
+  },
+  "years": 35,
+  "start_age": 25
+ },
+ {
+  "title": "$100 vs $500 A Month",
+  "a": {
+   "name": "$500/mo",
+   "desc": "Invests $500 every month",
+   "monthly": 500,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "$100/mo",
+   "desc": "Invests $100 every month",
+   "monthly": 100,
+   "rate": 0.07
+  },
+  "years": 35,
+  "start_age": 25
+ },
+ {
+  "title": "Stops at 35 vs Never Starts",
+  "a": {
+   "name": "Early Bird",
+   "desc": "$300/mo from 25 to 35, then stops",
+   "monthly": 300,
+   "rate": 0.07,
+   "stop": 10
+  },
+  "b": {
+   "name": "Late Starter",
+   "desc": "$300/mo from 35 to 65",
+   "monthly": 300,
+   "rate": 0.07,
+   "start": 10
+  },
+  "years": 40,
+  "start_age": 25
+ },
+ {
+  "title": "Smoker vs Non-Smoker: Money",
+  "a": {
+   "name": "Non-Smoker",
+   "desc": "Invests $200/month instead",
+   "monthly": 200,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Smoker",
+   "desc": "Spends $200/month on cigarettes",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Eating Out vs Cooking At Home",
+  "a": {
+   "name": "Cook",
+   "desc": "Saves & invests $250/month",
+   "monthly": 250,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Eats Out",
+   "desc": "Spends the $250",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Streaming Subscriptions vs Investing",
+  "a": {
+   "name": "Investor",
+   "desc": "Invests $60/month",
+   "monthly": 60,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Subscriber",
+   "desc": "5 streaming subscriptions",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 40,
+  "start_age": 25
+ },
+ {
+  "title": "1% Fees vs 0.1% Fees",
+  "a": {
+   "name": "Low Fees",
+   "desc": "$500/mo, 6.9% after fees",
+   "monthly": 500,
+   "rate": 0.069
+  },
+  "b": {
+   "name": "High Fees",
+   "desc": "$500/mo, 6% after fees",
+   "monthly": 500,
+   "rate": 0.06
+  },
+  "years": 40,
+  "start_age": 25
+ },
+ {
+  "title": "Invests Raises vs Spends Raises",
+  "a": {
+   "name": "Investor",
+   "desc": "Invests every raise, +$50/mo each year",
+   "monthly": 50,
+   "grow": 50,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Lifestyle",
+   "desc": "Spends every raise",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Starts at 18 vs Starts at 30",
+  "a": {
+   "name": "Age 18",
+   "desc": "$200/month from age 18",
+   "monthly": 200,
+   "rate": 0.07,
+   "start": 0
+  },
+  "b": {
+   "name": "Age 30",
+   "desc": "$200/month from age 30",
+   "monthly": 200,
+   "rate": 0.07,
+   "start": 12
+  },
+  "years": 47,
+  "start_age": 18
+ },
+ {
+  "title": "Lottery Tickets vs Investing",
+  "a": {
+   "name": "Investor",
+   "desc": "Invests $80/month",
+   "monthly": 80,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Lottery",
+   "desc": "$80/month in tickets",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 40,
+  "start_age": 25
+ },
+ {
+  "title": "Bonus Spent vs Bonus Invested",
+  "a": {
+   "name": "Invested",
+   "desc": "Invests a $3,000 bonus every year",
+   "monthly": 250,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Spent",
+   "desc": "Spends the bonus",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Gym Membership vs Running Outside",
+  "a": {
+   "name": "Runner",
+   "desc": "Invests the $50/month",
+   "monthly": 50,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Gym",
+   "desc": "Pays $50/month",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 40,
+  "start_age": 25
+ },
+ {
+  "title": "$10 A Day: 40 Years Later",
+  "a": {
+   "name": "Invested",
+   "desc": "$10/day ≈ $300/month invested",
+   "monthly": 300,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Spent",
+   "desc": "$10/day on small stuff",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 40,
+  "start_age": 25
+ },
+ {
+  "title": "Double Payments vs Minimum Payments",
+  "a": {
+   "name": "Investor",
+   "desc": "Debt-free early, then invests $400/mo",
+   "monthly": 400,
+   "rate": 0.07,
+   "start": 5
+  },
+  "b": {
+   "name": "Minimum",
+   "desc": "Minimum payments for 20 years",
+   "monthly": 400,
+   "rate": 0.07,
+   "start": 20
+  },
+  "years": 35,
+  "start_age": 25
+ },
+ {
+  "title": "Monthly Investing vs Waiting For The Dip",
+  "a": {
+   "name": "Consistent",
+   "desc": "Invests $300 every month",
+   "monthly": 300,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Waiter",
+   "desc": "Invests only half the time",
+   "monthly": 150,
+   "rate": 0.07
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "New Phone Every Year vs Every 4 Years After 30 Years",
+  "a": {
+   "name": "4-Year Phone",
+   "desc": "Keeps phone 4 years, invests ~$55/mo",
+   "monthly": 55,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Yearly Phone",
+   "desc": "New $900 phone every year",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Leasing vs Buying Used After 30 Years",
+  "a": {
+   "name": "Buys Used",
+   "desc": "Drives used cars, invests $250/mo",
+   "monthly": 250,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Leaser",
+   "desc": "Leases a new car every 3 years",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Big Apartment vs Small Apartment After 30 Years",
+  "a": {
+   "name": "Small Place",
+   "desc": "Rents smaller, invests $700/mo",
+   "monthly": 700,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Big Place",
+   "desc": "Pays $700/mo more rent",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Roommate vs Living Alone After 20 Years",
+  "a": {
+   "name": "Roommate",
+   "desc": "Splits rent, invests $600/mo",
+   "monthly": 600,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Solo",
+   "desc": "Pays full rent alone",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 20,
+  "start_age": 25
+ },
+ {
+  "title": "Driving To Work vs Taking Transit After 35 Years",
+  "a": {
+   "name": "Transit",
+   "desc": "Takes the bus, invests $300/mo",
+   "monthly": 300,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Driver",
+   "desc": "Drives to work daily",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 35,
+  "start_age": 25
+ },
+ {
+  "title": "Big Trip Every Year vs Every 2 Years After 30 Years",
+  "a": {
+   "name": "Every 2 Years",
+   "desc": "Skips alternate trips, invests $200/mo",
+   "monthly": 200,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Every Year",
+   "desc": "$5,000 trip every year",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Designer Clothes vs Basic Clothes After 30 Years",
+  "a": {
+   "name": "Basics",
+   "desc": "Buys basics, invests $150/mo",
+   "monthly": 150,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Designer",
+   "desc": "Spends $150/mo extra on brands",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Spending a $500 Raise vs Investing It After 30 Years",
+  "a": {
+   "name": "Raise Invested",
+   "desc": "Invests the whole $500/mo raise",
+   "monthly": 500,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Raise Spent",
+   "desc": "Spends the $500/mo raise",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 30
+ },
+ {
+  "title": "Packed Lunch vs Buying Lunch After 35 Years",
+  "a": {
+   "name": "Packs Lunch",
+   "desc": "Packs lunch, invests $170/mo",
+   "monthly": 170,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Buys Lunch",
+   "desc": "Buys lunch at work daily",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 35,
+  "start_age": 25
+ },
+ {
+  "title": "SUV vs Compact Car After 30 Years",
+  "a": {
+   "name": "Compact",
+   "desc": "Drives a compact, invests $350/mo",
+   "monthly": 350,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "SUV",
+   "desc": "Pays $350/mo more for an SUV",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Expensive City vs Affordable City After 30 Years",
+  "a": {
+   "name": "Affordable City",
+   "desc": "Pays less rent, invests $700/mo",
+   "monthly": 700,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Expensive City",
+   "desc": "Pays $700/mo more rent",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Premium Phone Plan vs Budget Plan After 40 Years",
+  "a": {
+   "name": "Budget Plan",
+   "desc": "Pays $25/mo, invests the $45",
+   "monthly": 45,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Premium Plan",
+   "desc": "Pays $70/mo for the top plan",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 40,
+  "start_age": 25
+ },
+ {
+  "title": "New Furniture vs Used Furniture After 30 Years",
+  "a": {
+   "name": "Used",
+   "desc": "Buys used, invests $100/mo",
+   "monthly": 100,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "New",
+   "desc": "Buys new furniture",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Brand Name Groceries vs Store Brand After 30 Years",
+  "a": {
+   "name": "Store Brand",
+   "desc": "Buys store brand, invests $80/mo",
+   "monthly": 80,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Brand Name",
+   "desc": "Buys name brands",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "New Laptop Every 2 Years vs Every 5 Years After 30 Years",
+  "a": {
+   "name": "5-Year Laptop",
+   "desc": "Keeps laptop 5 years, invests $40/mo",
+   "monthly": 40,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "2-Year Laptop",
+   "desc": "New $1,200 laptop every 2 years",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Monthly Live Events vs Twice A Year After 30 Years",
+  "a": {
+   "name": "Twice A Year",
+   "desc": "Goes twice a year, invests $90/mo",
+   "monthly": 90,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Monthly",
+   "desc": "Goes to events every month",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Short Commute vs Long Commute After 30 Years",
+  "a": {
+   "name": "Lives Close",
+   "desc": "Lives near work, invests $300/mo",
+   "monthly": 300,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Long Commute",
+   "desc": "Spends ~$300/mo more on commuting",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "E-Bike vs Second Car After 30 Years",
+  "a": {
+   "name": "E-Bike",
+   "desc": "Rides an e-bike, invests $450/mo",
+   "monthly": 450,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Second Car",
+   "desc": "Owns and runs a second car",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "DIY Repairs vs Hiring Help After 30 Years",
+  "a": {
+   "name": "DIY Fixer",
+   "desc": "Handles simple repairs, invests $120/mo",
+   "monthly": 120,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Hires Out",
+   "desc": "Pays for every small repair",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Efficient Home vs Standard Home After 30 Years",
+  "a": {
+   "name": "Efficient Home",
+   "desc": "Invests the ~$90/mo energy savings",
+   "monthly": 90,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Standard Home",
+   "desc": "Pays the higher energy bills",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Paying In Full vs Carrying A Balance After 30 Years",
+  "a": {
+   "name": "Pays In Full",
+   "desc": "Clears the card, invests $90/mo",
+   "monthly": 90,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Carries Balance",
+   "desc": "Pays ~$90/mo card interest",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Shopping Insurance vs Staying Loyal After 30 Years",
+  "a": {
+   "name": "Shops Around",
+   "desc": "Compares quotes, invests $60/mo",
+   "monthly": 60,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Stays Loyal",
+   "desc": "Never compares insurance prices",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Bulk Buying vs Small Weekly Shops After 30 Years",
+  "a": {
+   "name": "Bulk Buyer",
+   "desc": "Plans and buys bulk, invests $75/mo",
+   "monthly": 75,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Small Shops",
+   "desc": "Buys small amounts as needed",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Grocery Pickup vs Delivery Fees After 30 Years",
+  "a": {
+   "name": "Picks Up",
+   "desc": "Picks up groceries, invests $50/mo",
+   "monthly": 50,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Delivery",
+   "desc": "Pays ~$50/mo in delivery fees",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Employer Match vs Skipping It After 35 Years",
+  "a": {
+   "name": "Takes Match",
+   "desc": "Invests $200/mo plus $200 match",
+   "monthly": 400,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Skips Match",
+   "desc": "Leaves the employer match unused",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 35,
+  "start_age": 25
+ },
+ {
+  "title": "Staying Put vs Moving Often After 30 Years",
+  "a": {
+   "name": "Stays Put",
+   "desc": "Rarely moves, invests $125/mo",
+   "monthly": 125,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Moves Often",
+   "desc": "Moves every 2 years, ~$3,000 each",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 30,
+  "start_age": 25
+ },
+ {
+  "title": "Used Kids' Gear vs New Kids' Gear After 20 Years",
+  "a": {
+   "name": "Buys Used",
+   "desc": "Buys second-hand gear, invests $70/mo",
+   "monthly": 70,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Buys New",
+   "desc": "Buys all kids' gear new",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 20,
+  "start_age": 30
+ },
+ {
+  "title": "Library Books vs Buying Books After 40 Years",
+  "a": {
+   "name": "Borrows Books",
+   "desc": "Uses the library, invests $30/mo",
+   "monthly": 30,
+   "rate": 0.07
+  },
+  "b": {
+   "name": "Buys Books",
+   "desc": "Buys every book new",
+   "monthly": 0,
+   "rate": 0.0
+  },
+  "years": 40,
+  "start_age": 25
+ }
+]

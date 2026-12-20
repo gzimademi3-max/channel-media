@@ -1,0 +1,14 @@
+[
+ {
+  "channel": "trackball",
+  "date": "2027-02-01T12:00:00Z",
+  "title": "Lagertest A",
+  "stand": "bereit"
+ },
+ {
+  "channel": "trackball",
+  "date": "2027-02-01T17:30:00Z",
+  "title": "Lagertest C",
+  "stand": "bereit"
+ }
+]

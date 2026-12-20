@@ -1,0 +1,2072 @@
+[
+ {
+  "cat": "Countries & People",
+  "src": "UN World Population Prospects 2024, Stats NZ, Wikipedia",
+  "rounds": [
+   [
+    "Population of India",
+    1440000000,
+    "1.44 billion",
+    "Population of China",
+    1410000000,
+    "1.41 billion"
+   ],
+   [
+    "People in Texas",
+    31000000,
+    "31 million",
+    "People in Australia",
+    27000000,
+    "27 million"
+   ],
+   [
+    "Sheep in New Zealand",
+    23000000,
+    "~23 million",
+    "People in New Zealand",
+    5300000,
+    "5.3 million"
+   ],
+   [
+    "Countries in Africa",
+    54,
+    "54",
+    "Countries in Europe",
+    44,
+    "44"
+   ],
+   [
+    "People in Japan",
+    124000000,
+    "124 million",
+    "People in Germany",
+    84000000,
+    "84 million"
+   ]
+  ]
+ },
+ {
+  "cat": "Size",
+  "src": "CIA World Factbook, NASA",
+  "rounds": [
+   [
+    "Greenland (km²)",
+    2166000,
+    "2.17 million km²",
+    "Mexico (km²)",
+    1964000,
+    "1.96 million km²"
+   ],
+   [
+    "Russia (km²)",
+    17100000,
+    "17.1 million km²",
+    "Surface of Pluto (km²)",
+    16700000,
+    "16.7 million km²"
+   ],
+   [
+    "Brazil (km²)",
+    8516000,
+    "8.5 million km²",
+    "Contiguous USA (km²)",
+    8080000,
+    "8.1 million km²"
+   ],
+   [
+    "Alaska (km²)",
+    1718000,
+    "1.72 million km²",
+    "Texas (km²)",
+    696000,
+    "0.70 million km²"
+   ],
+   [
+    "Africa (km²)",
+    30370000,
+    "30.4 million km²",
+    "Russia (km²)",
+    17100000,
+    "17.1 million km²"
+   ]
+  ]
+ },
+ {
+  "cat": "Animals",
+  "src": "FAO, PNAS 2022 (Schultheiss et al.), National Geographic, Boeing",
+  "rounds": [
+   [
+    "Chickens on Earth",
+    26000000000,
+    "~26 billion",
+    "Humans on Earth",
+    8100000000,
+    "8.1 billion"
+   ],
+   [
+    "Ants on Earth",
+    20000000000000000,
+    "~20 quadrillion",
+    "Humans on Earth",
+    8100000000,
+    "8.1 billion"
+   ],
+   [
+    "Cheetah top speed",
+    110,
+    "~110 km/h",
+    "Racehorse top speed",
+    70,
+    "~70 km/h"
+   ],
+   [
+    "Boeing 737-800 length",
+    39.5,
+    "39.5 m",
+    "Blue whale length",
+    30,
+    "up to ~30 m"
+   ],
+   [
+    "Sheep in Mongolia",
+    25000000,
+    "~25 million",
+    "People in Mongolia",
+    3500000,
+    "3.5 million"
+   ]
+  ]
+ },
+ {
+  "cat": "Space",
+  "src": "NASA, Nature 2015 (Crowther et al.), NOAA",
+  "rounds": [
+   [
+    "Trees on Earth",
+    3000000000000,
+    "~3 trillion",
+    "Stars in the Milky Way",
+    400000000000,
+    "100–400 billion"
+   ],
+   [
+    "Distance Earth → Moon",
+    384400,
+    "384,400 km",
+    "Earth's circumference",
+    40075,
+    "40,075 km"
+   ],
+   [
+    "One day on Venus",
+    243,
+    "243 Earth days",
+    "One year on Venus",
+    225,
+    "225 Earth days"
+   ],
+   [
+    "Mariana Trench depth",
+    10935,
+    "10,935 m",
+    "Mount Everest height",
+    8849,
+    "8,849 m"
+   ],
+   [
+    "Moons of Saturn",
+    274,
+    "274",
+    "Moons of Jupiter",
+    97,
+    "97"
+   ]
+  ]
+ },
+ {
+  "cat": "Time & Numbers",
+  "src": "Basic math, anatomy textbooks",
+  "rounds": [
+   [
+    "Minutes in a year",
+    525600,
+    "525,600",
+    "Seconds in a day",
+    86400,
+    "86,400"
+   ],
+   [
+    "Days in 2 years",
+    730,
+    "730",
+    "Hours in 30 days",
+    720,
+    "720"
+   ],
+   [
+    "Bones in a newborn",
+    300,
+    "~300",
+    "Bones in an adult",
+    206,
+    "206"
+   ],
+   [
+    "Bones in one hand",
+    27,
+    "27",
+    "Letters in the alphabet",
+    26,
+    "26"
+   ],
+   [
+    "Marathon distance",
+    42.2,
+    "42.2 km",
+    "Height of Everest",
+    8.8,
+    "8.8 km"
+   ]
+  ]
+ },
+ {
+  "cat": "Companies",
+  "src": "Company annual reports 2024",
+  "rounds": [
+   [
+    "McDonald's restaurants",
+    43000,
+    "~43,000",
+    "Starbucks stores",
+    40000,
+    "~40,000"
+   ],
+   [
+    "Walmart employees",
+    2100000,
+    "~2.1 million",
+    "Apple employees",
+    164000,
+    "~164,000"
+   ],
+   [
+    "Amazon employees",
+    1500000,
+    "~1.5 million",
+    "Microsoft employees",
+    228000,
+    "~228,000"
+   ],
+   [
+    "Subway restaurants",
+    37000,
+    "~37,000",
+    "Burger King restaurants",
+    19000,
+    "~19,000"
+   ],
+   [
+    "Toyota cars sold (2024)",
+    10800000,
+    "~10.8 million",
+    "Tesla cars sold (2024)",
+    1790000,
+    "~1.8 million"
+   ]
+  ]
+ },
+ {
+  "cat": "Buildings",
+  "src": "CTBUH, official landmark data",
+  "rounds": [
+   [
+    "Burj Khalifa height",
+    828,
+    "828 m",
+    "Eiffel Tower height",
+    330,
+    "330 m"
+   ],
+   [
+    "Empire State Building",
+    443,
+    "443 m",
+    "Eiffel Tower",
+    330,
+    "330 m"
+   ],
+   [
+    "Great Pyramid of Giza",
+    139,
+    "~139 m",
+    "Statue of Liberty (with base)",
+    93,
+    "93 m"
+   ],
+   [
+    "Tokyo Skytree",
+    634,
+    "634 m",
+    "Shanghai Tower",
+    632,
+    "632 m"
+   ],
+   [
+    "Golden Gate Bridge length",
+    2737,
+    "2,737 m",
+    "Burj Khalifa height",
+    828,
+    "828 m"
+   ]
+  ]
+ },
+ {
+  "cat": "Food",
+  "src": "USDA FoodData Central, Water Footprint Network",
+  "rounds": [
+   [
+    "Calories in a Big Mac",
+    590,
+    "~590 kcal",
+    "Calories in a Snickers bar",
+    250,
+    "~250 kcal"
+   ],
+   [
+    "Calories in an avocado",
+    240,
+    "~240 kcal",
+    "Calories in a banana",
+    105,
+    "~105 kcal"
+   ],
+   [
+    "Sugar in a can of Coke",
+    35,
+    "~35 g",
+    "Sugar in a banana",
+    14,
+    "~14 g"
+   ],
+   [
+    "Water to make 1 kg chocolate",
+    17000,
+    "~17,000 L",
+    "Water to make 1 kg beef",
+    15400,
+    "~15,400 L"
+   ],
+   [
+    "Caffeine: cup of coffee",
+    95,
+    "~95 mg",
+    "Caffeine: espresso shot",
+    63,
+    "~63 mg"
+   ]
+  ]
+ },
+ {
+  "cat": "Switzerland",
+  "src": "Swiss Federal Statistical Office, AlpTransit, Wikipedia",
+  "rounds": [
+   [
+    "US states",
+    50,
+    "50",
+    "Swiss cantons",
+    26,
+    "26"
+   ],
+   [
+    "Mont Blanc height",
+    4806,
+    "4,806 m",
+    "Matterhorn height",
+    4478,
+    "4,478 m"
+   ],
+   [
+    "Gotthard Base Tunnel",
+    57,
+    "57 km",
+    "Channel Tunnel",
+    50,
+    "50 km"
+   ],
+   [
+    "Official languages: Switzerland",
+    4,
+    "4",
+    "Official languages: Canada",
+    2,
+    "2"
+   ],
+   [
+    "Rhine length",
+    1230,
+    "~1,230 km",
+    "Rhône length",
+    813,
+    "~813 km"
+   ]
+  ]
+ },
+ {
+  "cat": "Human Body",
+  "src": "Anatomy textbooks, Scientific American",
+  "rounds": [
+   [
+    "Stars in the Milky Way",
+    100000000000,
+    "100+ billion",
+    "Neurons in your brain",
+    86000000000,
+    "~86 billion"
+   ],
+   [
+    "Length of your blood vessels",
+    100000,
+    "~100,000 km",
+    "Earth's circumference",
+    40075,
+    "40,075 km"
+   ],
+   [
+    "Muscles in your body",
+    600,
+    "~600",
+    "Bones in your body",
+    206,
+    "206"
+   ],
+   [
+    "Heartbeats per day",
+    100000,
+    "~100,000",
+    "Breaths per day",
+    22000,
+    "~22,000"
+   ],
+   [
+    "DNA in one cell (stretched)",
+    2,
+    "~2 m",
+    "Average human height",
+    1.7,
+    "~1.7 m"
+   ]
+  ]
+ },
+ {
+  "cat": "Oceans & Lakes",
+  "src": "NOAA, USGS, Encyclopaedia Britannica",
+  "rounds": [
+   [
+    "Pacific Ocean area",
+    165,
+    "~165M km²",
+    "Atlantic Ocean area",
+    106,
+    "~106M km²"
+   ],
+   [
+    "Mariana Trench depth",
+    10935,
+    "10,935 m",
+    "Mount Everest height",
+    8849,
+    "8,849 m"
+   ],
+   [
+    "Caspian Sea area",
+    371000,
+    "~371,000 km²",
+    "Lake Superior area",
+    82100,
+    "~82,100 km²"
+   ],
+   [
+    "Lake Baikal depth",
+    1642,
+    "1,642 m",
+    "Lake Geneva depth",
+    310,
+    "310 m"
+   ],
+   [
+    "Earth covered by water",
+    71,
+    "~71%",
+    "Earth covered by land",
+    29,
+    "~29%"
+   ]
+  ]
+ },
+ {
+  "cat": "Speed",
+  "src": "National Geographic, FIA, NASA",
+  "rounds": [
+   [
+    "Cheetah top speed",
+    110,
+    "~110 km/h",
+    "Racehorse top speed",
+    70,
+    "~70 km/h"
+   ],
+   [
+    "House cat sprint",
+    48,
+    "~48 km/h",
+    "Usain Bolt top speed",
+    45,
+    "~45 km/h"
+   ],
+   [
+    "Peregrine falcon dive",
+    390,
+    "~390 km/h",
+    "Formula 1 top speed",
+    372,
+    "~372 km/h"
+   ],
+   [
+    "Concorde cruise",
+    2180,
+    "~2,180 km/h",
+    "Speed of sound",
+    1235,
+    "~1,235 km/h"
+   ],
+   [
+    "ISS orbit speed",
+    28000,
+    "~28,000 km/h",
+    "Rifle bullet",
+    3000,
+    "~3,000 km/h"
+   ]
+  ]
+ },
+ {
+  "cat": "Games & Sports",
+  "src": "Official rules (FIFA, World Rugby, FIBA, FIVB), Mattel",
+  "rounds": [
+   [
+    "Rugby union team",
+    15,
+    "15 players",
+    "Football team",
+    11,
+    "11 players"
+   ],
+   [
+    "Uno deck",
+    108,
+    "108 cards",
+    "Standard card deck",
+    52,
+    "52 cards"
+   ],
+   [
+    "Go board points",
+    361,
+    "361",
+    "Chess board squares",
+    64,
+    "64"
+   ],
+   [
+    "Basketball hoop height",
+    305,
+    "3.05 m",
+    "Volleyball net (men)",
+    243,
+    "2.43 m"
+   ],
+   [
+    "Marathon",
+    42.195,
+    "42.195 km",
+    "Ironman bike leg",
+    180,
+    "180 km"
+   ]
+  ]
+ },
+ {
+  "cat": "History",
+  "src": "UNESCO, Encyclopaedia Britannica",
+  "rounds": [
+   [
+    "Stonehenge age",
+    5000,
+    "~5,000 years",
+    "Great Pyramid age",
+    4500,
+    "~4,500 years"
+   ],
+   [
+    "Switzerland founded",
+    735,
+    "1291 → ~735 yrs",
+    "USA founded",
+    250,
+    "1776 → ~250 yrs"
+   ],
+   [
+    "Statue of Liberty",
+    140,
+    "1886",
+    "Eiffel Tower",
+    137,
+    "1889"
+   ],
+   [
+    "Colosseum age",
+    1950,
+    "~1,950 years",
+    "Machu Picchu age",
+    575,
+    "~575 years"
+   ],
+   [
+    "Machu Picchu age",
+    575,
+    "~575 years",
+    "Taj Mahal age",
+    370,
+    "~370 years"
+   ]
+  ]
+ },
+ {
+  "cat": "Weight",
+  "src": "NOAA, Boeing, Société d'Exploitation de la Tour Eiffel, NPS",
+  "rounds": [
+   [
+    "Blue whale",
+    150,
+    "~150 t",
+    "Boeing 737 (empty)",
+    41,
+    "~41 t"
+   ],
+   [
+    "Eiffel Tower",
+    10100,
+    "~10,100 t",
+    "Statue of Liberty",
+    225,
+    "~225 t"
+   ],
+   [
+    "African elephant",
+    6000,
+    "~6,000 kg",
+    "Average car",
+    1500,
+    "~1,500 kg"
+   ],
+   [
+    "Gold bar (standard)",
+    12.4,
+    "~12.4 kg",
+    "Bowling ball (max)",
+    7.26,
+    "7.26 kg"
+   ],
+   [
+    "Polar bear (male)",
+    450,
+    "~450 kg",
+    "Grizzly bear (male)",
+    270,
+    "~270 kg"
+   ]
+  ]
+ },
+ {
+  "cat": "Music",
+  "src": "Encyclopaedia Britannica, instrument makers' specs",
+  "rounds": [
+   [
+    "Piano keys",
+    88,
+    "88",
+    "Concert harp strings",
+    47,
+    "47"
+   ],
+   [
+    "Mozart symphonies",
+    41,
+    "~41",
+    "Beethoven symphonies",
+    9,
+    "9"
+   ],
+   [
+    "Guitar strings",
+    6,
+    "6",
+    "Violin strings",
+    4,
+    "4"
+   ],
+   [
+    "Notes in an octave (chromatic)",
+    12,
+    "12",
+    "Lines on a music staff",
+    5,
+    "5"
+   ],
+   [
+    "Full orchestra musicians",
+    100,
+    "~100",
+    "String quartet",
+    4,
+    "4"
+   ]
+  ]
+ },
+ {
+  "cat": "Planet Earth",
+  "src": "CIA World Factbook, NASA. Numbers are rounded.",
+  "rounds": [
+   [
+    "Russia area",
+    17.1,
+    "17.1M km²",
+    "Canada area",
+    9.98,
+    "9.98M km²"
+   ],
+   [
+    "USA area",
+    9.83,
+    "9.83M km²",
+    "Sahara Desert",
+    9.2,
+    "~9.2M km²"
+   ],
+   [
+    "Indonesia islands",
+    17000,
+    "~17,000",
+    "Philippines islands",
+    7600,
+    "~7,600"
+   ],
+   [
+    "Kilimanjaro",
+    5895,
+    "5,895 m",
+    "Mount Elbrus",
+    5642,
+    "5,642 m"
+   ],
+   [
+    "Countries in Africa",
+    54,
+    "54",
+    "Countries in South America",
+    12,
+    "12"
+   ]
+  ]
+ },
+ {
+  "cat": "Animal Speed",
+  "src": "Wikipedia (Fastest animals), National Geographic Kids",
+  "rounds": [
+   [
+    "Ostrich top speed (km/h)",
+    61,
+    "61 km/h",
+    "Grizzly bear top speed (km/h)",
+    48,
+    "48 km/h"
+   ],
+   [
+    "Pronghorn top speed (km/h)",
+    88,
+    "~88 km/h",
+    "Ostrich top speed (km/h)",
+    61,
+    "61 km/h"
+   ],
+   [
+    "Lion sprint speed (km/h)",
+    80,
+    "80 km/h",
+    "Ostrich top speed (km/h)",
+    61,
+    "61 km/h"
+   ],
+   [
+    "Pronghorn top speed (km/h)",
+    88,
+    "~88 km/h",
+    "Grizzly bear top speed (km/h)",
+    48,
+    "48 km/h"
+   ],
+   [
+    "Lion sprint speed (km/h)",
+    80,
+    "80 km/h",
+    "Grizzly bear top speed (km/h)",
+    48,
+    "48 km/h"
+   ]
+  ]
+ },
+ {
+  "cat": "Lifespans",
+  "src": "Discover Wildlife, Visual Capitalist, UN (global life expectancy 2022), History.com",
+  "rounds": [
+   [
+    "Brandt's bat lifespan (years)",
+    41,
+    "up to 41",
+    "Tiger lifespan (years)",
+    14,
+    "~14"
+   ],
+   [
+    "Ocean quahog lifespan (years)",
+    507,
+    "507 (Ming)",
+    "Bowhead whale lifespan (years)",
+    200,
+    "200+"
+   ],
+   [
+    "Elephant lifespan (years)",
+    56,
+    "~56",
+    "Western gorilla lifespan (wild, years)",
+    35,
+    "~35"
+   ],
+   [
+    "Bowhead whale lifespan (years)",
+    200,
+    "200+",
+    "Human life expectancy (global, years)",
+    72,
+    "~72"
+   ],
+   [
+    "Human life expectancy (global, years)",
+    72,
+    "~72",
+    "Brown bear lifespan (years)",
+    25,
+    "~25"
+   ]
+  ]
+ },
+ {
+  "cat": "Pregnancy",
+  "src": "Wikipedia (Gestational period), National Geographic",
+  "rounds": [
+   [
+    "Elephant pregnancy (days)",
+    670,
+    "~670 days (22 months)",
+    "Human pregnancy (days)",
+    270,
+    "~270 days"
+   ],
+   [
+    "Giraffe pregnancy (days)",
+    430,
+    "~430 days",
+    "Horse pregnancy (days)",
+    336,
+    "~336 days"
+   ],
+   [
+    "Virginia opossum pregnancy (days)",
+    12,
+    "~12 days",
+    "House mouse pregnancy (days)",
+    19,
+    "~19 days"
+   ],
+   [
+    "Human pregnancy (days)",
+    270,
+    "~270 days",
+    "Dog pregnancy (days)",
+    61,
+    "~61 days"
+   ],
+   [
+    "Cat pregnancy (days)",
+    64,
+    "~64 days",
+    "House mouse pregnancy (days)",
+    19,
+    "~19 days"
+   ]
+  ]
+ },
+ {
+  "cat": "Heavy Animals",
+  "src": "Discover Wildlife, Wikipedia (Largest and heaviest animals)",
+  "rounds": [
+   [
+    "Whale shark (kg)",
+    20000,
+    "~20 tonnes",
+    "Biggest elephant ever recorded (kg)",
+    10400,
+    "10.4 tonnes"
+   ],
+   [
+    "Blue whale, male (kg)",
+    150000,
+    "~150 tonnes",
+    "Whale shark (kg)",
+    20000,
+    "~20 tonnes"
+   ],
+   [
+    "Biggest elephant ever recorded (kg)",
+    10400,
+    "10.4 tonnes",
+    "African elephant, typical (kg)",
+    6000,
+    "~6 tonnes"
+   ],
+   [
+    "Blue whale, male (kg)",
+    150000,
+    "~150 tonnes",
+    "Biggest elephant ever recorded (kg)",
+    10400,
+    "10.4 tonnes"
+   ],
+   [
+    "Whale shark (kg)",
+    20000,
+    "~20 tonnes",
+    "African elephant, typical (kg)",
+    6000,
+    "~6 tonnes"
+   ]
+  ]
+ },
+ {
+  "cat": "World Records",
+  "src": "World Athletics, Track & Field News, Guinness World Records",
+  "rounds": [
+   [
+    "Long jump world record (m)",
+    8.95,
+    "8.95 m",
+    "Tallest man ever, Robert Wadlow (m)",
+    2.72,
+    "2.72 m"
+   ],
+   [
+    "Shot put world record (m)",
+    23.56,
+    "23.56 m",
+    "Long jump world record (m)",
+    8.95,
+    "8.95 m"
+   ],
+   [
+    "High jump world record (m)",
+    2.45,
+    "2.45 m",
+    "Shortest man ever, C. B. Dangi (m)",
+    0.546,
+    "54.6 cm"
+   ],
+   [
+    "Tallest man ever, Robert Wadlow (m)",
+    2.72,
+    "2.72 m",
+    "Shortest man ever, C. B. Dangi (m)",
+    0.546,
+    "54.6 cm"
+   ],
+   [
+    "Long jump world record (m)",
+    8.95,
+    "8.95 m",
+    "High jump world record (m)",
+    2.45,
+    "2.45 m"
+   ]
+  ]
+ },
+ {
+  "cat": "Throw Records",
+  "src": "World Athletics, Track & Field News (men's outdoor records)",
+  "rounds": [
+   [
+    "Discus throw record (m)",
+    75.56,
+    "75.56 m",
+    "Long jump record (m)",
+    8.95,
+    "8.95 m"
+   ],
+   [
+    "Javelin throw record (m)",
+    98.48,
+    "98.48 m",
+    "Discus throw record (m)",
+    75.56,
+    "75.56 m"
+   ],
+   [
+    "Hammer throw record (m)",
+    86.74,
+    "86.74 m",
+    "Shot put record (m)",
+    23.56,
+    "23.56 m"
+   ],
+   [
+    "Discus throw record (m)",
+    75.56,
+    "75.56 m",
+    "Shot put record (m)",
+    23.56,
+    "23.56 m"
+   ],
+   [
+    "Javelin throw record (m)",
+    98.48,
+    "98.48 m",
+    "Shot put record (m)",
+    23.56,
+    "23.56 m"
+   ]
+  ]
+ },
+ {
+  "cat": "Tallest Things",
+  "src": "Guinness World Records, Wikipedia (List of tallest dams, Tallest statue), Redwood National Park data",
+  "rounds": [
+   [
+    "Angel Falls drop (m)",
+    979,
+    "979 m",
+    "Statue of Unity (m)",
+    182,
+    "182 m"
+   ],
+   [
+    "Jinping-I Dam height (m)",
+    305,
+    "305 m",
+    "Hoover Dam height (m)",
+    221,
+    "221 m"
+   ],
+   [
+    "Hyperion, tallest tree (m)",
+    116,
+    "~116 m",
+    "Statue of Unity (m)",
+    182,
+    "182 m"
+   ],
+   [
+    "Hoover Dam height (m)",
+    221,
+    "221 m",
+    "Statue of Unity (m)",
+    182,
+    "182 m"
+   ],
+   [
+    "Angel Falls drop (m)",
+    979,
+    "979 m",
+    "Jinping-I Dam height (m)",
+    305,
+    "305 m"
+   ]
+  ]
+ },
+ {
+  "cat": "Sport Speeds",
+  "src": "Guinness World Records, topendsports.com",
+  "rounds": [
+   [
+    "Tennis serve record (km/h)",
+    263,
+    "263 km/h",
+    "Baseball pitch record (km/h)",
+    170,
+    "~170 km/h"
+   ],
+   [
+    "Badminton smash record (km/h)",
+    565,
+    "565 km/h",
+    "Cricket delivery record (km/h)",
+    161,
+    "~161 km/h"
+   ],
+   [
+    "Tennis serve record (km/h)",
+    263,
+    "263 km/h",
+    "Ice hockey slap shot (km/h)",
+    175,
+    "~175 km/h"
+   ],
+   [
+    "Badminton smash record (km/h)",
+    565,
+    "565 km/h",
+    "Tennis serve record (km/h)",
+    263,
+    "263 km/h"
+   ],
+   [
+    "Badminton smash record (km/h)",
+    565,
+    "565 km/h",
+    "Ice hockey slap shot (km/h)",
+    175,
+    "~175 km/h"
+   ]
+  ]
+ },
+ {
+  "cat": "Human vs Animal",
+  "src": "Guinness World Records, topendsports.com, National Geographic Kids, Wikipedia (Fastest animals)",
+  "rounds": [
+   [
+    "Badminton smash record (km/h)",
+    565,
+    "565 km/h",
+    "Peregrine falcon dive (km/h)",
+    320,
+    "~320 km/h"
+   ],
+   [
+    "Baseball pitch record (km/h)",
+    170,
+    "~170 km/h",
+    "Lion sprint speed (km/h)",
+    80,
+    "80 km/h"
+   ],
+   [
+    "Cricket delivery record (km/h)",
+    161,
+    "~161 km/h",
+    "Ostrich top speed (km/h)",
+    61,
+    "61 km/h"
+   ],
+   [
+    "Ice hockey slap shot (km/h)",
+    175,
+    "~175 km/h",
+    "Pronghorn top speed (km/h)",
+    88,
+    "~88 km/h"
+   ],
+   [
+    "Speed skiing record (km/h)",
+    255,
+    "~255 km/h",
+    "Peregrine falcon dive (km/h)",
+    320,
+    "~320 km/h"
+   ]
+  ]
+ },
+ {
+  "cat": "Animal Feats",
+  "src": "National Geographic Kids, World Athletics, Guinness World Records, Wikipedia",
+  "rounds": [
+   [
+    "Snow leopard longest jump (m)",
+    15,
+    "15 m+",
+    "Human long jump record (m)",
+    8.95,
+    "8.95 m"
+   ],
+   [
+    "Cuvier's beaked whale dive (m)",
+    3048,
+    "~3,050 m",
+    "Angel Falls drop (m)",
+    979,
+    "979 m"
+   ],
+   [
+    "Ostrich top speed (km/h)",
+    61,
+    "61 km/h",
+    "Gentoo penguin diving speed (km/h)",
+    35,
+    "35 km/h"
+   ],
+   [
+    "Cuvier's beaked whale dive (m)",
+    3048,
+    "~3,050 m",
+    "Jinping-I Dam height (m)",
+    305,
+    "305 m"
+   ],
+   [
+    "Shot put record (m)",
+    23.56,
+    "23.56 m",
+    "Snow leopard longest jump (m)",
+    15,
+    "15 m+"
+   ]
+  ]
+ },
+ {
+  "cat": "LEGO Sets",
+  "src": "LEGO.com (biggest LEGO sets)",
+  "rounds": [
+   [
+    "LEGO Icons Eiffel Tower (pieces)",
+    10001,
+    "10,001",
+    "LEGO Millennium Falcon UCS (pieces)",
+    7541,
+    "7,541"
+   ],
+   [
+    "LEGO Icons Titanic (pieces)",
+    9090,
+    "9,090",
+    "LEGO Star Wars AT-AT (pieces)",
+    6785,
+    "6,785"
+   ],
+   [
+    "LEGO Icons Colosseum (pieces)",
+    9036,
+    "9,036",
+    "LEGO Pokémon Venusaur, Charizard & Blastoise (pieces)",
+    6838,
+    "6,838"
+   ],
+   [
+    "LEGO Sagrada Família (pieces)",
+    12060,
+    "12,060",
+    "LEGO Icons Eiffel Tower (pieces)",
+    10001,
+    "10,001"
+   ],
+   [
+    "LEGO Death Star (pieces)",
+    9023,
+    "9,023",
+    "LEGO Millennium Falcon UCS (pieces)",
+    7541,
+    "7,541"
+   ]
+  ]
+ },
+ {
+  "cat": "Big Countries",
+  "src": "UN World Population Prospects 2024 (2025 figures via INED)",
+  "rounds": [
+   [
+    "Population of Nigeria",
+    238000000,
+    "~238 million",
+    "Population of Russia",
+    144000000,
+    "~144 million"
+   ],
+   [
+    "Population of Bangladesh",
+    176000000,
+    "~176 million",
+    "Population of Mexico",
+    132000000,
+    "~132 million"
+   ],
+   [
+    "Population of the Philippines",
+    117000000,
+    "~117 million",
+    "Population of Italy",
+    59000000,
+    "~59 million"
+   ],
+   [
+    "Population of Vietnam",
+    102000000,
+    "~102 million",
+    "Population of Italy",
+    59000000,
+    "~59 million"
+   ],
+   [
+    "Population of Egypt",
+    118000000,
+    "~118 million",
+    "Population of France",
+    67000000,
+    "~67 million"
+   ]
+  ]
+ },
+ {
+  "cat": "Tiny Countries",
+  "src": "World Population Review (CIA World Factbook data)",
+  "rounds": [
+   [
+    "Malta (km²)",
+    316,
+    "316 km²",
+    "Liechtenstein (km²)",
+    160,
+    "160 km²"
+   ],
+   [
+    "Nauru (km²)",
+    21,
+    "21 km²",
+    "Monaco (km²)",
+    2,
+    "2 km²"
+   ],
+   [
+    "San Marino (km²)",
+    61,
+    "61 km²",
+    "Tuvalu (km²)",
+    26,
+    "26 km²"
+   ],
+   [
+    "Liechtenstein (km²)",
+    160,
+    "160 km²",
+    "San Marino (km²)",
+    61,
+    "61 km²"
+   ],
+   [
+    "San Marino (km²)",
+    61,
+    "61 km²",
+    "Nauru (km²)",
+    21,
+    "21 km²"
+   ]
+  ]
+ },
+ {
+  "cat": "Longest Rivers",
+  "src": "USGS, LiveScience (world's longest rivers)",
+  "rounds": [
+   [
+    "Yangtze River (km)",
+    6300,
+    "~6,300 km",
+    "Congo River (km)",
+    4700,
+    "~4,700 km"
+   ],
+   [
+    "Nile River (km)",
+    6650,
+    "~6,650 km",
+    "Yellow River (km)",
+    5464,
+    "~5,460 km"
+   ],
+   [
+    "Amazon River (km)",
+    6400,
+    "~6,400 km",
+    "Lena River (km)",
+    4400,
+    "~4,400 km"
+   ],
+   [
+    "Mississippi-Missouri (km)",
+    6275,
+    "~6,275 km",
+    "Ob River (km)",
+    5410,
+    "~5,410 km"
+   ],
+   [
+    "Nile River (km)",
+    6650,
+    "~6,650 km",
+    "Amur River (km)",
+    4444,
+    "~4,440 km"
+   ]
+  ]
+ },
+ {
+  "cat": "Bird Records",
+  "src": "National Geographic",
+  "rounds": [
+   [
+    "Ostrich weight, max (lb)",
+    350,
+    "up to 350 lb",
+    "Emperor penguin weight (lb)",
+    88,
+    "up to 88 lb"
+   ],
+   [
+    "Andean condor wingspan (ft)",
+    10.5,
+    "up to 10.5 ft",
+    "Bald eagle wingspan (ft)",
+    6.7,
+    "~6.7 ft"
+   ],
+   [
+    "Wandering albatross span (ft)",
+    11,
+    "up to 11 ft",
+    "Ostrich height (ft)",
+    9,
+    "up to 9 ft"
+   ],
+   [
+    "Andean condor weight (lb)",
+    33,
+    "up to 33 lb",
+    "Albatross weight (lb)",
+    22,
+    "up to 22 lb"
+   ],
+   [
+    "Emperor penguin weight (lb)",
+    88,
+    "up to 88 lb",
+    "Bald eagle weight (lb)",
+    14,
+    "up to 14 lb"
+   ]
+  ]
+ },
+ {
+  "cat": "Ocean Animals",
+  "src": "National Geographic",
+  "rounds": [
+   [
+    "Sailfish top speed (mph)",
+    68,
+    "68 mph",
+    "Great white top speed (mph)",
+    35,
+    "~35 mph"
+   ],
+   [
+    "Ocean sunfish weight (lb)",
+    5000,
+    "up to 5,000 lb",
+    "Leatherback weight (lb)",
+    2000,
+    "up to 2,000 lb"
+   ],
+   [
+    "Giant squid length (ft)",
+    33,
+    "~33 ft typical",
+    "Great white length (ft)",
+    21,
+    "up to 21 ft"
+   ],
+   [
+    "Sea otter lifespan (years)",
+    23,
+    "up to 23 years",
+    "Giant Pacific octopus (years)",
+    4,
+    "~4 years"
+   ],
+   [
+    "Leatherback turtle dive (ft)",
+    4200,
+    "up to 4,200 ft",
+    "Sperm whale dive (ft)",
+    3280,
+    "~3,280 ft"
+   ]
+  ]
+ },
+ {
+  "cat": "Insects",
+  "src": "National Geographic, Guinness World Records",
+  "rounds": [
+   [
+    "Actaeon beetle larva (g)",
+    228,
+    "228 g",
+    "Giant weta (g)",
+    71,
+    "71 g"
+   ],
+   [
+    "Meganeuropsis wingspan (in)",
+    27,
+    "up to 27 in",
+    "Modern dragonfly, max (in)",
+    8,
+    "~8 in"
+   ],
+   [
+    "Chan's megastick body (in)",
+    14,
+    "~14 in",
+    "Alexandra's birdwing (in)",
+    11,
+    "up to 11 in"
+   ],
+   [
+    "Giant weta (g)",
+    71,
+    "71 g",
+    "Monarch butterfly (g)",
+    0.7,
+    "~0.7 g"
+   ],
+   [
+    "Modern dragonfly, max (in)",
+    8,
+    "~8 in",
+    "Monarch wingspan (in)",
+    4.1,
+    "~4 in"
+   ]
+  ]
+ },
+ {
+  "cat": "Dinosaurs",
+  "src": "Natural History Museum (London), size estimates",
+  "rounds": [
+   [
+    "Patagotitan weight (tonnes)",
+    57,
+    "~57 tonnes",
+    "T. rex weight (tonnes)",
+    7,
+    "~7 tonnes"
+   ],
+   [
+    "Spinosaurus length (m)",
+    14,
+    "~14 m",
+    "Triceratops length (m)",
+    9,
+    "~9 m"
+   ],
+   [
+    "Argentinosaurus length (m)",
+    35,
+    "~35 m",
+    "Giganotosaurus length (m)",
+    13,
+    "~13 m"
+   ],
+   [
+    "Puertasaurus length (m)",
+    30,
+    "~30 m",
+    "T. rex length (m)",
+    13,
+    "~13 m"
+   ],
+   [
+    "Patagotitan length (m)",
+    37.5,
+    "~37.5 m",
+    "Spinosaurus length (m)",
+    14,
+    "~14 m"
+   ]
+  ]
+ },
+ {
+  "cat": "Volcanoes",
+  "src": "USGS, Wikipedia (List of volcanoes by elevation)",
+  "rounds": [
+   [
+    "Ojos del Salado (m)",
+    6893,
+    "6,893 m",
+    "Mount Fuji (m)",
+    3776,
+    "3,776 m"
+   ],
+   [
+    "Mauna Kea, base to top (m)",
+    10211,
+    "~10,210 m",
+    "Mount Rainier (m)",
+    4392,
+    "4,392 m"
+   ],
+   [
+    "Cotopaxi (m)",
+    5897,
+    "5,897 m",
+    "Mount Vesuvius (m)",
+    1281,
+    "1,281 m"
+   ],
+   [
+    "St. Helens before 1980 (m)",
+    2950,
+    "2,950 m",
+    "St. Helens after 1980 (m)",
+    2550,
+    "2,550 m"
+   ],
+   [
+    "Mauna Loa (m)",
+    4169,
+    "4,169 m",
+    "Mount Pinatubo (m)",
+    1486,
+    "1,486 m"
+   ]
+  ]
+ },
+ {
+  "cat": "Bridges",
+  "src": "Wikipedia (List of largest suspension bridges, List of longest bridges), NYC DOT, France.fr, Tower Bridge official site",
+  "rounds": [
+   [
+    "Akashi Kaikyo span (m)",
+    1991,
+    "1,991 m",
+    "Brooklyn Bridge span (m)",
+    486,
+    "486 m"
+   ],
+   [
+    "Millau Viaduct height (m)",
+    343,
+    "343 m",
+    "Tower Bridge towers (m)",
+    63,
+    "~63 m"
+   ],
+   [
+    "Danyang-Kunshan Bridge (km)",
+    164.8,
+    "164.8 km",
+    "Pontchartrain Causeway (km)",
+    38.4,
+    "38.4 km"
+   ],
+   [
+    "Humber Bridge span (m)",
+    1410,
+    "1,410 m",
+    "Tower Bridge span (m)",
+    66,
+    "~66 m"
+   ],
+   [
+    "Vasco da Gama Bridge (km)",
+    17.2,
+    "17.2 km",
+    "Öresund Bridge (km)",
+    7.8,
+    "7.8 km"
+   ]
+  ]
+ },
+ {
+  "cat": "Stadiums",
+  "src": "Olympics.com, Visual Capitalist, WorldAtlas",
+  "rounds": [
+   [
+    "Narendra Modi Stadium",
+    132000,
+    "132,000 seats",
+    "Wembley Stadium",
+    90000,
+    "90,000 seats"
+   ],
+   [
+    "Michigan Stadium",
+    107601,
+    "107,601 seats",
+    "Maracanã",
+    78838,
+    "78,838 seats"
+   ],
+   [
+    "Beaver Stadium",
+    106572,
+    "106,572 seats",
+    "Stadium Australia",
+    83500,
+    "83,500 seats"
+   ],
+   [
+    "Narendra Modi Stadium",
+    132000,
+    "132,000 seats",
+    "Michigan Stadium",
+    107601,
+    "107,601 seats"
+   ],
+   [
+    "Melbourne Cricket Ground",
+    100024,
+    "100,024 seats",
+    "Stadium Australia",
+    83500,
+    "83,500 seats"
+   ]
+  ]
+ },
+ {
+  "cat": "Islands",
+  "src": "Wikipedia (List of islands by area), WorldAtlas",
+  "rounds": [
+   [
+    "Madagascar (km²)",
+    590000,
+    "~590,000 km²",
+    "Honshu (km²)",
+    227000,
+    "~227,000 km²"
+   ],
+   [
+    "Greenland (km²)",
+    2100000,
+    "~2.1 million km²",
+    "Borneo (km²)",
+    730000,
+    "~730,000 km²"
+   ],
+   [
+    "New Guinea (km²)",
+    780000,
+    "~780,000 km²",
+    "Ellesmere Island (km²)",
+    190000,
+    "~190,000 km²"
+   ],
+   [
+    "Baffin Island (km²)",
+    507000,
+    "~507,000 km²",
+    "Victoria Island (km²)",
+    218000,
+    "~218,000 km²"
+   ],
+   [
+    "Sumatra (km²)",
+    435000,
+    "~435,000 km²",
+    "Great Britain (km²)",
+    215000,
+    "~215,000 km²"
+   ]
+  ]
+ },
+ {
+  "cat": "Planets & Moons",
+  "src": "NASA Planetary Fact Sheet, NASA Science",
+  "rounds": [
+   [
+    "Ganymede diameter (km)",
+    5260,
+    "~5,260 km",
+    "Pluto diameter (km)",
+    2376,
+    "2,376 km"
+   ],
+   [
+    "One day on Jupiter (hours)",
+    9.9,
+    "9.9 hours",
+    "One day on Earth (hours)",
+    24,
+    "24 hours"
+   ],
+   [
+    "Mercury diameter (km)",
+    4879,
+    "4,879 km",
+    "Earth's Moon diameter (km)",
+    3475,
+    "~3,475 km"
+   ],
+   [
+    "Neptune year (Earth days)",
+    59800,
+    "59,800 days",
+    "Uranus year (Earth days)",
+    30589,
+    "30,589 days"
+   ],
+   [
+    "Saturn to Sun (million km)",
+    1432,
+    "1,432 million km",
+    "Jupiter to Sun (million km)",
+    778,
+    "~778 million km"
+   ]
+  ]
+ },
+ {
+  "cat": "Olympic Records",
+  "src": "Olympics.com (IOC)",
+  "rounds": [
+   [
+    "Phelps gold medals",
+    23,
+    "23",
+    "Latynina gold medals",
+    9,
+    "9"
+   ],
+   [
+    "NOCs at Paris 2024",
+    206,
+    "206",
+    "NOCs with medals, Paris 2024",
+    91,
+    "91"
+   ],
+   [
+    "Paris 2024 volunteers",
+    45000,
+    "45,000",
+    "Torchbearers, Paris 2024",
+    11000,
+    "~11,000"
+   ],
+   [
+    "Paris 2024 sessions",
+    754,
+    "754",
+    "Paris 2024 medal events",
+    329,
+    "329"
+   ],
+   [
+    "Bjørgen medals (winter)",
+    15,
+    "15",
+    "Lochte medals (summer)",
+    12,
+    "12"
+   ]
+  ]
+ },
+ {
+  "cat": "Big Cities",
+  "src": "Wikipedia, Statistik Berlin-Brandenburg, WorldStats.io",
+  "rounds": [
+   [
+    "Rome (km²)",
+    1287,
+    "~1,287 km²",
+    "Paris (km²)",
+    105,
+    "~105 km²"
+   ],
+   [
+    "Berlin (km²)",
+    891,
+    "891 km²",
+    "Zürich (km²)",
+    88,
+    "~88 km²"
+   ],
+   [
+    "Greater London (km²)",
+    1572,
+    "1,572 km²",
+    "Barcelona (km²)",
+    101,
+    "~101 km²"
+   ],
+   [
+    "Madrid (km²)",
+    605,
+    "~605 km²",
+    "Vienna (km²)",
+    415,
+    "~415 km²"
+   ],
+   [
+    "Berlin (km²)",
+    891,
+    "891 km²",
+    "Madrid (km²)",
+    605,
+    "~605 km²"
+   ]
+  ]
+ },
+ {
+  "cat": "Body Records",
+  "src": "Guinness World Records, Live Science",
+  "rounds": [
+   [
+    "Longest hair ever (m)",
+    5.6,
+    "~5.6 m",
+    "Longest femur on record (m)",
+    0.76,
+    "76 cm"
+   ],
+   [
+    "Longest moustache ever (m)",
+    4.29,
+    "4.29 m",
+    "Longest beard, living (m)",
+    2.49,
+    "2.49 m"
+   ],
+   [
+    "Adult femur (mm)",
+    500,
+    "~50 cm",
+    "Stapes, smallest bone (mm)",
+    3,
+    "~3 mm"
+   ],
+   [
+    "Longest beard ever (m)",
+    5.33,
+    "5.33 m",
+    "Highest hairstyle (m)",
+    2.66,
+    "2.66 m"
+   ],
+   [
+    "Widest wig (m)",
+    2.23,
+    "2.23 m",
+    "Tallest mohawk (m)",
+    1.23,
+    "1.23 m"
+   ]
+  ]
+ },
+ {
+  "cat": "Melting Points",
+  "src": "Wikipedia, Melting points of the elements (recommended values)",
+  "rounds": [
+   [
+    "Iron melts at (°C)",
+    1538,
+    "1,538 °C",
+    "Gold melts at (°C)",
+    1064,
+    "1,064 °C"
+   ],
+   [
+    "Copper melts at (°C)",
+    1085,
+    "1,085 °C",
+    "Silver melts at (°C)",
+    962,
+    "962 °C"
+   ],
+   [
+    "Tungsten melts at (°C)",
+    3422,
+    "3,422 °C",
+    "Titanium melts at (°C)",
+    1668,
+    "1,668 °C"
+   ],
+   [
+    "Aluminum melts at (°C)",
+    660,
+    "660 °C",
+    "Lead melts at (°C)",
+    327,
+    "327 °C"
+   ],
+   [
+    "Zinc melts at (°C)",
+    420,
+    "420 °C",
+    "Tin melts at (°C)",
+    232,
+    "232 °C"
+   ]
+  ]
+ },
+ {
+  "cat": "Waterfalls",
+  "src": "Encyclopedia.com, Highest Waterfalls (total height)",
+  "rounds": [
+   [
+    "Angel Falls, Venezuela (m)",
+    980,
+    "980 m",
+    "Yosemite Falls, USA (m)",
+    739,
+    "739 m"
+   ],
+   [
+    "Tugela Falls, South Africa (m)",
+    947,
+    "947 m",
+    "Sutherland Falls, NZ (m)",
+    580,
+    "580 m"
+   ],
+   [
+    "Yosemite Falls, USA (m)",
+    739,
+    "739 m",
+    "Takakkaw Falls, Canada (m)",
+    502,
+    "502 m"
+   ],
+   [
+    "Utigård Falls, Norway (m)",
+    800,
+    "800 m",
+    "Cuquenán Falls, Venezuela (m)",
+    610,
+    "610 m"
+   ],
+   [
+    "Sutherland Falls, NZ (m)",
+    580,
+    "580 m",
+    "Ribbon Fall, USA (m)",
+    491,
+    "491 m"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,472 @@
+date,channel,slot,variant,title,len_title,has_number,is_question,emoji,views_1d,views_3d,views_7d,views_last,likes,comments,age_last_h
+2026-12-08T16:00:00Z,whichismore,abend,neu,Which Is More? Food Edition 🤔,29,0,1,1,,,935,935,8,0,197
+2026-12-08T16:30:00Z,twopaths,abend,neu,Stops at 35 vs Never Starts 💸,29,1,0,1,,,210,210,0,0,196
+2026-12-08T17:00:00Z,kingdom,abend,neu,"7 Kingdoms Fight For 1,000 Years – Pick A Color! 👑",50,1,0,1,,,511,511,1,0,196
+2026-12-08T17:30:00Z,jarworld,abend,neu,I Sealed A Pond In A Jar For 100 Days 🫙,39,1,0,1,,,708,708,2,0,195
+2026-12-08T18:00:00Z,brainweather,abend,neu,The 1% Evening Routine 🌙,24,1,0,1,,,95,95,2,0,195
+2026-12-09T11:00:00Z,whichismore,mittag,neu,Which Is More? Switzerland Edition 🤔,36,0,1,1,,,5,5,0,0,178
+2026-12-09T11:20:00Z,twopaths,mittag,neu,Smoker vs Non-Smoker: Money 💸,29,0,0,1,,,2,2,0,0,178
+2026-12-09T11:40:00Z,kingdom,mittag,neu,Your Color Has 3 Seconds To Choose 🎨,36,1,0,1,,,1295,1295,4,1,177
+2026-12-09T12:00:00Z,jarworld,mittag,neu,Desert In A Jar: Who Survives 100 Days? 🫙,41,1,1,1,,,1045,1045,2,0,177
+2026-12-09T16:00:00Z,whichismore,abend,neu,Which Is More? Countries & People Edition 🤔,43,0,1,1,,,3,3,0,0,173
+2026-12-09T16:30:00Z,twopaths,abend,neu,Saver vs Spender: 40 Years 💸,28,1,0,1,,,8,8,0,0,172
+2026-12-09T17:00:00Z,kingdom,abend,neu,"6 Kingdoms Fight For 1,000 Years – Pick A Color! 👑",50,1,0,1,,,647,647,4,0,172
+2026-12-09T17:30:00Z,jarworld,abend,neu,I Sealed A Forest In A Jar For 100 Days 🫙,41,1,0,1,,,21,21,0,0,171
+2026-12-09T18:00:00Z,brainweather,abend,neu,Only 1% Wake Up Like This ⏰,27,1,0,0,,,93,93,3,0,171
+2026-12-09T18:30:00Z,marble,abend,neu,Pick A Marble – Who Wins This Race? 🏁,37,0,1,1,,,1280,1280,1,0,170
+2026-12-09T19:00:00Z,country,abend,neu,"10 Countries, 1 Arena – Pick Yours! 🌍",37,1,0,1,,,12,12,1,0,170
+2026-12-09T19:30:00Z,bounce,abend,neu,Can The Ball Escape 10 Spinning Rings? 🟡,40,1,1,1,,,1296,1296,6,0,169
+2026-12-09T20:00:00Z,pixelcut,abend,neu,Wait For The Final Image… 🔪,27,0,0,1,,,22,22,0,0,169
+2026-12-10T11:00:00Z,whichismore,mittag,neu,Which Is More? Human Body Edition 🤔,35,0,1,1,,,33,33,0,0,178
+2026-12-10T11:20:00Z,twopaths,mittag,neu,Eating Out vs Cooking At Home 💸,31,0,0,1,,,0,0,0,0,177
+2026-12-10T11:40:00Z,kingdom,mittag,neu,Only 1 Kingdom Survives – Which Color Are You? 🛡️,49,1,1,1,,,1264,1267,2,0,177
+2026-12-10T12:00:00Z,jarworld,mittag,neu,Jungle In A Jar: Who Survives 100 Days? 🫙,41,1,1,1,,,7,7,0,0,177
+2026-12-10T15:45:00Z,marble,abend,neu,Who Takes The Lead? Pick A Marble 🏁,35,0,1,1,,,1336,1336,4,0,173
+2026-12-10T16:00:00Z,whichismore,abend,neu,Which Is More? Size Edition 🤔,29,0,1,1,,,58,58,0,0,221
+2026-12-10T16:15:00Z,country,abend,neu,Pick Your Flag In 3 Seconds 🌍,29,1,0,1,,,1198,1198,4,0,220
+2026-12-10T16:30:00Z,twopaths,abend,neu,Starts at 25 vs Starts at 35 💸,30,1,0,1,,,230,230,2,0,220
+2026-12-10T16:45:00Z,bounce,abend,neu,Can This Ball Break Free? 🌀,27,0,1,1,,,1359,1359,5,0,220
+2026-12-10T17:00:00Z,kingdom,abend,neu,"Pick A Color – Who Rules After 1,000 Years? 👑",45,1,1,1,,,964,969,3,0,220
+2026-12-10T17:30:00Z,jarworld,abend,neu,I Sealed A Pond In A Jar For 100 Days 🫙,39,1,0,1,,,1122,1123,4,0,219
+2026-12-10T18:00:00Z,brainweather,abend,neu,You're Mentally Strong If... 🧠,30,0,0,1,,,302,302,2,0,219
+2026-12-10T18:30:00Z,marble,abend,neu,"5 Marbles, 1 Track – Pick Your Color! 🔴🔵",40,1,0,1,,,1291,1291,9,0,218
+2026-12-10T19:00:00Z,country,abend,neu,Pick A Country – Last One Standing Wins 🏆,41,0,0,1,,,1252,1252,7,0,218
+2026-12-10T19:30:00Z,bounce,abend,neu,"14 Rings, 1 Ball – Will It Escape? 😮",36,1,1,1,,,1386,1386,8,1,217
+2026-12-10T20:00:00Z,pixelcut,abend,neu,Guess The Picture Before The Last Cut 🔪,39,0,0,1,,,1252,1254,3,0,217
+2026-12-10T21:00:00Z,brainweather,slot4,neu,You're Becoming Dangerous If... 🔥,33,0,0,1,,,217,217,0,0,216
+2026-12-10T21:30:00Z,pixelcut,abend,neu,What Is It? Guess Before The End 🔪,34,0,1,1,,,51,51,0,0,215
+2026-12-11T11:00:00Z,whichismore,mittag,neu,Can You Beat This Score? Oceans & Lakes Higher Or Lower 📈,57,0,1,1,,,951,951,1,0,202
+2026-12-11T11:20:00Z,twopaths,mittag,neu,Streaming Subscriptions vs Investing – Which Path Are You On? 💸,63,0,1,1,,,234,234,0,0,201
+2026-12-11T11:40:00Z,kingdom,mittag,neu,"5 Colors, 1 Island, 1 Winner ⚔️ Pick Yours!",43,1,0,1,,,1309,1309,1,0,201
+2026-12-11T12:00:00Z,jarworld,mittag,neu,This Is Day 100… How Did The Forest Jar Get Here? 🫙,51,1,1,1,,,896,898,3,0,201
+2026-12-11T12:20:00Z,brainweather,mittag,neu,You're Ahead Of 99% If… – Score Yourself /5 🏁,45,1,0,1,,,306,306,2,0,200
+2026-12-11T12:40:00Z,marble,mittag,neu,Marble Elimination Race – Pick Your Color! 🟡,44,0,0,1,,,1226,1226,4,0,200
+2026-12-11T13:00:00Z,country,mittag,neu,Who Wins World Flag Cup Part 1? 🇨🇭🇪🇪🇹🇭,38,1,1,0,,,1230,1231,6,0,200
+2026-12-11T13:20:00Z,bounce,mittag,neu,"12 Rings, 1 Ball – Can It Escape? 😮",35,1,1,1,,,1310,1310,4,0,199
+2026-12-11T13:40:00Z,pixelcut,mittag,neu,Hint: It's A Plant – Guess It 🔪,31,0,0,1,,,1244,1244,5,0,199
+2026-12-11T16:00:00Z,whichismore,abend,neu,Can You Beat This Score? Animals Higher Or Lower 📈,50,0,1,1,,,917,917,2,0,197
+2026-12-11T16:30:00Z,twopaths,abend,neu,$5 Coffee Every Day vs Investing It – Which Path Are You On? 💸,62,1,1,1,,,306,306,0,0,196
+2026-12-11T17:00:00Z,kingdom,abend,neu,"7 Colors, 1 Island, 1 Winner ⚔️ Pick Yours!",43,1,0,1,,,1084,1084,1,1,196
+2026-12-11T17:30:00Z,jarworld,abend,neu,"3 Species, 1 Jar – Who Survives 100 Days? 🫙",43,1,1,1,,,981,981,5,0,195
+2026-12-11T18:00:00Z,brainweather,abend,neu,Habits Of Quiet Winners – Score Yourself /5 🤫,45,1,0,1,,,132,132,1,0,195
+2026-12-11T18:30:00Z,marble,abend,neu,Choose Your Marble – Can The Leader Hold On? 😱,46,0,1,1,,,1213,1213,4,0,194
+2026-12-11T19:00:00Z,country,abend,neu,"Europe Battle Royale Part 1: 12 Flags, 1 Winner 🇨🇭🇮🇹🇫🇷",54,1,0,0,,,1149,1149,6,2,194
+2026-12-11T19:30:00Z,bounce,abend,neu,It Grows With Every Bounce – Will It Fill 100%? 🌀,49,1,1,1,,,1370,1370,10,2,193
+2026-12-11T20:00:00Z,pixelcut,abend,neu,Guess It Before The Knife Does 😂,32,0,0,1,,,25,25,0,0,193
+2026-12-12T11:00:00Z,whichismore,mittag,neu,Which Is More? Speed – 3 Seconds Each ⏱️,40,1,1,0,,,925,925,4,1,178
+2026-12-12T11:20:00Z,twopaths,mittag,neu,1% Fees vs 0.1% Fees After 40 Years 😳,37,1,0,1,,,445,445,0,0,177
+2026-12-12T11:40:00Z,kingdom,mittag,neu,Pick A Color Before The War Starts ⚔️,37,0,0,1,,,1398,1398,8,0,177
+2026-12-12T12:00:00Z,jarworld,mittag,neu,Which Species Survives The Pond Jar? Pick Now 🫙,47,0,1,1,,,483,483,2,0,177
+2026-12-12T12:20:00Z,brainweather,mittag,neu,The 1% Test: Small Habits That Change Everything ⚡,50,1,0,1,,,101,101,1,0,176
+2026-12-12T12:40:00Z,marble,mittag,neu,Can Your Marble Survive The Cut? 🏁,34,0,1,1,,,1365,1365,5,0,176
+2026-12-12T13:00:00Z,country,mittag,neu,World Flag Cup – Part 2 🇨🇭🇵🇪🇳🇬 Who Survives?,44,1,1,0,,,1178,1178,8,0,176
+2026-12-12T13:20:00Z,bounce,mittag,neu,Every Bounce Makes It Bigger – Can It Fill The Circle? 🟡,56,0,1,1,,,1962,1963,10,2,175
+2026-12-12T13:40:00Z,pixelcut,mittag,neu,When Did You Know What It Was? 🔪,32,0,1,1,,,27,27,0,0,175
+2026-12-12T16:00:00Z,whichismore,abend,neu,Which Is More? Space – 3 Seconds Each ⏱️,40,1,1,0,,,1005,1005,1,0,173
+2026-12-12T16:30:00Z,twopaths,abend,neu,New Car Every 5 Years vs Keeping One After 30 Years 😳,53,1,0,1,,,1217,1217,2,0,172
+2026-12-12T17:00:00Z,kingdom,abend,neu,Pick A Color – Who Leads At Year 1000? 😱,40,1,1,1,,,1235,1235,4,0,172
+2026-12-12T17:30:00Z,jarworld,abend,neu,Only The Strongest Survive This Jungle Jar 🫙,44,0,0,1,,,100,100,0,0,171
+2026-12-12T18:00:00Z,brainweather,abend,neu,The 1% Test: Can You Do This For 7 Days? 📅,42,1,1,1,,,1201,1201,7,6,181
+2026-12-12T18:30:00Z,marble,abend,neu,Marble Race: Last Place Is OUT – Pick Yours! 🔴🔵,47,0,0,1,,,1242,1243,7,2,181
+2026-12-12T19:00:00Z,country,abend,neu,"Europe Battle Royale Part 2: 12 Flags, 1 Winner 🇨🇭🇪🇪🇬🇷",54,1,0,0,,,1169,1169,5,2,180
+2026-12-12T19:30:00Z,bounce,abend,neu,1 Ball vs 12 Rings – Escape Or Stuck? 🔊,39,1,1,1,,,1279,1279,4,0,180
+2026-12-12T20:00:00Z,pixelcut,abend,neu,Can You Guess It After 8 Cuts? 🔪,32,1,1,1,,,3001,3001,17,2,179
+2026-12-13T11:00:00Z,whichismore,mittag,neu,Only Smart People Get 3/3: Games & Sports 🤔,43,1,0,1,,887,890,890,2,1,164
+2026-12-13T11:20:00Z,twopaths,mittag,neu,Invests Raises vs Spends Raises – Guess The Gap 💸,49,0,0,1,,955,955,955,1,0,164
+2026-12-13T11:40:00Z,kingdom,mittag,neu,7 Kingdoms Fight – Only The Biggest Wins 👑,42,1,0,1,,1376,1379,1379,5,0,164
+2026-12-13T12:00:00Z,jarworld,mittag,neu,"3 Species, 1 Jar, 100 Days – Pick Your Survivor 🫙",49,1,0,1,,440,440,440,0,0,163
+2026-12-13T12:20:00Z,brainweather,mittag,neu,Only 1% Can Pass This Test – Score Yourself /5 🧪,48,1,0,1,,1000,1000,1000,5,0,163
+2026-12-13T12:40:00Z,marble,mittag,neu,Pick A Marble – The Ending Is Crazy 😱,37,0,0,1,,1222,1223,1223,5,0,163
+2026-12-13T13:00:00Z,country,mittag,neu,World Flag Cup – Part 3 🇳🇴🇳🇱🇳🇬 Who Survives?,44,1,1,0,,1198,1199,1199,8,0,162
+2026-12-13T13:20:00Z,bounce,mittag,neu,1 Ball vs 14 Rings – Escape Or Stuck? 🔊,39,1,1,1,,1452,1469,1469,11,1,162
+2026-12-13T13:40:00Z,pixelcut,mittag,neu,The Knife Reveals It Slowly… Guess Fast 😂,41,0,0,1,,2249,2256,2256,16,0,162
+2026-12-13T16:00:00Z,whichismore,abend,neu,Only Smart People Get 3/3: Time & Numbers 🤔,43,1,0,1,,992,992,992,3,0,159
+2026-12-13T16:30:00Z,twopaths,abend,neu,Cash Under The Mattress vs Index Fund – Guess The Gap 💸,55,0,0,1,,998,998,998,4,0,159
+2026-12-13T17:00:00Z,kingdom,abend,neu,"Pick A Color: 7 Kingdoms, 1,000 Years, 1 Winner 🏰",49,1,0,1,,1265,1262,1262,1,2,158
+2026-12-13T17:15:00Z,country,abend,special,You Asked For Albania 🇦🇱 Can It Beat 9 Countries?,49,1,1,0,,1338,,1365,7,2,147
+2026-12-13T17:30:00Z,jarworld,abend,neu,"Pick One: Moss, Springtails Or Mites? 🫙",39,0,1,1,,142,142,142,0,0,158
+2026-12-13T18:00:00Z,brainweather,abend,neu,Only 1% Of Men Score 5/5 – Signs You're Leveling Up 📈,53,1,0,1,,824,828,828,4,0,157
+2026-12-13T18:30:00Z,marble,abend,neu,Pick A Marble Before The Race Starts 🏁,38,0,0,1,,1385,1385,1385,2,0,157
+2026-12-13T19:00:00Z,country,abend,neu,Europe Battle Royale – Part 3 🇨🇭🇧🇬🇪🇸 Pick Your Country!,55,1,0,0,,1207,1211,1211,9,0,156
+2026-12-13T19:30:00Z,bounce,abend,neu,Can It Break 18 Rings Before Time Runs Out? 🟡,45,1,1,1,,1581,1642,1642,8,1,156
+2026-12-13T20:00:00Z,pixelcut,abend,neu,1 Blurry Pixel… What Is It? 🔪,29,1,1,1,,1334,1349,1349,13,0,155
+2026-12-14T11:00:00Z,whichismore,mittag,neu,Guess Fast: History Higher Or Lower ⏱️,38,0,0,0,,740,,739,0,1,140
+2026-12-14T11:20:00Z,twopaths,mittag,neu,"Starts at 18 vs Starts at 30: Same Salary, Different Life 💸",59,1,0,1,,1166,,1166,2,0,140
+2026-12-14T11:40:00Z,kingdom,mittag,neu,8 Kingdoms Fight – Only The Biggest Wins 👑,42,1,0,1,,1246,,1247,7,1,140
+2026-12-14T12:00:00Z,jarworld,mittag,neu,Caterpillars vs Frogs – Who Goes Extinct First? 🫙,49,0,1,1,,500,,500,1,0,139
+2026-12-14T12:20:00Z,brainweather,mittag,neu,Signs You Have Self-Respect – Score Yourself /5 👑,49,1,0,1,,329,,329,2,0,139
+2026-12-14T12:40:00Z,marble,mittag,neu,Marble Race: Only The Fast Survive 🔴,36,0,0,1,,1238,,1247,3,0,139
+2026-12-14T13:00:00Z,country,mittag,neu,"World Flag Cup Part 4: 12 Flags, 1 Winner 🇨🇭🇫🇷🇵🇱",48,1,0,0,,1055,,1059,4,1,138
+2026-12-14T13:20:00Z,bounce,mittag,neu,Can It Break 14 Rings Before Time Runs Out? 🟡,45,1,1,1,,1306,,1309,11,1,138
+2026-12-14T13:40:00Z,pixelcut,mittag,neu,Can You Guess It By Cut 9? 🔪,28,1,1,1,,1480,,1486,4,1,138
+2026-12-14T16:00:00Z,whichismore,abend,neu,Guess Fast: Companies Higher Or Lower ⏱️,40,0,0,0,,398,,398,1,0,135
+2026-12-14T16:30:00Z,twopaths,abend,neu,"Savings Account vs Stock Market: Same Salary, Different Life 💸",62,0,0,1,,953,,953,1,0,135
+2026-12-14T17:00:00Z,kingdom,abend,neu,5 Kingdoms Fight – Only The Biggest Wins 👑,42,1,0,1,,1149,,1151,5,0,134
+2026-12-14T17:30:00Z,jarworld,abend,neu,Which Species Survives The Ocean Reef Jar? Pick Now 🫙,53,0,1,1,,354,,356,1,0,134
+2026-12-14T18:00:00Z,brainweather,abend,neu,Things The 1% Stopped Doing – Score Yourself /5 🚫,49,1,0,1,,51,,51,0,0,133
+2026-12-14T18:30:00Z,marble,abend,neu,Will The Leader Hold On? Pick A Marble 😮,40,0,1,1,,1415,,1415,5,0,133
+2026-12-14T19:00:00Z,country,abend,neu,Europe Battle Royale – Part 4 🇨🇭🇦🇹🇮🇹 Pick Your Country!,55,1,0,0,,1292,,1302,5,1,132
+2026-12-14T19:30:00Z,bounce,abend,neu,Can 1 Ball Fill The Whole Circle? 😮,35,1,1,1,,1875,,1900,23,2,132
+2026-12-14T20:00:00Z,pixelcut,abend,neu,How Many Cuts Do You Need? Guess Early 🔪,40,0,1,1,,1309,,1333,9,0,131
+2026-12-15T11:00:00Z,whichismore,mittag,neu,Higher Or Lower: Weight – Can You Get 3/3? 🤔,44,1,1,1,901,903,,903,1,0,116
+2026-12-15T11:20:00Z,twopaths,mittag,neu,Lottery Tickets vs Investing – Which Path Are You On? 💸,55,0,1,1,13,19,,19,0,0,116
+2026-12-15T11:40:00Z,kingdom,mittag,neu,"7 Kingdoms, 1 Winner – Pick A Color! 👑",38,1,0,1,1068,1068,,1070,7,0,116
+2026-12-15T12:00:00Z,jarworld,mittag,neu,Pick A Species: An Arctic Tundra In A Jar For 100 Days 🫙,56,1,0,1,277,289,,290,0,0,115
+2026-12-15T12:20:00Z,brainweather,mittag,neu,The 1% Test: How The 1% Spend Sundays 🗓️,40,1,0,1,34,38,,38,2,0,115
+2026-12-15T12:40:00Z,marble,mittag,neu,Pick A Marble – But There's A Twist 😳,37,0,0,1,1106,1319,,1319,6,1,115
+2026-12-15T13:00:00Z,country,mittag,neu,"World Flag Cup Part 5: 12 Flags, 1 Winner 🇫🇮🇧🇩🇵🇪",48,1,0,0,936,997,,1001,7,0,114
+2026-12-15T13:20:00Z,bounce,mittag,neu,How Many Bounces To Fill The Circle? 🔊,38,0,1,1,1450,1518,,1534,17,0,114
+2026-12-15T13:40:00Z,pixelcut,mittag,neu,It's Food… But Which One? 🔪,27,0,1,1,1402,1410,,1410,5,2,114
+2026-12-15T16:00:00Z,whichismore,abend,neu,Higher Or Lower: Buildings – Can You Get 3/3? 🤔,47,1,1,1,428,430,,430,2,1,111
+2026-12-15T16:30:00Z,twopaths,abend,neu,$100 vs $500 A Month – Which Path Are You On? 💸,47,1,1,1,237,275,,275,2,0,111
+2026-12-15T17:00:00Z,kingdom,abend,neu,"Pick A Color: 5 Kingdoms, 1,000 Years, 1 Winner 🏰",49,1,0,1,1152,1225,,1227,8,1,110
+2026-12-15T17:30:00Z,jarworld,abend,neu,Tadpoles vs Dragonflies – Pick Your Survivor 🫙,46,0,0,1,159,159,,159,0,0,110
+2026-12-15T18:00:00Z,brainweather,abend,neu,The 1% Test: Rare Traits Of Real Men 🦁,38,1,0,1,350,382,,383,1,0,109
+2026-12-15T18:30:00Z,marble,abend,neu,"8 Marbles, Traps & Eliminations – Who Survives? 🏁",49,1,1,1,1181,1453,,1453,6,0,109
+2026-12-15T19:00:00Z,country,abend,neu,Who Wins Europe Battle Royale Part 5? 🇨🇭🇩🇪🇮🇪,44,1,1,0,1295,1341,,1342,10,0,108
+2026-12-15T19:30:00Z,bounce,abend,neu,Can 1 Ball Escape 18 Spinning Rings? 🟡,38,1,1,1,1104,1317,,1315,7,2,108
+2026-12-15T20:00:00Z,pixelcut,abend,neu,Can You Guess It Before Cut 10? 🔪,33,1,1,1,1270,1296,,1298,10,2,107
+2026-12-16T08:40:00Z,bounce,slot3,neu,"1 Ball, 12 Rings – How Many Can It Break? 🔊",43,1,1,1,1167,1182,,1183,5,1,95
+2026-12-16T11:00:00Z,whichismore,mittag,alt_v12,Which Is More? Planet Earth – 3 Seconds Each ⏱️,47,1,1,0,1093,1095,,1095,5,2,92
+2026-12-16T11:20:00Z,twopaths,mittag,neu,Gym Membership vs Running Outside – Guess The Gap After 40 Years,64,1,0,0,1126,1128,,1128,2,0,92
+2026-12-16T11:40:00Z,kingdom,mittag,alt_v12,Pick A Color – Who Leads At Year 1000? 😱,40,1,1,1,1055,1057,,1057,6,0,92
+2026-12-16T12:00:00Z,jarworld,mittag,alt_v12,Pick A Species: A Swamp In A Jar For 100 Days 🫙,47,1,0,1,210,217,,217,0,0,91
+2026-12-16T12:20:00Z,brainweather,mittag,neu,Things Confident Men Never Do – Score Yourself /5 😎,51,1,0,1,346,358,,357,0,0,91
+2026-12-16T12:40:00Z,marble,mittag,alt_v12,Can Your Marble Survive The Cut? 🏁,34,0,1,1,878,1026,,1028,6,0,91
+2026-12-16T13:00:00Z,country,mittag,alt_v12,World Flag Cup – Part 6 🇳🇱🇨🇴🇳🇴 Who Survives?,44,1,1,0,1313,1353,,1354,7,0,90
+2026-12-16T13:20:00Z,bounce,mittag,alt_v12,It Grows With Every Bounce – Will It Fill 100%? 🌀,49,1,1,1,1357,1438,,1472,10,1,90
+2026-12-16T13:40:00Z,pixelcut,mittag,neu,Hint: An Animal – How Many Cuts Do You Need? 🔪,46,0,1,1,1265,1271,,1273,5,0,90
+2026-12-16T14:00:00Z,moneyfork,mittag,neu,Two Cars Or One Car + Rideshare? – Which Fork Would You Take?,61,0,1,0,54,54,,55,0,0,89
+2026-12-16T15:00:00Z,kingdom,lang,neu,"12 Kingdoms, 1 Island, 1,000 Years – Pick Your Color",52,1,0,0,,1,,1,0,0,88
+2026-12-16T16:00:00Z,whichismore,abend,neu,Guess Fast: Music Higher Or Lower ⏱️,36,0,0,0,99,134,,134,2,0,87
+2026-12-16T16:30:00Z,twopaths,abend,neu,Bonus Spent vs Bonus Invested After 30 Years 😳,46,1,0,1,351,351,,349,0,0,87
+2026-12-16T17:00:00Z,kingdom,abend,neu,"Which Color Survives 1,000 Years? Pick Now 🎨",44,1,1,1,716,839,,839,1,0,86
+2026-12-16T17:30:00Z,jarworld,abend,neu,I Sealed A Jungle In A Jar For 100 Days 🫙,41,1,0,1,335,362,,363,3,0,86
+2026-12-16T18:00:00Z,brainweather,abend,neu,7-Day Challenge: No Phone In Bed – Comment Day 1 📵,50,1,0,1,0,0,,0,0,0,85
+2026-12-16T18:00:00Z,instagram,abend,neu,IG reel media/bounce_0005.mp4@a7d9883,37,1,0,0,,,,,,,
+2026-12-16T18:30:00Z,marble,abend,neu,"5 Marbles, Traps & Eliminations – Who Survives? 🏁",49,1,1,1,446,620,,619,3,0,85
+2026-12-16T19:00:00Z,country,abend,neu,Europe Battle Royale – Part 6 🇨🇭🇳🇴🇩🇰 Is Your Country In?,56,1,1,0,779,1014,,1022,11,0,84
+2026-12-16T19:00:00Z,instagram,abend,neu,IG reel media/kingdom_0014.mp4@a7d9883,38,1,0,0,,,,,,,
+2026-12-16T19:30:00Z,bounce,abend,neu,1 Ball Becomes 80? Every Bounce Splits It 😮,43,1,1,1,1294,1406,,1414,11,0,84
+2026-12-16T20:00:00Z,pixelcut,abend,neu,Bet You Can't Guess It By Cut 6 🔪,33,1,0,1,134,190,,192,1,1,83
+2026-12-16T20:30:00Z,moneyfork,abend,neu,Pay Off The Mortgage Early Or Invest? 🎙️,40,0,1,1,54,58,,57,0,0,83
+2026-12-17T08:40:00Z,bounce,slot3,grow,From Tiny To Full – Count The Bounces 😮,39,0,0,1,1156,1219,,1245,13,0,71
+2026-12-17T11:00:00Z,whichismore,mittag,alt_v12,Only Smart People Get 3/3: Lifespans 🤔,38,1,0,1,251,251,,251,1,0,68
+2026-12-17T11:20:00Z,twopaths,mittag,neu,Double Payments vs Minimum Payments After 35 Years 😳,52,1,0,1,402,416,,416,1,0,68
+2026-12-17T11:40:00Z,kingdom,mittag,alt_v12,"Pick A Color: 7 Kingdoms, 1,000 Years, 1 Winner 🏰",49,1,0,1,1032,1068,,1068,3,0,68
+2026-12-17T12:00:00Z,jarworld,mittag,alt_v12,"Pick One: Grass, Grasshoppers Or Mantises? 🫙",44,0,1,1,327,329,,329,1,0,67
+2026-12-17T12:20:00Z,brainweather,mittag,neu,The 1% Rules For Money – Score Yourself /5 💰,44,1,0,1,140,141,,141,0,0,67
+2026-12-17T12:40:00Z,marble,mittag,alt_v12,Marble Race: Only The Fast Survive 🔴,36,0,0,1,1145,1358,,1358,9,0,67
+2026-12-17T13:00:00Z,country,mittag,alt_v12,Can Germany Defend The Title? World Flag Cup Part 7 🇩🇪🇦🇱🇲🇽,58,1,1,0,1110,1120,,1120,7,0,66
+2026-12-17T13:20:00Z,bounce,mittag,alt_v12,Can 1 Ball Fill The Whole Circle? 😮,35,1,1,1,1205,1246,,1246,5,0,66
+2026-12-17T13:40:00Z,pixelcut,mittag,neu,Hint: It's A Planet – Guess It 🔪,32,0,0,1,1027,1033,,1033,10,2,66
+2026-12-17T14:00:00Z,moneyfork,mittag,neu,Private School Or Public + Invest? 🎙️,37,0,1,1,18,20,,20,0,0,65
+2026-12-17T16:00:00Z,whichismore,abend,neu,Which Is More? Animal Speed – 3 Seconds Each ⏱️,47,1,1,0,537,537,,537,2,0,63
+2026-12-17T16:30:00Z,twopaths,abend,neu,"$10 A Day: 40 Years Later – Same Salary, Different Life",55,1,0,0,104,127,,127,1,0,63
+2026-12-17T17:00:00Z,kingdom,abend,neu,Your Color Has 2 Seconds To Choose 🎨,36,1,0,1,754,1026,,1026,3,0,62
+2026-12-17T17:30:00Z,jarworld,abend,neu,"Pick One: Seaweed, Snails Or Crabs? 🫙",37,0,1,1,119,120,,120,0,0,62
+2026-12-17T18:00:00Z,brainweather,abend,neu,7-Day Challenge: Same Wake-Up Time – Comment Day 1 ⏰,52,1,0,0,36,37,,37,0,0,61
+2026-12-17T18:00:00Z,instagram,abend,neu,IG reel media/marble_0005.mp4@a7d9883,37,1,0,0,,,,,,,
+2026-12-17T18:30:00Z,marble,abend,neu,"5 Marbles, Last Place Gets Eliminated 🏁",39,1,0,1,216,293,,293,3,0,61
+2026-12-17T19:00:00Z,country,abend,neu,Europe Battle Royale Part 7: Hungary Returns As Champion 🇫🇮🇫🇷🇸🇪,63,1,0,0,552,916,,916,3,0,60
+2026-12-17T19:00:00Z,instagram,abend,neu,IG reel media/country_0005.mp4@a7d9883,38,1,0,0,,,,,,,
+2026-12-17T19:30:00Z,bounce,abend,neu,14 Rings Left… Will It Escape? 😮,32,1,1,1,847,,,1029,4,0,60
+2026-12-17T20:00:00Z,pixelcut,abend,neu,"14 Cuts, 1 Picture – Guess It By Cut 7 🔪",40,1,0,1,863,,,1154,5,1,59
+2026-12-17T20:30:00Z,moneyfork,abend,neu,Take The 401(k) Match Or Skip It? (We Ran The Numbers),54,1,1,0,28,,,31,0,0,59
+2026-12-18T08:40:00Z,bounce,slot3,neu,1 Ball Becomes 50? Every Bounce Splits It 😮,43,1,1,1,1144,,,1151,9,0,47
+2026-12-18T11:00:00Z,whichismore,mittag,alt_v12,Which Is More? Heavy Animals – 3 Seconds Each ⏱️,48,1,1,0,415,,,415,2,0,44
+2026-12-18T11:20:00Z,twopaths,mittag,neu,New Phone Every Year vs Every 4 Years After 30 Years – Which Path Are You On?,77,1,1,0,917,,,917,5,0,44
+2026-12-18T11:40:00Z,kingdom,mittag,alt_v12,"Pick A Color – Biggest Kingdom After 1,000 Years Wins 🗺️",56,1,0,1,1204,,,1218,8,0,44
+2026-12-18T12:00:00Z,jarworld,mittag,alt_v12,Snails vs Spiders – Who Goes Extinct First? 🫙,45,0,1,1,173,,,174,0,0,43
+2026-12-18T12:20:00Z,brainweather,mittag,neu,Can You Go 24 Hours Without These? – Score Yourself /5 ⏳,56,1,1,0,26,,,26,1,0,43
+2026-12-18T12:40:00Z,marble,mittag,alt_v12,"8 Marbles, Last Place Gets Eliminated 🏁",39,1,0,1,1063,,,1063,5,0,43
+2026-12-18T13:00:00Z,country,mittag,alt_v12,Can Austria Defend The Title? World Flag Cup Part 8 🇦🇹🇩🇪🇭🇺,58,1,1,0,6,,,7,0,0,42
+2026-12-18T13:20:00Z,bounce,mittag,alt_v12,Every Bounce Makes It Bigger – Can It Fill The Circle? 🟡,56,0,1,1,1279,,,1291,14,0,42
+2026-12-18T13:40:00Z,pixelcut,mittag,neu,It's A Sweet Treat… But Which One? 🔪,36,0,1,1,1057,,,1057,11,0,31
+2026-12-18T14:00:00Z,moneyfork,mittag,neu,Side Hustle Money: Spend It Or Invest It? (We Ran The Numbers),62,0,1,0,30,,,36,0,0,41
+2026-12-18T16:00:00Z,whichismore,abend,neu,Guess Fast: Pregnancy Higher Or Lower ⏱️,40,0,0,0,1,,,2,0,0,39
+2026-12-18T16:30:00Z,twopaths,abend,neu,Monthly Investing vs Waiting For The Dip – Guess The Gap After 30 Years,71,1,0,0,65,,,65,0,0,39
+2026-12-18T17:00:00Z,kingdom,abend,neu,"6 Colors, 1,000 Years – Which One Are You? 👑",44,1,1,1,656,,,855,7,0,38
+2026-12-18T17:30:00Z,jarworld,abend,neu,Which Species Survives The Cave Jar? Pick Now 🫙,47,0,1,1,87,,,87,0,0,38
+2026-12-18T18:00:00Z,brainweather,abend,neu,7-Day Challenge: Phone-Free Mornings – Comment Day 1 🌅,54,1,0,1,21,,,21,0,0,37
+2026-12-18T18:00:00Z,instagram,abend,neu,IG reel media/kingdom_0005.mp4@a7d9883,38,1,0,0,,,,,,,
+2026-12-18T18:30:00Z,marble,abend,neu,"6 Marbles, Last Place Gets Eliminated 🏁",39,1,0,1,1,,,3,0,0,37
+2026-12-18T19:00:00Z,country,abend,neu,Can Netherlands Defend The Title? Europe Battle Royale Part 8 🇨🇭🇵🇱🇭🇺,68,1,1,0,1049,,,1053,4,2,36
+2026-12-18T19:00:00Z,instagram,abend,neu,IG reel media/bounce_0011.mp4@a7d9883,37,1,0,0,,,,,,,
+2026-12-18T19:30:00Z,bounce,abend,neu,Will The Ball Escape All 12 Rings? 🌀,36,1,1,1,784,,,786,0,1,36
+2026-12-18T20:00:00Z,pixelcut,abend,neu,Hint: It's An Animal – Guess It 🔪,33,0,0,1,4,,,11,1,0,35
+2026-12-18T20:30:00Z,spotit,abend,neu,Can You Spot The Odd One In 5 Seconds? 👀,40,1,1,1,1940,,,2031,16,0,35
+2026-12-19T08:40:00Z,bounce,slot3,neu,Can 1 Ball Escape 14 Spinning Rings? 🟡,38,1,1,1,853,,,853,9,0,23
+2026-12-19T11:00:00Z,whichismore,mittag,alt_v12,Only Smart People Get 3/3: Throw Records 🤔,42,1,0,1,0,,,0,0,0,20
+2026-12-19T11:20:00Z,twopaths,mittag,neu,Big Apartment vs Small Apartment After 30 Years – Guess The Gap,63,1,0,0,0,,,0,0,0,20
+2026-12-19T11:40:00Z,kingdom,mittag,alt_v12,"5 Kingdoms, 1 Winner – Pick A Color! 👑",38,1,0,1,1134,,,1134,2,0,20
+2026-12-19T12:00:00Z,trackball,mittag,neu,Can You Beat Level 3? Cup Game Challenge 👀,42,1,1,1,1025,,,1025,6,0,19
+2026-12-19T12:20:00Z,brainweather,mittag,neu,Signs You're Built For More – Score Yourself /5 🚀,49,1,0,1,0,,,0,0,0,19
+2026-12-19T12:40:00Z,marble,mittag,alt_v12,Don't Finish Last – Which Marble Do You Pick? 🔴🔵,48,0,1,1,,,,1043,2,0,8
+2026-12-19T13:00:00Z,country,mittag,alt_v12,Can France Defend The Title? World Flag Cup Part 9 🇫🇷🇯🇵🇦🇱,57,1,1,0,808,,,808,8,1,18
+2026-12-19T13:20:00Z,bounce,mittag,alt_v12,Ball Keeps Growing – Can You Count Every Bounce? 🔊,50,0,1,1,,,,1126,7,0,18
+2026-12-19T13:40:00Z,pixelcut,mittag,neu,It's An Animal… But Which One? 🔪,32,0,1,1,,,,1078,4,0,18
+2026-12-19T14:00:00Z,spotit,mittag,neu,Can You Find It In 4 Seconds? Odd One Out 👀,43,1,1,1,,,,1471,9,0,17
+2026-12-19T14:05:00Z,pixelcut,slot3,neu,The Knife Knows – Do You? 🔪,27,0,1,1,,,,8,1,0,17
+2026-12-19T14:10:00Z,kingdom,slot3,neu,Who Wins The Island? Pick Your Color Now 🏝️,43,0,1,1,,,,1231,4,0,17
+2026-12-19T14:20:00Z,country,slot3,neu,Is Your Country The Last One Left? 🇨🇭🇧🇪🇩🇰,41,0,1,0,,,,1056,5,0,17
+2026-12-19T14:30:00Z,marble,slot3,glow,Trust Your Marble To The Finish? 🤞,34,0,1,1,,,,1067,3,0,17
+2026-12-19T14:40:00Z,trackball,slot3,glow,3 Levels Of The Cup Game – Score Yourself 👀,43,1,0,1,,,,1118,7,2,17
+2026-12-19T14:50:00Z,spotit,slot3,glow,Can Your Eyes Find It First? Odd One Out 👀,42,0,1,1,,,,1880,12,2,16
+2026-12-19T15:00:00Z,kingdom,lang,neu,"Which Kingdom Rules After 1,000 Years? 12 Start, Pick One",57,1,1,0,,,,9,0,0,16
+2026-12-19T16:00:00Z,whichismore,abend,neu,Which Is More? World Records – 3 Seconds Each ⏱️,48,1,1,0,,,,0,0,0,15
+2026-12-19T16:30:00Z,twopaths,abend,neu,Leasing vs Buying Used After 30 Years 😳,39,1,0,1,,,,0,0,0,15
+2026-12-19T17:00:00Z,kingdom,abend,relief,Who Wears The Crown In Year 1000? 👑,35,1,1,1,,,,1071,6,0,14
+2026-12-19T17:30:00Z,trackball,abend,glow,Can You Track The Ball? Level 3 Gets Fast 👀,43,1,1,1,,,,8,0,0,14
+2026-12-19T18:00:00Z,brainweather,abend,neu,7-Day Challenge: Daily Gratitude – Comment Day 1 🙏,50,1,0,1,,,,2,0,0,13
+2026-12-19T18:00:00Z,instagram,abend,neu,IG reel media/marble_0008.mp4@a7d9883,37,1,0,0,,,,,,,
+2026-12-19T18:30:00Z,marble,abend,glow,The Lead Keeps Changing – Pick A Color 😱,40,0,0,1,,,,409,0,0,13
+2026-12-19T19:00:00Z,country,abend,glow,Can Ireland Defend The Title? Europe Battle Royale Part 9 🇮🇪🇩🇪🇧🇪,64,1,1,0,,,,1186,2,0,12
+2026-12-19T19:00:00Z,instagram,abend,neu,IG reel media/country_0006.mp4@a7d9883,38,1,0,0,,,,,,,
+2026-12-19T19:30:00Z,bounce,abend,glow2,Every Bounce Makes It Bigger – Does It Fill 100%? 🟡,51,1,1,1,,,,1081,10,0,12
+2026-12-19T20:00:00Z,pixelcut,abend,glow,It's A Building… But Which One? 🔪,33,0,1,1,,,,1090,7,0,11
+2026-12-19T20:30:00Z,spotit,abend,glow,Find The Different Emoji – 3 Rounds 🔍,37,1,0,1,,,,2593,30,0,11
+2026-12-19T21:00:00Z,bounce,slot4,glow,Only Through The Gap: Can It Beat 14 Rings? 🌀,45,1,1,1,,,,800,1,,10
+2026-12-19T21:10:00Z,pixelcut,slot4,glow,"Guess First, Watch Later 👀",26,0,0,1,,,,985,5,,10
+2026-12-20T08:00:00Z,pixelcut,slot3,glow,Too Blurry? Give It 3 More Cuts 🔪,33,1,1,1,,,,,,,
+2026-12-20T08:10:00Z,kingdom,slot3,relief,"Fair Start, Brutal Ending – Pick A Color ⚔️",43,0,0,1,,,,,,,
+2026-12-20T08:20:00Z,country,slot3,glow,"10 Countries, 1 Gap – Who Stays In? 🇨🇭🇪🇸🇮🇹",42,1,1,0,,,,,,,
+2026-12-20T08:30:00Z,marble,slot3,glow,Which Marble Survives The Spinners? 🌀,37,0,1,1,,,,,,,
+2026-12-20T08:40:00Z,bounce,slot3,glow,Guess The Bounces: 1 Ball vs 11 Rings 🔢,39,1,0,1,,,,,,,
+2026-12-20T08:50:00Z,trackball,slot3,glow,Ball Under Which Cup? Level 3 Is Fast 👀,39,1,1,1,,,,,,,
+2026-12-20T09:00:00Z,spotit,slot3,glow,"Emoji Eye Test – 3 Rounds, Getting Harder 🔍",43,1,0,1,,,,,,,
+2026-12-20T11:00:00Z,whichismore,mittag,alt_v12,Which Is More? Sport Speeds – 3 Seconds Each ⏱️,47,1,1,0,,,,,,,
+2026-12-20T11:20:00Z,twopaths,mittag,neu,Driving To Work vs Taking Transit After 35 Years 😳,50,1,0,1,,,,,,,
+2026-12-20T11:40:00Z,kingdom,mittag,relief,Your Color Gets 1/6 Of The Island – Enough? 🗺️,46,1,1,1,,,,,,,
+2026-12-20T12:00:00Z,trackball,mittag,glow,"Eyes On The Ball – 3 Levels, Getting Faster 👀",45,1,0,1,,,,,,,
+2026-12-20T12:20:00Z,brainweather,mittag,neu,Habits That Make You Rare – Score Yourself /5 💎,47,1,0,1,,,,,,,
+2026-12-20T12:40:00Z,marble,mittag,glow,Last Place Is OUT – Pick Your Color 🔴🔵,38,0,0,1,,,,,,,
+2026-12-20T13:00:00Z,country,mittag,glow,Can Hungary Defend The Title? World Flag Cup Part 10 🇭🇺🇹🇭🇦🇹,59,1,1,0,,,,,,,
+2026-12-20T13:20:00Z,bounce,mittag,glow2,"1 Escapes, 2 Come Back 😱",24,1,0,1,,,,,,,
+2026-12-20T13:40:00Z,pixelcut,mittag,glow,Hint: Something In Space – How Many Cuts Do You Need? 🔪,55,0,1,1,,,,,,,
+2026-12-20T14:00:00Z,spotit,mittag,glow,"3 Rounds, 3 Odd Emojis – How Many Can You Find? 🔍",49,1,1,1,,,,,,,
+2026-12-20T15:00:00Z,country,lang,neu,"30 Countries, 9 Battles, 1 Champion – World Flag Championship",61,1,0,0,,,,,,,
+2026-12-20T16:00:00Z,whichismore,abend,neu,Guess Fast: Tallest Things Higher Or Lower ⏱️,45,0,0,0,,,,,,,
+2026-12-20T16:30:00Z,twopaths,abend,neu,Roommate vs Living Alone After 20 Years – Which Path Are You On?,64,1,1,0,,,,,,,
+2026-12-20T17:00:00Z,kingdom,abend,relief,"6 Kingdoms, Equal Start – Pick A Color 🗺️",41,1,0,1,,,,,,,
+2026-12-20T17:30:00Z,trackball,abend,glow,"3 Cups, 1 Ball – Where Is It? 👀",31,1,1,1,,,,,,,
+2026-12-20T18:00:00Z,brainweather,abend,neu,7-Day Challenge: Tidy One Thing – Comment Day 1 🧹,49,1,0,1,,,,,,,
+2026-12-20T18:00:00Z,instagram,abend,neu,IG reel media/kingdom_0006.mp4@a7d9883,38,1,0,0,,,,,,,
+2026-12-20T18:30:00Z,marble,abend,glow,"Pegs, Ramps, Bumpers – Which Color Wins? 🎢",42,0,1,1,,,,,,,
+2026-12-20T19:00:00Z,country,abend,glow,Europe Battle Royale Part 10: Estonia Returns As Champion 🇨🇭🇪🇪🇩🇪,64,1,0,0,,,,,,,
+2026-12-20T19:00:00Z,instagram,abend,neu,IG reel media/bounce_0006.mp4@a7d9883,37,1,0,0,,,,,,,
+2026-12-20T19:30:00Z,bounce,abend,glow,Can 1 Glowing Ball Escape 12 Rings? 🔥,37,1,1,1,,,,,,,
+2026-12-20T20:00:00Z,pixelcut,abend,glow,Hint: A Dessert – How Many Cuts Do You Need? 🔪,46,0,1,1,,,,,,,
+2026-12-20T20:30:00Z,spotit,abend,glow,How Fast Can You Find It? Round 3 Is Tiny 🔍,43,1,1,1,,,,,,,
+2026-12-20T21:00:00Z,bounce,slot4,glow2,It Grows With Every Hit… Until It's Stuck 😮,43,0,0,1,,,,,,,
+2026-12-20T21:10:00Z,pixelcut,slot4,glow,Pixel Puzzle: Which Animal Is It? 🧩,35,0,1,1,,,,,,,
+2026-12-21T08:00:00Z,pixelcut,slot3,glow,What Is Behind The Big Pixels? 🔍,32,0,1,1,,,,,,,
+2026-12-21T08:10:00Z,kingdom,slot3,relief,"Same Size, Same Chance – Which Color Wins? ⚔️",45,0,1,1,,,,,,,
+2026-12-21T08:20:00Z,country,slot3,glow,Pick A Flag Before The First One Falls 🇧🇪🇧🇬🇳🇱,45,0,0,0,,,,,,,
+2026-12-21T08:30:00Z,marble,slot3,glow,Photo Finish! Did You Pick Right? 📸,35,0,1,1,,,,,,,
+2026-12-21T08:40:00Z,bounce,slot3,glow2,Every Ball That Escapes Comes Back Twice 🌀,42,0,0,1,,,,,,,
+2026-12-21T08:50:00Z,trackball,slot3,glow,Can You Track It To The End? Cup Game 👀,39,0,1,1,,,,,,,
+2026-12-21T09:00:00Z,spotit,slot3,glow,Find It Before The Timer Hits Zero ⏱️,37,0,0,0,,,,,,,
+2026-12-21T11:00:00Z,whichismore,mittag,alt_v12,Which Is More? Animal Feats – 3 Seconds Each ⏱️,47,1,1,0,,,,,,,
+2026-12-21T11:20:00Z,twopaths,mittag,neu,Designer Clothes vs Basic Clothes After 30 Years – Which Path Are You On?,73,1,1,0,,,,,,,
+2026-12-21T11:40:00Z,kingdom,mittag,relief,One Great General Changes Everything ⚔️ Pick A Color,52,0,0,1,,,,,,,
+2026-12-21T12:00:00Z,trackball,mittag,glow,Which Cup? Can You Survive Level 3? 👀,37,1,1,1,,,,,,,
+2026-12-21T12:20:00Z,brainweather,mittag,neu,Your Gym Mindset – Score Yourself /5 🏋️,39,1,0,1,,,,,,,
+2026-12-21T12:40:00Z,marble,mittag,glow,Choose A Color Before They Drop 👀,33,0,0,1,,,,,,,
+2026-12-21T13:00:00Z,country,mittag,glow,World Flag Cup Part 11: Denmark Returns As Champion 🇮🇪🇧🇪🇪🇸,58,1,0,0,,,,,,,
+2026-12-21T13:20:00Z,bounce,mittag,glow,"10 Neon Rings, 1 Way Out 🌀",26,1,0,1,,,,,,,
+2026-12-21T13:40:00Z,pixelcut,mittag,glow,Hint: It's Food – Guess It 🔪,28,0,0,1,,,,,,,
+2026-12-21T14:00:00Z,spotit,mittag,glow,Only Sharp Eyes Find All 3 – Odd One Out 👀,42,1,0,1,,,,,,,
+2026-12-21T16:00:00Z,whichismore,abend,neu,Which Is More? Human vs Animal – 3 Seconds Each ⏱️,50,1,1,0,,,,,,,
+2026-12-21T16:30:00Z,twopaths,abend,neu,Big Trip Every Year vs Every 2 Years After 30 Years – Guess The Gap,67,1,0,0,,,,,,,
+2026-12-21T17:00:00Z,kingdom,abend,relief,"Which Kingdom Falls, Which One Rises? 🏰",39,0,1,1,,,,,,,
+2026-12-21T17:30:00Z,trackball,abend,glow,Don't Blink: Which Cup Has The Ball? 👀,38,0,1,1,,,,,,,
+2026-12-21T18:00:00Z,brainweather,abend,neu,Can You Do This For 7 Days? Phone-Free Dinners 🍽️,49,1,1,1,,,,,,,
+2026-12-21T18:00:00Z,instagram,abend,neu,IG reel media/pixelcut_0003.mp4@1e69197,39,1,0,0,,,,,,,
+2026-12-21T18:30:00Z,marble,abend,glow,Can Your Marble Beat The Red Lines? 🚨,37,0,1,1,,,,,,,
+2026-12-21T19:00:00Z,country,abend,glow,Can Estonia Defend The Title? Europe Battle Royale Part 11 🇪🇪🇮🇪🇦🇹,65,1,1,0,,,,,,,
+2026-12-21T19:00:00Z,instagram,abend,neu,IG reel media/twopaths_0003.mp4@1e69197,39,1,0,0,,,,,,,
+2026-12-21T19:30:00Z,bounce,abend,glow2,Guess The Bounces Until It's 100% Full 🔢,40,1,0,1,,,,,,,
+2026-12-21T20:00:00Z,pixelcut,abend,glow,Blurry Animal – Guess It In 10 Cuts 🔪,37,1,0,1,,,,,,,
+2026-12-21T20:30:00Z,spotit,abend,glow,One Emoji Is Different – Can You Find It? 👀,43,0,1,1,,,,,,,
+2026-12-21T21:00:00Z,bounce,slot4,glow,Escape The Glow – 13 Rings Left 🔥,33,1,0,1,,,,,,,
+2026-12-21T21:10:00Z,pixelcut,slot4,glow,Can You Read This Picture Early? 👀,34,0,1,1,,,,,,,
+2026-12-22T08:00:00Z,pixelcut,slot3,glow,Cut By Cut It Gets Clearer – Guess Now 🔪,40,0,0,1,,,,,,,
+2026-12-22T08:10:00Z,kingdom,slot3,relief,Pick A Color And Watch The Crown 👑,34,0,0,1,,,,,,,
+2026-12-22T08:20:00Z,country,slot3,glow,"14 Flags, 1 Way Out – Pick Yours 🇪🇪🇦🇷🇳🇱",39,1,0,0,,,,,,,
+2026-12-22T08:30:00Z,marble,slot3,glow,The Leader Never Feels Safe 😬 Pick A Marble,43,0,0,1,,,,,,,
+2026-12-22T08:40:00Z,bounce,slot3,glow,Wait For The Last Ring… 14 To Break 😱,37,1,0,1,,,,,,,
+2026-12-22T08:50:00Z,trackball,slot3,glow,Cup Shuffle Challenge: 3 Levels 👀,33,1,0,1,,,,,,,
+2026-12-22T09:00:00Z,spotit,slot3,glow,1 Emoji Is Not Like The Others 👀,32,1,0,1,,,,,,,
+2026-12-22T11:00:00Z,whichismore,mittag,alt_v12,Guess Fast: LEGO Sets Higher Or Lower ⏱️,40,0,0,0,,,,,,,
+2026-12-22T11:20:00Z,twopaths,mittag,neu,Packed Lunch vs Buying Lunch After 35 Years – Guess The Gap,59,1,0,0,,,,,,,
+2026-12-22T11:40:00Z,kingdom,mittag,relief,Who Gets Wiped Out First? Pick A Color 😱,40,0,1,1,,,,,,,
+2026-12-22T12:00:00Z,trackball,mittag,glow,Track The Red Ball – Can You Get 3/3? 👀,39,1,1,1,,,,,,,
+2026-12-22T12:20:00Z,brainweather,mittag,1pct_test,You've Changed If… – Score Yourself /5 🔄,40,1,0,1,,,,,,,
+2026-12-22T12:40:00Z,marble,mittag,glow,"6 Marbles Fall, 1 Wins – Pick Yours 🏆",37,1,0,1,,,,,,,
+2026-12-22T13:00:00Z,country,mittag,glow,Can Indonesia Defend The Title? World Flag Cup Part 12 🇨🇭🇫🇮🇫🇷,61,1,1,0,,,,,,,
+2026-12-22T13:20:00Z,bounce,mittag,glow2,It Starts With 1 Ball… How Many At The End? 🤔,45,1,1,1,,,,,,,
+2026-12-22T13:40:00Z,pixelcut,mittag,glow,A Drink: Can You Guess It Before Cut 11? 🔪,42,1,1,1,,,,,,,
+2026-12-22T14:00:00Z,spotit,mittag,glow,"Round 1 Easy, Round 3 Hard – Find The Odd Emoji ⏱️",50,1,0,0,,,,,,,
+2026-12-22T16:00:00Z,whichismore,abend,neu,Higher Or Lower: Planet Earth – Can You Get 3/3? 🤔,50,1,1,1,,,,,,,
+2026-12-22T16:30:00Z,twopaths,abend,neu,Spending a $500 Raise vs Investing It After 30 Years 😳,54,1,0,1,,,,,,,
+2026-12-22T17:00:00Z,kingdom,abend,relief,"New Island, 6 Kingdoms – Who Takes It All? 🏝️",45,1,1,1,,,,,,,
+2026-12-22T17:30:00Z,trackball,abend,glow,Only Sharp Eyes Get 3/3 – Track The Ball 👀,42,1,0,1,,,,,,,
+2026-12-22T18:00:00Z,brainweather,abend,neu,7-Day Challenge: Walk 20 Minutes – Comment Day 1 🚶,50,1,0,1,,,,,,,
+2026-12-22T18:00:00Z,instagram,abend,neu,IG reel media/spotit_0000.mp4,29,1,0,0,,,,,,,
+2026-12-22T18:30:00Z,marble,abend,glow,Don't Be Last At The Red Line ✂️,32,0,0,1,,,,,,,
+2026-12-22T19:00:00Z,country,abend,glow,Europe Battle Royale Part 12: Italy Returns As Champion 🇨🇭🇮🇹🇫🇷,62,1,0,0,,,,,,,
+2026-12-22T19:00:00Z,instagram,abend,neu,IG reel media/bounce_0013.mp4,29,1,0,0,,,,,,,
+2026-12-22T19:30:00Z,bounce,abend,glow,Every Ring Plays A Higher Note 🔊 Can It Escape 12?,50,1,1,1,,,,,,,
+2026-12-22T20:00:00Z,pixelcut,abend,glow,1 Pixel Becomes A Picture – Guess It By Cut 8 🔪,47,1,0,1,,,,,,,
+2026-12-22T20:30:00Z,spotit,abend,glow,"80 Emojis, 1 Is Different – Find It! 🔍",38,1,0,1,,,,,,,
+2026-12-22T21:00:00Z,bounce,slot4,glow2,From Tiny To 100% – Watch It Grow 🌈,35,1,0,1,,,,,,,
+2026-12-22T21:10:00Z,pixelcut,slot4,glow,Comment The Cut Where You Knew It 🔪,35,0,0,1,,,,,,,
+2026-12-23T08:00:00Z,pixelcut,slot3,glow,Only Colors At First – Can You Tell? 🎨,38,0,1,1,,,,,,,
+2026-12-23T08:10:00Z,kingdom,slot3,relief,Is Your Color Out Before Year 1000? 😬,37,1,1,1,,,,,,,
+2026-12-23T08:20:00Z,country,slot3,glow,Your Country vs 11 Others In The Ring 🇨🇭🇸🇪🇮🇪,44,1,0,0,,,,,,,
+2026-12-23T08:30:00Z,marble,slot3,glow,"New Track, New Chaos – Pick A Color 🎢",37,0,0,1,,,,,,,
+2026-12-23T08:40:00Z,bounce,slot3,glow2,Don't Let It Escape – It Doubles 😮,34,0,0,1,,,,,,,
+2026-12-23T08:50:00Z,trackball,slot3,glow,Is Your Eye Faster Than The Cups? 👀,35,0,1,1,,,,,,,
+2026-12-23T09:00:00Z,spotit,slot3,glow,Quick Eyes Test: Find The Odd Emoji 🔍,37,0,0,1,,,,,,,
+2026-12-23T11:00:00Z,whichismore,mittag,alt_v12,Higher Or Lower: Big Countries – Can You Get 3/3? 🤔,51,1,1,1,,,,,,,
+2026-12-23T11:20:00Z,twopaths,mittag,neu,Expensive City vs Affordable City After 30 Years 😳,50,1,0,1,,,,,,,
+2026-12-23T11:40:00Z,kingdom,mittag,relief,The Leader Is Never Safe – Pick A Color 👀,41,0,0,1,,,,,,,
+2026-12-23T12:00:00Z,trackball,mittag,glow,Cup Game: Where Did The Ball Go? 👀,34,0,1,1,,,,,,,
+2026-12-23T12:20:00Z,brainweather,mittag,1pct_test,Things To Do Before 7 AM – Score Yourself /5 🌅,46,1,0,1,,,,,,,
+2026-12-23T12:40:00Z,marble,mittag,glow,Your Marble Is Leading… For Now 😅,33,0,0,1,,,,,,,
+2026-12-23T13:00:00Z,country,mittag,glow,World Flag Cup Part 13: Nigeria Returns As Champion 🇨🇭🇳🇬🇯🇵,58,1,0,0,,,,,,,
+2026-12-23T13:20:00Z,bounce,mittag,glow,Trapped In Neon: 10 Rings To Break 😮,36,1,0,1,,,,,,,
+2026-12-23T13:40:00Z,pixelcut,mittag,glow,Guess The Animal Before Cut 9 🔪,31,1,0,1,,,,,,,
+2026-12-23T14:00:00Z,spotit,mittag,glow,Which Emoji Doesn't Belong? 3 Rounds 🔍,38,1,1,1,,,,,,,
+2026-12-23T16:00:00Z,whichismore,abend,neu,Lifespans: Higher Or Lower In 3 Seconds 🤔,41,1,0,1,,,,,,,
+2026-12-23T16:30:00Z,twopaths,abend,neu,SUV vs Compact Car After 30 Years – Which Path Are You On?,58,1,1,0,,,,,,,
+2026-12-23T17:00:00Z,kingdom,abend,relief,Pick A Color – The Crown Keeps Moving 👑,39,0,0,1,,,,,,,
+2026-12-23T17:30:00Z,trackball,abend,glow,"5 Cups, 13 Swaps – Can You Still Follow It? 👀",45,1,1,1,,,,,,,
+2026-12-23T18:00:00Z,brainweather,abend,neu,Can You Do This For 7 Days? Journaling Edition 📓,48,1,1,1,,,,,,,
+2026-12-23T18:30:00Z,marble,abend,glow,Who Gets Stuck In The Pegs? Pick A Marble 🤔,43,0,1,1,,,,,,,
+2026-12-23T19:00:00Z,country,abend,glow,Can Italy Defend The Title? Europe Battle Royale Part 13 🇨🇭🇦🇱🇩🇰,63,1,1,0,,,,,,,
+2026-12-23T19:30:00Z,bounce,abend,glow2,How Many Bounces Fill The Circle? 🤔,35,0,1,1,,,,,,,
+2026-12-23T20:00:00Z,pixelcut,abend,glow,Name It Before Cut 6 – Comment Your Guess 🔪,43,1,0,1,,,,,,,
+2026-12-23T20:30:00Z,spotit,abend,glow,Spot The Odd One Out Before Time Runs Out ⏱️,44,0,0,0,,,,,,,
+2026-12-23T21:00:00Z,bounce,slot4,glow,Will It Find All 11 Gaps? 🟡,27,1,1,1,,,,,,,
+2026-12-23T21:10:00Z,pixelcut,slot4,glow,A Sharp Knife And A Blurry Picture – Guess It 🔪,47,0,0,1,,,,,,,
+2026-12-24T08:00:00Z,pixelcut,slot3,glow,An Animal: Can You Guess It Before Cut 11? 🔪,44,1,1,1,,,,,,,
+2026-12-24T08:10:00Z,kingdom,slot3,relief,Can The Smallest Kingdom Come Back? 👀,37,0,1,1,,,,,,,
+2026-12-24T08:20:00Z,country,slot3,glow,"11 Countries, 1 Gap – Who Stays In? 🇳🇬🇬🇷🇭🇺",42,1,1,0,,,,,,,
+2026-12-24T08:30:00Z,marble,slot3,glow,Marble Drop: Guess The Winner 🥇,31,0,0,1,,,,,,,
+2026-12-24T08:40:00Z,bounce,slot3,glow,Can 1 Glowing Ball Escape 14 Rings? 🔥,37,1,1,1,,,,,,,
+2026-12-24T08:50:00Z,trackball,slot3,glow,"Where's The Ball? 3 Levels, No Rewind 👀",39,1,1,1,,,,,,,
+2026-12-24T09:00:00Z,spotit,slot3,glow,"Spot It Fast: 3 Grids, 3 Odd Emojis ⏱️",38,1,0,0,,,,,,,
+2026-12-24T11:00:00Z,whichismore,mittag,alt_v12,Which Is More? Tiny Countries – 3 Seconds Each ⏱️,49,1,1,0,,,,,,,
+2026-12-24T11:20:00Z,twopaths,mittag,neu,Premium Phone Plan vs Budget Plan After 40 Years – Guess The Gap,64,1,0,0,,,,,,,
+2026-12-24T11:40:00Z,kingdom,mittag,relief,Everyone Starts Equal. Who Ends On Top? 👑,41,0,1,1,,,,,,,
+2026-12-24T12:00:00Z,trackball,mittag,glow,Can You Follow 3 Cups? Then 5? 👀,32,1,1,1,,,,,,,
+2026-12-24T12:20:00Z,brainweather,mittag,1pct_test,Rare Things That Build Respect – Score Yourself /5 🤝,52,1,0,1,,,,,,,
+2026-12-24T12:40:00Z,marble,mittag,glow,Bumpers Decide Everything – Pick A Color 💥,42,0,0,1,,,,,,,
+2026-12-24T13:00:00Z,country,mittag,glow,Can Colombia Defend The Title? World Flag Cup Part 14 🇨🇭🇮🇪🇦🇱,60,1,1,0,,,,,,,
+2026-12-24T13:20:00Z,bounce,mittag,glow2,Guess How Many Balls After 16 Seconds 🔢,39,1,0,1,,,,,,,
+2026-12-24T13:40:00Z,pixelcut,mittag,glow,It's A Plant… But Which One? 🔪,30,0,1,1,,,,,,,
+2026-12-24T14:00:00Z,spotit,mittag,glow,Find The 1 Different Emoji Fast ⏱️,34,1,0,0,,,,,,,
+2026-12-24T16:00:00Z,whichismore,abend,neu,Higher Or Lower: Heavy Animals – Can You Get 3/3? 🤔,51,1,1,1,,,,,,,
+2026-12-24T16:30:00Z,twopaths,abend,neu,New Furniture vs Used Furniture After 30 Years – Which Path Are You On?,71,1,1,0,,,,,,,
+2026-12-24T17:00:00Z,kingdom,abend,relief,6 Equal Kingdoms Go To War – Pick Yours ⚔️,42,1,0,1,,,,,,,
+2026-12-24T17:30:00Z,trackball,abend,glow,Watch The Red Ball… Which Cup? 👀,32,0,1,1,,,,,,,
+2026-12-24T18:00:00Z,brainweather,abend,neu,Can You Do This For 7 Days? Reading Edition 📖,45,1,1,1,,,,,,,
+2026-12-24T18:30:00Z,marble,abend,glow,From Last To First? Marble Drop 🚀,33,0,1,1,,,,,,,
+2026-12-24T19:00:00Z,country,abend,glow,Europe Battle Royale Part 14: Poland Returns As Champion 🇨🇭🇩🇪🇧🇬,63,1,0,0,,,,,,,
+2026-12-24T19:30:00Z,bounce,abend,glow,How Many Bounces To Escape 13 Rings? 🔊,38,1,1,1,,,,,,,
+2026-12-24T20:00:00Z,pixelcut,abend,glow,Can You Name It Before Cut 5? 🔪,31,1,1,1,,,,,,,
+2026-12-24T20:30:00Z,spotit,abend,glow,Find The Odd Emoji – Can You Get 3/3? 👀,39,1,1,1,,,,,,,
+2026-12-24T21:00:00Z,bounce,slot4,glow2,It Can't Stop Growing 😱 Bounce By Bounce,40,0,0,1,,,,,,,
+2026-12-24T21:10:00Z,pixelcut,slot4,glow,Your Best Guess At Cut 4? 🤔,27,1,1,1,,,,,,,
+2026-12-25T08:00:00Z,pixelcut,slot3,glow,Hint: A Sweet Treat – How Many Cuts Do You Need? 🔪,50,0,1,1,,,,,,,
+2026-12-25T08:10:00Z,kingdom,slot3,relief,How Long Does Your Kingdom Last? ⏳,34,0,1,0,,,,,,,
+2026-12-25T08:20:00Z,country,slot3,glow,Pick A Flag Before The First One Falls 🇦🇹🇳🇴🇩🇰,45,0,0,0,,,,,,,
+2026-12-25T08:30:00Z,marble,slot3,glow,Pick One Color. No Changing. 🤝,30,0,0,1,,,,,,,
+2026-12-25T08:40:00Z,bounce,slot3,glow2,1 Ball Turns Into Chaos 🌈,25,1,0,1,,,,,,,
+2026-12-25T08:50:00Z,trackball,slot3,glow,Cup Game Speed Test – How Far Do You Get? 👀,43,0,1,1,,,,,,,
+2026-12-25T09:00:00Z,spotit,slot3,glow,Look Closely – Which Emoji Is Different? 👀,42,0,1,1,,,,,,,
+2026-12-25T11:00:00Z,whichismore,mittag,alt_v12,Higher Or Lower: Longest Rivers – Can You Get 3/3? 🤔,52,1,1,1,,,,,,,
+2026-12-25T11:20:00Z,twopaths,mittag,neu,Brand Name Groceries vs Store Brand After 30 Years 😳,52,1,0,1,,,,,,,
+2026-12-25T11:40:00Z,kingdom,mittag,relief,"Plague, War, Golden Age – Does Your Color Survive? 🏰",52,0,1,1,,,,,,,
+2026-12-25T12:00:00Z,trackball,mittag,glow,Keep Your Eyes On The Red Ball 👀,32,0,0,1,,,,,,,
+2026-12-25T12:20:00Z,brainweather,mittag,1pct_test,Are You Disciplined Or Motivated? – Score Yourself /5 ⚖️,56,1,1,1,,,,,,,
+2026-12-25T12:40:00Z,marble,mittag,glow,Slow Motion Finish – Who Gets It? 🏁,35,0,1,1,,,,,,,
+2026-12-25T13:00:00Z,country,mittag,glow,World Flag Cup Part 15: Denmark Returns As Champion 🇨🇭🇩🇪🇧🇷,58,1,0,0,,,,,,,
+2026-12-25T13:20:00Z,bounce,mittag,glow,The Last Ring Is The Hardest – 12 To Go 😬,41,1,0,1,,,,,,,
+2026-12-25T13:40:00Z,pixelcut,mittag,glow,It's Something Spooky… But Which One? 🔪,39,0,1,1,,,,,,,
+2026-12-25T14:00:00Z,spotit,mittag,glow,Odd One Out: Can You Beat The Timer? ⏱️,39,0,1,0,,,,,,,
+2026-12-25T16:00:00Z,whichismore,abend,neu,Throw Records: Higher Or Lower In 3 Seconds 🤔,45,1,0,1,,,,,,,
+2026-12-25T16:30:00Z,twopaths,abend,neu,New Laptop Every 2 Years vs Every 5 Years After 30 Years – Guess The Gap,72,1,0,0,,,,,,,
+2026-12-25T17:00:00Z,kingdom,abend,relief,Last Minute Takeover? Pick A Color 🗺️,37,0,1,1,,,,,,,
+2026-12-25T17:30:00Z,trackball,abend,glow,"Level 1 Easy, Level 3 Impossible? Track The Ball 👀",50,1,1,1,,,,,,,
+2026-12-25T18:00:00Z,brainweather,abend,neu,Can You Do This For 7 Days? Stretching Edition 🧘,48,1,1,1,,,,,,,
+2026-12-25T18:30:00Z,marble,abend,glow,The Marble You Pick Will Be… 👀,30,0,0,1,,,,,,,
+2026-12-25T19:00:00Z,country,abend,glow,Can Poland Defend The Title? Europe Battle Royale Part 15 🇨🇭🇧🇪🇸🇪,64,1,1,0,,,,,,,
+2026-12-25T19:30:00Z,bounce,abend,glow2,1 Small Ball vs 1 Big Circle 🟠,30,1,0,1,,,,,,,
+2026-12-25T20:00:00Z,pixelcut,abend,glow,It's A Planet… But Which One? 🔪,31,0,1,1,,,,,,,
+2026-12-25T20:30:00Z,spotit,abend,glow,Eye Test: Which Emoji Is Different? 🔍,37,0,1,1,,,,,,,
+2026-12-25T21:00:00Z,bounce,slot4,glow,"11 Neon Rings, 1 Way Out 🌀",26,1,0,1,,,,,,,
+2026-12-25T21:10:00Z,pixelcut,slot4,glow,How Sharp Are Your Eyes? Guess The Picture 👀,44,0,1,1,,,,,,,
+2026-12-26T08:00:00Z,pixelcut,slot3,glow,Blurry Dessert – Guess It In 10 Cuts 🔪,38,1,0,1,,,,,,,
+2026-12-26T08:10:00Z,kingdom,slot3,relief,"Who Survives 1,000 Years? Pick A Color 🛡️",41,1,1,1,,,,,,,
+2026-12-26T08:20:00Z,country,slot3,glow,"13 Flags, 1 Way Out – Pick Yours 🇹🇭🇩🇪🇦🇱",39,1,0,0,,,,,,,
+2026-12-26T08:30:00Z,marble,slot3,glow,"Red, Blue, Green, Yellow, Purple Or White? 🎨",44,0,1,1,,,,,,,
+2026-12-26T08:40:00Z,bounce,slot3,glow,10 Spinning Rings – Does It Get Out? 👀,38,1,1,1,,,,,,,
+2026-12-26T08:50:00Z,trackball,slot3,glow,Where Did You Lose The Ball? 👀,30,0,1,1,,,,,,,
+2026-12-26T09:00:00Z,spotit,slot3,glow,Where Is It? One Emoji Breaks The Pattern 🔍,43,0,1,1,,,,,,,
+2026-12-26T11:00:00Z,whichismore,mittag,alt_v12,Guess Fast: Bird Records Higher Or Lower ⏱️,43,0,0,0,,,,,,,
+2026-12-26T11:20:00Z,twopaths,mittag,neu,Monthly Live Events vs Twice A Year After 30 Years – Which Path Are You On?,75,1,1,0,,,,,,,
+2026-12-26T11:40:00Z,kingdom,mittag,relief,Golden Age Or Civil War? Pick A Color 🎲,39,0,1,1,,,,,,,
+2026-12-26T12:00:00Z,trackball,mittag,glow,The Cups Get Faster – Can You Keep Up? 👀,40,0,1,1,,,,,,,
+2026-12-26T12:20:00Z,brainweather,mittag,selftest,Social Media Rules For A Clear Head – What's Your Score? 📵,58,0,1,1,,,,,,,
+2026-12-26T12:40:00Z,marble,mittag,glow,"3 Knockouts, 1 Winner – Marble Drop 🔥",37,1,0,1,,,,,,,
+2026-12-26T13:00:00Z,country,mittag,glow,Can Mexico Defend The Title? World Flag Cup Part 16 🇨🇭🇲🇽🇯🇵,58,1,1,0,,,,,,,
+2026-12-26T13:20:00Z,bounce,mittag,glow2,Escape = 2 New Balls. How Many Do We Get? 👀,43,1,1,1,,,,,,,
+2026-12-26T13:40:00Z,pixelcut,mittag,glow,Guess The Building Before Cut 9 🔪,33,1,0,1,,,,,,,
+2026-12-26T14:00:00Z,spotit,mittag,glow,Spot The Different Emoji – Score Yourself /3 👀,46,1,0,1,,,,,,,
+2026-12-26T16:00:00Z,whichismore,abend,neu,Higher Or Lower: Sport Speeds – Can You Get 3/3? 🤔,50,1,1,1,,,,,,,
+2026-12-26T16:30:00Z,twopaths,abend,neu,Short Commute vs Long Commute After 30 Years 😳,46,1,0,1,,,,,,,
+2026-12-26T17:00:00Z,kingdom,abend,relief,"6 Colors, 1 New Island – Choose Fast 🏝️",39,1,0,1,,,,,,,
+2026-12-26T17:30:00Z,trackball,abend,glow,How Many Levels Can You Track? 👀,32,0,1,1,,,,,,,
+2026-12-26T18:00:00Z,brainweather,abend,neu,7-Day Challenge: Call Someone You Miss – Comment Day 1 📞,56,1,0,1,,,,,,,
+2026-12-26T18:30:00Z,marble,abend,glow,Is Your Color Fast Enough? 🏁,28,0,1,1,,,,,,,
+2026-12-26T19:00:00Z,country,abend,glow,Europe Battle Royale Part 16: Switzerland Returns As Champion 🇨🇭🇵🇱🇸🇪,68,1,0,0,,,,,,,
+2026-12-26T19:30:00Z,bounce,abend,glow,Wait For The Last Ring… 13 To Break 😱,37,1,0,1,,,,,,,
+2026-12-26T20:00:00Z,pixelcut,abend,glow,Guess The Picture Before The Last Cut 🔪,39,0,0,1,,,,,,,
+2026-12-26T20:30:00Z,spotit,abend,glow,Hidden In Plain Sight: Find The Odd Emoji 🔍,43,0,0,1,,,,,,,
+2026-12-26T21:00:00Z,bounce,slot4,glow2,"The Bigger It Gets, The Faster It Goes 🔊",40,0,0,1,,,,,,,
+2026-12-26T21:10:00Z,pixelcut,slot4,glow,It Was There All Along – Did You See It? 👀,42,0,1,1,,,,,,,
+2026-12-27T08:00:00Z,pixelcut,slot3,glow,Pause At Cut 6 And Guess 🔪,26,1,0,1,,,,,,,
+2026-12-27T08:10:00Z,kingdom,slot3,relief,Which Color Would You Bet On? 🤔,31,0,1,1,,,,,,,
+2026-12-27T08:20:00Z,country,slot3,glow,Your Country vs 13 Others In The Ring 🇨🇭🇬🇷🇳🇱,44,1,0,0,,,,,,,
+2026-12-27T08:30:00Z,marble,slot3,glow,This Marble Race Is So Close 😮,30,0,0,1,,,,,,,
+2026-12-27T08:40:00Z,bounce,slot3,glow2,Is It More Than 100 Balls At The End? 🤔,39,1,1,1,,,,,,,
+2026-12-27T08:50:00Z,trackball,slot3,glow,Which Level Beats You? Cup Game 👀,33,0,1,1,,,,,,,
+2026-12-27T09:00:00Z,spotit,slot3,glow,Scan The Grid: Find The Stranger 👀,34,0,0,1,,,,,,,
+2026-12-27T11:00:00Z,whichismore,mittag,alt_v12,Higher Or Lower: Ocean Animals – Can You Get 3/3? 🤔,51,1,1,1,,,,,,,
+2026-12-27T11:20:00Z,twopaths,mittag,neu,E-Bike vs Second Car After 30 Years – Guess The Gap,51,1,0,0,,,,,,,
+2026-12-27T11:40:00Z,kingdom,mittag,relief,Can Your Color Outlast The Others? ⚔️,37,0,1,1,,,,,,,
+2026-12-27T12:00:00Z,trackball,mittag,glow,Follow One Ball Through The Chaos 👀,35,0,0,1,,,,,,,
+2026-12-27T12:20:00Z,brainweather,mittag,selftest,Signs You're Becoming Your Best – Score Yourself /5 🌟,53,1,0,1,,,,,,,
+2026-12-27T12:40:00Z,marble,mittag,glow,Pick A Marble – 3 Get Knocked Out 🏁,35,1,0,1,,,,,,,
+2026-12-27T13:00:00Z,country,mittag,glow,World Flag Cup Part 17: Japan Returns As Champion 🇨🇭🇯🇵🇬🇷,56,1,0,0,,,,,,,
+2026-12-27T13:20:00Z,bounce,mittag,glow,Will It Find All 12 Gaps? 🟡,27,1,1,1,,,,,,,
+2026-12-27T13:40:00Z,pixelcut,mittag,glow,What Will The Last Cut Show? 🔪,30,0,1,1,,,,,,,
+2026-12-27T14:00:00Z,spotit,mittag,glow,Did You Find All 3 In Time? ⏱️,30,1,1,0,,,,,,,
+2026-12-27T15:00:00Z,kingdom,lang,neu,"I Simulated 12 Kingdoms For 1,000 Years – Who Survives?",55,1,1,0,,,,,,,
+2026-12-27T16:00:00Z,whichismore,abend,neu,Animal Feats: Higher Or Lower In 3 Seconds 🤔,44,1,0,1,,,,,,,
+2026-12-27T16:30:00Z,twopaths,abend,neu,DIY Repairs vs Hiring Help After 30 Years – Which Path Are You On?,66,1,1,0,,,,,,,
+2026-12-27T17:00:00Z,kingdom,abend,relief,Guess The King Of Year 1000 👑,29,1,0,1,,,,,,,
+2026-12-27T17:30:00Z,trackball,abend,glow,Stay Focused: 3 Rounds Of Cups 👀,32,1,0,1,,,,,,,
+2026-12-27T18:00:00Z,brainweather,abend,neu,7-Day Challenge: Lights Out On Time – Comment Day 1 🌙,53,1,0,1,,,,,,,
+2026-12-27T18:30:00Z,marble,abend,glow,Watch The Arrow: Who Leads Now? 🔻,33,0,1,1,,,,,,,
+2026-12-27T19:00:00Z,country,abend,glow,Can Sweden Defend The Title? Europe Battle Royale Part 17 🇨🇭🇸🇪🇧🇪,64,1,1,0,,,,,,,
+2026-12-27T19:30:00Z,bounce,abend,glow2,Wait Until It Has No Space Left 😬,33,0,0,1,,,,,,,
+2026-12-27T20:00:00Z,pixelcut,abend,glow,Guess The Hidden Picture In Time ⏱️,35,0,0,0,,,,,,,
+2026-12-27T20:30:00Z,spotit,abend,glow,The Third Grid Is The Hard One 🔍,32,0,0,1,,,,,,,
+2026-12-27T21:00:00Z,bounce,slot4,glow,How Many Bounces To Escape 10 Rings? 🔊,38,1,1,1,,,,,,,
+2026-12-27T21:10:00Z,pixelcut,slot4,glow,Can You Guess It After 8 Cuts? 🔪,32,1,1,1,,,,,,,
+2026-12-28T17:00:00Z,kingdom,abend,relief,From 17% To The Whole Island? 🗺️,32,1,1,1,,,,,,,
+2027-01-03T15:00:00Z,country,lang,neu,"Which Country Wins The Flag Championship? 30 Enter, 1 Survives",62,1,1,0,,,,,,,
