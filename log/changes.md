@@ -154,3 +154,11 @@
 - 20.12.2026 20:25: Google-Upload echt getestet: Track The Ball 28.12. 17:30 UTC (J45i4ixqGzw) privat mit Termin hochgeladen, zweiter Aufruf «schon da». Ab dem Lauf vom 20.12. 21:37 nimmt Track The Ball diesen Weg, GitHub-Lager ist Ersatz. yt-upload.yml: fehlendes Lager ist kein Fehler mehr.
 
 - 20.12.2026 21:00: Instagram ohne VPS: tools/nochmal.py (gleiches Video nochmals herstellen, bitgleich bei trackball_glow_0025/0033) + direkter Upload zu Nimply getestet (Testdatei test_direkt.mp4 liegt ungenutzt in der Nimply-Mediathek). Regeln Abschnitt 8 und 9.5.
+
+- 20.12.2026 abends (Nutzer: «Short-Produktion schneller, alle Regeln und Qualität einhalten»): Rechnen beschleunigt, Ergebnis bitgleich geprüft (alle 4 Slots von Kingdom, Marble, Country, Spot It, Track The Ball, Pixel Cut, Bounce rings/glow, dazu Two Paths, Brain Weather; Suche Marble/Country je 5 Folgen bitgleich).
+  - Kingdom 69 → 26 s pro Short: Voronoi-Start, Kartenfarben, Texte und Kästen in C (tools/draw.c), Suche bricht ab, sobald score() den Verlauf sicher verwirft.
+  - Country 28 → 18 s: Suche stoppt beim Sieger bzw. bei sicherem Verwerfen (sim2d.c country quick), Ablauf wird nur noch einmal gerechnet (country_glow.battle).
+  - Marble 41 → 35 s: Suche bricht bei sicherem Verwerfen ab (sim2d.c marble quick).
+  - Two Paths 42 → 12 s: Weichzeichner nur noch um die Kurve.
+  - Gesamt pro Tag (rund 34 Shorts): etwa 14,5 → 9,3 Minuten reine Rechenzeit.
+  - Gefunden, schon vorher so: Bounce «glow2» (multi) ist nicht ganz bitgleich wiederholbar (einige Bilder kurz vor Schluss, kleine Pixelunterschiede). Folge: tools/nochmal.py liefert dort ein fast gleiches Video. Ursache noch offen.

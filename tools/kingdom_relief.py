@@ -5,6 +5,8 @@ import math, os, random, subprocess, sys, wave
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
+import ctypes, glowkit as GK                 # 20.12.: schnelle C-Helfer (bitgleiches Ergebnis)
+_L = GK._L
 from kingdom import SYL1, SYL2
 W, H, FPS, DUR = 1080, 1920, 30, 18.3  # 20.12. Nutzer: harter Schnitt max ~1.3 s nach dem Ergebnis (Retention-Analyse)
 G, PX = 160, 6; MS = G * PX; MX, MY = 60, 590; SIM = int(17.0 * FPS); END = SIM / FPS; K = 6; OFF = 2.0  # 20.12. Nutzer: Video startet mitten in der Action (Simulationsjahr ~118), Overlays laufen in Videozeit
@@ -35,13 +37,12 @@ class Island:
         rot = rng.uniform(0, 6.283); P = []
         for k in range(K):
             a = rot + 6.283 * k / K; r = rng.uniform(34, 46); t = np.argmin((self.ys - 80 - r * math.sin(a)) ** 2 + (self.xs - 80 - r * math.cos(a)) ** 2); P.append((self.ys[t], self.xs[t]))
-        w = np.zeros(K); nz = np.stack([vnoise(rng, 14)[self.ys, self.xs] for _ in range(K)], 1) * 520; d = np.stack([(self.ys - p) ** 2 + (self.xs - q) ** 2 for p, q in P], 1) + nz
-        for i in range(260):
-            own = np.argmin(d + w, 1); c = np.bincount(own, minlength=K); w += (c - self.n / K) * (.9 if i < 160 else .3)
+        w = np.zeros(K); nz = np.stack([vnoise(rng, 14)[self.ys, self.xs] for _ in range(K)], 1) * 520; d = np.ascontiguousarray(np.stack([(self.ys - p) ** 2 + (self.xs - q) ** 2 for p, q in P], 1) + nz, np.float64)
+        own = np.zeros(self.n, np.int32); _L.voronoi(d.ctypes.data, self.n, K, w.ctypes.data, 260, own.ctypes.data)   # wie: 260x argmin(d+w), bincount, w += (c - n/K) * (.9 bzw. .3)
         return own.astype(np.int8)
 
 
-def simulate(isl, seed, rec=False):
+def simulate(isl, seed, rec=False, quick=False):   # quick: abbrechen (None), sobald score() den Verlauf sicher verwirft
     rng = np.random.default_rng(seed); own = isl.start(rng); cnt = np.bincount(own, minlength=K).astype(float); X, Y = isl.xs.astype(np.float32), isl.ys.astype(np.float32)
     nz = [vnoise(rng, 26)[isl.ys, isl.xs] * 130 for _ in range(8)]; hist = np.zeros((SIM + 1, K), np.float32); hist[0] = cnt; snaps = [own.copy()] if rec else None; evs, dead = [], []
     evt = sorted(rng.uniform([2.6, 5.6, 8.8, 12.0], [4.4, 7.8, 11.0, 14.2])); mood = np.ones((K, 2)); until = np.zeros(K)
@@ -60,6 +61,8 @@ def simulate(isl, seed, rec=False):
             else: d = (X[cand] - X[tgt]) ** 2 + (Y[cand] - Y[tgt]) ** 2 + nz[int(rng.integers(8))][cand]; pick = cand[np.argpartition(d, m)[:m]]
             own[pick] = at; cnt[at] += len(pick); cnt[df] -= len(pick)
             if cnt[df] <= 0: dead.append((f, df, at))
+        if quick and dead and (dead[0][0] <= SIM * .3 or len(dead) > 4 or dead[-1][0] > SIM * .95): return None
+        if quick and not dead and f >= SIM * .8: return None
         hist[f] = cnt
         if rec: snaps.append(own.copy())
     pc = hist / isl.n * 100; raw = np.argmax(pc, 1); lead = []; cur = int(raw[0])   # Fuehrung zaehlt erst, wenn sie 0.6 s haelt
@@ -81,7 +84,7 @@ def score(s):
 def find(n):
     isl = Island(n + 11); best = None
     for i in range(900):
-        s = simulate(isl, n * 100003 + i); q = score(s)
+        s = simulate(isl, n * 100003 + i, quick=True); q = score(s) if s else None
         if q is not None and (best is None or q > best[0]): best = (q, s["seed"])
         if best and i >= 150: break
     if not best: raise SystemExit("kein passender Verlauf")
@@ -119,25 +122,30 @@ class Video:
         sp = self.sp[key]
         if abs(sc - 1) > .004: sp = cv2.resize(sp, None, fx=sc, fy=sc, interpolation=cv2.INTER_LINEAR)
         h, w = sp.shape[:2]; x0 = int(x - (w / 2 if anchor == "m" else w if anchor == "r" else 0)); y0 = int(y - h / 2); X, Y = max(0, x0), max(0, y0); sp = sp[Y - y0:max(0, H - y0), X - x0:max(0, W - x0)]; h, w = sp.shape[:2]
-        if h and w: al = sp[..., 3:].astype(np.float32) * (a / 255); R = f[Y:Y + h, X:X + w]; R[:] = (R * (1 - al) + sp[..., :3] * al).astype(np.uint8)
+        if h and w: R = f[Y:Y + h, X:X + w]; sp = np.ascontiguousarray(sp); _L.blit_rgba(R.ctypes.data, R.strides[0], sp.ctypes.data, sp.strides[0], h, w, a / 255)
 
     def box(self, f, x0, y0, x1, y1, r, col, a):
-        m = np.zeros((y1 - y0, x1 - x0), np.uint8); h, w = m.shape; cv2.rectangle(m, (r, 0), (w - r, h), 255, -1); cv2.rectangle(m, (0, r), (w, h - r), 255, -1)
-        for cx, cy in ((r, r), (w - r - 1, r), (r, h - r - 1), (w - r - 1, h - r - 1)): cv2.circle(m, (cx, cy), r, 255, -1, cv2.LINE_AA)
-        al = m[..., None].astype(np.float32) * (a / 255); R = f[y0:y1, x0:x1]; R[:] = (R * (1 - al) + np.array(col, np.float32) * al).astype(np.uint8)
+        key = ("box", y1 - y0, x1 - x0, r); m = self.sp.get(key)
+        if m is None:
+            m = np.zeros((y1 - y0, x1 - x0), np.uint8); h, w = m.shape; cv2.rectangle(m, (r, 0), (w - r, h), 255, -1); cv2.rectangle(m, (0, r), (w, h - r), 255, -1)
+            for cx, cy in ((r, r), (w - r - 1, r), (r, h - r - 1), (w - r - 1, h - r - 1)): cv2.circle(m, (cx, cy), r, 255, -1, cv2.LINE_AA)
+            self.sp[key] = m
+        R = f[y0:y1, x0:x1]; c = np.float32(col) if np.ndim(col) == 0 else np.array(col, np.float32); _L.box_rgb(R.ctypes.data, R.strides[0], m.ctypes.data, R.shape[0], R.shape[1], float(c[0]), float(c[1]), float(c[2]), a / 255)
 
     def mapimg(self, fi):
         own = self.s["snaps"][fi]; g = np.full((G, G), -1, np.int8); g[self.isl.land] = own; land = self.isl.land
         if self.prev is not None: self.flash *= .86; self.flash[(g != self.prev) & land] = 1
         self.prev = g; ext = cv2.dilate(land.astype(np.uint8), np.ones((5, 5))).astype(bool); L = [cv2.resize(cv2.GaussianBlur((g == k).astype(np.float32), (0, 0), 1.15), (MS, MS), interpolation=cv2.INTER_LINEAR) for k in range(K)]
-        S = np.stack(L, 2); lab = S.argmax(2).astype(np.uint8); pal = np.array(self.col, np.float32); rgb = pal[lab] * self.shade
-        fl = cv2.resize(self.flash, (MS, MS), interpolation=cv2.INTER_LINEAR)[..., None] * .42; rgb = rgb * (1 - fl) + np.array((255, 252, 235), np.float32) * fl
-        ed = cv2.dilate(lab, np.ones((3, 3), np.uint8)) != cv2.erode(lab, np.ones((3, 3), np.uint8)); ea = cv2.GaussianBlur(ed.astype(np.float32), (0, 0), 1.1)[..., None]; ea = np.clip(ea * 1.25, 0, .85); rgb = rgb * (1 - ea) + np.array((22, 22, 34), np.float32) * ea
-        return np.clip(rgb, 0, 255), g
+        lab = np.empty((MS, MS), np.uint8); pp = (ctypes.c_void_p * K)(*[x.ctypes.data for x in L]); _L.argmax_k(pp, K, MS * MS, lab.ctypes.data)
+        fl = cv2.resize(self.flash, (MS, MS), interpolation=cv2.INTER_LINEAR)
+        ed = cv2.dilate(lab, np.ones((3, 3), np.uint8)) != cv2.erode(lab, np.ones((3, 3), np.uint8)); ea = cv2.GaussianBlur(ed.astype(np.float32), (0, 0), 1.1)
+        return (lab, np.ascontiguousarray(fl, np.float32), np.ascontiguousarray(ea, np.float32)), g   # Farben und Einsetzen in C (karte), gleiche Rechnung wie frueher
 
     def frame(self, t):
         vt = t; t = t + OFF
-        s = self.s; fi = min(SIM, int(round(t * FPS))); f = self.bg.copy(); rgb, g = self.mapimg(fi); R = f[MY:MY + MS, MX:MX + MS]; R[:] = (R * (1 - self.mask) + rgb * self.mask).astype(np.uint8)
+        s = self.s; fi = min(SIM, int(round(t * FPS))); f = self.bg.copy(); (lab, fl, ea), g = self.mapimg(fi); R = f[MY:MY + MS, MX:MX + MS]
+        if not hasattr(self, '_pal'): self._pal = np.ascontiguousarray(self.col, np.float32); self._sh = np.ascontiguousarray(self.shade[..., 0], np.float32); self._mk = np.ascontiguousarray(self.mask[..., 0], np.float32)
+        _L.karte(R.ctypes.data, R.strides[0], MS, MS, lab.ctypes.data, self._pal.ctypes.data, self._sh.ctypes.data, fl.ctypes.data, ea.ctypes.data, self._mk.ctypes.data, 255, 252, 235, 22, 22, 34)
         pc = s["pc"][fi]; rank = self.ranks[fi]; yr = int(round(1000 * fi / SIM)); WH = (255, 255, 255); won = t >= END
         dark = tuple(int(v * .35) for v in SEA[self.n % 4][1])
         if vt < 2.1:

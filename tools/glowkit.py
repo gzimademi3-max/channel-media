@@ -18,7 +18,8 @@ def lib():
 def _draw():
     src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "draw.c"); so = os.path.join(tempfile.gettempdir(), f"draw_{int(os.path.getmtime(src))}.so")
     if not os.path.exists(so): tmp = f"{so}.{os.getpid()}"; subprocess.run(["gcc", "-O3", "-march=native", "-ffp-contract=off", "-shared", "-fPIC", "-o", tmp, src], check=True); os.replace(tmp, so)
-    L = ctypes.CDLL(so); V, Z, I = ctypes.c_void_p, ctypes.c_long, ctypes.c_int; L.blit_rgba.argtypes = [V, Z, V, Z, I, I, ctypes.c_float]; L.darken.argtypes = [V, Z, V, I, I]; return L
+    L = ctypes.CDLL(so); V, Z, I = ctypes.c_void_p, ctypes.c_long, ctypes.c_int; L.blit_rgba.argtypes = [V, Z, V, Z, I, I, ctypes.c_float]; L.darken.argtypes = [V, Z, V, I, I]; F = ctypes.c_float
+    L.box_rgb.argtypes = [V, Z, V, I, I, F, F, F, F]; L.argmax_k.argtypes = [V, I, Z, V]; L.karte.argtypes = [V, Z, I, I, V, V, V, V, V, V] + [F] * 6; L.voronoi.argtypes = [V, Z, I, V, I, V]; return L
 _L = _draw()
 
 REIHE = None

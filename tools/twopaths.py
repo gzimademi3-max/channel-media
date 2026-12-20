@@ -83,8 +83,10 @@ class Race:
                 pts = [(x0 + (x1 - x0) * k / self.Y, y1 - (y1 - y0) * arr[k] / self.mx) for k in range(n + 1)]
                 pts.append((x0 + (x1 - x0) * y / self.Y, y1 - (y1 - y0) * self.val(arr, y) / self.mx))
                 if len(pts) > 1:
-                    gl = Image.new("RGBA", (W, H), (0,0,0,0)); ImageDraw.Draw(gl).line(pts, fill=col + (150,), width=22, joint="curve")
-                    fr.alpha_composite(gl.filter(ImageFilter.GaussianBlur(10))); d = ImageDraw.Draw(fr)
+                    # 20.12.: nur den Bereich um die Kurve weichzeichnen (Rand 120 px, ausserhalb ist alles leer) -> gleiches Bild, viel schneller
+                    bx0, by0 = max(0, int(min(p[0] for p in pts)) - 120), max(0, int(min(p[1] for p in pts)) - 120); bx1, by1 = min(W, int(max(p[0] for p in pts)) + 121), min(H, int(max(p[1] for p in pts)) + 121)
+                    gl = Image.new("RGBA", (bx1 - bx0, by1 - by0), (0,0,0,0)); ImageDraw.Draw(gl).line([(x - bx0, y - by0) for x, y in pts], fill=col + (150,), width=22, joint="curve")
+                    fr.alpha_composite(gl.filter(ImageFilter.GaussianBlur(10)), (bx0, by0)); d = ImageDraw.Draw(fr)
                     d.line(pts, fill=col, width=9, joint="curve")
                     px, py = pts[-1]; d.ellipse([px - 16, py - 16, px + 16, py + 16], fill=col, outline=WHITE, width=4)
             d.text((x0, y1 + 10), f"Age {self.sc['start_age']}", font=C.font(C.F_MED, 32), fill=MUTED)

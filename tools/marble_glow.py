@@ -55,7 +55,8 @@ class Race:
             for s in range(900):
                 r2 = random.Random(n * 7919 + trk * 1009 + s * 13 + 1); slot = list(range(k)); r2.shuffle(slot); p = K.arr([[W / 2 + (slot[i] - (k - 1) / 2) * 124 + r2.uniform(-14, 14), START + r2.uniform(-12, 12)] for i in range(k)]).ravel(); v = K.arr([r2.uniform(-60, 60) if j % 2 == 0 else 0 for j in range(2 * k)])
                 out = np.zeros(fr * k * 2); ev = np.zeros(6 * 4000)
-                m = L.marble(k, K.D(R), len(Sx), K.ptr(Sx), len(Px), K.ptr(Px), len(Rx), K.ptr(Rx), K.ptr(p), K.ptr(v), len(Gx), K.ptr(Gx), K.D(fin), fr, SUB, K.D(GRAV), K.ptr(out), K.ptr(ev), 4000)
+                m = L.marble(k, K.D(R), len(Sx), K.ptr(Sx), len(Px), K.ptr(Px), len(Rx), K.ptr(Rx), K.ptr(p), K.ptr(v), len(Gx), K.ptr(Gx), K.D(fin), fr, SUB, K.D(GRAV), K.ptr(out), K.ptr(ev), 4000, 1)
+                if m < 0: st['a'] += 1; continue
                 E = ev[:6 * m].reshape(-1, 6); F = E[E[:, 1] == 6]; O = E[E[:, 1] == 5]
                 st['a'] += 1
                 if len(F) < 2 or len(O) < 2: continue

@@ -23,21 +23,32 @@ class Battle:
         for s in range(9000):
             r2 = random.Random(n * 10007 + s); a = [math.tau * i / 9 + .2 for i in range(9)] + [math.tau * i / (KN - 9) for i in range(KN - 9)]; rad = [325] * 9 + [150] * (KN - 9); ix = list(range(k)); r2.shuffle(ix); p = np.zeros((k, 2)); v = np.zeros((k, 2)); a0 = r2.uniform(0, math.tau)
             for q, i in enumerate(ix): p[i] = rad[q] * math.cos(a[q]), rad[q] * math.sin(a[q]); w = r2.uniform(0, math.tau); v[i] = 600 * math.cos(w), 600 * math.sin(w)
-            p = K.arr(p).ravel(); v = K.arr(v).ravel(); out = np.zeros(fr * k * 2 + fr); ev = np.zeros(6 * 6000); left = K.ctypes.c_int()
-            m = L.country(k, K.D(R), K.D(RG - TH / 2), K.D(om), K.D(a0), K.ptr(gap), K.ptr(p), K.ptr(v), fr, SUB, K.D(GRAV), K.ptr(out), K.ptr(ev), 6000, K.ctypes.byref(left))
+            p = K.arr(p).ravel(); v = K.arr(v).ravel(); p0, v0 = p.copy(), v.copy(); out = np.zeros(fr * k * 2 + fr); ev = np.zeros(6 * 6000); left = K.ctypes.c_int()
+            m = L.country(k, K.D(R), K.D(RG - TH / 2), K.D(om), K.D(a0), K.ptr(gap), K.ptr(p), K.ptr(v), fr, SUB, K.D(GRAV), K.ptr(out), K.ptr(ev), 6000, K.ctypes.byref(left), 1 if best is None or best[0] >= 10 else 2)
             if left.value != 1: continue
             E = ev[:6 * m].reshape(-1, 6); O = E[E[:, 1] == 2]; T = O[:, 0]; dt = np.diff(T)
             soft = not 15 < T[-1] < 18.5 or not .8 < T[0] < 2.8 or dt.max() > 4.2 or not 2.0 < dt[-1] < 4.2
             if soft and (not 13 < T[-1] < 20 or dt[-1] < 1): continue
             sc = 10 * soft + dt.max() * .1 * soft + np.std(dt[:-1]) + (dt < .25).sum() * .45 + abs(dt[-1] - 2.9) * .4
-            if best is None or sc < best[0]: best = (sc, a0, out, E, O)
+            if best is None or sc < best[0]: best = (sc, a0, p0, v0)
         if best is None: raise SystemExit("kein passender Ablauf")
+        sc, a0, p, v = best; out = np.zeros(fr * k * 2 + fr); ev = np.zeros(6 * 6000); left = K.ctypes.c_int()      # den gewaehlten Lauf vollstaendig rechnen (Suche bricht frueh ab, gleiches Ergebnis)
+        m = L.country(k, K.D(R), K.D(RG - TH / 2), K.D(om), K.D(a0), K.ptr(gap), K.ptr(p), K.ptr(v), fr, SUB, K.D(GRAV), K.ptr(out), K.ptr(ev), 6000, K.ctypes.byref(left), 0)
+        E = ev[:6 * m].reshape(-1, 6); best = (sc, a0, out, E, E[E[:, 1] == 2])
         self.score, self.a0, out, self.E, O = best; self.om = om; self.X = out[:fr * k * 2].reshape(fr, k, 2); self.gap = out[fr * k * 2:]; self.out = {int(e[2]): float(e[0]) for e in O}; self.end = float(O[-1, 0]); self.win = next(i for i in range(k) if i not in self.out); self.winner = self.win
+
+
+_BC = {}
+def battle(n, ep=None):
+    """20.12.: Ablauf nur einmal rechnen (make und Video brauchen denselben; tshift aendert nur den Titel)"""
+    import json; key = (n, json.dumps({k: v for k, v in (ep or {}).items() if k != "tshift"}, sort_keys=True, default=str))
+    if key not in _BC: _BC.clear(); _BC[key] = Battle(n, ep)
+    return _BC[key]
 
 
 class Video:
     def __init__(self, n, ep=None):
-        self.n = n; self.b = b = Battle(n, ep); self.dur = round((b.end + 1.5) * FPS) / FPS; top, bot, self.c1, self.c2 = PAL[K.farbe(n, len(PAL))]; self.bg = K.background(top, bot, .5); self.tex = []
+        self.n = n; self.b = b = battle(n, ep); self.dur = round((b.end + 1.5) * FPS) / FPS; top, bot, self.c1, self.c2 = PAL[K.farbe(n, len(PAL))]; self.bg = K.background(top, bot, .5); self.tex = []
         for _, kind, cols in b.f: t = np.asarray(CO.flag_img(kind, cols, 420).convert("RGBA")); rgb = t[..., :3].copy(); rgb[t[..., 3] < 250] = 0; self.tex.append(self.clean(kind, cols))
         self.hero = [K.sphere(cv2.resize(t, (420, 420), interpolation=cv2.INTER_AREA), 420) for t in self.tex]; self.spr = [cv2.resize(h, (2 * R, 2 * R), interpolation=cv2.INTER_AREA) for h in self.hero]; self.mini = [cv2.resize(h, (74, 74), interpolation=cv2.INTER_AREA) for h in self.hero]; self.sh = K.shadow(R)
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.hypot(xx - CX, yy - CY); fl = np.clip((RG - d) / 3, 0, 1); lum = (.10 + .16 * (d / RG) ** 3) * fl; c = np.array(self.c1, np.float32); bg = self.bg.astype(np.float32) * (1 - .35 * fl[..., None]) + c * lum[..., None] * .8; self.bg = np.clip(bg, 0, 255).astype(np.uint8)
@@ -143,7 +154,7 @@ def champion(ep):
 
 def make(ep, out, preview=None):
     K.merke(ep)
-    n = ep["n"]; ep = ep if "champ" in ep else dict(ep, champ=champion(ep)); b = Battle(n, ep); ser, sert, part, _ = b.ser; order = [x[0] for x in b.f]; win = order[b.win]
+    n = ep["n"]; ep = ep if "champ" in ep else dict(ep, champ=champion(ep)); b = battle(n, ep); ser, sert, part, _ = b.ser; order = [x[0] for x in b.f]; win = order[b.win]
     if preview is None: K.render(Video(n, ep), out)
     if not ep.get("slot3") and "date" in ep: WIN[(ep["date"][:10], bool(ep.get("slot2")))] = win
     em = "".join(CO.emoji(x) for x in sorted(order, key=lambda x: (x != "SWITZERLAND", order.index(x)))[:3]); names = ", ".join(x.title() for x in order)
