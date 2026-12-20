@@ -390,6 +390,15 @@ Total 9 Shorts-Kanäle: 34'334 → 94'555 Aufrufe (28T), +50 Abos. Top-Shorts: P
 
 ## AKTUELLE FREQUENZ (Stand 19.12.2026 abends, Entscheid Nutzer: mehr Daten, sofort, Pause für lange Videos aufgehoben) – GILT VOR ALLEM ANDEREN, auch vor den Aufgaben-Texten
 
+### ENTSCHEID NUTZER 20.12.2026 17:09 – GILT VOR ALLEM ANDEREN (auch vor den Aufgaben-Texten und allen Angaben unten)
+- KEINE LANGEN VIDEOS («die Longs machen wir später, wenn die Abos da sind»): nichts rendern, nichts planen. produce.py MAX_LONG_DAY = 0, longs.py bricht ab. Die Folgen vom 27.12. und 3.1. sind aus Postiz entfernt (log/long_vorrat.json, PAUSE-…). Veröffentlichte lange Videos bleiben online.
+- «ÄHNLICHES VIDEO» entfällt: keine Links setzen, nicht daran erinnern.
+- ÜBERALL 4 SHORTS PRO TAG: Slots abend, --slot2, --slot3, --slot4 für alle 10 Kanäle (produce.py SLOT4). Obergrenzen bleiben: 4 pro Kanal und Tag, 90 total. Stand: alle 7 Spielkanäle ab 21.12.; Which Is More, Two Paths, Brain Weather ab 22.12. auf 4, aber Slot 3 + 4 vorerst nur bis 24.12. (SLOT34_BIS), weil die Folgen knapp sind und am 23.12. über Two Paths und Brain Weather entschieden wird. Nach dem Entscheid die Zeile des Kanals in SLOT34_BIS löschen. Beim Nachfüllen von data/*.json gilt weiter: geprüfte Zahlen mit Quelle.
+- Frühere Regeln «Pixel Cut/Bounce zurück auf 3» und «Vergleich 3/Tag am 04.01.» sind überholt. Ein Kanal geht nur bei einem YouTube-Upload-Limit oder nach Entscheid des Nutzers zurück. Am 27.12. und 04.01. Aufrufe pro Short UND pro Tag melden.
+- REGELKREIS SHORTS (Ziel: mehr Aufrufe und Abos): jeden Abend `git fetch -q origin yt-status; git show FETCH_HEAD:zahlen/<Tag>.json > /tmp/z.json; python3 tools/auswertung.py /tmp/z.json`. Es nennt pro Kanal die schwächste Stelle (Start / Halten / Gesehen / Abos). Sonntags pro Kanal höchstens EINE Änderung an dieser Stelle, als Test auf 1 von 4 Slots; ab 7 Videos pro Seite entscheiden: besser → alle Slots, sonst verwerfen und den nächsten Test. Ergebnis immer in log/changes.md.
+- AUSGANGSWERTE (alter Stil, 10.–19.12.): Abos pro 1'000 Aufrufe Kingdom 1.33, Brain Weather 0.76, Country 0.57, Marble 0.54, Bounce 0.52, Pixel Cut 0.50, Track The Ball 0.46 (altes Format), Which Is More 0.20, Two Paths 0.11. Start-Quote (engagedViews/views) 33–49 %, Marble nur 35 %. Für den neuen Stil gibt es frühestens ab 22.12. Werte; vorher nichts umbauen.
+
+
 ### DIREKT-UPLOAD OHNE POSTIZ (Nutzer 20.12.2026: Postiz und VPS ablösen; VPS läuft am 11.01.2027 aus) – JEDEN ABEND BEACHTEN
 - Ablauf: fertige Videos liegen im Lager (Zweig lager-<Tag>, tools/lager.py). GitHub Actions «YouTube-Tagesupload» lädt um 18:10 UTC (nachholen 20:10 und 03:10) die Videos des NÄCHSTEN Tages privat mit Termin hoch, YouTube veröffentlicht selbst. Schlüssel liegen nur in den GitHub-Secrets.
 - Welche Kanäle: lager/kanaele.json, Feld aktiv_ab. Stand 20.12.: nur Track The Ball (trackball) ab 22.12., Lager gefüllt bis 27.12. Alle anderen laufen unverändert über Postiz. Weitere Kanäle erst nach 2 guten Tagen (22. und 23.12.), in Absprache mit dem Nutzer.

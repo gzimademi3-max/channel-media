@@ -26,6 +26,7 @@ def guard(day, ch):
     if why: sys.exit(f"{day} {ch}: {why}")
 def main():
     a = sys.argv[1:]
+    if P.MAX_LONG_DAY < 1: sys.exit("KEINE langen Videos (Entscheid Nutzer 20.12.2026 17:09, bis Abos da sind). Nichts rendern, nichts planen.")
     if a[0] == "--plan":
         have = {e["date"][:10] for e in rd(LOG)}; d = dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1)
         while d.isoformat() <= a[1]:

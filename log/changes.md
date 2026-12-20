@@ -123,5 +123,9 @@
 - REGEL: Beim Einplanen prüfen: kein Thema/Set doppelt innerhalb von 4 Wochen, keine gleiche Farbwelt in benachbarten Shorts.
 - Pixel Cut, Kingdom, Spot It (heute schon), Two Paths, Brain Weather: in Ordnung, unverändert.
 
-## 20.12.2026 17:20 RESERVIERT (Chat «Youtube Kanal»): überall 4 Shorts/Tag, keine Longs
-Arbeite an produce.py (SLOT4 für alle), Slot 4 vom 21.–27.12. und an der Entfernung der Longs 27.12./3.1. Bitte dort nichts parallel ändern.
+## 20.12.2026 17:20–18:20 Überall 4 Shorts/Tag, keine Longs (Chat «Youtube Kanal», ERLEDIGT)
+- Longs 27.12. und 3.1. aus Postiz gelöscht, longs.py gesperrt, Erinnerung «Ähnliches Video» ausgeschaltet.
+- SLOT4 für alle (21:00–22:30 UTC), SLOT3 neu auch für Which Is More 09:10, Two Paths 09:20, Brain Weather 09:30. SLOT34_BIS 24.12. für diese drei. AB_TEST Spot It: 4 Slots.
+- 52 zusätzliche Shorts 21.–27.12.: 46 in Postiz, 6 Track The Ball im Lager (nur dort, KEIN Zwilling in Postiz: fällt der Direkt-Upload aus, diese 21:50-Shorts von Hand nach Postiz planen).
+- Vorrat: Which Is More 0, Two Paths 3, Brain Weather 2 + 3 (mid).
+- tools/auswertung.py neu (Regelkreis).
