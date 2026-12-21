@@ -24,10 +24,11 @@ class Battle:
             r2 = random.Random(n * 10007 + s); a = [math.tau * i / 9 + .2 for i in range(9)] + [math.tau * i / (KN - 9) for i in range(KN - 9)]; rad = [325] * 9 + [150] * (KN - 9); ix = list(range(k)); r2.shuffle(ix); p = np.zeros((k, 2)); v = np.zeros((k, 2)); a0 = r2.uniform(0, math.tau)
             for q, i in enumerate(ix): p[i] = rad[q] * math.cos(a[q]), rad[q] * math.sin(a[q]); w = r2.uniform(0, math.tau); v[i] = 600 * math.cos(w), 600 * math.sin(w)
             p = K.arr(p).ravel(); v = K.arr(v).ravel(); p0, v0 = p.copy(), v.copy(); out = np.zeros(fr * k * 2 + fr); ev = np.zeros(6 * 6000); left = K.ctypes.c_int()
-            m = L.country(k, K.D(R), K.D(RG - TH / 2), K.D(om), K.D(a0), K.ptr(gap), K.ptr(p), K.ptr(v), fr, SUB, K.D(GRAV), K.ptr(out), K.ptr(ev), 6000, K.ctypes.byref(left), 1 if best is None or best[0] >= 10 else 2)
+            m = L.country(k, K.D(R), K.D(RG - TH / 2), K.D(om), K.D(a0), K.ptr(gap), K.ptr(p), K.ptr(v), fr, SUB, K.D(GRAV), K.ptr(out), K.ptr(ev), 6000, K.ctypes.byref(left), 1 if best is None or best[0] >= 10 or ep.get("early") else 2)
             if left.value != 1: continue
             E = ev[:6 * m].reshape(-1, 6); O = E[E[:, 1] == 2]; T = O[:, 0]; dt = np.diff(T)
-            soft = not 15 < T[-1] < 18.5 or not .8 < T[0] < 2.8 or dt.max() > 4.2 or not 2.0 < dt[-1] < 4.2
+            if ep.get("early") and not (.45 < T[0] < 1.25 and T[1] < 2.6): continue      # Test «early» (21.12.): nur Startwert-Wahl, Ablauf bleibt ehrlich
+            soft = not 15 < T[-1] < 18.5 or not (.45 if ep.get("early") else .8) < T[0] < 2.8 or dt.max() > 4.2 or not 2.0 < dt[-1] < 4.2
             if soft and (not 13 < T[-1] < 20 or dt[-1] < 1): continue
             sc = 10 * soft + dt.max() * .1 * soft + np.std(dt[:-1]) + (dt < .25).sum() * .45 + abs(dt[-1] - 2.9) * .4
             if best is None or sc < best[0]: best = (sc, a0, p0, v0)

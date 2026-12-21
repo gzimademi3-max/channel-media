@@ -182,3 +182,8 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 
 - 21.12.2026 21:37-Lauf (Montag, still): Prüfung ohne Fehler (Postiz 20.–30.12. ohne Fehler/Doppel/verpasste Termine, 10 Integrationen, Nimply HEALTHY, Zahlen-Datei 21.12. ohne «fehler», Track-The-Ball-Lager 22.–27.12. hochgeladen). 29.12. für die 7 Spielkanäle produziert (28 Shorts): 24 in Postiz, Track The Ball 4/4 über Google hochgeladen (Lauf 2 von 3 für «stabil»). Webseiten-Prüfung pickasim.tech nicht möglich (WebFetch-Freigabe nicht beantwortet).
 - 21.12.2026 22:30: Webseite pickasim.tech: laut Screenshot des Nutzers DNS check successful und «Enforce HTTPS» aktiv. Tägliche Prüfung entfällt (log/regeln.md 9.7).
+
+## 22.12.2026 00:30 Zusammenarbeit mit Antigravity (Projekt-Doc claude/antigravity-zusammenarbeit.md)
+- 22.12.: je 1 Short ersetzt durch Figuren-Format (variant "figur"): Which Is More 16:00 UTC, Two Paths 16:30 UTC, Brain Weather 18:00 UTC. Einzelvideos, fertig produziert, KEIN Generator in produce.py. Nicht löschen oder ersetzen. Beim Entscheid vom 23.12. als möglichen Ersatz dieser drei Kanäle vorlegen (Nutzer findet sie gut), Zahlen getrennt nennen.
+- PROBE, NICHT ONLINE, NICHT IN DIE PRODUKTION: helle Fassungen der 6 Spielkanäle in probe/hell/ (Tageslicht, Holz, schrumpfender Ring, goldener Becher). Nutzer will zuerst ansehen und entscheidet, was getestet wird.
+- tools/marble_early.py, tools/country_early.py (erstes Aus früher): fertig, aber nicht aktiv. Normale Ausgabe von marble_glow/country_glow unverändert (ohne ep["early"]).

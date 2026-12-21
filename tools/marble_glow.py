@@ -12,12 +12,13 @@ PAL = [((20, 26, 64), (6, 7, 22), [(70, 170, 255), (150, 100, 255), (255, 90, 17
        ((10, 44, 92), (4, 9, 28), [(60, 210, 255), (90, 130, 255), (255, 220, 90), (255, 110, 110)]), ((80, 14, 60), (20, 5, 18), [(255, 100, 190), (255, 150, 90), (180, 120, 255), (90, 230, 200)])]
 
 
-def track(rng):
+def track(rng, early=False):
     """Abschnitte in zufaelliger Reihenfolge -> Segmente, Stifte, Drehkreuze, Kontrolllinien"""
     S, P, Rr, G = [], [], [], []; y = START + 260
     S.append((X0 - 10, START - 900, X0 - 10, 30000, 10, .35)); S.append((X1 + 10, START - 900, X1 + 10, 30000, 10, .35))
     def pegs(y):
         n = rng.choice([5, 6]); off = rng.random() < .5
+        if early and y < START + 300: n -= 3                       # Test «early» (21.12.): erstes Stiftfeld kürzer, erste rote Linie früher
         for j in range(n):
             c = 6 if (j + off) % 2 else 5; sp = 150; x = W / 2 - sp * (c - 1) / 2
             for i in range(c): P.append((x + i * sp, y + j * 142, 15, .55, 0))
@@ -39,6 +40,12 @@ def track(rng):
         g = 112; S.append((X0, y, W / 2 - g, y + 300, 11, .3)); S.append((X1, y, W / 2 + g, y + 300, 11, .3)); S.append((W / 2 - g, y + 300, W / 2 - g, y + 360, 11, .3)); S.append((W / 2 + g, y + 300, W / 2 + g, y + 360, 11, .3))
         S.append((W / 2, y + 520, W / 2 - 230, y + 640, 11, .4)); S.append((W / 2, y + 520, W / 2 + 230, y + 640, 11, .4)); return y + 800
     kinds = [pegs, spin, bump, ramps, funnel]; mid = kinds[1:]; rng.shuffle(mid); order = [pegs] + mid + [rng.choice([pegs, spin, bump])]
+    def rest(y):                                                     # «early»: die vorne fehlenden Stiftreihen kommen kurz vor dem Ziel, Bahn bleibt gleich lang
+        for j in range(3):
+            c = 6 if j % 2 else 5
+            for i in range(c): P.append((W / 2 - 75 * (c - 1) + i * 150, y + j * 142, 15, .55, 0))
+        return y + 474
+    if early: order.append(rest)
     marks = []
     for i, f in enumerate(order):
         marks.append((y, f.__name__)); y = f(y)
@@ -47,10 +54,10 @@ def track(rng):
 
 
 class Race:
-    def __init__(self, n):
+    def __init__(self, n, early=False):
         L = K.lib(); rng = random.Random(9100 + n); best = None; k = len(MARB); st = dict.fromkeys('abcd', 0); self.st = st
-        for trk in range(4):
-            S, P, Rr, G, fin, marks = track(rng); floor = fin + 560
+        for trk in range(16 if early else 4):
+            S, P, Rr, G, fin, marks = track(rng, early); floor = fin + 560
             Sx = K.arr(S + [(X0, floor, X1, floor, 12, .3)]); Px = K.arr(P); Rx = K.arr(Rr); Gx = K.arr(G); fr = 30 * 30
             for s in range(900):
                 r2 = random.Random(n * 7919 + trk * 1009 + s * 13 + 1); slot = list(range(k)); r2.shuffle(slot); p = K.arr([[W / 2 + (slot[i] - (k - 1) / 2) * 124 + r2.uniform(-14, 14), START + r2.uniform(-12, 12)] for i in range(k)]).ravel(); v = K.arr([r2.uniform(-60, 60) if j % 2 == 0 else 0 for j in range(2 * k)])
@@ -62,6 +69,7 @@ class Race:
                 if len(F) < 2 or len(O) < 2: continue
                 st['b'] += 1
                 O = O[O[:, 0] < F[0, 0] + .01]; tw = F[0, 0]; mar = F[1, 0] - tw
+                if early and (len(O) < 2 or not 2.0 < O[0, 0] < 3.6): continue
                 if len(O) < 2 or not 14 < tw < 18.5 or mar > .75 or np.diff(O[:, 0]).min() < 1.6: continue
                 st['c'] += 1; X = out.reshape(fr, k, 2)
                 tot = {int(e[2]): float(e[0]) for e in O}                         # niemand darf steckenbleiben
@@ -80,8 +88,8 @@ HOOK = False  # 21.12.2026 Hook-Test: erste ~1,4 s grosse Kugelreihe + «PICK ON
 
 
 class Video:
-    def __init__(self, n):
-        self.n = n; self.r = r = Race(n); self.col = [c for _, c in MARB]; self.T0 = 0.0; self.SL0 = r.tw - .42; self.SLX = 2.1       # Zeitlupe auf den letzten Metern
+    def __init__(self, n, early=False):
+        self.n = n; self.r = r = Race(n, early); self.col = [c for _, c in MARB]; self.T0 = 0.0; self.SL0 = r.tw - .42; self.SLX = 2.1       # Zeitlupe auf den letzten Metern
         self.tf = self.T0 + self.SL0 + .42 * self.SLX; self.dur = round((self.tf + 1.3) * FPS) / FPS  # 20.12. Nutzer: harter Schnitt max ~1.3 s nach dem Ergebnis (Retention-Analyse)
         top, bot, self.hue = PAL[K.farbe(n, len(PAL))]; self.bg = K.background(top, bot); self.world()
         # Murmeln: Glas mit farbigem Wirbel, 48 Drehstufen
@@ -242,7 +250,7 @@ TITLES[1] = "The Lead Keeps Changing – Pick A Color 😱"
 def make(ep, out, preview=None):
     global HOOK
     K.merke(ep); HOOK = bool(ep.get("hook"))
-    if preview is None: K.render(Video(ep["n"]), out)
+    if preview is None: K.render(Video(ep["n"], bool(ep.get("early"))), out)
     d = "6 marbles drop through pegs, ramps, spinners and bumpers – and last place is out at every red line. Pick your color in the first 2 seconds – did your marble win? Comment your color! 👇\n\nAll races are computer physics simulations made by Pick A Marble.\n\n#shorts #marblerace #marblerun #pickacolor #simulation"
     return {"title": TITLES[(ep["n"] + ep.get("tshift", 0)) % len(TITLES)] + " #shorts", "description": d, "tags": ["marble race", "marble run", "pick a color", "marble simulation", "satisfying", "race"], "kids": "no"}
 
