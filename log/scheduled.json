@@ -1525,9 +1525,10 @@
   "channel": "pixelcut",
   "file": "media/pixelcut_glow_0023.mp4",
   "date": "2026-12-21T20:00:00Z",
-  "title": "Blurry Animal – Guess It In 10 Cuts 🔪 #shorts",
-  "path": "https://postiz.pickasim.tech/uploads/2026/12/20/4e910fa080a10510d274063883e3ba93a10.mp4",
-  "rr": "2026-12-20 harter Schnitt"
+  "title": "Can You Guess It Before The Last Cut? 🔪 #shorts",
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/21/101d3e10a24ad33afbcaaa0410be374d15.mp4",
+  "rr": "2026-12-20 harter Schnitt",
+  "test": "hook-start3: Video beginnt bei Schnitt 3 (erste Farben) statt leerer Fläche, kein Zusatztext"
  },
  {
   "channel": "brainweather",
