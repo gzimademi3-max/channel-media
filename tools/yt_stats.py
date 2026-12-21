@@ -19,5 +19,9 @@ for ch in Y.KAN:
             try: e["bindung"] = [[round(z[0], 2), round(z[1], 3)] for z in ana(H, metrics="audienceWatchRatio", dimensions="elapsedVideoTimeRatio", filters="video==" + v["id"]).get("rows", [])]
             except Y.Fehler as x: fehler = str(x)
         K["videos"].append(e)
+    if "yt-analytics" in me["scopes"]:   # 21.12.: warum laeuft ein Kanal besser? Herkunft der Aufrufe und Tagesverlauf
+        for nm, q in (("herkunft", dict(metrics="views,engagedViews", dimensions="insightTrafficSourceType")), ("tage", dict(metrics="views,engagedViews,averageViewPercentage,likes,shares,subscribersGained", dimensions="day")), ("teilen", dict(metrics="views,shares,subscribersGained", dimensions="video", filters="video==" + ",".join(v["id"] for v in V[:200]), maxResults=200))):
+            try: r = ana(H, **q); n = [h["name"] for h in r["columnHeaders"]]; K[nm] = [dict(zip(n, z)) for z in r.get("rows", [])]
+            except Exception as x: K[nm + "_fehler"] = str(x)[:200]
     K["fehler"] = fehler; print(ch, "Abos", K["abos"], "| Videos", len(V), "| mit Analyse", len(A), "| mit Kurve", sum(bool(e.get("bindung")) for e in K["videos"]), "|", fehler or "ok")
 json.dump(D, open(os.path.join(out, heute.date().isoformat() + ".json"), "w"), ensure_ascii=False, separators=(",", ":"))
