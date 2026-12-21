@@ -164,3 +164,9 @@
   - Gefunden, schon vorher so: Bounce «glow2» (multi) ist nicht ganz bitgleich wiederholbar (einige Bilder kurz vor Schluss, kleine Pixelunterschiede). Folge: tools/nochmal.py liefert dort ein fast gleiches Video. Ursache noch offen.
 
 - 20.12.2026 21:37-Lauf: 28.12. für die 7 Spielkanäle produziert (26 Shorts), Track The Ball erstmals im täglichen Lauf über Google (3/3 hochgeladen, Lauf 1 von 3 für «stabil»). Instagram 23.12. geplant (Kingdom, Spot It). Webseite-Prüfung nicht möglich (pickasim.tech im Netz dieses Laufs gesperrt).
+
+## 21.12.2026 17:40 TEST «Erste Sekunde» bei Kingdom (Nutzer: «mach es bei einem Kanal für die nächsten Shorts»)
+Anlass: Studio zeigt Spot It > 60 % «bis zum Ende angesehen», alle anderen knapp unter 50 % (Kingdom 21.12.: 47,6 %). Spot-It-Short mit 12k nach wenigen Stunden.
+Änderung (kingdom_relief.py, nur wenn ep["hook"]): erste 2,1 s ohne Rangliste und ohne Meldungen, Farbnamen gross auf der Karte, Countdown 3-2-1 unter «PICK A COLOR!». Danach unverändert.
+Getestet: Kingdom 21.12. 17:00 UTC (0011) und 21:30 UTC (0026) in Postiz ersetzt (log/scheduled.json "test": "hook1").
+Auswertung: Nutzer schaut in Studio «bis zum Ende angesehen vs. weggewischt» nach einigen Stunden; Vergleich mit den Kingdom-Shorts ohne Test (heute 47,6 %). Besser -> auf alle Kingdom-Slots und Prinzip auf andere Kanäle übertragen.

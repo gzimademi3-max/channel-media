@@ -151,21 +151,26 @@ class Video:
         if vt < 2.1:
             a = 1 - C.clamp((vt - 1.8) / .3); self.txt(f, "PICK A COLOR!", 138, WH, 540, 148, 7, a, 1 + .03 * math.sin(t * 8)); self.txt(f, "Biggest kingdom in year 1000 wins", 50, (255, 214, 84), 540, 248, 4, a)
         if vt >= 1.8: self.txt(f, f"YEAR {yr}", 150, WH, 540, 160, 7, C.clamp((vt - 1.8) / .3))
+        if HOOK and vt < 2.1:
+            a = 1 - C.clamp((vt - 1.8) / .3); c = 3 - int(vt / .7)
+            if c > 0: self.txt(f, str(c), 170 + int(40 * (1 - (vt % .7) / .7)), (255, 214, 84), 540, 420, 8, a)
         if vt >= 1.8: self.box(f, 140, 252, 940, 266, 7, WH, .22); self.box(f, 140, 252, 154 + int(786 * fi / SIM), 266, 7, (255, 214, 84), 1)
         # Rangliste 2 x 3, gross; Plaetze gleiten
         tgt = [rank.index(k) for k in range(K)]; self.ypos = [float(v) for v in tgt] if self.ypos is None else [p + (v - p) * .42 for p, v in zip(self.ypos, tgt)]
-        for k in sorted(range(K), key=lambda k: -self.ypos[k]):
+        for k in (sorted(range(K), key=lambda k: -self.ypos[k]) if not (HOOK and vt < 2.1) else []):
             p = self.ypos[k]; r = int(round(p)); x = 40 + (r // 3) * 506; y = 296 + int((p - 3 * (r // 3)) * 80) ; out = pc[k] <= 0; y = max(288, min(y, 296 + 160))
             self.box(f, x, y, x + 494, y + 70, 16, tuple(v + 8 for v in dark), 1); w = int(494 * min(1, pc[k] / max(45, pc.max())))
             if w > 34 and not out: self.box(f, x, y, x + w, y + 70, 16, self.col[k], .55)
             self.box(f, x + 12, y + 14, x + 54, y + 56, 10, self.col[k], .3 if out else 1); self.txt(f, self.nm[k], 44, WH, x + 68, y + 35, 3, .4 if out else 1, 1, "l", C.F_BOLD)
             self.txt(f, "OUT" if out else f"{pc[k]:.0f}%", 46, (255, 110, 104) if out else WH, x + 478, y + 35, 3, 1, 1, "r")
         # Namen auf der Karte, Krone beim Fuehrenden
-        if not won and vt > 1.9:
+        if not won and (vt > 1.9 or HOOK):
             for k in rank:
                 if pc[k] < 7: continue
+                if HOOK and vt < 2.1: z0 = 64
+                else: z0 = None
                 m = (g == k).astype(np.uint8); m[0] = m[-1] = 0; dt = cv2.distanceTransform(m, cv2.DIST_L2, 3); j = cv2.GaussianBlur(dt, (0, 0), 3); cy, cx = np.unravel_index(int(j.argmax()), j.shape); q = self.sp.setdefault(("pos", k), [cx, cy]); q[0] += (cx - q[0]) * .12; q[1] += (cy - q[1]) * .12
-                x, y = MX + q[0] * PX, MY + q[1] * PX; z = int(C.clamp((pc[k] - 7) / 25) * 26 + 34) // 4 * 4; self.txt(f, self.nm[k].upper(), z, WH, min(max(x, 190), 890), y, 4)
+                x, y = MX + q[0] * PX, MY + q[1] * PX; z = z0 or int(C.clamp((pc[k] - 7) / 25) * 26 + 34) // 4 * 4; self.txt(f, self.nm[k].upper(), z, WH, min(max(x, 190), 890), y, 4)
                 if k == rank[0]: self.crown(f, min(max(x, 190), 890), y - z * .95, z * .5)
         # Meldungen: Ausscheiden > Ereignis > Fuehrungswechsel
         msg = None
@@ -175,6 +180,7 @@ class Video:
             if 0 <= fi - a < 54: msg = (fi - a, f"{kind} IN {self.nm[k].upper()}", k, None)
         for a, k, by in s["dead"]:
             if 0 <= fi - a < 45: msg = (fi - a, f"{self.nm[k].upper()} IS OUT!", k, 1)
+        if HOOK and vt < 2.1: msg = None
         if msg and not won:
             a, tx, k, o = msg; e = C.ease_out(min(1, a / 6)); sz = 66 if len(tx) < 22 else 54; self.box(f, 60, 556, 1020, 650, 24, dark, .86 * e); self.box(f, 60, 556, 76, 650, 8, self.col[k], e); self.txt(f, tx, sz, (255, 118, 108) if o else tuple(int(v) for v in np.array(self.col[k]) * .55 + 115), 540, 603, 5, e, 1.22 - .22 * e)
             if o and a < 8: f[:] = cv2.addWeighted(f, 1, np.full_like(f, 255), .22 * (1 - a / 8), 0)
@@ -231,7 +237,9 @@ TITLES = ["6 Kingdoms, Equal Start – Pick A Color 🗺️", "Same Size, Same C
 
 TITLES += ["Whose Borders Hold The Longest? 🛡️", "Equal Land On Day 1 – Then War ⚔️", "Pick A Kingdom, Keep It For 1,000 Years 👑", "Which Color Swallows The Island? 🌊", "One Plague Can Ruin Your Pick 💀", "The Quiet Kingdom In The Corner… 👀", "Who Wears The Crown In Year 1000? 👑", "Golden Age Or Civil War? Pick A Color 🎲", "Your Kingdom Has 5 Enemies – Good Luck ⚔️", "Land Grab: Which Color Grows Fastest? 📈", "Would Your Kingdom Last 1,000 Years? ⏳", "The Leader At Year 500 Isn't Safe 😬"]  # 20.12.: 4/Tag
 
+HOOK = False  # 21.12.2026 Test erste Sekunde (Nutzer: weggewischt 52 %): ruhiges Bild, Namen auf der Karte, Countdown, Rangliste erst ab 2,1 s
 def make(ep, out, preview=None):
+    global HOOK; HOOK = bool(ep.get("hook"))
     if preview is None: encode(Video(ep["n"]), out)
     d = ("6 fictional kingdoms start with exactly the same amount of land. Wars, plagues and golden ages decide who owns the island in year 1000. Pick your color in the first 2 seconds – did it win? Comment your color! 👇\n\n"
          "All worlds and kingdoms are fictional and randomly simulated by Pick A Kingdom.\n\n#shorts #simulation #mapsimulation #kingdoms #pickacolor")
