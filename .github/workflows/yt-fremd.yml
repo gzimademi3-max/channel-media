@@ -1,0 +1,35 @@
+name: Fremde Shorts
+on:
+
+  workflow_dispatch: {}
+permissions: {contents: write}
+concurrency: {group: yt-fremd, cancel-in-progress: false}
+jobs:
+  zahlen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, filter: "blob:none", sparse-checkout: "tools\nlager", fetch-depth: 1}
+      - name: Zahlen holen
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKEN_TRACKBALL: ${{ secrets.YT_TOKEN_TRACKBALL }}
+          YT_TOKEN_BOUNCE: ${{ secrets.YT_TOKEN_BOUNCE }}
+          YT_TOKEN_PIXELCUT: ${{ secrets.YT_TOKEN_PIXELCUT }}
+          YT_TOKEN_KINGDOM: ${{ secrets.YT_TOKEN_KINGDOM }}
+          YT_TOKEN_COUNTRY: ${{ secrets.YT_TOKEN_COUNTRY }}
+          YT_TOKEN_MARBLE: ${{ secrets.YT_TOKEN_MARBLE }}
+          YT_TOKEN_SPOTIT: ${{ secrets.YT_TOKEN_SPOTIT }}
+          YT_TOKEN_TWOPATHS: ${{ secrets.YT_TOKEN_TWOPATHS }}
+          YT_TOKEN_BRAINWEATHER: ${{ secrets.YT_TOKEN_BRAINWEATHER }}
+          YT_TOKEN_WHICHISMORE: ${{ secrets.YT_TOKEN_WHICHISMORE }}
+        run: python3 tools/yt_fremd.py tools/fremd/ids.txt neu/fremd/hooks_2026-12-21.json
+      - name: Ergebnis ablegen
+        if: always()
+        run: |
+          [ -d neu ] || exit 0
+          git config user.name upload-bot; git config user.email bot@users.noreply.github.com
+          rm -rf st; if git ls-remote --exit-code --heads origin yt-status >/dev/null; then git fetch -q --depth 1 origin yt-status; git worktree add -q st FETCH_HEAD; else git worktree add -q --detach st; cd st; git checkout -q --orphan yt-status; git rm -rfq .; cd ..; fi
+          cp -r neu/. st/; cd st; git add -A --sparse; git diff --cached --quiet || { git commit -qm "Stand $(date -u +%FT%H:%M)"; git push -q origin HEAD:refs/heads/yt-status; }
