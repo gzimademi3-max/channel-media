@@ -76,6 +76,9 @@ class Race:
         self.__dict__.update(best[1]); self.k = k; self.score = best[0]
 
 
+HOOK = False  # 21.12.2026 Hook-Test: erste ~1,4 s grosse Kugelreihe + «PICK ONE / DON'T SWITCH!» statt kleiner Rangliste (nur wenn ep["hook"])
+
+
 class Video:
     def __init__(self, n):
         self.n = n; self.r = r = Race(n); self.col = [c for _, c in MARB]; self.T0 = 0.0; self.SL0 = r.tw - .42; self.SLX = 2.1       # Zeitlupe auf den letzten Metern
@@ -189,14 +192,25 @@ class Video:
         if self.slot is None or t < .02: self.slot = {i: float(j) for j, i in enumerate(rank)}; self.th = t
         a = 1 - math.exp(-max(0, min(.2, t - self.th)) * 9); self.th = t
         for j, i in enumerate(rank): self.slot[i] += (j - self.slot[i]) * a
+        # Hook: bis 1,0 s stehen die 6 Kugeln gross in einer Reihe (kein Panel, keine Zahlen), 1,0-1,45 s fliegen sie in die Rangliste; e = 0 gross .. 1 normale Anzeige
+        e = 1.0
+        if HOOK and t < 1.45: e = C.clamp((t - 1.0) / .45); e = e * e * (3 - 2 * e)
+        if HOOK and t < .02: self.h0 = {i: j for j, i in enumerate(rank)}      # feste Plaetze in der grossen Reihe (Reihenfolge von Bild 1)
         if t < self.tf + .25:
-            K.panel(f, 40, 150, W - 40, 330, 40, .38); pw = (W - 130) / r.k
-            for j in range(r.k): K.put(f, str(j + 1), 40, (255, 225, 90) if j == 0 else (235, 238, 250), 302, 3, 1 if j < r.k - len(out) else .25, 1, 65 + pw * (j + .5))
+            pw = (W - 130) / r.k
+            if e > .01:
+                K.panel(f, 40, 150, W - 40, 330, 40, .38 * e)
+                for j in range(r.k): K.put(f, str(j + 1), 40, (255, 225, 90) if j == 0 else (235, 238, 250), 302, 3, (1 if j < r.k - len(out) else .25) * e, 1, 65 + pw * (j + .5))
             for i in sorted(range(r.k), key=lambda i: -self.slot[i]):
-                x = 65 + pw * (self.slot[i] + .5); K.blit(f, self.big[i], x, 222, .28 if i in out else 1, .5 if i in out else .52)
+                x = 65 + pw * (self.slot[i] + .5)
+                if e < 1:                                    # grosse Reihe: 164 px je Kugel, leichte Welle, damit ab Bild 1 Bewegung da ist
+                    j = getattr(self, "h0", self.slot)[i]; K.blit(f, self.big[i], (W / 2 + (j - 2.5) * 172) * (1 - e) + x * e, (478 - 16 * abs(math.sin(t * 6.5 - j * .55))) * (1 - e) + 222 * e, 1, .82 + (.52 - .82) * e); continue
+                K.blit(f, self.big[i], x, 222, .28 if i in out else 1, .5 if i in out else .52)
                 if i in out: cv2.line(f, (int(x - 30), 192), (int(x + 30), 252), (255, 60, 70), 9, cv2.LINE_AA); cv2.line(f, (int(x + 30), 192), (int(x - 30), 252), (255, 60, 70), 9, cv2.LINE_AA)
         Wt = (255, 255, 255)
-        if t < 2.5: a = C.clamp((2.5 - t) / .35); K.put(f, "PICK A COLOR!", 128, Wt, 430, 8, a, 1 + .03 * math.sin(t * 9)); K.put(f, "Last place is OUT", 74, (255, 225, 80), 548, 6, a)
+        if HOOK and t < 2.5:                                 # ein grosses Element + klare Aufgabe (Hook-Studie 21.12.: «PICK ONE – DON'T SWITCH»), kein Countdown
+            a = C.clamp((2.5 - t) / .35); K.put(f, "PICK ONE", 210, Wt, 262, 10, 1 - e, 1 + .03 * math.sin(t * 9)); K.put(f, "DON'T SWITCH!", 132, (255, 225, 80), 678 + (430 - 678) * e, 8, a, 1 + .03 * math.sin(t * 9 + 1)); K.put(f, "Last place is OUT", 74, Wt, 548, 6, a * C.clamp((t - 1.4) / .2))
+        elif t < 2.5: a = C.clamp((2.5 - t) / .35); K.put(f, "PICK A COLOR!", 128, Wt, 430, 8, a, 1 + .03 * math.sin(t * 9)); K.put(f, "Last place is OUT", 74, (255, 225, 80), 548, 6, a)
         for i, o in r.outs.items():
             d = t - self.vt(o)
             if 0 <= d < 1.4 and t < self.tf: K.put(f, f"{MARB[i][0]} IS OUT!", 108, self.col[i], 440, 8, C.clamp((1.5 - d) / .25), 1 + .25 * math.exp(-d * 12), maxw=840)
@@ -226,7 +240,8 @@ TITLES[1] = "The Lead Keeps Changing – Pick A Color 😱"
 
 
 def make(ep, out, preview=None):
-    K.merke(ep)
+    global HOOK
+    K.merke(ep); HOOK = bool(ep.get("hook"))
     if preview is None: K.render(Video(ep["n"]), out)
     d = "6 marbles drop through pegs, ramps, spinners and bumpers – and last place is out at every red line. Pick your color in the first 2 seconds – did your marble win? Comment your color! 👇\n\nAll races are computer physics simulations made by Pick A Marble.\n\n#shorts #marblerace #marblerun #pickacolor #simulation"
     return {"title": TITLES[(ep["n"] + ep.get("tshift", 0)) % len(TITLES)] + " #shorts", "description": d, "tags": ["marble race", "marble run", "pick a color", "marble simulation", "satisfying", "race"], "kids": "no"}
