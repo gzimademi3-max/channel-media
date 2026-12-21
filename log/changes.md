@@ -170,3 +170,7 @@ Anlass: Studio zeigt Spot It > 60 % «bis zum Ende angesehen», alle anderen kna
 Änderung (kingdom_relief.py, nur wenn ep["hook"]): erste 2,1 s ohne Rangliste und ohne Meldungen, Farbnamen gross auf der Karte, Countdown 3-2-1 unter «PICK A COLOR!». Danach unverändert.
 Getestet: Kingdom 21.12. 17:00 UTC (0011) und 21:30 UTC (0026) in Postiz ersetzt (log/scheduled.json "test": "hook1").
 Auswertung: Nutzer schaut in Studio «bis zum Ende angesehen vs. weggewischt» nach einigen Stunden; Vergleich mit den Kingdom-Shorts ohne Test (heute 47,6 %). Besser -> auf alle Kingdom-Slots und Prinzip auf andere Kanäle übertragen.
+
+## 21.12.2026 19:30 Hook-Studie (Nutzer: «schau dir 500–1000 Shorts aus unseren Nischen an»)
+968 fremde Shorts, 636 ausgewertet (erstes Bild via i.ytimg.com frame0.jpg, freigegeben vom Nutzer; Zahlen via Workflow yt-fremd.yml / tools/yt_fremd.py, videos.list mit eigenem Token). Ergebnis: Projekt-Doc claude/hook-studie-2026-12-21.md, Daten log/hooks/.
+Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen statt erfundener, Frage als Herausforderung. Unser Neon-Spiel-UI-Stil ähnelt dem schwächsten Viertel. Tests je ein Kanal nacheinander, Nutzer entscheidet.
