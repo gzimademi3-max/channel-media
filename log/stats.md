@@ -449,3 +449,7 @@ Engpass: Abos (ca. 1 pro 2'100 Aufrufe) und fehlende Wiedergabestunden, nicht nu
 - Frage im Titel: 1.09 vs. 0.91 ohne Frage. Der Rohvergleich (901 vs. 350) übertreibt stark, weil die starken Kanäle mehr Fragen nutzen. Hilft v. a. bei Pixel Cut, Country, Which Is More; nicht bei Kingdom/Marble. n = 2–4 pro Gruppe, also Hypothese.
 - Mittag 1.11 vs. Abend 0.75. Nicht sauber trennbar, weil mittags teils die alte Version läuft. Test: auf 2 Kanälen Versionen zwischen den Slots tauschen.
 - Zahl im Titel: kein Effekt (1.00 vs. 1.04).
+
+### 21.12.2026 Warum läuft Spot It besser? (Frage Nutzer)
+Stand 16:13 UTC: Median Spot It 4'780 pro Short (19.–21.12., n 6) gegen ~900–1'200 der anderen Spielkanäle. Herkunft bei ALLEN Kanälen 95–98 % Shorts-Feed (keine Suche, keine Abonnenten) -> der Unterschied kommt von der Ausspielung im Feed. Likes/1000 5,8 (andere 3,4–5,0). Einziger Spot-It-Short mit Analyse (18.12.): Start 43 %, gesehen 86 %, 1,25 Abos/1000. Analytics hinken ~2 Tage nach.
+NACHHOLEN (Abendlauf oder 23.12.): sobald zahlen/<Tag>.json Analyse für Spot It 19.–21.12. hat, Start-Quote, gesehen %, Halten 9s/4s, Teilen und Abos/1000 gegen Track The Ball und Pixel Cut vergleichen und dem Nutzer melden. yt_stats.py liefert jetzt pro Kanal auch "herkunft", "tage" (inkl. shares) und "teilen".
