@@ -837,11 +837,12 @@
  {
   "channel": "brainweather",
   "file": "media/brainweather_0015.mp4",
-  "date": "2026-12-22T18:00:00Z",
+  "date": "REPLACED-2026-12-22T18:00:00Z",
   "title": "7-Day Challenge: Walk 20 Minutes – Comment Day 1 🚶 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/20/92ee073fcf6c5e410a7cd553b8306105a.mp4",
   "moved_from": "2026-12-16T12:20:00Z",
-  "rr": "2026-12-20 harter Schnitt"
+  "rr": "2026-12-20 harter Schnitt",
+  "test": "ersetzt durch figur (21.12.), kann später wieder geplant werden"
  },
  {
   "channel": "jarworld",
@@ -870,11 +871,12 @@
  {
   "channel": "whichismore",
   "file": "media/whichismore_0033.mp4",
-  "date": "2026-12-22T16:00:00Z",
+  "date": "REPLACED-2026-12-22T16:00:00Z",
   "title": "Which Is More? Insects – 3 Seconds Each ⏱️ #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/20/c10f699ff02af8b3c832edc7e87819b101.mp4",
   "ab": "new",
-  "rr": "2026-12-20 neues Thema statt Wiederholung"
+  "rr": "2026-12-20 neues Thema statt Wiederholung",
+  "test": "ersetzt durch figur (21.12.), kann später wieder geplant werden"
  },
  {
   "channel": "marble",
@@ -1929,10 +1931,11 @@
  {
   "channel": "twopaths",
   "file": "media/twopaths_0027.mp4",
-  "date": "2026-12-22T16:30:00Z",
+  "date": "REPLACED-2026-12-22T16:30:00Z",
   "title": "Spending a $500 Raise vs Investing It After 30 Years 😳 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/20/ed910e12b7ab583ad26e18468fc3d9758.mp4",
-  "rr": "2026-12-20 harter Schnitt"
+  "rr": "2026-12-20 harter Schnitt",
+  "test": "ersetzt durch figur (21.12.), kann später wieder geplant werden"
  },
  {
   "channel": "country",
@@ -4577,5 +4580,32 @@
   "date": "2026-12-29T22:00:00Z",
   "title": "Same Emoji, But One Is Flipped – 3 Rounds 🔍 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/21/e327b3eb902688ac1a27a93c1084c998b.mp4"
+ },
+ {
+  "channel": "whichismore",
+  "file": "media/whichismore_figur_0001.mp4",
+  "date": "2026-12-22T16:00:00Z",
+  "title": "Which Is Taller? Statue Of Liberty vs Tallest Tree 🌲 #shorts",
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/21/fe2bbed55b7647fbcec0cf75248c1626.mp4",
+  "variant": "figur",
+  "test": "figur (Antigravity-Idee), 1 von 4"
+ },
+ {
+  "channel": "twopaths",
+  "file": "media/twopaths_figur_0001.mp4",
+  "date": "2026-12-22T16:30:00Z",
+  "title": "Same Payday. Who Breathes Easier? ⚖️ #shorts",
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/21/4fae8d8e3bf7953c777b9afc37da60ae.mp4",
+  "variant": "figur",
+  "test": "figur (Antigravity-Idee), 1 von 4"
+ },
+ {
+  "channel": "brainweather",
+  "file": "media/brainweather_figur_0001.mp4",
+  "date": "2026-12-22T18:00:00Z",
+  "title": "Why It Feels Like Everyone Saw That 👀 #shorts",
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/21/fda7182a21762c4dc19a3a990967267d.mp4",
+  "variant": "figur",
+  "test": "figur (Antigravity-Idee), 1 von 4"
  }
 ]
