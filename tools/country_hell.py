@@ -3,7 +3,10 @@ Ehrliche Physik (sim2d.c); die Luecke waechst nach fester Regel, gesucht wird nu
 import math, random
 import cv2, numpy as np
 import hell, country as CO, glowkit as K, ctypes, subprocess
-subprocess.run(["gcc","-O2","-ffp-contract=off","-shared","-fPIC","-o","/home/claude/g/mix/ring.so","/home/claude/g/mix/ring.c","-lm"],check=True); RL=ctypes.CDLL("/home/claude/g/mix/ring.so")
+import os, tempfile
+_src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ring.c"); _so = os.path.join(tempfile.gettempdir(), f"ring_{int(os.path.getmtime(_src))}.so")
+if not os.path.exists(_so): _t = f"{_so}.{os.getpid()}"; subprocess.run(["gcc", "-O2", "-ffp-contract=off", "-shared", "-fPIC", "-o", _t, _src, "-lm"], check=True); os.replace(_t, _so)
+RL = ctypes.CDLL(_so)
 from glowkit import W, H, FPS, C
 CX, CY, RG, R, TH = 540, 965, 468, 67, 18; KN = 12; T_MAX = 24; SUB = 16; GRAV = 260.0; RMIN = 300; SR = 11.0
 rgt = lambda t: max(RMIN, RG - SR * t)      # Ring schrumpft gleichmaessig, feste Regel
@@ -144,4 +147,38 @@ class Video:
 
 
 
-def make(n,out): v=Video(n,{"n":n,"slot3":True}); print(sorted(round(x,2) for x in v.b.out.values()),v.b.f[v.b.win][0]); K.render(v,out)
+
+WIN = {}   # (Datum, Mittag) -> Sieger, innerhalb eines Laufs
+
+def champion(ep):
+    """Sieger der gestrigen Folge derselben Serie: aus dem Log ("winner") (wird beim Produzieren gespeichert; nie neu berechnen, das ergab falsche Sieger)"""
+    if "date" not in ep or ep.get("slot3"): return None
+    import datetime as dt, json, os
+    prev = (dt.date.fromisoformat(ep["date"][:10]) - dt.timedelta(days=1)).isoformat(); s2 = bool(ep.get("slot2"))
+    if (prev, s2) in WIN: return WIN[(prev, s2)]
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for fn in ("media/manifest.json", "log/scheduled.json"):
+        try: rows = json.load(open(os.path.join(root, fn)))
+        except FileNotFoundError: continue
+        for e in rows:
+            if e.get("channel") == "country" and e["date"].startswith(prev) and 10 <= int(e["date"][11:13]) and (int(e["date"][11:13]) < 15) == s2 and e.get("winner"): return e["winner"]
+    return None
+
+
+def make(ep, out, preview=None):
+    K.merke(ep)
+    n = ep["n"]; ep = ep if "champ" in ep else dict(ep, champ=champion(ep)); b = battle(n, ep); ser, sert, part, _ = b.ser; order = [x[0] for x in b.f]; win = order[b.win]
+    if preview is None: K.render(Video(n, ep), out)
+    if not ep.get("slot3") and "date" in ep: WIN[(ep["date"][:10], bool(ep.get("slot2")))] = win
+    em = "".join(CO.emoji(x) for x in sorted(order, key=lambda x: (x != "SWITZERLAND", order.index(x)))[:3]); names = ", ".join(x.title() for x in order)
+    if ep.get("slot3") or not part:
+        T = [f"Last Country Inside The Ring Wins 🏆 {em}", f"{b.k} Countries, 1 Gap – Who Stays In? {em}", f"Don't Fall Out! Pick Your Country {em}", f"Which Country Survives The Ring? {em}", f"Pick A Flag Before The First One Falls {em}", f"The Gap Gets Bigger… Who's Left? {em}",
+             f"Is Your Country The Last One Inside? {em}", f"{b.k} Flags, 1 Way Out – Pick Yours {em}", f"Guess The Last Flag In The Ring {em}", f"Who Falls Out First? {em}", f"Your Country vs {b.k - 1} Others In The Ring {em}", f"Pick A Country – Final 2 Is Intense {em}"]; nx = "Only the last one inside the ring wins."
+    else:
+        T = [f"{sert} Part {part}: {b.k} Flags, 1 Gap {em}", f"{sert} – Part {part} {em} Who Stays In?"]; nx = f"{sert} – Part {part}. The winner returns in Part {part + 1} tomorrow."
+        if b.champ is not None: cn = order[b.champ].title(); T = [f"Can {cn} Defend The Title? {sert} Part {part} {em}", f"{sert} Part {part}: {cn} Returns As Champion {em}"]
+    d = f"{b.k} countries in a spinning ring with one gap. Fall out and you're gone. {nx} Pick your country in the first 2 seconds and comment where it finished! 👇\n\nIn this battle: {names}.\n\nRandom computer simulation just for fun – no political meaning. Made by Pick A Country.\n\n#shorts #countryballs #flags #battleroyale #simulation"
+    return {"title": (T[(n + ep.get("tshift", 0)) % len(T)] + " #shorts")[:100], "description": d, "tags": ["country battle", "countryballs", "flag battle", "pick a country", "battle royale", "simulation"], "kids": "no", "winner": win}
+
+
+if __name__ == "__main__": K.cli(Video, lambda v: dict(sieger=v.b.f[v.b.win][0], dauer=v.dur, raus=[round(o, 1) for o in sorted(v.b.out.values())], punkte=round(v.b.score, 2)))

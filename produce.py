@@ -82,8 +82,9 @@ STYLE_FROM = "2026-12-19"
 
 # A/B aus dem Viral Radar 20.12.2026: genau 1 Slot pro Tag und Kanal läuft in der Testvariante, der Slot wandert täglich weiter.
 # Auswertung: videodb.py --report «Kanal+Variante» (rings / flip) gegen die übrigen Shorts desselben Kanals, ab ~7 Videos (ca. 04.01.2027).
-import bounce_rings, spotit_flip
-AB_TEST = {"bounce": (bounce_rings, "bounce_rings", "2026-12-28", 4), "spotit": (spotit_flip, "spotit_flip", "2026-12-28", 4)}  # Modul, Schlüssel, ab Tag, Anzahl Slots
+import bounce_rings, spotit_flip, trackball_hell
+# 22.12. (Nutzer): Bounce «rings» dunkel entfällt, die helle Fassung (bounce_hell, 22.–29.12.) ist der Test. Track The Ball «hell» 1 von 4 ab 30.12.
+AB_TEST = {"trackball": (trackball_hell, "trackball_hell", "2026-12-30", 4), "spotit": (spotit_flip, "spotit_flip", "2026-12-28", 4)}  # Modul, Schlüssel, ab Tag, Anzahl Slots
 
 def style_for(ch, day, slot):
     """(Modul, Schlüssel) im neuen Standard; bei mehreren Abläufen (Bounce) wechseln sie je Tag und Slot. AB_TEST belegt 1 Slot pro Tag."""

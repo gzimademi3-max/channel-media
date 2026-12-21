@@ -1,6 +1,7 @@
-import hell, bounce_rings as M, glowkit as K, cv2, numpy as np, math
+import hell; M=hell.kopie("bounce_rings")
+import glowkit as K, cv2, numpy as np, math
 from common import clamp
-M.BR=23
+M.BR=20; M.TRAP=50   # 22.12.: Ball groesser; TRAP mitgezogen, damit frei:gefangen bei rund 50:50 bleibt (BR 23 kam immer frei)
 class Video(M.Video):
     def __init__(s,n,k=None):
         super().__init__(n,k)
@@ -23,4 +24,7 @@ class Video(M.Video):
         if y==1500: return M.B.Video.put(s,f,x,size,col,372,st+3,a,sc)
         if x=="RINGS LEFT" or (y==1580): return
         M.B.Video.put(s,f,x,size,(255,214,70) if y==330 else col,y-28 if y<400 else y+40,st+3,a,sc)
-def make(n,out): K.render(Video(n),out,23)
+def make(ep, out, preview=None):
+    m = M.make(ep, out, preview=[])
+    if preview is None: K.render(Video(ep["n"]), out, 23)
+    return m

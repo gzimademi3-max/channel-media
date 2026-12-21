@@ -1,4 +1,5 @@
-import hell, trackball_glow as M, glowkit as K, cv2, numpy as np, math, random
+import hell; M=hell.kopie("trackball_glow")
+import glowkit as K, cv2, numpy as np, math, random
 # Ein Becher ist golden. Welcher, wird blind ausgelost (auch der mit dem Ball ist moeglich) -> kein sicherer Hinweis.
 class Video(M.Video):
     def __init__(s,n):
@@ -20,4 +21,7 @@ class Video(M.Video):
         K.blit,K.put=b,p
         try: return super().frame(t)
         finally: K.blit,K.put=c0,p0
-def make(n,out): K.render(Video(n),out)
+def make(ep, out, preview=None):
+    m = M.make(ep, out, preview=[])
+    if preview is None: K.render(Video(ep["n"]), out)
+    return m

@@ -12,7 +12,7 @@ W, H, FPS, DUR = 1080, 1920, 30, 18.3  # 20.12. Nutzer: harter Schnitt max ~1.3 
 G, PX = 160, 6; MS = G * PX; MX, MY = 60, 590; SIM = int(17.0 * FPS); END = SIM / FPS; K = 6; OFF = 2.0  # 20.12. Nutzer: Video startet mitten in der Action (Simulationsjahr ~118), Overlays laufen in Videozeit
 COLS = {"Red": (232, 62, 72), "Orange": (248, 140, 40), "Yellow": (246, 208, 52), "Green": (58, 196, 100), "Teal": (36, 200, 206), "Blue": (64, 122, 246), "Purple": (168, 88, 240), "Pink": (246, 104, 176), "White": (232, 236, 240)}
 SETS = [["Red", "Blue", "Yellow", "Green", "Purple", "Orange"], ["Teal", "Pink", "Yellow", "Red", "Blue", "White"], ["Orange", "Purple", "Green", "White", "Blue", "Pink"], ["Red", "Teal", "Yellow", "Purple", "Orange", "Blue"]]
-SEA = [((14, 46, 78), (6, 20, 40), (70, 196, 214)), ((10, 62, 66), (4, 24, 32), (104, 226, 196)), ((34, 34, 84), (12, 12, 36), (126, 160, 250)), ((16, 40, 56), (6, 14, 24), (120, 200, 230))]
+SEA = [((120,206,240),(52,140,206),(196,246,240)),((176,216,244),(98,158,214),(226,246,255)),((140,196,246),(70,120,206),(206,236,255)),((186,206,246),(108,130,206),(230,236,255))]
 EVENTS = {"PLAGUE": (.35, .75), "CIVIL WAR": (.45, .8), "GOLDEN AGE": (1.9, 1.15), "GREAT GENERAL": (2.2, 1.35)}   # Staerke, Groesse der Feldzuege
 
 

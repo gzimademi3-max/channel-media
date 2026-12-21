@@ -1,4 +1,5 @@
-import hell, marble_glow as M, glowkit as K, cv2, numpy as np
+import hell; M=hell.kopie("marble_glow")
+import glowkit as K, cv2, numpy as np
 P=[((218,230,242),(146,172,204),[(20,110,240),(120,60,230),(230,30,120),(240,120,0)]),((240,230,212),(200,176,138),[(0,150,120),(20,110,230),(120,70,220),(220,50,110)])]
 class Video(M.Video):
     def __init__(s,n):
@@ -13,4 +14,7 @@ class Video(M.Video):
         K.put=p
         try: return super().frame(t)
         finally: K.put=p0
-def make(n,out): v=Video(n); print({M.MARB[i][0]:round(o,1) for i,o in v.r.outs.items()}); K.render(v,out)
+def make(ep, out, preview=None):
+    m = M.make(ep, out, preview=[])
+    if preview is None: K.render(Video(ep["n"]), out)
+    return m
