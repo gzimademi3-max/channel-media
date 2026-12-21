@@ -180,9 +180,14 @@ def main():
                 meta = mod.make(ep, os.path.join(ROOT, fn))
                 # avoid repeating a title used in the last 14 days (scheduled log + this run)
                 recent = {e["title"] for e in load("log/scheduled.json", []) if e.get("date", "") >= (day - dt.timedelta(days=14)).isoformat()} | {e["title"] for e in man}
+                kern = lambda x: "".join(c for c in x.lower() if c.isalnum())      # 22.12.: gleicher Text mit anderen Flaggen/Emojis gilt auch als doppelt
+                alle = recent; recent = {kern(x) for x in recent}
                 sh = 0
-                while meta["title"] in recent and sh < 90:
+                while kern(meta["title"]) in recent and sh < 90:
                     sh += 1; meta = mod.make(dict(ep, tshift=sh), "/tmp/_meta_only", preview=[])
+                if kern(meta["title"]) in recent:                                    # Titelvorrat erschöpft (kommt bei Bounce vor): wenigstens nicht wörtlich gleich
+                    sh = 0
+                    while meta["title"] in alle and sh < 90: sh += 1; meta = mod.make(dict(ep, tshift=sh), "/tmp/_meta_only", preview=[])
                 man.append(dict(channel=ch, integration=pid, file=fn, url=RAW + fn, date=when.strftime("%Y-%m-%dT%H:%M:00Z"), **meta))
                 state[sk] = i + 1
                 print("rendered", fn, meta["title"])
