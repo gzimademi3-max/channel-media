@@ -196,3 +196,5 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 
 - 22.12.2026 18:00 (Nutzer: «Spot It läuft zu gut, um es für Tests zu nutzen», Absage bestätigt): Test «flip» abgesagt. produce.py AB_TEST ohne spotit. Zwei geplante flip-Shorts (28.12. 09:00 und 29.12. 22:00 UTC) in Postiz durch spotit_glow_0041 und _0042 ersetzt, alte Posts gelöscht, im Log als REPLACED. Regel in log/regeln.md Abschnitt 4.
 - 2026-12-22 18:50 Auftrag 013 (Weggewischt-Zahlen, log/weggewischt_2026-12-22.csv): Befunde in log/regie.md Abschnitt 5. Which-Is-More-Schriftfehler (Stonehenge) seit 19.12. behoben, geprüft. VORSCHLAG an Nutzer, wartet auf Ja: The Bounce Lab ab 30.12. 2x wächst, 1x verdoppelt, 1x Ringe pro Tag. Bis zum Ja nichts ändern.
+
+- 2026-12-22 19:10 ÄNDERUNGSPAUSE bis und mit 06.01.2027 (Nutzer: «ja mach das, wir ändern nix mehr»): log/regeln.md Abschnitt 0, geht allem vor. Betrifft auch die Aufgaben vom 23.12. 22:30 und 24.12. 18:20: nur Zahlen melden, nichts bauen, ersetzen oder zusätzlich produzieren. Auftrag 013 (Bounce-Mischung) abgelehnt. Track The Ball «hell» in produce.py auf 07.01. verschoben. Geplante Posts unverändert.

@@ -2,6 +2,18 @@
 
 Gilt vor allen älteren Angaben in log/stats.md, vor «jeden Abend»-Texten und vor den Aufgaben-Texten. Neue Entscheide des Nutzers HIER eintragen (mit Datum) und Überholtes hier ersetzen, nicht anhängen. log/stats.md ist das Zahlen-Protokoll, log/changes.md das Änderungs-Protokoll.
 
+## 0. ÄNDERUNGSPAUSE BIS UND MIT 06.01.2027 (Nutzer 22.12.2026, 19:07: «ja mach das, wir ändern nix mehr») – geht ALLEN anderen Abschnitten, Aufgaben-Texten und offenen Vorschlägen vor
+Grund: Seit dem 19.12. wurden Look, Länge, Einstieg und Anzahl gleichzeitig geändert, dazu die YouTube-Störung. Was wirkt, ist nicht mehr trennbar.
+- VERBOTEN: neue Tests, neue Formate, Änderungen an Generatoren, Stil, Länge, Einstieg, Titelart, Uhrzeiten oder Anzahl, Umbenennen oder Ersetzen von Kanälen, Schritte aus «SCHNELLER PRODUZIEREN». Der Sonntagslauf (27.12., 03.01.) und Viral Radar sammeln nur Ideen, sie bauen nichts ein.
+- LÄUFT WEITER: tägliche Produktion im heutigen Stil (Abschnitt 4), Prüfung, Berichte, Instagram, bereits in Postiz oder YouTube eingeplante Videos samt «HELL»-Test bis 29.12.
+- AUSWERTUNGEN 27.12., 30.12. und 06.01.: nur Zahlen melden. Übernehmen oder Verwerfen frühestens ab 07.01. und nur nach Ja des Nutzers.
+- TRACK THE BALL «hell» (war ab 30.12. vorgesehen, noch nichts produziert): verschoben auf frühestens 07.01. (produce.py AB_TEST).
+- FIGUREN-FORMAT: Die 3 Probevideos vom 22.12. bleiben online. Die Aufgabe vom 24.12. meldet nur Zahlen und produziert KEINE weiteren Folgen. Für Which Is More, Two Paths, Brain Weather gilt ab 24.12. Fall (c) in Abschnitt 4: altes Format, 2 pro Tag, immer nur die nächsten 3 Tage.
+- ENTSCHEID 23.12.: nur Zahlen melden, nichts ersetzen, nichts umbenennen, nicht auf 4 pro Tag erhöhen.
+- THE BOUNCE LAB: Vorschlag Auftrag 013 (weniger Ringe ab 30.12.) ist damit abgelehnt, Mischung bleibt.
+- AUSNAHMEN: echte Fehler beheben (falscher Titel, kaputtes Video, Doppelpost, Upload-Fehler) und der technische Umzug weg von Postiz (Abschnitt 9, Frist 02.01.). Dabei Inhalt, Uhrzeit und Anzahl gleich lassen.
+- NACH DER PAUSE: dem Nutzer die Zahlen je Kanal zeigen, dann höchstens EINE Änderung auf einmal, auf einem Kanal.
+
 ## 1. Rhythmus (Nutzer 20.12.2026 abends: Produktion gleichmässig verteilen, jeden Tag prüfen, nur Fehler melden, sonst bleibt es bei Mittwoch und Sonntag)
 - EINE Aufgabe, täglich 21:37 Zürich.
 - SPRACHE (Nutzer 20.12.2026): Push-Meldungen UND die Zusammenfassung am Ende jedes Laufs im Chat immer auf Deutsch, kurz und einfach. Englisch nur für Instagram-Texte, YouTube-Texte und Antwortvorschläge zu Kommentaren.

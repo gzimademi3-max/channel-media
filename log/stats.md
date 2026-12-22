@@ -401,6 +401,8 @@ Total 9 Shorts-Kanäle: 34'334 → 94'555 Aufrufe (28T), +50 Abos. Top-Shorts: P
 - Kommentare: 2 neue (Pixel Cut, Ratespiel), log/comments_2026-12-17.md.
 
 ## AKTUELLE FREQUENZ → log/regeln.md Abschnitt 1–4
+### ENTSCHEID NUTZER 22.12.2026 19:07: ÄNDERUNGSPAUSE bis und mit 06.01.2027 → log/regeln.md Abschnitt 0 (am 23.12. und 24.12. nur Zahlen melden)
+
 ### ENTSCHEID NUTZER 20.12.2026 17:09 → log/regeln.md Abschnitt 3, 4 und 7 (überall 4 Shorts pro Tag, keine langen Videos, kein «Ähnliches Video», Which Is More auf 23.12. vorgezogen, Regelkreis)
 ### DIREKT-UPLOAD OHNE POSTIZ → log/regeln.md Abschnitt 5 und 9
 ### NEUER QUALITÄTSSTANDARD → log/regeln.md Abschnitt 4
