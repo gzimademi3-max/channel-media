@@ -195,3 +195,4 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 - 2026-12-22 13:15 Einzeltest Querverweise: Short 1OMy6k9Cd-I einmal erschienen, öffentlich, 176 Aufrufe nach rund 30 Min. @PickAMarbleSims ist auf der Webseite kein Link, nur Text. Querverweise bleiben aus.
 
 - 22.12.2026 18:00 (Nutzer: «Spot It läuft zu gut, um es für Tests zu nutzen», Absage bestätigt): Test «flip» abgesagt. produce.py AB_TEST ohne spotit. Zwei geplante flip-Shorts (28.12. 09:00 und 29.12. 22:00 UTC) in Postiz durch spotit_glow_0041 und _0042 ersetzt, alte Posts gelöscht, im Log als REPLACED. Regel in log/regeln.md Abschnitt 4.
+- 2026-12-22 18:50 Auftrag 013 (Weggewischt-Zahlen, log/weggewischt_2026-12-22.csv): Befunde in log/regie.md Abschnitt 5. Which-Is-More-Schriftfehler (Stonehenge) seit 19.12. behoben, geprüft. VORSCHLAG an Nutzer, wartet auf Ja: The Bounce Lab ab 30.12. 2x wächst, 1x verdoppelt, 1x Ringe pro Tag. Bis zum Ja nichts ändern.

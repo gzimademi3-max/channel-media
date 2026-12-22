@@ -50,6 +50,10 @@ Kernaussage in einem Satz → Hook-Karte → Szenen mit Zeit, Bild, Bewegung, Fa
 | Helle Bühne statt dunkel | offen, Test läuft (Marble/Bounce 27.12., Kingdom/Country 30.12.) |
 | Figuren mit Alltagslage | offen, je 1 Probevideo am 22.12., Prüfung 24.12. |
 | Goldener Becher als Falle | offen, ab 30.12. |
+| The Bounce Lab: «Ball wächst» wird seltener weggewischt als «Ringe ausbrechen» | belegt im alten Stil (Zahlen 22.12.): 51 % (10 Shorts, 49–54 %) gegen 61 % (14 Shorts, 54–72 %), Zufall praktisch ausgeschlossen; Median Aufrufe 1'428 gegen 1'304. Claude und Antigravity unabhängig |
+| Two Paths: Alltagsthemen (Gym, Handy, Kaffee) besser als abstrakte Geldthemen | Hinweis: 58 % gegen 69 % weggewischt, nur 5 und 6 Shorts |
+| Country: «Europe Battle Royale» besser als «World Flag Cup» | unsicher: 55 % gegen 63 %, 9 und 8 Shorts, kann Zufall sein |
+| Marble verliert zwischen Sekunde 4 und 6 am meisten (22 Punkte) | gemessen, alter Stil. Dieser Knick kommt überall vor, bei Marble am stärksten. Früheres Aus läuft als Test (HELL) |
 
 ## 6. Vorrat an Ideen
 Noch nicht gebaut: Brain Weather Turm (Perfektionismus) und Regiepläne 001_b_v2 bis e; Two Paths Tank, Brücke, Rucksack; Marble Glasbrücke; Country Titelverteidiger im Fokus; Kingdom kleinstes Reich greift an; Track The Ball Vorschau auf Level 3; Bounce Riss bei jedem Treffer; Spot It genauer Suchhinweis.
