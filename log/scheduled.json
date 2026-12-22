@@ -4357,7 +4357,7 @@
  {
   "channel": "spotit",
   "file": "media/spotit_flip_0000.mp4",
-  "date": "2026-12-28T09:00:00Z",
+  "date": "REPLACED-2026-12-28T09:00:00Z",
   "title": "One Emoji Is Turned – Find It In 5 Seconds 👀 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/20/8573d107872b9b93353f03de97f5458e0.mp4"
  },
@@ -4609,7 +4609,7 @@
  {
   "channel": "spotit",
   "file": "media/spotit_flip_0001.mp4",
-  "date": "2026-12-29T22:00:00Z",
+  "date": "REPLACED-2026-12-29T22:00:00Z",
   "title": "Same Emoji, But One Is Flipped – 3 Rounds 🔍 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/21/e327b3eb902688ac1a27a93c1084c998b.mp4"
  },
@@ -4902,5 +4902,19 @@
   "title": "119 Rings, 1 Ball – Does It Get Out? 🌀 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/21/f9790dd6b80994feac6e7cb88ed4d48d.mp4",
   "test": "hell"
+ },
+ {
+  "channel": "spotit",
+  "file": "media/spotit_glow_0041.mp4",
+  "date": "2026-12-28T09:00:00Z",
+  "title": "The Answer Is Right In Front Of You 🔍 #shorts",
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/22/62d08bdbc9ee5ae627ad9f41a25e8158.mp4"
+ },
+ {
+  "channel": "spotit",
+  "file": "media/spotit_glow_0042.mp4",
+  "date": "2026-12-29T22:00:00Z",
+  "title": "Beat Round 3 If You Can ⏱️ #shorts",
+  "path": "https://postiz.pickasim.tech/uploads/2026/12/22/28f7b0d9ef66a72642f72f93618f426b.mp4"
  }
 ]
