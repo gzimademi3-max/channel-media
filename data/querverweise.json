@@ -1,0 +1,13 @@
+{
+ "hinweis": "Nutzer 22.12.2026: @-Hinweis auf einen passenden Kanal in der Beschreibung neu produzierter Shorts. aktiv=false schaltet alles aus. Handles am 22.12. geprüft.",
+ "aktiv": false,
+ "zeilen": {
+  "country": ["Next, pick your kingdom: @PickAKingdom", "Your country is out? Try a whole kingdom: @PickAKingdom", "Like picking a side? 1,000 years of kingdoms: @PickAKingdom"],
+  "kingdom": ["Next, pick your marble: @PickAMarbleSims", "Think you pick well? Try a marble race: @PickAMarbleSims", "Same question, faster answer – marble races: @PickAMarbleSims"],
+  "marble": ["Next, pick your country: @PickACountrySims", "Your marble lost? Try a flag battle: @PickACountrySims", "Like picking a side? Flag battles: @PickACountrySims"],
+  "bounce": ["Next, follow the ball under the cups: @TrackTheBallGame", "Can you track a ball too? @TrackTheBallGame"],
+  "trackball": ["Next, can the ball escape the rings? @TheBounceLabSims", "More balls, no cups: @TheBounceLabSims"],
+  "pixelcut": ["Good eyes? Find the odd emoji: @SpotItFastGame-h9w", "Next eye test: @SpotItFastGame-h9w"],
+  "spotit": ["Next, guess the picture cut by cut: @PixelCutSims", "Good eyes? Guess the hidden picture: @PixelCutSims"]
+ }
+}

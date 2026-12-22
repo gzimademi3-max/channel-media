@@ -96,6 +96,13 @@ def load(p, default):
     try: return json.load(open(os.path.join(ROOT, p)))
     except FileNotFoundError: return default
 
+def querverweis(ch, i, text):
+    """@-Hinweis auf einen passenden Kanal, direkt nach dem ersten Absatz (data/querverweise.json, Nutzer 22.12.2026)"""
+    q = load("data/querverweise.json", {}); z = q.get("zeilen", {}).get(ch)
+    if not q.get("aktiv") or not z or "@" in text: return text
+    kopf, _, rest = text.partition("\n")
+    return f"{kopf}\n\n{z[i % len(z)]}\n{rest}"
+
 def episode(ch, i, slot2=False):
     if ch == "brainweather":
         # 13.12. (Nutzer): Mittag (slot2) = 1%-Test aus brainweather_mid.json, Abend = 7-Day Challenge aus brainweather.json
@@ -188,6 +195,7 @@ def main():
                 if kern(meta["title"]) in recent:                                    # Titelvorrat erschöpft (kommt bei Bounce vor): wenigstens nicht wörtlich gleich
                     sh = 0
                     while meta["title"] in alle and sh < 90: sh += 1; meta = mod.make(dict(ep, tshift=sh), "/tmp/_meta_only", preview=[])
+                meta["description"] = querverweis(ch, i, meta["description"])
                 man.append(dict(channel=ch, integration=pid, file=fn, url=RAW + fn, date=when.strftime("%Y-%m-%dT%H:%M:00Z"), **meta))
                 state[sk] = i + 1
                 print("rendered", fn, meta["title"])
