@@ -1,0 +1,71 @@
+{
+ "modell": "gemini-3.8-flash",
+ "ende": "STOP",
+ "sekunden": 58,
+ "verbrauch": {
+  "promptTokenCount": 6258,
+  "candidatesTokenCount": 926,
+  "totalTokenCount": 10878,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 5925
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 333
+   }
+  ],
+  "thoughtsTokenCount": 3694,
+  "serviceTier": "standard"
+ },
+ "antwort": {
+  "aufgabe": "Es handelt sich um ein Formen-Zuordnungsspiel ('WHICH PIECE FITS?'). Oben wird eine Aussparung gezeigt, unten drei Teile (A, B, C). Man muss erkennen, welches Teil exakt in die Aussparung passt. Das Spielprinzip ist ab Bild 1 bis Sekunde 2 sofort verständlich.",
+  "runden": [
+   {
+    "runde": 1,
+    "eigene_loesung": "B (4 Blöcke: 3 oben, 1 unten links; passt ohne Drehung direkt in die Form)",
+    "video_zeigt": "B FITS! Did you see it?",
+    "stimmt": "ja"
+   },
+   {
+    "runde": 2,
+    "eigene_loesung": "A (5 Blöcke in L-Form; passt nach 90-Grad-Drehung im Uhrzeigersinn exakt)",
+    "video_zeigt": "A FITS! Turned, but it fits!",
+    "stimmt": "ja"
+   },
+   {
+    "runde": 3,
+    "eigene_loesung": "Keines (A besteht zwar aus 6 Blöcken in zwei versetzten 3er-Reihen, ist aber achsensymmetrisch gespiegelt und kann durch reine 2D-Drehung nicht eingepasst werden)",
+    "video_zeigt": "A FITS! Mirror image? Trap!",
+    "stimmt": "nein"
+   }
+  ],
+  "fehler": [
+   {
+    "sekunde": "11.500",
+    "was": "Leeres Spielfeld / Grafik-Glitch: Bei 11.500 verschwinden die Karte und alle Optionen für mehrere Frames komplett und ploppen bei 11.750 schlagartig auf.",
+    "aenderung": "Einen flüssigen Übergang animieren oder die Grafikelemente von Runde 3 ohne leeren Frame direkt einblenden."
+   },
+   {
+    "sekunde": "18.250",
+    "was": "Unfairer Regelfehler: Teil A wird gespiegelt, um zu passen ('Mirror image? Trap!'). In 2D-Formenrätseln ist Spiegeln ohne vorherige Ankündigung frustrierend und mathematisch falsch.",
+    "aenderung": "Ein Teil verwenden, das durch echte 2D-Drehung passt, statt einer unfairen Spiegelfalle."
+   },
+   {
+    "sekunde": "19.500",
+    "was": "Unsauberes Outro: Die Abfrage 'HOW MANY? 1/3 2/3 3/3' wird halbtransparent über das abgedunkelte Spielfeld von Runde 3 gelegt.",
+    "aenderung": "Das Spielfeld im Hintergrund komplett ausblenden oder einen aufgeräumten Endscreen verwenden."
+   }
+  ],
+  "tempo": "Das Tempo ist uneinheitlich: Runde 1 hat nur 4 Sekunden Countdown (etwas hektisch), Runde 2 hat 6 Sekunden und Runde 3 sogar 7 Sekunden. Einheitliche 5 Sekunden Bedenkzeit pro Runde wären deutlich stimmiger.",
+  "wegwischen": "Am ehesten bei Sekunde 11.500 (aufgrund des leeren Bildschirms, der wie ein Absturz wirkt) oder bei Sekunde 18.250 aus Frust über die Spiegelfalle, da kein Teil legitim passte.",
+  "urteil": "FREIGEBEN MIT ÄNDERUNGEN",
+  "aenderungen": [
+   "Grafik-Loch bei Sekunde 11.500 entfernen, sodass keine leeren Frames ohne Spielbrett entstehen.",
+   "Runde 3 durch ein lösbares Teil ersetzen, das durch 2D-Drehung passt (keine unangekündigte Spiegelung).",
+   "Timer-Länge pro Runde vereinheitlichen (z. B. konstant 5 Sekunden Bedenkzeit)."
+  ]
+ },
+ "fehler": []
+}

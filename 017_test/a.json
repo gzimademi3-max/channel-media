@@ -1,0 +1,68 @@
+{
+ "modell": "gemini-3.8-flash",
+ "ende": "STOP",
+ "sekunden": 43,
+ "verbrauch": {
+  "promptTokenCount": 6041,
+  "candidatesTokenCount": 780,
+  "totalTokenCount": 8298,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 333
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 5708
+   }
+  ],
+  "thoughtsTokenCount": 1477,
+  "serviceTier": "standard"
+ },
+ "antwort": {
+  "aufgabe": "Es geht darum zu erkennen bzw. zu schätzen, auf welcher Seite (LEFT oder RIGHT) sich mehr Objekte befinden. Die Aufgabe ist ab Bild 1 durch die deutliche Überschrift 'WHICH HAS MORE?' und die zwei geteilten Felder sofort verständlich.",
+  "runden": [
+   {
+    "runde": 1,
+    "eigene_loesung": "RIGHT (Links: 16 Sterne, Rechts: 20 Sterne)",
+    "video_zeigt": "RIGHT WINS! 20 vs 16",
+    "stimmt": "ja"
+   },
+   {
+    "runde": 2,
+    "eigene_loesung": "LEFT (Links: 35 Geschenke, Rechts: 28 Geschenke)",
+    "video_zeigt": "LEFT WINS! 35 vs 28",
+    "stimmt": "ja"
+   },
+   {
+    "runde": 3,
+    "eigene_loesung": "RIGHT (Links: 46 Sterne, Rechts: 50 Sterne)",
+    "video_zeigt": "RIGHT WINS! 50 vs 46",
+    "stimmt": "ja"
+   }
+  ],
+  "fehler": [
+   {
+    "sekunde": "04.000",
+    "was": "Kurzer visueller Leerlauf/Flackern im Kopfbereich bei 04.00, 10.00 und 17.50: Die Titelzeile verschwindet für ca. 0,25 Sekunden komplett, bevor die Banner '... WINS!' einblenden.",
+    "aenderung": "Übergang nahtlos animieren, sodass die Gewinnanzeige direkt den Fragetext ersetzt."
+   },
+   {
+    "sekunde": "19.000",
+    "was": "Der Endscreen mit der Frage 'HOW MANY? 1/3 2/3 3/3' steht nur für etwa 0,7 Sekunden, was viel zu kurz zum Lesen und Reagieren ist.",
+    "aenderung": "Die Endcard um mindestens 1,5 bis 2 Sekunden verlängern."
+   }
+  ],
+  "tempo": "Das Tempo der Runden 1 und 2 ist gut. Runde 3 ist mit 50 vs 46 Sternen in 6 Sekunden kaum zählbar. Die Endcard ab Sekunde 19.00 ist mit unter 1 Sekunde deutlich zu kurz.",
+  "wegwischen": "Sekunde 14.00: In Runde 3 sind 46 und 50 Sterne optisch kaum unterscheidbar, was ohne Pausieren frustriert und zum Weiterscrollen verleitet.",
+  "urteil": "FREIGEBEN MIT ÄNDERUNGEN",
+  "aenderungen": [
+   "Endcard ab Sekunde 19.00 um 1,5 bis 2 Sekunden verlängern, damit die Call-to-Action lesbar ist.",
+   "Flackern beim Verschwinden des Titels kurz vor den Ergebnis-Bannern (04.00s, 10.00s, 17.50s) beheben.",
+   "In Runde 3 den Unterschied etwas deutlicher gestalten (z. B. 42 vs 50), um faire Schätzbarkeit zu gewährleisten."
+  ]
+ },
+ "fehler": [
+  "gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+ ]
+}

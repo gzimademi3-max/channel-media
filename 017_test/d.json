@@ -1,0 +1,60 @@
+{
+ "modell": "gemini-3.8-flash",
+ "ende": "STOP",
+ "sekunden": 12,
+ "verbrauch": {
+  "promptTokenCount": 6979,
+  "candidatesTokenCount": 602,
+  "totalTokenCount": 8171,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 6646
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 333
+   }
+  ],
+  "thoughtsTokenCount": 590,
+  "serviceTier": "standard"
+ },
+ "antwort": {
+  "aufgabe": "Es geht darum vorherzusagen, in welchem Zielfach (A, B oder C) die Kugel nach dem Fall durch das Nagelbrett (Plinko) landet. Die Aufgabe ist durch den Titel 'WHERE WILL IT LAND?' und die Countdown-Leiste ab Bild 1 bis Sekunde 2 sofort verständlich.",
+  "runden": [
+   {
+    "runde": 1,
+    "eigene_loesung": "C",
+    "video_zeigt": "IT'S C! Did you pick right?",
+    "stimmt": "ja"
+   },
+   {
+    "runde": 2,
+    "eigene_loesung": "B",
+    "video_zeigt": "IT'S B! Did you pick right?",
+    "stimmt": "ja"
+   },
+   {
+    "runde": 3,
+    "eigene_loesung": "A",
+    "video_zeigt": "IT'S A! Did you pick right?",
+    "stimmt": "ja"
+   }
+  ],
+  "fehler": [
+   {
+    "sekunde": "00:00 - 00:23",
+    "was": "Die Auswahlfächer mit den Buchstaben A, B und C liegen im untersten Bildbereich (untere ca. 15-20 %), wo YouTube Shorts standardmäßig Kanalname, Beschreibung und Sound-Titel einblendet.",
+    "aenderung": "Das gesamte Spielfeld inklusive der Zielfelder A, B, C um ca. 150 bis 200 Pixel nach oben verschieben, damit die Buchstaben frei von UI-Overlays lesbar bleiben."
+   }
+  ],
+  "tempo": "Das Tempo ist insgesamt ausgewogen: 2,5 Sekunden Bedenkzeit/Countdown, ca. 2,5 Sekunden Fallanimation und ca. 1 Sekunde Auflösung pro Runde halten den Fluss aufrecht.",
+  "wegwischen": "Am ehesten ab Sekunde 06:00 bis 07:00, wenn nach der ersten Auflösung der identische Countdown für Runde 2 erneut anläuft und ungeduldige Zuschauer das Prinzip bereits verstanden haben.",
+  "urteil": "FREIGEBEN MIT ÄNDERUNGEN",
+  "aenderungen": [
+   "Zielfächer A, B und C nach oben verschieben, um Überdeckung durch YouTube-Shorts-Bedienelemente im unteren Fünftel zu vermeiden.",
+   "Bedenkzeit in Runde 2 und 3 minimal straffen (z. B. auf 2 Sekunden), um die Dynamik zu steigern."
+  ]
+ },
+ "fehler": []
+}
