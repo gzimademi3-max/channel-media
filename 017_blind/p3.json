@@ -1,0 +1,33 @@
+{
+ "modell": "gemini-3.6-flash",
+ "ende": "STOP",
+ "sekunden": 73,
+ "verbrauch": {
+  "promptTokenCount": 749,
+  "candidatesTokenCount": 252,
+  "totalTokenCount": 6281,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 89
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 660
+   }
+  ],
+  "thoughtsTokenCount": 5280,
+  "serviceTier": "standard"
+ },
+ "antwort": {
+  "details": "Das dunkle Loch besteht aus einem 2x5-Raster mit 8 Kästchen: Die obere Reihe hat 4 Kästchen links (Spalten 1–4) und die untere Reihe hat 4 Kästchen rechts (Spalten 2–5).\n\n- Teil A: Hat eine Höhe von 3 Reihen (Maße 3x4) und passt daher nicht in das 2-zeilige Loch.\n- Teil B: Hat die Maße 4x3 und passt ebenfalls von der Form und den Dimensionen her nicht.\n- Teil C: Besteht aus 5 Reihen und 2 Spalten (Maße 5x2):\n  - Reihe 1: 1 Kästchen (rechts)\n  - Reihe 2–4: jeweils 2 Kästchen\n  - Reihe 5: 1 Kästchen (links)\n\nDreht man Teil C um 90° gegen den Uhrzeigersinn, entspricht es exakt der Form des Lochs.",
+  "loesung": "C",
+  "sicherheit": "100%"
+ },
+ "fehler": [
+  "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 10h5m31.977392731s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3.8-flash\"\n            },\n            \"quotaValue\": \"20\"\n   ",
+  "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 10h4m26.878821592s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.8-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n   ",
+  "gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+  "gemini-3.6-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+ ]
+}

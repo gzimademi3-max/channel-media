@@ -1,0 +1,33 @@
+{
+ "modell": "gemini-3.6-flash",
+ "ende": "STOP",
+ "sekunden": 24,
+ "verbrauch": {
+  "promptTokenCount": 723,
+  "candidatesTokenCount": 76,
+  "totalTokenCount": 3400,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 660
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 63
+   }
+  ],
+  "thoughtsTokenCount": 2601,
+  "serviceTier": "standard"
+ },
+ "antwort": {
+  "details": "Das linke Feld enthält deutlich mehr Sterne (ca. 58 Sterne) als das rechte Feld (ca. 43 Sterne). Auf der linken Seite sind die Sterne viel engmaschiger und dichter platziert.",
+  "loesung": "LEFT",
+  "sicherheit": "100%"
+ },
+ "fehler": [
+  "gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+  "gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+  "gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+  "gemini-3.6-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+ ]
+}

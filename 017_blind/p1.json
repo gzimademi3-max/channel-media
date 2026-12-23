@@ -1,0 +1,32 @@
+{
+ "modell": "gemini-3.6-flash",
+ "ende": "STOP",
+ "sekunden": 58,
+ "verbrauch": {
+  "promptTokenCount": 551,
+  "candidatesTokenCount": 149,
+  "totalTokenCount": 9488,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 89
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 462
+   }
+  ],
+  "thoughtsTokenCount": 8788,
+  "serviceTier": "standard"
+ },
+ "antwort": {
+  "details": "Das Loch bildet ein L-förmiges Tetromino aus 4 Kästchen: eine obere Reihe aus 3 Kästchen und 1 Kästchen unten links. Teil A ist ein T-förmiges Tetromino und passt nicht. Teil B ist spiegelverkehrt aufgebaut und passt nur durch Spiegeln, was nicht erlaubt ist. Teil C besteht aus einer vertikalen 3er-Reihe links und 1 Kästchen unten rechts. Dreht man Teil C um 90 Grad im Uhrzeigersinn, entsteht exakt das gesuchte Muster mit 3 Kästchen oben und 1 Kästchen unten links.",
+  "loesung": "C",
+  "sicherheit": "hoch"
+ },
+ "fehler": [
+  "gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+  "gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+  "gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "modell": "gemini-3.8-flash",
+ "ende": "STOP",
+ "sekunden": 53,
+ "verbrauch": {
+  "promptTokenCount": 525,
+  "candidatesTokenCount": 44,
+  "totalTokenCount": 5086,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 63
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 462
+   }
+  ],
+  "thoughtsTokenCount": 4517,
+  "serviceTier": "standard"
+ },
+ "antwort": {
+  "details": "Links befinden sich 20 Sterne, rechts befinden sich 19 Sterne.",
+  "loesung": "LEFT",
+  "sicherheit": "hoch"
+ },
+ "fehler": []
+}
