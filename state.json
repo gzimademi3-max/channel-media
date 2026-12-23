@@ -22,5 +22,7 @@
  "bounce_glow2": 23,
  "bounce_rings": 10,
  "spotit_flip": 2,
- "trackball_hell": 100
+ "trackball_hell": 100,
+ "missing": 28,
+ "plinko": 28
 }
