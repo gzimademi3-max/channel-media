@@ -1,0 +1,65 @@
+{
+ "id": "017_blind",
+ "modelle": [
+  "gemini-3.8-flash",
+  "gemini-3.6-flash"
+ ],
+ "fps": 2,
+ "text": "Löse dieses Bildrätsel. Die Lösung wird im Video nicht gezeigt. Antworte auf Deutsch.",
+ "schema": {
+  "type": "OBJECT",
+  "properties": {
+   "details": {
+    "type": "STRING"
+   },
+   "loesung": {
+    "type": "STRING"
+   },
+   "sicherheit": {
+    "type": "STRING"
+   }
+  },
+  "required": [
+   "details",
+   "loesung",
+   "sicherheit"
+  ],
+  "propertyOrdering": [
+   "details",
+   "loesung",
+   "sicherheit"
+  ]
+ },
+ "aufgaben": [
+  {
+   "name": "m1",
+   "video": "m1.mp4",
+   "text": "Zwei Felder mit Gegenständen. Zähle beide Felder sorgfältig, Reihe für Reihe. loesung = LEFT oder RIGHT (wo sind mehr?), details = Anzahl links und rechts."
+  },
+  {
+   "name": "m2",
+   "video": "m2.mp4",
+   "text": "Zwei Felder mit Gegenständen. Zähle beide Felder sorgfältig, Reihe für Reihe. loesung = LEFT oder RIGHT (wo sind mehr?), details = Anzahl links und rechts."
+  },
+  {
+   "name": "m3",
+   "video": "m3.mp4",
+   "text": "Zwei Felder mit Gegenständen. Zähle beide Felder sorgfältig, Reihe für Reihe. loesung = LEFT oder RIGHT (wo sind mehr?), details = Anzahl links und rechts."
+  },
+  {
+   "name": "p1",
+   "video": "p1.mp4",
+   "text": "Oben ein dunkles Loch, unten die Teile A, B, C. Genau ein Teil passt ins Loch. Drehen ist erlaubt, Spiegeln nicht. Beschreibe das Loch und jedes Teil als Raster aus Kästchen. loesung = A, B oder C, details = Raster und Begründung."
+  },
+  {
+   "name": "p2",
+   "video": "p2.mp4",
+   "text": "Oben ein dunkles Loch, unten die Teile A, B, C. Genau ein Teil passt ins Loch. Drehen ist erlaubt, Spiegeln nicht. Beschreibe das Loch und jedes Teil als Raster aus Kästchen. loesung = A, B oder C, details = Raster und Begründung."
+  },
+  {
+   "name": "p3",
+   "video": "p3.mp4",
+   "text": "Oben ein dunkles Loch, unten die Teile A, B, C. Genau ein Teil passt ins Loch. Drehen ist erlaubt, Spiegeln nicht. Beschreibe das Loch und jedes Teil als Raster aus Kästchen. loesung = A, B oder C, details = Raster und Begründung."
+  }
+ ]
+}
