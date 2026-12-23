@@ -15,7 +15,7 @@ def git(*a): return subprocess.run(["git", *a], cwd=R, check=True, capture_outpu
 
 def stand():
     a = json.loads(G.holen(G.adresse() + "?a=stand"))
-    if a.get("version") != 2: sys.exit("FEHLER: Das Google-Programm hat noch die alte Fassung (der Nutzer muss google/Code.gs einfuegen und neu bereitstellen)")
+    if a.get("version", 0) < 3: sys.exit("FEHLER: Das Google-Programm hat noch die alte Fassung (der Nutzer muss google/Code.gs einfuegen und neu bereitstellen)")
     return a
 
 def schreiben(L, text):

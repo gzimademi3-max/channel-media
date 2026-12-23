@@ -35,8 +35,9 @@ function form_(o) { return Object.keys(o).map(function (k) { return k + '=' + en
 
 /** 3. NEU: einmal ausfuehren. Prueft Google Drive und startet den stuendlichen Lauf. Mehrfach ausfuehren schadet nicht. */
 function einrichten() {
-  const id = drive_neu_('test'); drive_inhalt_(id, [72, 97, 108, 108, 111]);
-  const ok = drive_holen_(id).length === 5; drive_weg_(id);
+  const name = '00000000000000000000_0', probe = [0, 0, 0, 24, 102, 116, 121, 112, 105, 115, 111, 109, 0, 0, 2, 0, 105, 115, 111, 109, 105, 115, 111, 50];   // sieht aus wie ein Video: Drive aendert dann den Dateityp
+  const id = drive_neu_(name); drive_inhalt_(id, probe);
+  const da = drive_liste_()[name], ok = !!da && da.size === probe.length && drive_holen_(id).length === probe.length; drive_weg_(id);
   if (!ok) throw new Error('Google Drive: Test nicht bestanden');
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'stuendlich') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('stuendlich').timeBased().everyHours(1).create();
@@ -60,7 +61,7 @@ function verbunden(e) {
 /* ---------- Web-App ---------- */
 
 function doGet(e) {
-  const a = { ok: true, version: 2, verbunden: Object.keys(KANAELE).filter(function (k) { return !!P().getProperty('TOKEN_' + k); }) };
+  const a = { ok: true, version: 3, verbunden: Object.keys(KANAELE).filter(function (k) { return !!P().getProperty('TOKEN_' + k); }) };
   if (e && e.parameter && e.parameter.a === 'stand') {
     const p = P().getProperties(); a.eingerichtet = p.EINGERICHTET || null; a.lauf = p.LAUF || null; a.pause = p.PAUSE ? new Date(Number(p.PAUSE)).toISOString() : null; a.heute = zaehler_(); a.videos = {}; a.teile = {};
     Object.keys(p).forEach(function (k) { if (k.indexOf('W_') === 0) a.videos[k.slice(2)] = JSON.parse(p[k]); });
@@ -220,7 +221,7 @@ function drive_(url, o) {
 function drive_liste_() {
   const a = {}; let seite = '';
   do {
-    const d = JSON.parse(drive_(DRIVE + '?pageSize=1000&fields=' + encodeURIComponent('nextPageToken,files(id,name,size,createdTime)') + '&q=' + encodeURIComponent("trashed = false and mimeType = 'application/octet-stream'") + (seite ? '&pageToken=' + encodeURIComponent(seite) : '')).getContentText());
+    const d = JSON.parse(drive_(DRIVE + '?pageSize=1000&fields=' + encodeURIComponent('nextPageToken,files(id,name,size,createdTime)') + '&q=' + encodeURIComponent("trashed = false and mimeType != 'application/vnd.google-apps.folder'") + (seite ? '&pageToken=' + encodeURIComponent(seite) : '')).getContentText());
     d.files.forEach(function (f) { if (/^[0-9a-f]{20}_[0-9]+$/.test(f.name)) a[f.name] = { id: f.id, size: Number(f.size || 0), seit: new Date(f.createdTime).getTime() }; }); seite = d.nextPageToken;
   } while (seite);
   return a;
