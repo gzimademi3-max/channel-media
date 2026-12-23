@@ -205,3 +205,4 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 
 - 2026-12-23 16:30 UMZUG BESCHLEUNIGT (Nutzer): lager/kanaele.json aktiv_ab=2026-12-31 für spotit, pixelcut, bounce, kingdom, marble, country (erster Tag ohne Postiz-Post). Stufen 1+2 zusammengelegt, Weg Google, Ersatz GitHub. Postiz-Posts bis 30.12. laufen aus. log/regeln.md Abschnitt 9.
 - 2026-12-23 16:33 (Nutzer: «plan einfach keine neuen mehr über Postiz ein»): Postiz ist ab sofort für neue Posts gesperrt, auch als Rückfall. log/regeln.md Abschnitt 9.
+- 2026-12-23 17:20 Neue Formate gebaut (wim_menge, missing, piece, plinko + rundenkit), in produce.py über data/neue_formate.json gesteuert, noch frei=false. Probevideos an Antigravity (team/1_auftrag/016.md). Einplanen erst nach Freigabe.

@@ -70,7 +70,15 @@ SLOT4_FROM = {"bounce": "2026-12-19", "pixelcut": "2026-12-19", **{c: "2026-12-2
 SLOT34_BIS = {"whichismore": "2026-12-24", "twopaths": "2026-12-24", "brainweather": "2026-12-24"}
 # 23.12.2026 16:21 (Nutzer: «die 3 stoppen wir komplett»): keine neuen Shorts mehr für diese Kanäle. Bereits geplante laufen aus.
 # Ersatz-Formate frühestens ab 07.01.2027, eines nach dem anderen, nur mit Ja des Nutzers (log/regeln.md Abschnitt 0).
-STOPPED = {"whichismore", "twopaths", "brainweather"}
+import importlib
+# 23.12.2026 17:00 (Nutzer: Fable-Plan sofort, Antigravity prüft vorher): neue Formate aus data/neue_formate.json, aktiv erst mit frei=true und ab Datum
+NEU = {c: v for c, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data/neue_formate.json"))).items() if not c.startswith("_")}
+for _c, _v in NEU.items():
+    if _v["frei"]: SLOT34_BIS.pop(_c, None)                      # neues Format: wieder 4 pro Tag
+STOPPED = {c for c in ("whichismore", "twopaths", "brainweather") if not NEU.get(c, {}).get("frei")}
+def neu_fuer(ch, day):
+    v = NEU.get(ch)
+    return (importlib.import_module(v["modul"]), v["modul"]) if v and v["frei"] and v["ab"] and day >= v["ab"] else None
 
 def uses_old(ch, day, slot2, slot3=False):
     if ch not in AB_OLD or slot3 or day >= "2026-12-28": return False  # ab 28.12. keine alten Versionen (*_v12) mehr, auch nicht bei Which Is More
@@ -91,6 +99,7 @@ AB_TEST = {"trackball": (trackball_hell, "trackball_hell", "2027-01-07", 4)}  # 
 
 def style_for(ch, day, slot):
     """(Modul, Schlüssel) im neuen Standard; bei mehreren Abläufen (Bounce) wechseln sie je Tag und Slot. AB_TEST belegt 1 Slot pro Tag."""
+    if neu_fuer(ch, day): return neu_fuer(ch, day)
     if ch not in STYLE or day < STYLE_FROM: return None
     if ch in AB_TEST and day >= AB_TEST[ch][2] and dt.date.fromisoformat(day).toordinal() % AB_TEST[ch][3] == ["main", "slot2", "slot3", "slot4"].index(slot): return AB_TEST[ch][:2]
     v = STYLE[ch]; return v[(dt.date.fromisoformat(day).toordinal() + ["main", "slot2", "slot3", "slot4"].index(slot)) % len(v)]
@@ -107,6 +116,7 @@ def querverweis(ch, i, text):
     return f"{kopf}\n\n{z[i % len(z)]}\n{rest}"
 
 def episode(ch, i, slot2=False):
+    if NEU.get(ch, {}).get("frei"): return {"n": i}            # neue Formate: prozedural
     if ch == "brainweather":
         # 13.12. (Nutzer): Mittag (slot2) = 1%-Test aus brainweather_mid.json, Abend = 7-Day Challenge aus brainweather.json
         eps = load("data/brainweather_mid.json" if slot2 else "data/brainweather.json", [])
