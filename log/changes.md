@@ -204,3 +204,4 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 - 2026-12-23 16:25 STOPP (Nutzer: «die 3 stoppen wir komplett»; geplante auslaufen lassen; Ersatz ab 07.01.): Which Is More, Two Paths, Brain Weather werden nicht mehr produziert (produce.py STOPPED, auch in --plan). Geplante Posts unverändert. Aufgaben vom 23.12. 22:30 und 24.12. 18:20 ausgeschaltet. Regel in log/regeln.md Abschnitt 0.
 
 - 2026-12-23 16:30 UMZUG BESCHLEUNIGT (Nutzer): lager/kanaele.json aktiv_ab=2026-12-31 für spotit, pixelcut, bounce, kingdom, marble, country (erster Tag ohne Postiz-Post). Stufen 1+2 zusammengelegt, Weg Google, Ersatz GitHub. Postiz-Posts bis 30.12. laufen aus. log/regeln.md Abschnitt 9.
+- 2026-12-23 16:33 (Nutzer: «plan einfach keine neuen mehr über Postiz ein»): Postiz ist ab sofort für neue Posts gesperrt, auch als Rückfall. log/regeln.md Abschnitt 9.
