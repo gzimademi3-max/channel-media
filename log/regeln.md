@@ -16,6 +16,15 @@ Grund: Seit dem 19.12. wurden Look, Länge, Einstieg und Anzahl gleichzeitig ge�
 - AUSNAHMEN: echte Fehler beheben (falscher Titel, kaputtes Video, Doppelpost, Upload-Fehler) und der technische Umzug weg von Postiz (Abschnitt 9, Frist 02.01.). Dabei Inhalt, Uhrzeit und Anzahl gleich lassen.
 - NACH DER PAUSE: dem Nutzer die Zahlen je Kanal zeigen, dann höchstens EINE Änderung auf einmal, auf einem Kanal.
 
+## 0a. UPLOAD-SCHUTZREGELN (Nutzer 23.12.2026, 21:17: «ja»; gehen allen anderen Upload-Regeln in Abschnitt 1a, 3, 5 und 9 vor)
+Anlass: Am 23.12. wurden 46 Shorts im Voraus auf einmal über Google geladen. Marble erreichte das Kanal-Limit, danach war das Tageslimit des Google-Projekts erschöpft (Standard 100 Uploads pro Tag, zurückgesetzt um 09:00 Zürich; GitHub und Google teilen es sich wahrscheinlich).
+1. Höchstens 4 neue Uploads pro Kanal und Tag und höchstens 60 pro Tag über alle Kanäle, auch beim Nachholen. Diese Grenzen nie erhöhen.
+2. Nie eine Woche im Voraus zu YouTube laden. Zu YouTube geht immer nur der nächste Tag.
+3. BIS DIE WARTESCHLANGE LÄUFT (Eintrag in log/changes.md «WARTESCHLANGE AKTIV»): Alles neu Produzierte geht für alle Kanäle NUR ins GitHub-Lager (`python3 tools/lager.py put media/lager_neu.json`, dann `python3 payload.py --done`). NICHT über tools/google_upload.py senden und den Workflow yt-upload.yml NICHT von Hand starten. Er lädt jeden Abend selbst den nächsten Tag hoch.
+4. Kontrolle: Vollständig ist ein Tag, wenn alle Termine entweder in Postiz stehen, in log/google_uploads.json «hochgeladen»/«schon da» sind oder in lager-<Tag> liegen. Für morgen muss uploads/<morgen>.json im Zweig yt-status nach dem letzten Abendlauf «hochgeladen»/«schon da» zeigen.
+5. Beim ersten Limit-Fehler (429, Quota, «exceeded the number of videos») sofort aufhören, am nächsten Tag nach 09:00 weiter. Nicht wiederholt probieren.
+6. Die Kürzung auf 2 pro Tag (Abschnitt 3) gilt NICHT für Marble wegen der Meldung vom 23.12. (Ursache war das Vorausladen). Künftig erst kürzen, wenn ein Kanal das Limit trotz höchstens 4 Uploads am Tag an 2 Tagen hintereinander meldet, und das dem Nutzer melden.
+
 ## 1. Rhythmus (Nutzer 20.12.2026 abends: Produktion gleichmässig verteilen, jeden Tag prüfen, nur Fehler melden, sonst bleibt es bei Mittwoch und Sonntag)
 - EINE Aufgabe, täglich 21:37 Zürich.
 - SPRACHE (Nutzer 20.12.2026): Push-Meldungen UND die Zusammenfassung am Ende jedes Laufs im Chat immer auf Deutsch, kurz und einfach. Englisch nur für Instagram-Texte, YouTube-Texte und Antwortvorschläge zu Kommentaren.
