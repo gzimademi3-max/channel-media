@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Warteschlange im Google-Programm (google/Code.gs, stuendlich()). Videos warten in Google Drive und gehen erst rund 24 h vor dem Termin zu YouTube.
+"""Warteschlange im Google-Programm (google/Code.gs, stuendlich()). Videos warten in Google Drive und gehen erst rund 36 h vor dem Termin zu YouTube.
   rein EINTRAEGE.json            Videos einreihen ([{channel,date,title,description,tags,file}] wie media/lager_neu.json); gleicher Kanal+Termin wird ersetzt. Mehrfach startbar
   zeigen [KANAL]                 alles Geplante mit Stand            weg KANAL TERMIN                aus der Warteschlange nehmen
   verschieben KANAL ALT NEU      Termin aendern                      titel KANAL TERMIN "TEXT"       Titel aendern

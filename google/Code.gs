@@ -1,6 +1,6 @@
 /** Kanal-Upload: nimmt fertige Shorts in Teilen an und gibt sie direkt an YouTube weiter (privat, mit Termin).
  *  Angenommen wird NUR, was mit Fingerabdruck (SHA-256) in unserer Liste steht. Titel, Kanal und Termin kommen immer aus der Liste, nie aus der Anfrage.
- *  NEU 23.12.2026: Warteschlange. Videos warten in Google Drive, stuendlich() laedt nur, was in den naechsten 24 Stunden dran ist. Aendern, verschieben, loeschen = Liste auf GitHub aendern.
+ *  NEU 23.12.2026: Warteschlange. Videos warten in Google Drive, stuendlich() laedt nur, was in den naechsten 36 Stunden dran ist. Aendern, verschieben, loeschen = Liste auf GitHub aendern.
  *  Schluessel liegen nur in den Skripteigenschaften dieses Google-Kontos und werden nie ausgegeben. */
 const LISTE = 'https://raw.githubusercontent.com/gzimademi3-max/channel-media/main/lager/google.json';
 const WARTE = 'https://raw.githubusercontent.com/gzimademi3-max/channel-media/main/lager/warteschlange.json';
@@ -8,7 +8,7 @@ const DRIVE = 'https://www.googleapis.com/drive/v3/files', DRIVE_HOCH = 'https:/
 const API = 'https://www.googleapis.com/youtube/v3/';
 const RECHTE = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly';
 const MAX_KANAL = 4, MAX_TAG = 60, TEIL = 4 * 1024 * 1024;   // nie erhoehen (4 Uploads pro Kanal und Tag, 60 pro Tag total)
-const FENSTER = 24 * 3600000, FRIST = 16 * 60000, LAUFZEIT = 270000;
+const FENSTER = 36 * 3600000, FRIST = 16 * 60000, LAUFZEIT = 270000;
 const KANAELE = {
   trackball: 'UCnASDc5J1RAtXm_bVn5JZrQ', spotit: 'UCF4UKpF4u1TDZCXja3vHraw', pixelcut: 'UCkRwXIqoZJzXLHqkUIxhw0w', bounce: 'UCf9U-91tHvuGcuOvBdMDkHg', kingdom: 'UCHBmPuuYY5K4daP9Dsnub3Q',
   marble: 'UCWFNeaf9KJQKWXFCoTtKoUw', country: 'UC-P1e71G0tnRkaqv-8cliiQ', twopaths: 'UC_vKK5YxUjaxkOKzvqSsYPQ', whichismore: 'UCoDgQUHXeeBzixKeI-r_zNw', brainweather: 'UCRbxXM8ph4brORtp3FKD7XA'
@@ -106,7 +106,7 @@ function hole_(url, H) { const r = UrlFetchApp.fetch(url, { headers: H, muteHttp
 function start_(j) {
   const zeit = new Date(j.date).getTime(), jetzt = Date.now();
   if (!(zeit > jetzt + FRIST)) throw new Error('zu spaet');
-  if (zeit > jetzt + 36 * 3600000) throw new Error('mehr als 36 Stunden voraus');   // Schutzregel: nie auf Vorrat zu YouTube
+  if (zeit > jetzt + 37 * 3600000) throw new Error('mehr als 37 Stunden voraus');   // Schutzregel: nie auf Vorrat zu YouTube
   if (!j.teile.length || Math.ceil(j.bytes / TEIL) !== j.teile.length) throw new Error('Teile passen nicht zur Groesse');
   const H = anmelden_(j.channel), ich = hole_(API + 'channels?part=contentDetails&mine=true', H).items || [];
   if (ich.length !== 1 || ich[0].id !== KANAELE[j.channel]) throw new Error('falscher Kanal verbunden');
@@ -161,7 +161,7 @@ function ablegen_(id, n, text) {
   return { ok: true, stand: 'abgelegt' };
 }
 
-/** Laeuft jede Stunde von selbst: laedt hoch, was in den naechsten 24 Stunden erscheint. */
+/** Laeuft jede Stunde von selbst: laedt hoch, was in den naechsten 36 Stunden erscheint. */
 function stuendlich() {
   const sperre = LockService.getUserLock(); if (!sperre.tryLock(1000)) return;
   const anfang = Date.now();
