@@ -2,6 +2,17 @@
 
 **GÜLTIGE REGELN STEHEN SEIT 20.12.2026 ABENDS IN log/regeln.md.** Sie gehen allem in dieser Datei vor. Rhythmus: täglich 21:37 still prüfen und einen Tag produzieren, Bericht nur mittwochs und sonntags oder bei Fehlern.
 
+### 23.12.2026 Mittwoch (Lauf 21:37, Zahlen-Datei 17:57 UTC) – Tagesproduktion 31.12.
+- Kanal-Totale: 306'426 Aufrufe (20.12. abends 187'489, +118'937), 163 Abos (+61). Spot It Fast +43'818 Aufrufe, +38 Abos: bester Kanal. Danach Bounce +14'633 (+7), Pixel Cut +12'998 (+4), Country +12'666 (0), Track The Ball +12'516 (+4), Marble +11'763 (+8), Kingdom +9'632 (0). Brain Weather +880, Two Paths +17, Which Is More +14.
+- Shorts 19.12. 18:00 – 22.12. 18:00 (mind. 1 Tag alt), Median: Spot It 3'074 (n=10, 9 von 10 über 1'500, «Find The Different Emoji» 13'899), Country 1'270, Pixel Cut 1'092, Bounce 1'063 (3 über 1'500, «1 Escapes, 2 Come Back» 1'827), Track The Ball 1'033 («Don't Blink» 1'687), Marble 1'022, Kingdom 942. Brain Weather 12, Two Paths 1, Which Is More 0.
+- Schwächste: Pixel Cut «Can You Read This Picture Early?» 10, Track The Ball «Cup Shuffle Challenge» 37, Spot It «Emoji Eye Test» 37, Country Langvideo 319, Kingdom «Your Color Is Surrounded» 361.
+- Null-Starts (<10): 7 Spielkanäle 0 von 76, übrige 3 Kanäle 17 von 21.
+- auswertung.py (neuer Stil, wenige Videos): schwächste Stelle meist «Mitte straffen»; Marble «erste Sekunde» (Start 30 %). Spot It Halten 80 %, Gesehen 98 %, 0,98 Abos/1'000.
+- Erkenntnisse: (1) Spot It trägt das Wachstum: gut ein Drittel aller Aufrufe und fast zwei Drittel der neuen Abos. (2) Die übrigen Spielkanäle liegen stabil bei rund 1'000 pro Short, Ausreisser über 1'500 bleiben selten; Kingdom und Country gewinnen kaum Abos.
+- Produktion 31.12. (Änderungspause; 4 neue Formate WIM/Brain Weather/Two Paths/Marble laut Abschnitt 0). Alles nur ins GitHub-Lager (Abschnitt 0a), Track The Ball 31.12. schon in der Warteschlange.
+- Instagram: 24.–27.12. gefüllt (Test neuer Stil, Kingdom/Marble 19:00, Spot It/Bounce 20:00).
+- Kommentare: 18 neue, keine Fragen (log/comments_2026-12-23.md). Speicher 2,89 GB.
+
 ### 20.12.2026 abends (täglicher Lauf 21:37, Zahlen-Datei 17:58 UTC) – Tagesproduktion 28.12.
 - Kanal-Totale: 187'489 Aufrufe (19.12. abends 157'127, +30'362), 102 Abos (heute früh 88, 19.12. abends 81). Spot It Fast seit 19.12. vormittags +12'703 Aufrufe, 2 → 16 Abos: bester Kanal.
 - Shorts 19.12. 12:00 – 20.12. 15:00, Median: Spot It 1'571 (n=5, 3 über 1'500, «Find The Different Emoji» 8'998), Country 1'081, Kingdom 1'071, Track The Ball 1'036, Pixel Cut 994, Marble 964, Bounce 813. Which Is More, Two Paths, Brain Weather: alle 7 Shorts 0–2 Aufrufe (Kanäle praktisch tot, Gesamtaufrufe seit 19.12. +5 / +100 / +24).
