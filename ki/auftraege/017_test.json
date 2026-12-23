@@ -1,0 +1,108 @@
+{
+ "id": "017_test",
+ "modelle": [
+  "gemini-3.8-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite"
+ ],
+ "fps": 4,
+ "text": "Du prüfst einen YouTube-Short (1080x1920, 30 Bilder/s), bevor er eingeplant wird. Antworte auf Deutsch. Den Ton nicht beurteilen.\nDer Short ist ein Ratespiel mit 3 Runden. Prüfe streng, suche zuerst Fehler, dann loben. Erfinde nichts: Was du nicht sicher siehst, als «unsicher» bezeichnen.\n1. aufgabe: Worum geht es, und ist die Aufgabe ab Bild 1 bis Sekunde 2 klar?\n2. runden: Löse jede Runde ZUERST selbst (nachzählen, Form vergleichen, merken, Fall verfolgen) und schreibe deine eigene Lösung hin. Danach, was das Video als Lösung zeigt (Text wörtlich). stimmt = ja, nein oder unsicher. Ist etwas zu zählen: deine Anzahl je Feld nennen.\n3. fehler: Überdeckungen, abgeschnittener Text oder abgeschnittene Flächen (auch nur kurz bei Übergängen), leere Bilder, Sprünge, Stillstand, unklare Texte, Wichtiges in den unteren 20 % des Bildes. Jeder mit Zeit in Sekunden und genauer Änderung.\n4. tempo: Wo ist es zu lang oder zu kurz (Sekunden)?\n5. wegwischen: An welcher Sekunde wischt man am ehesten weg, und warum?\n6. urteil: FREIGEBEN, FREIGEBEN MIT ÄNDERUNGEN oder NICHT FREIGEBEN, dazu höchstens 3 wichtigste Änderungen.",
+ "schema": {
+  "type": "OBJECT",
+  "properties": {
+   "aufgabe": {
+    "type": "STRING"
+   },
+   "runden": {
+    "type": "ARRAY",
+    "items": {
+     "type": "OBJECT",
+     "properties": {
+      "runde": {
+       "type": "INTEGER"
+      },
+      "eigene_loesung": {
+       "type": "STRING"
+      },
+      "video_zeigt": {
+       "type": "STRING"
+      },
+      "stimmt": {
+       "type": "STRING"
+      }
+     },
+     "required": [
+      "runde",
+      "eigene_loesung",
+      "video_zeigt",
+      "stimmt"
+     ]
+    }
+   },
+   "fehler": {
+    "type": "ARRAY",
+    "items": {
+     "type": "OBJECT",
+     "properties": {
+      "sekunde": {
+       "type": "STRING"
+      },
+      "was": {
+       "type": "STRING"
+      },
+      "aenderung": {
+       "type": "STRING"
+      }
+     },
+     "required": [
+      "sekunde",
+      "was",
+      "aenderung"
+     ]
+    }
+   },
+   "tempo": {
+    "type": "STRING"
+   },
+   "wegwischen": {
+    "type": "STRING"
+   },
+   "urteil": {
+    "type": "STRING"
+   },
+   "aenderungen": {
+    "type": "ARRAY",
+    "items": {
+     "type": "STRING"
+    }
+   }
+  },
+  "required": [
+   "aufgabe",
+   "runden",
+   "fehler",
+   "tempo",
+   "wegwischen",
+   "urteil",
+   "aenderungen"
+  ]
+ },
+ "aufgaben": [
+  {
+   "name": "a",
+   "video": "a.mp4"
+  },
+  {
+   "name": "b",
+   "video": "b.mp4"
+  },
+  {
+   "name": "c",
+   "video": "c.mp4"
+  },
+  {
+   "name": "d",
+   "video": "d.mp4"
+  }
+ ]
+}

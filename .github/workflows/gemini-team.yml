@@ -1,0 +1,30 @@
+name: Gemini-Team
+on:
+  workflow_dispatch:
+    inputs:
+      auftrag: {description: "Nummer aus ki/auftraege (ohne .json)", required: true}
+permissions: {contents: write}
+concurrency: {group: gemini-team, cancel-in-progress: false}
+jobs:
+  arbeit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, filter: "blob:none", sparse-checkout: "tools\nki", fetch-depth: 1}
+      - name: Videos holen
+        run: if git ls-remote --exit-code --heads origin ki-media >/dev/null; then git fetch -q --depth 1 origin ki-media; mkdir ki-media; git archive FETCH_HEAD | tar x -C ki-media; fi
+      - name: Gemini fragen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AUFTRAG: ${{ inputs.auftrag }}
+        run: |
+          case "$AUFTRAG" in ""|*[!A-Za-z0-9_-]*) echo "ungültige Nummer"; exit 1;; esac
+          python3 tools/gemini.py "ki/auftraege/$AUFTRAG.json" neu
+      - name: Ergebnis ablegen
+        if: always()
+        run: |
+          [ -d neu ] || exit 0
+          git config user.name ki-bot; git config user.email bot@users.noreply.github.com
+          if git ls-remote --exit-code --heads origin ki-status >/dev/null; then git fetch -q --depth 1 origin ki-status; git worktree add -q st FETCH_HEAD; else git worktree add -q --detach st; cd st; git checkout -q --orphan ki-status; git rm -rfq .; cd ..; fi
+          cp -r neu/. st/; cd st; git add -A --sparse; git diff --cached --quiet || { git commit -qm "Ergebnis $(date -u +%FT%H:%M)"; git push -q origin HEAD:refs/heads/ki-status; }
