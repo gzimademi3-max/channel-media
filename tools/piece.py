@@ -9,7 +9,7 @@ from glowkit import W, H, FPS, C
 PAL = [((255, 150, 40), (90, 30, 10)), ((40, 170, 255), (10, 30, 80)), ((90, 210, 90), (10, 50, 30)), ((235, 80, 120), (70, 10, 40)),
        ((180, 120, 255), (35, 15, 90)), ((0, 200, 190), (0, 50, 60)), ((255, 210, 60), (90, 60, 0)), ((255, 110, 70), (80, 20, 20))]
 BLK = [(255, 196, 60), (90, 200, 255), (140, 235, 120), (255, 130, 170), (200, 160, 255), (90, 235, 220)]
-ROUNDS = [(4, False, 4.0), (5, True, 5.0), (6, True, 6.0)]      # Zellen, gedreht, Sekunden
+ROUNDS = [(4, False, 4.0), (5, True, 5.0), (6, True, 5.0)]      # 016: R3 5 s      # Zellen, gedreht, Sekunden
 LAB = "ABC"
 
 
@@ -84,15 +84,15 @@ class Video:
                 a, b = int(px + x * cs), int(py + y * cs); cv2.rectangle(f, (a, b), (a + cs, b + cs), (24, 18, 34), -1); cv2.rectangle(f, (a, b), (a + cs, b + 10), (8, 6, 14), -1)
             hole = (px, py, cs)
             # drei Teile
-            ps = 66; spots = [(W / 2 + (i - 1) * 330, 1260) for i in range(3)]; spr = block(ps, col); pcs = []
+            ps = 56; spots = [(W / 2 + (i - 1) * 330, 1300) for i in range(3)]; spr = block(ps, col); pcs = []   # 016: Teile tiefer und kleiner, Buchstabe bleibt frei; spr = block(ps, col); pcs = []
             for i, q in enumerate(opts):
                 qw = max(x for x, y in q) + 1; qh = max(y for x, y in q) + 1; ox, oy = spots[i][0] - qw * ps / 2, spots[i][1] - qh * ps / 2
                 K.panel(f, int(spots[i][0] - 150), 1060, int(spots[i][0] + 150), 1460, 34, .5)
                 for x, y in q: K.blit(f, spr, ox + (x + .5) * ps, oy + (y + .5) * ps)
-                K.put(f, LAB[i], 70, (240, 240, 250), 1110, 5, cx=spots[i][0]); pcs.append((q, ox, oy))
+                K.put(f, LAB[i], 70, (240, 240, 250), 1100, 5, cx=spots[i][0]); pcs.append((q, ox, oy))
             d = cv2.GaussianBlur(cv2.resize(f, (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), 2.2); dark = (cv2.resize(d, (W, H)).astype(np.float32) * .35).astype(np.uint8)
             self.rounds.append(dict(s=s, opts=opts, ok=ok, pcs=pcs, hole=hole, col=col, spr=spr, big=block(cs, col), ps=ps, spots=spots, board=f, dark=dark, se=se, turn=turn,
-                                    start=t, ask=t + (0 if ri == 0 else .3), tr=t + (0 if ri == 0 else .3) + se, end=t + (0 if ri == 0 else .3) + se + RK.REVEAL[ri] + .25))
+                                    start=t, ask=t, tr=t + se, end=t + se + RK.REVEAL[ri] + .25))
             t = self.rounds[-1]["end"]
         self.dur = round((t + RK.END) * FPS) / FPS; self.cf = RK.Confetti(n, [r["tr"] + .45 for r in self.rounds], self.ac, cy=700)
 
@@ -100,8 +100,7 @@ class Video:
         ri = next((i for i, q in enumerate(self.rounds) if t < q["end"]), len(self.rounds) - 1); r = self.rounds[ri]; u = t - r["start"]
         if t >= self.rounds[-1]["end"]:
             f = self.rounds[-1]["dark"].copy(); RK.endcard(f, C.ease_out((t - self.rounds[-1]["end"]) / .3), self.ac); return f
-        if ri and u < .3: p = C.ease_out(u / .3); f = cv2.addWeighted(self.bg, 1 - p, r["board"], p, 0)
-        elif t < r["tr"]: f = r["board"].copy()
+        if t < r["tr"]: f = r["board"].copy()                        # 016: kein Leerbild beim Rundenwechsel
         else:
             e = C.ease_io((t - r["tr"]) / .45); f = r["board"].copy()
             for i in range(3):

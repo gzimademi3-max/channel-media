@@ -7,7 +7,7 @@ import glowkit as K
 from glowkit import W, H, FPS, C
 
 WT, GR, RED = (255, 255, 255), (110, 255, 160), (255, 70, 80)
-REVEAL = (.9, .9, 1.4); END = 1.0          # wie Spot It: Aufloesung nach Runde 1 und 2 nur 0.9 s, Schluss kurz
+REVEAL = (.9, .9, 1.4); END = 1.25          # wie Spot It: Aufloesung nach Runde 1 und 2 nur 0.9 s, Schluss kurz
 
 
 def palette(pals, n, ep=None):
@@ -38,7 +38,7 @@ def answer(f, big, small, q, ac=GR):
 
 
 def endcard(f, q, ac):
-    K.put(f, "HOW MANY?", 160, WT, 260, 9, q, .8 + .2 * q); K.put(f, "1/3   2/3   3/3", 110, ac, 410, 7, q)
+    K.put(f, "HOW MANY RIGHT?", 140, WT, 260, 9, q, .8 + .2 * q); K.put(f, "1/3   2/3   3/3", 110, ac, 410, 7, q)
 
 
 class Confetti:

@@ -9,7 +9,7 @@ from glowkit import W, H, FPS, C
 PAL = [((255, 140, 40), (110, 30, 70)), ((60, 140, 255), (30, 10, 100)), ((0, 190, 150), (0, 50, 80)), ((210, 70, 230), (50, 10, 90)),
        ((255, 90, 110), (90, 10, 40)), ((240, 190, 40), (100, 50, 0)), ((90, 200, 70), (10, 60, 30)), ((120, 100, 255), (25, 10, 100))]
 ITEMS = ["🍬", "🪙", "⭐", "🍓", "🎈", "🍩", "🐣", "🍒", "💎", "🌸", "🍪", "🐞", "🧁", "🍋", "🔵", "🍄", "🐟", "🌟", "🍊", "🎁", "🐝", "🥚", "🍇", "🍀"]
-ROUNDS = [((12, 18), (17, 25), 4.0), ((26, 34), (30, 40), 5.0), ((44, 56), (3, 5), 6.0)]   # (Bereich kleiner Haufen, Bereich groesser bzw. Abstand), Sekunden
+ROUNDS = [((12, 18), (17, 25), 4.0), ((26, 34), (30, 40), 5.0), ((44, 56), (3, 5), 5.0)]   # 016: R3 5 s   # (Bereich kleiner Haufen, Bereich groesser bzw. Abstand), Sekunden
 PX = ((40, 528), (552, 1040)); PT, PB = 470, 1490
 
 
@@ -49,7 +49,7 @@ class Video:
                 for x, y, k in P: K.blit(f, em(it, s * k * (1.12 if big else 1)), x, y)
             cnt = [len(p) for p in pts]; more = 0 if cnt[0] > cnt[1] else 1
             d = cv2.GaussianBlur(cv2.resize(f, (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), 2.0); dark = (cv2.resize(d, (W, H)).astype(np.float32) * .35).astype(np.uint8)
-            self.rounds.append(dict(it=it, cnt=cnt, more=more, se=se, board=f, dark=dark, start=t, ask=t + (.0 if ri == 0 else .35), tr=t + se + (0 if ri == 0 else .35), end=t + se + (0 if ri == 0 else .35) + RK.REVEAL[ri]))
+            self.rounds.append(dict(it=it, cnt=cnt, more=more, se=se, board=f, dark=dark, start=t, ask=t, tr=t + se, end=t + se + RK.REVEAL[ri]))
             t = self.rounds[-1]["end"]
         self.dur = round((t + RK.END) * FPS) / FPS; self.cf = RK.Confetti(n, [r["tr"] + .15 for r in self.rounds], self.ac)
 
@@ -57,9 +57,7 @@ class Video:
         ri = next((i for i, q in enumerate(self.rounds) if t < q["end"]), len(self.rounds) - 1); r = self.rounds[ri]; u = t - r["start"]
         if t >= self.rounds[-1]["end"]:
             f = self.rounds[-1]["dark"].copy(); RK.endcard(f, C.ease_out((t - self.rounds[-1]["end"]) / .3), self.ac); return f
-        if ri and u < .35:                                           # neue Runde schiebt sich herein
-            p = C.ease_out(u / .35); f = self.bg.copy(); M = np.float32([[1, 0, (1 - p) * W], [0, 1, 0]]); g = cv2.warpAffine(r["board"], M, (W, H)); m = np.zeros((H, W), np.uint8); m[:, int((1 - p) * W):] = 255; f[m > 0] = g[m > 0]
-        elif t < r["tr"]: f = r["board"].copy()
+        if t < r["tr"]: f = r["board"].copy()                        # 016: harter Schnitt, kein Einflug (Rand wurde abgeschnitten)
         else:
             e = C.ease_io((t - r["tr"]) / .25); f = r["board"].copy(); x0, x1 = PX[1 - r["more"]]
             K.tint(f[PT:PB, x0:x1], 1 - .6 * e, (0, 0, 0), 0); x0, x1 = PX[r["more"]]
