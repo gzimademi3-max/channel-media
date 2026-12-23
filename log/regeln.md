@@ -109,6 +109,8 @@ STABIL heisst (alles muss zutreffen):
 - Die Zahlen-Datei kam an 3 Tagen hintereinander automatisch, ohne Neustart von Hand, für alle 10 Kanäle ohne «fehler».
 Nicht erfüllt: nicht umstellen, Ursache beheben, ab da neu zählen.
 
+BESCHLEUNIGT 23.12.2026 16:30 (Nutzer: «können wir das ein bisschen beschleunigen? wir haben ja 2 Wege, im Notfall gibt es Ersatz»): Stufe 1 und 2 sind zusammengelegt und ERLEDIGT. Alle 7 produzierten Kanäle (Track The Ball seit 22.12., Spot It, Pixel Cut, Bounce, Kingdom, Marble, Country ab 31.12.) laden über Google hoch, GitHub-Lager ist Ersatz (Punkt 4). Die Bedingungen «STABIL» unten müssen nicht mehr abgewartet werden. Die schon in Postiz geplanten Shorts bis 30.12. laufen aus, nichts löschen oder verschieben. Ab dem Lauf vom 23.12. (Tag 31.12.) nichts Neues mehr in Postiz planen. Die gestoppten Kanäle (Abschnitt 0) bleiben auf null. Bei Upload-Fehlern sofort melden und Punkt 4 anwenden. Wenn der letzte Postiz-Post (30.12.) veröffentlicht ist: Punkt 6.
+
 ABLAUF, sobald stabil (es braucht kein Löschen und keine Doppel):
 1. Stufe 1: bei 3 Kanälen (Spot It, Pixel Cut, Bounce) in lager/kanaele.json aktiv_ab auf den ersten Tag setzen, für den in Postiz noch NICHTS geplant ist (normal heute + 8). Schon geplante Postiz-Posts laufen einfach aus. Danach produzieren wie üblich und prüfen, dass alle Videos «hochgeladen» sind (privat mit Termin).
 2. Stufe 2: nach 3 Abenden ohne Upload-Fehler die übrigen Kanäle gleich umstellen.
