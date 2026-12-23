@@ -3,7 +3,7 @@
 Aufruf: gemini.py ki/auftraege/<id>.json <ausgabe-ordner>
 Auftrag: {"id", "modelle": [...], "text": "gemeinsamer Auftrag", "schema": {...} (optional), "fps": 4,
           "aufgaben": [{"name", "video": "Pfad im Zweig ki-media" (optional), "text": "Zusatz" (optional)}]}
-Ergebnis: <ausgabe>/<id>/<name>.json (Antwort, Modell, Verbrauch oder Fehler). Gratis-Zugang: bei 429 warten, dann nächstes Modell, nie mehr als MAX Anfragen."""
+Ergebnis: <ausgabe>/<id>/<name>.json (Antwort, Modell, Verbrauch oder Fehler). Gratis-Zugang: bei 429 warten, dann nächstes Modell, nie mehr als MAX Anfragen. Gemessen 23.12.2026: 20 Anfragen pro Tag und Modell (gemini-3.8-flash)."""
 import json, os, sys, time, urllib.request, urllib.error
 B = "https://generativelanguage.googleapis.com"; K = os.environ.get("GEMINI_API_KEY", "").strip(); MAX = 30; n = 0
 
@@ -43,7 +43,7 @@ def fragen(modelle, teile, schema):
                 return {"modell": r.get("modelVersion", m), "ende": c.get("finishReason"), "sekunden": round(time.time() - t0), "verbrauch": r.get("usageMetadata"), "antwort": t, "fehler": alle}
             except Exception as e:
                 alle.append(f"{m}: {fehler(e)}"); code = getattr(e, "code", 0)
-                if code in (400, 401, 403, 404): break
+                if code in (400, 401, 403, 404) or "PerDay" in alle[-1]: break  # Tageslimit: gleich nächstes Modell
                 time.sleep(65 if code == 429 else 20)
     return {"fehler": alle}
 
