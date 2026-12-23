@@ -2,8 +2,8 @@
  "_info": "Neue Formate (Nutzer 23.12.2026, Empfehlung Fable 5.2). frei=true erst nach Freigabe durch Antigravity (team/4_feedback/016_FERTIG.md). ab = erster Sendetag im neuen Format.",
  "whichismore": {
   "modul": "wim_menge",
-  "frei": false,
-  "ab": null
+  "frei": true,
+  "ab": "2026-12-25"
  },
  "brainweather": {
   "modul": "missing",
@@ -12,8 +12,8 @@
  },
  "twopaths": {
   "modul": "piece",
-  "frei": false,
-  "ab": null
+  "frei": true,
+  "ab": "2026-12-25"
  },
  "marble": {
   "modul": "plinko",
