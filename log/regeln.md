@@ -25,6 +25,8 @@ Anlass: Am 23.12. wurden 46 Shorts im Voraus auf einmal über Google geladen. Ma
 5. Beim ersten Limit-Fehler (429, Quota, «exceeded the number of videos») sofort aufhören, am nächsten Tag nach 09:00 weiter. Nicht wiederholt probieren.
 6. Die Kürzung auf 2 pro Tag (Abschnitt 3) gilt NICHT für Marble wegen der Meldung vom 23.12. (Ursache war das Vorausladen). Künftig erst kürzen, wenn ein Kanal das Limit trotz höchstens 4 Uploads am Tag an 2 Tagen hintereinander meldet, und das dem Nutzer melden.
 
+7. WARTESCHLANGE (gebaut 23.12., NOCH NICHT AKTIV, wartet auf das Einfügen durch den Nutzer): tools/warteschlange.py und google/Code.gs Version 2. Videos warten in Google Drive, stündlich lädt das Google-Programm nur, was in den nächsten 24 h erscheint. Bedienung steht oben in tools/warteschlange.py (rein, zeigen, verschieben, titel, weg, fegen). Reihenfolge nach der Einrichtung: zuerst nur Track The Ball, nach 3 Tagen ohne Fehler die übrigen Kanäle, Ersatz bleibt das GitHub-Lager. Ein Termin steht nie gleichzeitig in Warteschlange, Lager und Postiz.
+
 ## 1. Rhythmus (Nutzer 20.12.2026 abends: Produktion gleichmässig verteilen, jeden Tag prüfen, nur Fehler melden, sonst bleibt es bei Mittwoch und Sonntag)
 - EINE Aufgabe, täglich 21:37 Zürich.
 - SPRACHE (Nutzer 20.12.2026): Push-Meldungen UND die Zusammenfassung am Ende jedes Laufs im Chat immer auf Deutsch, kurz und einfach. Englisch nur für Instagram-Texte, YouTube-Texte und Antwortvorschläge zu Kommentaren.
