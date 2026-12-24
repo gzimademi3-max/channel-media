@@ -1,6 +1,6 @@
 name: Seite holen
 on: {workflow_dispatch: {}}
-permissions: {contents: read}
+permissions: {contents: write}
 jobs:
   holen:
     runs-on: ubuntu-latest
@@ -11,5 +11,6 @@ jobs:
           for f in robots.txt sitemap.xml manifest.webmanifest favicon.ico favicon.svg _headers; do [ -f $f ] || curl -sf -o $f https://quickadoo.com/$f || true; done
           curl -sI https://quickadoo.com/ | grep -iv "cf-ray\|report\|nel" > ../kopf.txt; cat ../kopf.txt
           find . -type f -size +0 -exec ls -la {} +; tar czf ../s.tgz .
-      - uses: actions/upload-artifact@v4
-        with: {name: seite, path: s.tgz, retention-days: 1}
+      - run: |
+          cd s; git init -q; git config user.name bot; git config user.email bot@users.noreply.github.com; git add -A; git commit -qm "Stand von quickadoo.com"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/quickadoo-live
