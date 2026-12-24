@@ -16,10 +16,10 @@ def call(url, data=None, head=None, method=None, wo=""):
     except (urllib.error.URLError, TimeoutError) as e: raise Fehler(f"{wo}: {e}")
     return json.loads(b) if b else {}
 
-def login():
+def login(scope="video.manage account.read"):
     k, s = (os.environ.get(x, "").strip() for x in ("DAILYMOTION_API_KEY", "DAILYMOTION_API_SECRET"))
     if not k or not s: raise Fehler("Schluessel fehlt: " + ", ".join(n for n, v in (("DAILYMOTION_API_KEY", k), ("DAILYMOTION_API_SECRET", s)) if not v))
-    d = call("https://oauth2.dailymotion.com/v2/token", urllib.parse.urlencode(dict(grant_type="client_credentials", client_id=k, client_secret=s, scope="video.manage account.read")).encode(), {"Content-Type": "application/x-www-form-urlencoded"}, "POST", "Anmeldung")
+    d = call("https://oauth2.dailymotion.com/v2/token", urllib.parse.urlencode(dict(grant_type="client_credentials", client_id=k, client_secret=s, scope=scope)).encode(), {"Content-Type": "application/x-www-form-urlencoded"}, "POST", "Anmeldung")
     print("::add-mask::" + d["access_token"]); return {"Authorization": "Bearer " + d["access_token"]}
 
 def finde(o, name):
@@ -59,8 +59,11 @@ def hoch(H, p, j, T):
     return finde(call(f"{API}/profiles/{p}/videos", json.dumps(m).encode(), {**H, "Content-Type": "application/json"}, "POST", "Video anlegen"), "video_id")
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("stand"); a.add_argument("--modus", choices=["pruefen", "hochladen"], default="pruefen"); a.add_argument("--anzahl", type=int, default=1); a.add_argument("--nur", default=""); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("stand"); a.add_argument("--modus", choices=["pruefen", "hochladen", "zahlen"], default="pruefen"); a.add_argument("--anzahl", type=int, default=1); a.add_argument("--nur", default=""); a = a.parse_args()
     T = json.load(open(R + "/data/dailymotion.json")); S = json.load(open(a.stand)) if os.path.exists(a.stand) else {}; fehler = 0
+    if a.modus == "zahlen":
+        try: login("analytics.reports.create analytics.reports.read"); print("Zahlen-Recht ok"); return 0
+        except Fehler as e: print("FEHLER", e); return 1
     try: H = login(); print("Anmeldung ok"); p = profil(H); print("Profil ok"); da = titel_da(H, p); print("Videos auf dem Profil:", len(da))
     except Fehler as e: print("FEHLER", e); return 1
     if a.modus == "pruefen":

@@ -4,7 +4,7 @@ on:
   schedule: [{cron: "10 14 25-29 12 *"}]
   workflow_dispatch:
     inputs:
-      modus: {description: "pruefen oder hochladen", type: choice, options: [pruefen, hochladen], default: pruefen}
+      modus: {description: "pruefen oder hochladen", type: choice, options: [pruefen, hochladen, zahlen], default: pruefen}
       anzahl: {description: "wie viele hochladen (hoechstens 5)", default: "1"}
 permissions: {contents: write}
 concurrency: {group: dailymotion, cancel-in-progress: false}
