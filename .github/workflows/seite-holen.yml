@@ -1,0 +1,15 @@
+name: Seite holen
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          mkdir s; cd s; wget -q -r -l 2 -p -nH -e robots=off --domains quickadoo.com https://quickadoo.com/ || true
+          for f in robots.txt sitemap.xml manifest.webmanifest favicon.ico favicon.svg _headers; do [ -f $f ] || curl -sf -o $f https://quickadoo.com/$f || true; done
+          curl -sI https://quickadoo.com/ | grep -iv "cf-ray\|report\|nel" > ../kopf.txt; cat ../kopf.txt
+          find . -type f -size +0 -exec ls -la {} +; tar czf ../s.tgz .
+      - uses: actions/upload-artifact@v4
+        with: {name: seite, path: s.tgz, retention-days: 1}
