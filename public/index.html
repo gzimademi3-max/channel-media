@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quickadoo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A free daily eye test. Three boards, one emoji that doesn't belong on each. How fast can you find it?">
+<meta name="theme-color" content="#FFC93C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%23FFC93C'/%3E%3Cg fill='%23fff' stroke='%231B1B2F' stroke-width='14'%3E%3Ccircle cx='58' cy='100' r='36'/%3E%3Ccircle cx='142' cy='100' r='36'/%3E%3C/g%3E%3Cg fill='%231B1B2F'%3E%3Ccircle cx='68' cy='92' r='15'/%3E%3Ccircle cx='152' cy='92' r='15'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="eyes" viewBox="0 0 200 100"><g fill="#fff" stroke="#1B1B2F" stroke-width="18"><circle cx="50" cy="50" r="41"/><circle cx="150" cy="50" r="41"/></g></symbol></svg>
+<header>
+  <a class="logo" href="#home" aria-label="Quickadoo, home"><span>Quickad</span><svg viewBox="0 0 200 100" aria-hidden="true"><use href="#eyes"/><g class="pup"><circle cx="50" cy="50" r="17"/><circle cx="150" cy="50" r="17"/></g></svg></a>
+  <p id="wallet" title="Points and streak, saved on this device"></p>
+</header>
+
+<main id="home" class="view">
+  <section class="hero">
+    <div>
+      <h1>One of these doesn’t belong.</h1>
+      <p class="lead">Find it, tap it, go again. A new puzzle every day, the same one for everybody.</p>
+      <a class="btn" href="#play" id="cta">Play today’s puzzle</a>
+      <p class="small">Three boards, about a minute. Free, no sign-up.</p>
+    </div>
+    <div class="demo"><div class="panel"><p class="say" id="demoSay">Warm up: find the odd one</p><div class="grid" id="demoGrid"></div></div></div>
+  </section>
+  <section class="band ink">
+    <div class="wrap">
+      <h2>See it on YouTube first</h2>
+      <p>This game grew out of our Spot It Fast shorts. The clock there doesn’t wait for you.</p>
+      <div class="shorts" id="shorts"></div>
+      <p class="small">The videos open on YouTube.</p>
+    </div>
+  </section>
+  <section class="band white">
+    <div class="wrap">
+      <h2>More games are on the way</h2>
+      <p>Each of our channels is meant to get a game of its own here. Until then, you can watch them.</p>
+      <ul class="chan" id="chan"></ul>
+    </div>
+  </section>
+</main>
+
+<main id="play" class="view" hidden>
+  <h1 class="sr">Today’s puzzle</h1>
+  <div class="panel big" id="panel">
+    <div class="top"><p id="label"></p><div class="dots" id="dots" aria-hidden="true"></div></div>
+    <div class="clock"><div class="bar"><i id="bar"></i></div><output id="time">0.0</output></div>
+    <div class="stage" id="stage"></div>
+  </div>
+  <p class="sr" aria-live="polite" id="live"></p>
+</main>
+
+<main id="privacy" class="view text" hidden>
+  <h1>Privacy</h1>
+  <p>You can play Quickadoo without an account and without giving us your name or email.</p>
+  <h2>What is saved</h2>
+  <p>Your points, your streak and the puzzles you have played are saved in your own browser, on your own device. We don’t receive them. If you clear your browser data, they are gone.</p>
+  <p><button class="btn quiet" id="wipe" type="button">Delete my saved game data</button></p>
+  <h2>What we don’t do</h2>
+  <p>There are no ads and no cookies set by us. We don’t build profiles and we don’t follow you to other websites.</p>
+  <h2>What we count</h2>
+  <p>We count how many people open the page, start the puzzle, finish it, share it, practice or come back on another day. Your browser sends us only that one word and the puzzle number. We store daily totals, with no ID, no name and no IP address. To know whether you have been here before, the page looks at the game data saved on your device.</p>
+  <p><button class="btn quiet" id="nocount" type="button">Don’t count me on this device</button></p>
+  <p>We also use Cloudflare Web Analytics, which shows us page views, countries and device types. According to Cloudflare, it does this without cookies.</p>
+  <h2>Hosting</h2>
+  <p>This website is delivered by Cloudflare, Inc. (USA). Cloudflare processes your IP address to send you the page and to keep the service secure. See Cloudflare’s <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">privacy policy</a>.</p>
+  <h2>YouTube videos</h2>
+  <p>Our video and channel links open YouTube, a Google service. Nothing is loaded from YouTube on this website. Once you follow a link, Google’s <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a> applies.</p>
+  <h2>Contact</h2>
+  <p>Quickadoo is run by Gzim A., Switzerland.<br>Email: <a href="mailto:hello@quickadoo.com">hello@quickadoo.com</a></p>
+  <h2>Credits</h2>
+  <p>Emoji artwork: Noto Color Emoji by Google. Typeface: Fredoka. Both are used under the SIL Open Font License.</p>
+</main>
+
+<footer><a href="#home">Home</a><a href="#play">Today’s puzzle</a><a href="#privacy">Privacy and contact</a></footer>
+<script src="app.js"></script>
+</body>
+</html>

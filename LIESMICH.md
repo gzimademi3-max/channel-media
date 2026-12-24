@@ -1,0 +1,1 @@
+quickadoo.com mit anonymem Tageszaehler. VORSCHAU vom 24.12.2026, noch NICHT live. Live-Stand: Zweig quickadoo-live. Vor dem Aufschalten: Ja des Nutzers, D1-Datenbank anlegen, schema.sql ausfuehren, database_id eintragen.
