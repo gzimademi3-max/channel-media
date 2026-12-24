@@ -1,5 +1,5 @@
 name: Dailymotion-Konkurrenz
-on: {workflow_dispatch: {}}
+on: {workflow_dispatch: {inputs: {programm: {type: choice, options: [dm_suche, dm_trends], default: dm_suche}}}}
 permissions: {contents: read}
 jobs:
   suche:
@@ -7,5 +7,5 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with: {filter: "blob:none", sparse-checkout: "tools/dm_suche.py", sparse-checkout-cone-mode: false, fetch-depth: 1}
-      - run: python3 tools/dm_suche.py
+        with: {filter: "blob:none", sparse-checkout: "tools/dm_*.py", sparse-checkout-cone-mode: false, fetch-depth: 1}
+      - run: python3 "tools/${{ inputs.programm }}.py"
