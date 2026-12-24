@@ -1,0 +1,41 @@
+{
+ "id": "018_titel",
+ "modelle": [
+  "gemini-3.8-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite"
+ ],
+ "text": "Schreibe 100 neue englische Titel für YouTube Shorts zu diesem Format. Regeln:\n- Jeder Titel 25 bis 60 Zeichen, genau 1 passendes Emoji am Ende.\n- Beschreibt ehrlich, was im Video passiert. Nichts versprechen, was nicht vorkommt.\n- VERBOTEN sind unbelegte Behauptungen über Zuschauer: keine Prozentzahlen, kein 'Only 1%', 'Only Smart People', '99% Fail', 'Most People', 'Nobody Can', 'Impossible', 'Genius', IQ-Angaben.\n- Keine Gross-Schreibung ganzer Wörter, Titel in Title Case wie die Beispiele.\n- Abwechslungsreich: Fragen, Herausforderungen, kurze Befehle, Zahlen nur wenn sie stimmen (3 Runden, 3/3, A/B/C).\n- Keine zwei Titel dürfen sich nur in einem Wort oder im Emoji unterscheiden. Keiner darf einem der vorhandenen Titel ähneln.\n- Keine Hashtags, kein '| Score Yourself' (wird automatisch angehängt).\nAntworte nur mit der Liste.",
+ "schema": {
+  "type": "OBJECT",
+  "properties": {
+   "titel": {
+    "type": "ARRAY",
+    "items": {
+     "type": "STRING"
+    }
+   }
+  },
+  "required": [
+   "titel"
+  ]
+ },
+ "aufgaben": [
+  {
+   "name": "missing",
+   "text": "Format «What's Missing?» (Kanal Brain Weather): Ein Raster mit Emoji-Gegenständen wird kurz gezeigt (Runde 1: 6, Runde 2: 9, Runde 3: 12 Gegenstände), dann verschwindet genau einer und an seiner Stelle steht ein Fragezeichen. Der Zuschauer soll sagen, welcher fehlt. 3 Runden, am Ende 'How many right? 1/3 2/3 3/3'.\nVorhandene Titel (nicht wiederholen, nicht ähnlich):\nWhat's Missing? Test Your Memory 🧠\nOne Thing Disappears – Which One? 🧠\nRemember Them All? 1 Goes Missing 👀\nMemory Test: Spot What's Gone 🧠\nCan You Remember 12 Things In 3 Seconds? 🧠\nLook, Remember, Find What's Missing 👀\nYour Brain vs 3 Seconds 🧠\nWhich One Vanished? 3 Rounds 👀\nRound 3 Has 12 Things – What's Missing? 🧠\nQuick Memory Test – Score Yourself /3 🧠\nSomething Is Gone. What? 👀\nHow Good Is Your Memory? 🧠\nRemember The Grid, Then Find The Gap 👀\n1 Item Disappears – Did You Notice? 🧠\nBrain Check: What Was There? 🧠\nMemory Game: Can You Get 3/3? 👀"
+  },
+  {
+   "name": "piece",
+   "text": "Format «Which Piece Fits?» (Kanal Two Paths): Oben ein Loch in einer Fläche, unten drei Teile A, B, C (wie Tetris-/Pentomino-Formen). Genau eines passt; drehen ist erlaubt, spiegeln nicht. Mit Countdown. 3 Runden, jede schwerer, am Ende 'How many right? 1/3 2/3 3/3'.\nVorhandene Titel (nicht wiederholen, nicht ähnlich):\nWhich Piece Fits? 3 Rounds 🧩\nOnly 1 Piece Fits The Hole 🧩\nA, B Or C – Which One Fits? 🤔\nShape Test: Find The Piece That Fits 🧩\nRound 3 Has A Mirror Trap 🧩\nCan You See Which Piece Fits? 👀\nTurn It In Your Head – Which Fits? 🔄\nSpatial Test: Which Piece Fits? 🧠\nFit The Piece Before Time Runs Out ⏱️\nWhich Block Fills The Gap? 🧩\nPuzzle Eyes: A, B Or C? 👀\n3 Holes, 3 Pieces – Can You Get 3/3? 🧩\nRotate It Or Not? Which Piece Fits 🔄\nQuick Brain Test: Which Piece Fits? 🧠\nMost People Pick The Mirror Piece 🧩\nFind The Missing Piece Fast ⏱️"
+  },
+  {
+   "name": "wim_menge",
+   "text": "Format «Which Has More?» (Kanal Which Is More): Links und rechts je ein Haufen gleicher Emoji-Gegenstände (z. B. Marienkäfer, Zitronen, Erdbeeren). Der Zuschauer schätzt ohne Zählen, welche Seite mehr hat, bevor der Timer abläuft. Danach werden die echten Anzahlen gezeigt. 3 Runden, jede knapper, am Ende 'How many right?'.\nVorhandene Titel (nicht wiederholen, nicht ähnlich):\nWhich Side Has More? 👀\nLeft Or Right – Which Has More? 🤔\nCan You Guess Which Has More? 🍬\nMore On The Left Or The Right? 👀\nTrust Your Eyes: Which Has More? 🤔\nWhich Pile Is Bigger? 3 Rounds 🔢\nGuess Without Counting: Which Has More? 👀\nNo Counting Allowed – Which Has More? ⏱️\nYour Eyes vs The Numbers 🔢\nRound 3 Is Almost Equal 🤔\nQuick Guess: Which Has More? ⏱️\nWhich Is More? Can You Get 3/3? 🔢\nEye Test: Which Side Wins? 👀\nWhich Side Would You Pick? 🤔\nCan You Beat The Timer? Which Has More ⏱️\nBig Items, Small Items – Which Has More? 🤔"
+  },
+  {
+   "name": "plinko",
+   "text": "Format «Where Will It Land?» (Kanal Pick A Marble): Eine Kugel fällt durch ein Brett mit Stiften (Plinko) in eines von drei Fächern A, B, C (links, Mitte, rechts). Der Zuschauer tippt vorher auf ein Fach. Echte Physiksimulation, nichts gefälscht. 3 Runden mit 3 verschiedenen Brettern.\nVorhandene Titel (nicht wiederholen, nicht ähnlich):\nWhere Will The Marble Land? A, B Or C 🔮\nPick A Bin Before It Drops 🎯\nA, B Or C? Guess Where It Lands 🔮\nMarble Drop: Which Bin Wins? 🎯\nCan You Predict The Marble? 3 Drops 🔮\nReal Physics: Where Does It Land? 🎯\nGuess The Bin – 3 Rounds 🔮\nIt Bounces Until The Last Second 🎯\nPick A Bin, Watch It Fall 🔮\nLucky Or Smart? Marble Drop 🎯\nWhich Bin Gets The Marble? 🔮\nCall It Before The Drop – A, B Or C 🎯\nPlinko Marble: Can You Get 3/3? 🔮\nThe Middle Bin Is Not Safe 🎯\nPredict All 3 Drops 🔮\nPeg Board Challenge: Pick A Bin 🎯"
+  }
+ ]
+}
