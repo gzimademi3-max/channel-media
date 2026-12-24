@@ -1,0 +1,34 @@
+name: Dailymotion
+# Test Quickadoo auf Dailymotion: beste Spot-It-Shorts. Nur von Hand gestartet, kein Zeitplan.
+on:
+  workflow_dispatch:
+    inputs:
+      modus: {description: "pruefen oder hochladen", type: choice, options: [pruefen, hochladen], default: pruefen}
+      anzahl: {description: "wie viele hochladen (hoechstens 5)", default: "1"}
+permissions: {contents: write}
+concurrency: {group: dailymotion, cancel-in-progress: false}
+jobs:
+  dailymotion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, filter: "blob:none", sparse-checkout: "tools\ndata\nmedia/dailymotion", fetch-depth: 1}
+      - name: Stand holen
+        run: |
+          mkdir -p st
+          if git ls-remote --exit-code --heads origin dm-status >/dev/null; then git fetch -q --depth 1 origin dm-status; git show FETCH_HEAD:stand.json > st/stand.json; fi
+      - name: Dailymotion
+        env:
+          DAILYMOTION_API_KEY: ${{ secrets.DAILYMOTION_API_KEY }}
+          DAILYMOTION_API_SECRET: ${{ secrets.DAILYMOTION_API_SECRET }}
+          MODUS: ${{ inputs.modus }}
+          ANZAHL: ${{ inputs.anzahl }}
+        run: python3 tools/dailymotion.py st/stand.json --modus "$MODUS" --anzahl "$ANZAHL"
+      - name: Stand ablegen
+        if: always()
+        run: |
+          [ -s st/stand.json ] || exit 0
+          mkdir ab; cp st/stand.json ab/; cd ab; git init -q; git config user.name upload-bot; git config user.email bot@users.noreply.github.com
+          git add -A; git commit -qm "Stand $(date -u +%FT%H:%M)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/dm-status
