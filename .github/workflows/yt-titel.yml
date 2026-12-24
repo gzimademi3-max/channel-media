@@ -1,0 +1,24 @@
+name: YouTube-Titel korrigieren
+on:
+  workflow_dispatch:
+    inputs:
+      aendern: {description: "wirklich aendern", type: boolean, default: false}
+permissions: {contents: read}
+jobs:
+  titel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {filter: "blob:none", sparse-checkout: "tools\nlager", fetch-depth: 1}
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKEN_PIXELCUT: ${{ secrets.YT_TOKEN_PIXELCUT }}
+          A: ${{ inputs.aendern && '--aendern' || '' }}
+        run: python3 tools/yt_titel.py $A
+      - name: Kontrollbild
+        run: |
+          which ffmpeg >/dev/null || sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1
+          U=$(curl -s https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/log/scheduled.json | python3 -c "import json,sys;print(next(x['path'] for x in json.load(sys.stdin) if x.get('file')=='media/pixelcut_glow_0021.mp4'))")
+          curl -sfL -A Mozilla/5.0 -o a.mp4 "$U" && ffmpeg -v error -y -sseof -0.6 -i a.mp4 -frames:v 1 -vf scale=300:-1 -q:v 4 a.jpg && echo "B64 $(base64 -w0 a.jpg)"
