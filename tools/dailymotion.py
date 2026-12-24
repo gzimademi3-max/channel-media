@@ -19,7 +19,7 @@ def call(url, data=None, head=None, method=None, wo=""):
 def login():
     k, s = (os.environ.get(x, "").strip() for x in ("DAILYMOTION_API_KEY", "DAILYMOTION_API_SECRET"))
     if not k or not s: raise Fehler("Schluessel fehlt: " + ", ".join(n for n, v in (("DAILYMOTION_API_KEY", k), ("DAILYMOTION_API_SECRET", s)) if not v))
-    d = call("https://oauth2.dailymotion.com/v2/token", urllib.parse.urlencode(dict(grant_type="client_credentials", client_id=k, client_secret=s, scope="video.manage")).encode(), {"Content-Type": "application/x-www-form-urlencoded"}, "POST", "Anmeldung")
+    d = call("https://oauth2.dailymotion.com/v2/token", urllib.parse.urlencode(dict(grant_type="client_credentials", client_id=k, client_secret=s, scope="video.manage account.read")).encode(), {"Content-Type": "application/x-www-form-urlencoded"}, "POST", "Anmeldung")
     print("::add-mask::" + d["access_token"]); return {"Authorization": "Bearer " + d["access_token"]}
 
 def finde(o, name):
@@ -33,12 +33,15 @@ def finde(o, name):
             if r: return r
 
 def profil(H):
-    d = call(API + "/me", head=H, wo="Profil"); p = finde(d, "profile_id")
-    if not p: raise Fehler("Profil-Nummer nicht gefunden, Felder: " + ", ".join(sorted(d)))
-    return p
+    """nur ein Profil, dessen Name quickadoo enthaelt (Namen nicht ausgeben, Logs sind oeffentlich)"""
+    d = call(API + "/me", head=H, wo="Profil"); P = d.get("profiles"); P = P.get("items") or P.get("data") if isinstance(P, dict) else P
+    if not isinstance(P, list): raise Fehler("Profil-Liste nicht gefunden, Felder: " + ", ".join(sorted(d)))
+    Q = [x for x in P if "quickadoo" in (str(x.get("name")) + str(x.get("display_name"))).lower().replace(" ", "")]
+    if len(Q) != 1: raise Fehler(f"{len(P)} Profile gefunden, davon {len(Q)} mit Namen Quickadoo")
+    return Q[0]["profile_id"]
 
 def titel_da(H, p):
-    d = call(f"{API}/profiles/{p}/videos", head=H, wo="Videoliste"); L = next((v for v in d.values() if isinstance(v, list)), None)
+    d = call(f"{API}/profiles/{p}/videos?page=1&page_size=100&fields=title%2Cvideo_id", head=H, wo="Videoliste"); L = next((v for v in d.values() if isinstance(v, list)), None)
     if L is None: raise Fehler("Videoliste nicht lesbar, Felder: " + ", ".join(sorted(d)))
     return {v.get("title") for v in L}
 
