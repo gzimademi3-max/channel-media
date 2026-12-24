@@ -1,6 +1,7 @@
 name: Dailymotion
-# Test Quickadoo auf Dailymotion: beste Spot-It-Shorts. Nur von Hand gestartet, kein Zeitplan.
+# Test Quickadoo auf Dailymotion: beste Spot-It-Shorts. Vom 25. bis 27.12.2026 je 5 pro Tag, 28./29.12. nur falls etwas fehlt (Ja des Nutzers 24.12., 17:51).
 on:
+  schedule: [{cron: "10 14 25-29 12 *"}]
   workflow_dispatch:
     inputs:
       modus: {description: "pruefen oder hochladen", type: choice, options: [pruefen, hochladen], default: pruefen}
@@ -22,8 +23,8 @@ jobs:
         env:
           DAILYMOTION_API_KEY: ${{ secrets.DAILYMOTION_API_KEY }}
           DAILYMOTION_API_SECRET: ${{ secrets.DAILYMOTION_API_SECRET }}
-          MODUS: ${{ inputs.modus }}
-          ANZAHL: ${{ inputs.anzahl }}
+          MODUS: ${{ inputs.modus || 'hochladen' }}
+          ANZAHL: ${{ inputs.anzahl || '5' }}
         run: python3 tools/dailymotion.py st/stand.json --modus "$MODUS" --anzahl "$ANZAHL"
       - name: Stand ablegen
         if: always()
