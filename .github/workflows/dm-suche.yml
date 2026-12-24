@@ -1,0 +1,11 @@
+name: Dailymotion-Konkurrenz
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  suche:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {filter: "blob:none", sparse-checkout: "tools/dm_suche.py", sparse-checkout-cone-mode: false, fetch-depth: 1}
+      - run: python3 tools/dm_suche.py
