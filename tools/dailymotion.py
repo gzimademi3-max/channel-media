@@ -59,13 +59,19 @@ def hoch(H, p, j, T):
     return finde(call(f"{API}/profiles/{p}/videos", json.dumps(m).encode(), {**H, "Content-Type": "application/json"}, "POST", "Video anlegen"), "video_id")
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("stand"); a.add_argument("--modus", choices=["pruefen", "hochladen", "zahlen"], default="pruefen"); a.add_argument("--anzahl", type=int, default=1); a.add_argument("--nur", default=""); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("stand"); a.add_argument("--modus", choices=["pruefen", "hochladen", "zahlen", "titel"], default="pruefen"); a.add_argument("--anzahl", type=int, default=1); a.add_argument("--nur", default=""); a = a.parse_args()
     T = json.load(open(R + "/data/dailymotion.json")); S = json.load(open(a.stand)) if os.path.exists(a.stand) else {}; fehler = 0
     if a.modus == "zahlen":
         try: login("analytics.reports.create analytics.reports.read"); print("Zahlen-Recht ok"); return 0
         except Fehler as e: print("FEHLER", e); return 1
     try: H = login(); print("Anmeldung ok"); p = profil(H); print("Profil ok"); da = titel_da(H, p); print("Videos auf dem Profil:", len(da))
     except Fehler as e: print("FEHLER", e); return 1
+    if a.modus == "titel":                                  # Titel aus data/dailymotion.json auf schon hochgeladene Videos uebertragen
+        for j in T["videos"]:
+            if j["file"] in S and S[j["file"]]["title"] != j["title"]:
+                try: call(f"{API}/videos/{S[j['file']]['id']}", json.dumps(dict(title=j["title"])).encode(), {**H, "Content-Type": "application/json"}, "PATCH", "Titel"); S[j["file"]]["title"] = j["title"]; print("Titel neu", j["title"])
+                except Fehler as e: print("FEHLER", e); fehler = 1
+        json.dump(S, open(a.stand, "w"), ensure_ascii=False, indent=1); return fehler
     if a.modus == "pruefen":
         for j in T["videos"]:
             try: print("ok    ", f"{len(datei(j)) / 1e6:5.1f} MB", j["title"])
