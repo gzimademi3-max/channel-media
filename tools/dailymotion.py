@@ -52,7 +52,7 @@ def datei(j):
     return b
 
 def hoch(H, p, j, T):
-    v = datei(j); u = call(API + "/files/upload_sessions", b"", H, "POST", "Upload-Adresse")["upload_url"]; g = uuid.uuid4().hex
+    T = {**T, **{k: j[k] for k in ("description", "tags", "hashtags") if k in j}}; v = datei(j); u = call(API + "/files/upload_sessions", b"", H, "POST", "Upload-Adresse")["upload_url"]; g = uuid.uuid4().hex
     body = f'--{g}\r\nContent-Disposition: form-data; name="file"; filename="short.mp4"\r\nContent-Type: video/mp4\r\n\r\n'.encode() + v + f"\r\n--{g}--\r\n".encode()
     f = call(u, body, {"Content-Type": "multipart/form-data; boundary=" + g}, "POST", "Datei senden")["url"]
     m = dict(title=j["title"], description=T["description"], tags=T["tags"], hashtags=T["hashtags"], language="en", visibility=T.get("visibility", "public"), is_for_kids=False, source=dict(file_url=f))
