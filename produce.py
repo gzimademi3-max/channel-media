@@ -201,7 +201,7 @@ def main():
                 meta = mod.make(ep, os.path.join(ROOT, fn))
                 # avoid repeating a title used in the last 14 days (scheduled log + this run)
                 recent = {e["title"] for e in load("log/scheduled.json", []) if e.get("date", "") >= (day - dt.timedelta(days=14)).isoformat()} | {e["title"] for e in man}
-                kern = lambda x: "".join(c for c in x.lower() if c.isalnum())      # 22.12.: gleicher Text mit anderen Flaggen/Emojis gilt auch als doppelt
+                kern = lambda x: "".join(c for c in x.split("|")[0].replace("#shorts", "").lower() if c.isalnum())      # 22.12.: gleicher Text mit anderen Flaggen/Emojis gilt auch als doppelt; 24.12.: Zusatz nach «|» und #shorts zaehlen nicht
                 alle = recent; recent = {kern(x) for x in recent}
                 sh = 0
                 while kern(meta["title"]) in recent and sh < 90:
