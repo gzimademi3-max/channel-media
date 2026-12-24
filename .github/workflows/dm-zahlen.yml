@@ -1,0 +1,11 @@
+name: Dailymotion-Zahlen
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  zahlen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {filter: "blob:none", sparse-checkout: "tools/dm_zahlen.py", sparse-checkout-cone-mode: false, fetch-depth: 1}
+      - run: python3 tools/dm_zahlen.py
