@@ -8,9 +8,6 @@ let mem={points:0,streak:0,best:0,last:0,day:null};
 try{Object.assign(mem,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}};
 
-/* anonymous daily counter: sends one word and the puzzle number, never an id. At most once per word, device and day. */
-const count1=e=>{if(mem.nocount||navigator.globalPrivacyControl)return;const n=today();if(!mem.z||mem.z.n!==n)mem.z={n,s:[]};if(mem.z.s.includes(e))return;mem.z.s.push(e);save();try{fetch('/api/count',{method:'POST',body:e+':'+n,keepalive:true}).catch(()=>{})}catch(x){}};
-
 const midnight=(d=new Date())=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;
 const today=()=>Math.max(1,midnight()-midnight(new Date(DAY1+'T12:00'))+1);
 const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -45,7 +42,7 @@ function open(){
   if(G.s.start)return round();
   intro();
 }
-function free(){count1('practice');stop();G={free:true,n:today(),boards:practice(),s:{res:[],start:0,wrong:0}};setPal(Math.floor(Math.random()*8));round()}
+function free(){stop();G={free:true,n:today(),boards:practice(),s:{res:[],start:0,wrong:0}};setPal(Math.floor(Math.random()*8));round()}
 function head(t,i){$('label').textContent=t;$('dots').innerHTML=[0,1,2].map(k=>`<i class="${k<i?'on':''}"></i>`).join('')}
 function clock(t){const l=Math.max(0,1-t/LIMIT);$('bar').style.transform=`scaleX(${l})`;$('time').textContent=t.toFixed(1)}
 function intro(){
@@ -56,7 +53,7 @@ function intro(){
 }
 function round(){
   const i=G.s.res.length,b=G.boards[i];
-  if(!G.s.start){G.s.start=Date.now();G.s.wrong=0;if(!G.free){save();count1('start')}}
+  if(!G.s.start){G.s.start=Date.now();G.s.wrong=0;if(!G.free)save()}
   head(G.free?'Practice':'Puzzle '+G.n,i+1);
   const st=$('stage');st.className='stage in';
   st.innerHTML=`<div class="grid" style="--c:${b.c};--g:${[8,5,4][i]}px">${board(b)}</div>`;
@@ -70,7 +67,7 @@ function tick(){const t=spent();if(t>=LIMIT){clock(LIMIT);return end(false)}cloc
 function end(ok){
   stop();const i=G.s.res.length,b=G.boards[i],t=Math.min(LIMIT,spent()),r={ok:ok&&t<LIMIT,t:Math.round(t*10)/10,w:G.s.wrong};
   G.s.res.push(r);G.s.start=0;clock(r.t);
-  if(!G.free){mem.points+=pts(r);if(G.s.res.length===3){mem.streak=mem.last===G.n-1?mem.streak+1:1;mem.last=G.n;mem.best=Math.max(mem.best,G.s.res.reduce((a,x)=>a+pts(x),0))}save();wallet();if(G.s.res.length===3)count1('finish')}
+  if(!G.free){mem.points+=pts(r);if(G.s.res.length===3){mem.streak=mem.last===G.n-1?mem.streak+1:1;mem.last=G.n;mem.best=Math.max(mem.best,G.s.res.reduce((a,x)=>a+pts(x),0))}save();wallet()}
   const st=$('stage');st.classList.remove('in');st.classList.add('done');st.querySelectorAll('.tile')[b.odd].classList.add('hit');
   const say=r.ok?`Got it! +${fmt(pts(r))}`:'Time’s up. Here it is.';
   $('label').innerHTML=`<b class="toast">${say}</b>`;$('live').textContent=say;look(0,-1);
@@ -85,7 +82,7 @@ function result(){
   ${G.free?'<button class="btn" type="button" id="again">Another round</button>':`<button class="btn" type="button" id="share">Share my result</button><button class="btn quiet" type="button" id="again">Practice with random boards</button><p style="margin:16px 0 0" id="next"></p>`}</div>`;
   $('again').onclick=free;
   if(!G.free){
-    $('share').onclick=async()=>{count1('share');const txt=`Quickadoo ${g.n} 👀 ${fmt(sum)} points\n${R.map(mark).join('')}\n${SITE}`,b=$('share');
+    $('share').onclick=async()=>{const txt=`Quickadoo ${g.n} 👀 ${fmt(sum)} points\n${R.map(mark).join('')}\n${SITE}`,b=$('share');
       try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({text:txt});return}}catch(e){if(e.name==='AbortError')return}
       try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();b.textContent=ok?'Copied':'Could not copy'}
       setTimeout(()=>{b.textContent='Share my result'},1800)};
@@ -110,15 +107,11 @@ look(1,-1);
 addEventListener('pointermove',e=>{const r=pup.closest('svg').getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,l=Math.hypot(x,y)||1;look(x/l,y/l)},{passive:true});
 
 let armed=0;$('wipe').onclick=()=>{const b=$('wipe');if(!armed){armed=1;b.textContent='Tap again to delete everything';setTimeout(()=>{if(armed){armed=0;b.textContent='Delete my saved game data'}},4000);return}
-  armed=0;const nc=mem.nocount;mem={points:0,streak:0,best:0,last:0,day:null};try{localStorage.removeItem(KEY)}catch(e){}if(nc){mem.nocount=1;save()}b.textContent='Deleted';wallet()};
-
-const nc=()=>{$('nocount').textContent=mem.nocount?'Not counted on this device. Count me again':'Don’t count me on this device'};
-$('nocount').onclick=()=>{mem.nocount=mem.nocount?0:1;save();nc()};nc();
+  armed=0;mem={points:0,streak:0,best:0,last:0,day:null};try{localStorage.removeItem(KEY)}catch(e){}b.textContent='Deleted';wallet()};
 
 function route(){const v=['play','privacy'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
   stop();G=null;for(const x of ['home','play','privacy'])$(x).hidden=x!==v;document.body.style.setProperty('--v',v);
   scrollTo(0,0);wallet();if(v==='play')open();if(v==='home'){$('demoSay').textContent='Warm up: find the odd one';demo()}}
 addEventListener('hashchange',route);document.addEventListener('visibilitychange',()=>{if(!document.hidden){wallet();if(G&&!G.free&&G.n!==today()&&!G.s.start)open()}});
 route();
-count1('open');if(mem.last&&mem.last<today()){count1('back');if(mem.last===today()-1)count1('back1')}
 }
