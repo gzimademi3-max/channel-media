@@ -93,7 +93,7 @@ STYLE_FROM = "2026-12-19"
 
 # A/B aus dem Viral Radar 20.12.2026: genau 1 Slot pro Tag und Kanal läuft in der Testvariante, der Slot wandert täglich weiter.
 # Auswertung: videodb.py --report «Kanal+Variante» (rings / flip) gegen die übrigen Shorts desselben Kanals, ab ~7 Videos (ca. 04.01.2027).
-import bounce_rings, spotit_flip, trackball_hell
+import bounce_rings, spotit_flip, trackball_hell, bounce_mehr, bounce_wachs
 # 22.12. (Nutzer): Bounce «rings» dunkel entfällt, die helle Fassung (bounce_hell, 22.–29.12.) ist der Test. Track The Ball «hell» 1 von 4 ab 30.12.
 AB_TEST = {"trackball": (trackball_hell, "trackball_hell", "2027-01-07", 4)}  # Spot It «flip» am 22.12. abgesagt (Nutzer: läuft zu gut für Tests). Modul, Schlüssel, ab Tag, Anzahl Slots
 
@@ -102,6 +102,8 @@ def style_for(ch, day, slot):
     if neu_fuer(ch, day): return neu_fuer(ch, day)
     if ch not in STYLE or day < STYLE_FROM: return None
     if ch in AB_TEST and day >= AB_TEST[ch][2] and dt.date.fromisoformat(day).toordinal() % AB_TEST[ch][3] == ["main", "slot2", "slot3", "slot4"].index(slot): return AB_TEST[ch][:2]
+    if ch == "bounce" and day >= "2026-12-26":                                    # 25.12.2026 (Nutzer): keine Ringe mehr, 3x Verdoppeln + 1x Wachsen pro Tag
+        return (bounce_wachs, "bounce_wachs") if (dt.date.fromisoformat(day).toordinal() + ["main", "slot2", "slot3", "slot4"].index(slot)) % 4 == 0 else (bounce_mehr, "bounce_mehr")
     v = STYLE[ch]; return v[(dt.date.fromisoformat(day).toordinal() + ["main", "slot2", "slot3", "slot4"].index(slot)) % len(v)]
 
 def load(p, default):
