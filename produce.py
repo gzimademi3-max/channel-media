@@ -67,6 +67,9 @@ SLOT4 = {"bounce": "21:00", "pixelcut": "21:10", "country": "21:20", "kingdom": 
          "whichismore": "22:10", "twopaths": "22:20", "brainweather": "22:30"}
 SLOT4_FROM = {"bounce": "2026-12-19", "pixelcut": "2026-12-19", **{c: "2026-12-21" for c in ("country", "kingdom", "marble", "trackball", "spotit")}, **{c: "2026-12-22" for c in ("whichismore", "twopaths", "brainweather")}}
 # Slot 3 + 4 dieser Formate nur bis zur Messlatte (Vorrat an Folgen knapp). Nach dem Entscheid Zeile des Kanals löschen -> sofort wieder 4/Tag.
+# 25.12.2026 (Nutzer: «Ja»): Kingdom nur noch 2 pro Tag (08:10 und 11:40 UTC), Abend entfällt. Auch als Test für andere Kanäle. (Slots, ab Tag)
+OHNE = {"kingdom": (("main", "slot4"), "2026-12-26")}
+entfaellt = lambda ch, day, slot: ch in OHNE and slot in OHNE[ch][0] and day >= OHNE[ch][1]
 SLOT34_BIS = {"whichismore": "2026-12-24", "twopaths": "2026-12-24", "brainweather": "2026-12-24"}
 # 23.12.2026 16:21 (Nutzer: «die 3 stoppen wir komplett»): keine neuen Shorts mehr für diese Kanäle. Bereits geplante laufen aus.
 # Ersatz-Formate frühestens ab 07.01.2027, eines nach dem anderen, nur mit Ja des Nutzers (log/regeln.md Abschnitt 0).
@@ -155,7 +158,7 @@ def main():
         day = dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1)
         while day.isoformat() <= a.plan:
             for nm, sl, fr in (("abend", {c: v[1] for c, v in CH.items()}, {}), ("slot2", SLOT2, {}), ("slot3", SLOT3, SLOT3_FROM), ("slot4", SLOT4, SLOT4_FROM)):
-                miss = [c for c, t in sl.items() if c not in STOPPED and day.isoformat() >= fr.get(c, "2000") and not (nm in ("slot3", "slot4") and day.isoformat() > SLOT34_BIS.get(c, "9999")) and (c, f"{day}T{t}") not in have and f"{c}@{day}T{t}" not in skip]
+                miss = [c for c, t in sl.items() if c not in STOPPED and not entfaellt(c, day.isoformat(), "main" if nm == "abend" else nm) and day.isoformat() >= fr.get(c, "2000") and not (nm in ("slot3", "slot4") and day.isoformat() > SLOT34_BIS.get(c, "9999")) and (c, f"{day}T{t}") not in have and f"{c}@{day}T{t}" not in skip]
                 if miss: print(day, nm, ",".join(miss))
             day += dt.timedelta(days=1)
         return
@@ -181,6 +184,7 @@ def main():
                 else:
                     hhmm = sl[ch]
                     if day.isoformat() < fr.get(ch, "2000-01-01") or day.isoformat() > SLOT34_BIS.get(ch, "9999"): continue
+            if not a.time and entfaellt(ch, day.isoformat(), "slot4" if a.slot4 else "slot3" if a.slot3 else "slot2" if a.slot2 else "main"): continue
             skip = set(load("data/skip_slots.json", []))
             mid = a.slot2 or a.slot4; sk = ch + "_mid" if (ch == "brainweather" and mid) else ch
             st = None if a.time else style_for(ch, day.isoformat(), "slot4" if a.slot4 else "slot3" if a.slot3 else "slot2" if a.slot2 else "main")

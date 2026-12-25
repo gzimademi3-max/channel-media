@@ -190,7 +190,10 @@ class Video:
                 px, py = x + vx * u, y + vy * u + 620 * u * u
                 if 0 < px < W and 0 < py < H: cv2.fillPoly(f, [cv2.boxPoints(((px, py), (z, z * .6), (r + u * 5) * 57)).astype(np.int32)], cc, cv2.LINE_AA)
             self.box(f, 60, 860, 1020, 1240, 44, dark, .88 * e); self.crown(f, 540, 905, 52 * e + 1); self.txt(f, f"{self.nm[w].upper()} WINS!", (0, 0, 0, 0, 122, 122, 112, 98, 90)[len(self.nm[w])], tuple(int(v) for v in np.array(c) * .8 + 51), 540, 1020, 7, e, .7 + .3 * e); self.txt(f, f"{self.cn[w]} · {pc[w]:.0f}% of the island", 54, WH, 540, 1118, 4, e)
-            if u > .7: self.txt(f, "Did your color win?", 54, (255, 214, 84), 540, 1192, 4, C.clamp((u - .7) * 4))
+            if RUF:                                                                          # 25.12.2026 (Nutzer): Aufforderung am Schluss wieder da, die alten Shorts mit ihr brachten Abos
+                if u > .3: self.txt(f, "COMMENT YOUR COLOR!", 60, (255, 214, 84), 540, 1194, 5, C.clamp((u - .3) * 5))
+                if u > .45: self.box(f, 60, 1262, 1020, 1362, 34, dark, .88 * C.clamp((u - .45) * 5)); self.txt(f, "FOLLOW FOR THE NEXT WORLD", 58, WH, 540, 1312, 5, C.clamp((u - .45) * 5))
+            elif u > .7: self.txt(f, "Did your color win?", 54, (255, 214, 84), 540, 1192, 4, C.clamp((u - .7) * 4))
         return f
 
     def crown(self, f, x, y, r):
@@ -238,8 +241,9 @@ TITLES = ["6 Kingdoms, Equal Start – Pick A Color 🗺️", "Same Size, Same C
 TITLES += ["Whose Borders Hold The Longest? 🛡️", "Equal Land On Day 1 – Then War ⚔️", "Pick A Kingdom, Keep It For 1,000 Years 👑", "Which Color Swallows The Island? 🌊", "One Plague Can Ruin Your Pick 💀", "The Quiet Kingdom In The Corner… 👀", "Who Wears The Crown In Year 1000? 👑", "Golden Age Or Civil War? Pick A Color 🎲", "Your Kingdom Has 5 Enemies – Good Luck ⚔️", "Land Grab: Which Color Grows Fastest? 📈", "Would Your Kingdom Last 1,000 Years? ⏳", "The Leader At Year 500 Isn't Safe 😬"]  # 20.12.: 4/Tag
 
 HOOK = False  # 21.12.2026 Test erste Sekunde (Nutzer: weggewischt 52 %): ruhiges Bild, Namen auf der Karte, Countdown, Rangliste erst ab 2,1 s
+RUF = False  # neuer Schluss ab 02.01.2027 (frühere Folgen bleiben bitgleich)
 def make(ep, out, preview=None):
-    global HOOK; HOOK = bool(ep.get("hook"))
+    global HOOK, RUF; HOOK = bool(ep.get("hook")); RUF = ep.get("date", "") >= "2027-01-02"
     if preview is None: encode(Video(ep["n"]), out)
     d = ("6 fictional kingdoms start with exactly the same amount of land. Wars, plagues and golden ages decide who owns the island in year 1000. Pick your color in the first 2 seconds – did it win? Comment your color! 👇\n\n"
          "All worlds and kingdoms are fictional and randomly simulated by Pick A Kingdom.\n\n#shorts #simulation #mapsimulation #kingdoms #pickacolor")
