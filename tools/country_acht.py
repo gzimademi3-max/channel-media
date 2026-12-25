@@ -55,10 +55,13 @@ class Video(B0.Video):
 
 
 def make(ep, out, preview=None):
+    K.merke(ep) if "date" in ep else None
     b = battle(ep["n"]); order = [x[0] for x in b.f]; win = order[b.win]
     if preview is None: K.render(Video(ep["n"], ep), out)
     em = "".join(CO.emoji(x) for x in order[:3]); names = ", ".join(x.title() for x in order)
-    return {"title": f"8 Countries, 1 Growing Gap – Who Stays In? {em} #shorts"[:100], "description": f"8 countries in a spinning ring. The gap gets bigger every time one falls out. Which country should be in the next one? 👇\n\nIn this battle: {names}.\n\nRandom computer simulation just for fun – no political meaning.\n\n#shorts #countryballs #flags #simulation", "tags": ["country battle", "countryballs", "flag battle", "simulation"], "kids": "no", "winner": win}
+    T = ["8 Countries, 1 Growing Gap – Who Stays In?", "The Gap Grows Every Time One Falls Out", "Pick 1 Of 8 Countries Before It Starts", "8 Flags Go In, Only 1 Stays", "Which Of These 8 Countries Survives?", "The Exit Keeps Getting Bigger – Pick A Flag",
+         "Can Your Country Beat 7 Others?", "8 Countries, 7 Fall Out – Who Is Left?", "Small Gap, Big Trouble – Pick A Country", "Who Falls First? 8 Flags In A Ring"]
+    return {"title": f"{T[(ep['n'] - 5 + ep.get('tshift', 0)) % len(T)]} {em} #shorts"[:100], "description": f"8 countries in a spinning ring. The gap gets bigger every time one falls out. Which country should be in the next one? 👇\n\nIn this battle: {names}.\n\nRandom computer simulation just for fun – no political meaning.\n\n#shorts #countryballs #flags #simulation", "tags": ["country battle", "countryballs", "flag battle", "simulation"], "kids": "no"}   # kein winner: sonst nimmt die Serie (country_glow.champion) ihn als Titelverteidiger
 
 
 if __name__ == "__main__": K.cli(Video, lambda v: dict(sieger=v.b.f[v.b.win][0], flaggen=[x[0] for x in v.b.f], dauer=v.dur, raus=[round(o, 1) for o in sorted(v.b.out.values())]))

@@ -100,8 +100,15 @@ import bounce_rings, spotit_flip, trackball_hell, bounce_mehr, bounce_wachs
 # 22.12. (Nutzer): Bounce «rings» dunkel entfällt, die helle Fassung (bounce_hell, 22.–29.12.) ist der Test. Track The Ball «hell» 1 von 4 ab 30.12.
 AB_TEST = {"trackball": (trackball_hell, "trackball_hell", "2027-01-07", 4)}  # Spot It «flip» am 22.12. abgesagt (Nutzer: läuft zu gut für Tests). Modul, Schlüssel, ab Tag, Anzahl Slots
 
+# 25.12.2026 14:07 (Nutzer: «perfekt, wir testen sie alle 3 so schnell wie möglich», «oder heute»): je 1 von 4 Shorts pro Tag, Slot wandert. Country nur Slot 3/4 (Serie läuft in main/slot2).
+import pixelcut_viel, country_acht, plinko_sofort
+PROBE = {"pixelcut": (pixelcut_viel, "pixelcut_viel", "2026-12-25", ("slot3", "slot2", "slot4", "main")), "country": (country_acht, "country_acht", "2026-12-25", ("slot3", "slot4")), "marble": (plinko_sofort, "plinko_sofort", "2026-12-27", ("slot3", "slot2", "slot4", "main"))}
+def probe_fuer(ch, day, slot):
+    v = PROBE.get(ch); return v[:2] if v and day >= v[2] and v[3][dt.date.fromisoformat(day).toordinal() % len(v[3])] == slot else None
+
 def style_for(ch, day, slot):
     """(Modul, Schlüssel) im neuen Standard; bei mehreren Abläufen (Bounce) wechseln sie je Tag und Slot. AB_TEST belegt 1 Slot pro Tag."""
+    if probe_fuer(ch, day, slot): return probe_fuer(ch, day, slot)
     if neu_fuer(ch, day): return neu_fuer(ch, day)
     if ch not in STYLE or day < STYLE_FROM: return None
     if ch in AB_TEST and day >= AB_TEST[ch][2] and dt.date.fromisoformat(day).toordinal() % AB_TEST[ch][3] == ["main", "slot2", "slot3", "slot4"].index(slot): return AB_TEST[ch][:2]

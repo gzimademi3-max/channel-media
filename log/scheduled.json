@@ -2522,7 +2522,7 @@
  {
   "channel": "pixelcut",
   "file": "media/pixelcut_glow_0032.mp4",
-  "date": "2026-12-25T20:00:00Z",
+  "date": "REPLACED-2026-12-25T20:00:00Z",
   "title": "It's A Planet… But Which One? 🔪 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/20/535f5818329db4958f55b8d18510e575f.mp4",
   "rr": "2026-12-20 harter Schnitt"
@@ -4155,7 +4155,7 @@
  {
   "channel": "country",
   "file": "media/country_glow_0030.mp4",
-  "date": "2026-12-25T21:20:00Z",
+  "date": "REPLACED-2026-12-25T21:20:00Z",
   "title": "Is Your Country The Last One Inside? 🇨🇭🇩🇪🇪🇸 #shorts",
   "winner": "AUSTRIA",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/20/e42d92fa5273f631f83b66845273df4e.mp4"
@@ -6955,6 +6955,22 @@
   "file": "media/kingdom_relief_0051.mp4",
   "date": "2027-01-08T11:40:00Z",
   "title": "Land Grab: Which Color Grows Fastest? 📈 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "country",
+  "file": "media/country_acht_0005.mp4",
+  "date": "2026-12-25T21:20:00Z",
+  "title": "8 Countries, 1 Growing Gap – Who Stays In? 🇩🇪🇭🇺🇧🇷 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "pixelcut",
+  "file": "media/pixelcut_viel_0014.mp4",
+  "date": "2026-12-25T20:00:00Z",
+  "title": "126 Cuts, 1 Picture – When Do You Know? 🔪 #shorts",
   "path": null,
   "via": "warteschlange"
  }

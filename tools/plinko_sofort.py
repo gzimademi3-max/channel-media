@@ -62,9 +62,9 @@ class Video(P0.Video):
 
 
 def make(ep, out, preview=None):
-    m = P0.make(ep, out, preview=[])
     if preview is None: K.render(Video(ep["n"], ep), out)
-    return m
+    T = ["It's Already Falling – A, B Or C? 🎯", "Guess While It Falls: A, B Or C? 🔮", "You Have 5 Seconds To Pick A Bin ⏱️", "Quick! Where Will The Marble Land? 🎯", "The Marble Won't Wait – Pick A Bin 🔮", "Pick A Bin Before It Reaches The Bottom ⏱️", "It Changes Its Mind At The End 🎯", "No Countdown: Guess As It Falls 🔮", "3 Marbles, 3 Fast Guesses – A, B Or C? 🎯", "Last Chance To Pick: A, B Or C? ⏱️"]
+    return {"title": T[(ep["n"] - 62 + ep.get("tshift", 0)) % len(T)] + " #shorts", "description": "The marble is already falling. Pick A, B or C before it lands. 3 rounds, 3 boards, real physics simulation. How many did you get? 👇\n\n#shorts #marble #plinko #physics #guess", "tags": ["marble drop", "plinko", "physics simulation", "guess", "marble"], "kids": "no"}
 
 
 if __name__ == "__main__": K.cli(Video, lambda v: dict(dauer=v.dur, runden=[(LAB[fach(r["x0"])], LAB[r["bin"]], round(r["path"][-1][0], 2)) for r in v.rounds]))

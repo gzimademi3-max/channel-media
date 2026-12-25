@@ -242,3 +242,9 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 
 - 2026-12-25 11:35 KINGDOM (Ja des Nutzers 11:10, Ausnahme von der Pause): ab 26.12. 2 statt 4 pro Tag. Die 14 Abend-Shorts vom 26.12. bis 01.01. auf 02.–08.01. verschoben (08:10 und 11:40 UTC), mit neuem Schluss nochmals gerendert und in der Drive-Warteschlange. Alte Termine entfernt: 10 in Postiz gelöscht, 4 aus Warteschlange und Lager (neu: tools/lager.py ohne TAG KANAL HH:MM). Kingdom ist damit bis 08.01. gefüllt. Heute (25.12.) unverändert.
 - 2026-12-25 13:30 Alte Postiz-Posts gelöscht (Auftrag Nutzer 24.12.), Ersatz ist auf YouTube: bounce 26.12. 08:40 UTC (8rQElzlG1jU) und 19:30 UTC (PoJ03sh7dJM), marble 26.12. 18:30 UTC (tLgsT6boH9M) und 21:40 UTC (BI7ORLwBd-k). Noch 27 in data/alte_postiz_ersetzen.json.
+
+## 25.12.2026 14:07 Test von 3 neuen Fassungen (Nutzer: «perfekt, wir testen sie alle 3 so schnell wie möglich», «oder heute»)
+- Je 1 von 4 Shorts pro Tag, Slot wandert (produce.py PROBE): Pixel Cut 126 Schnitte (pixelcut_viel) und Country 8 Flaggen (country_acht) ab 25.12. abends, Marble fällt sofort (plinko_sofort) ab 27.12. (25./26. lagen schon bei YouTube).
+- Country nur im Slot 3/4, weil Mittag und Abend die laufende Serie tragen. Ausnahme von der Änderungspause, nur für diese Test-Shorts.
+- Ersetzte Shorts: log/scheduled.json «REPLACED-», alte Postiz-Posts in data/alte_postiz_ersetzen.json (Löschung erst, wenn Ersatz bei YouTube liegt).
+- AUSWERTUNG: 03.01. erster Blick, Entscheid um 07.01. mit Studio-Export (Varianten viel / acht / sofort gegen die übrigen Shorts desselben Kanals: «Bis zum Ende angesehen» und Aufrufe).

@@ -97,8 +97,13 @@ class Video(G.Video):
 
 
 def make(ep, out, preview=None):
+    K.merke(ep) if "date" in ep else None
     if preview is None: K.render(Video(ep["n"]), out)
-    return PX.make(ep, "/tmp/_meta_only", preview=[])
+    c = PX.CATEGORY[PX.SCENES[ep["n"] % len(PX.SCENES)][0]].title()
+    T = ["126 Cuts, 1 Picture – When Do You Know? 🔪", f"It's {c}… How Many Cuts Do You Need? 🔪", "The Knife Gets Faster And Faster 🔪", "1 Block To 4,096 Pixels – What Is It? 🧩", f"{c}: Guess It Before Cut 20 🔪", "Can You Guess It Before 100 Pixels? 👀",
+         "Every Cut Makes It Clearer – Guess Now 🔪", f"Hint: It's {c}. Which One? 🤔", "Guess It Before The Knife Speeds Up 🔪", "How Many Pixels Do You Need? 🔍", f"{c} In 4,096 Pixels – Can You Tell? 🧩", "Comment The Cut Where You Knew It 👇"]
+    return {"title": (T[(ep["n"] - 14 + ep.get("tshift", 0)) % len(T)] + " #shorts")[:100], "description": "One block, 126 cuts, 4,096 pixels. The knife gets faster and the picture gets clearer. After how many cuts did you know it? 👇\n\nOriginal artwork made by Pixel Cut.\n\n#shorts #satisfying #pixelart #guessthepicture",
+            "tags": ["satisfying", "pixel art", "guess the picture", "pixel cut", "oddly satisfying"], "kids": "no"}
 
 
 if __name__ == "__main__": K.cli(Video, lambda v: dict(dauer=v.dur, motiv=v.name, schnitte=NC, bis=[round(TS[i], 1) for i in (2, 5, 13, 29, 61, 125)]))
