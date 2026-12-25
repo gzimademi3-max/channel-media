@@ -248,3 +248,7 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 - Country nur im Slot 3/4, weil Mittag und Abend die laufende Serie tragen. Ausnahme von der Änderungspause, nur für diese Test-Shorts.
 - Ersetzte Shorts: log/scheduled.json «REPLACED-», alte Postiz-Posts in data/alte_postiz_ersetzen.json (Löschung erst, wenn Ersatz bei YouTube liegt).
 - AUSWERTUNG: 03.01. erster Blick, Entscheid um 07.01. mit Studio-Export (Varianten viel / acht / sofort gegen die übrigen Shorts desselben Kanals: «Bis zum Ende angesehen» und Aufrufe).
+
+## 25.12.2026 14:49 Which Is More und Two Paths: fast keine Aufrufe seit 18./19.12. (Nutzer: «machen» zum Vorschlag von Claude)
+- Bis und mit 30.12. unverändert laufen lassen. Der Nutzer meldet es YouTube selbst (Studio, «Feedback senden»), Text hat er von Claude.
+- 30.12. prüfen: immer noch bei null → dort aufhören und die beiden Formate auf neuen Kanälen starten (Kanäle legt der Nutzer an). Alte Kanäle nicht löschen.
