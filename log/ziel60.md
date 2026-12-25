@@ -1,11 +1,11 @@
 # Ziel 60 %: Ablauf und Stand (seit 25.12.2026)
 
-Auftrag Nutzer: siehe log/regeln.md, oberste Punkte. Ziel pro Kanal: «Bis zum Ende angesehen» im Studio ab 60 % (Median der letzten 4 Shorts im Format). Spot It Fast ist fertig und wird nie angefasst.
+Auftrag Nutzer: siehe log/regeln.md, oberste Punkte. Ziel pro Kanal: 60 % «Bis zum Ende angesehen». Gemessen wird NUR über die Aufrufe, OHNE Browser und ohne YouTube Studio (Nutzer 25.12.2026, 21:22: «anhand der Views ohne Browser, so wie du es berechnet hast»). Umrechnung aus den eigenen Zahlen: 60 % entspricht rund 3'000 Aufrufen im Median, unter 60 % bleiben Shorts bei 1'000 bis 1'200. Kanal gilt als geschafft, wenn der Median der letzten 8 Shorts (jeder mind. 24 h alt) ab 2'500 liegt; Gzim bestätigt den Prozentwert dann einmal selbst im Studio. Spot It Fast ist fertig und wird nie angefasst.
 
 ## Ablauf pro Tag
 1. Alter und Aufrufe aller Test-Shorts holen (log/scheduled.json, youtube_id oder `tools/warteschlange.py zeigen`; Aufrufe live mit TubeAlfred youtube_videos_batch, Listen von TubeAlfred zeigen oft falsche 0).
-2. Studio-Werte lesen, wenn vorhanden: data/studio/<Tag>.json (schreibt die Aufgabe «Studio-Werte lesen», nur wenn der PC an ist). Die Google-Abfrage (engagedViews/views) liegt bis 15 Punkte tiefer und kommt 1 bis 2 Tage später: nur als Vergleich zwischen Formaten desselben Kanals nehmen.
-3. Pro Format nach der ENTSCHEIDREGEL in log/regeln.md entscheiden. Erst ab 4 Shorts, jeder mindestens 8 Stunden alt. Studio-Wert geht vor Aufrufe, wenn beide da sind.
+2. Nie den Browser auf dem PC benutzen. Schickt Gzim Studio-Zahlen von sich aus, gehen sie den Aufrufen vor. Die Google-Abfrage (engagedViews/views) liegt bis 15 Punkte zu tief und kommt 1 bis 2 Tage später: nur als Vergleich zwischen Formaten desselben Kanals.
+3. Pro Format nach der ENTSCHEIDREGEL in log/regeln.md entscheiden. Erst ab 4 Shorts, jeder mindestens 8 Stunden alt.
 4. Behalten: weiter so. Unklar: 4 weitere. Wechseln: nächste Idee aus der Liste unten als neues Modul bauen (Kontaktblatt prüfen: erstes Bild sofort klar, untere 20 % frei, nichts abgeschnitten), in produce.py ZIEL60 eintragen, state.json, videodb.py Variante.
 5. Bauen höchstens 2 Tage voraus: `tools/bauen60.py NUMMER:KANAL:TAG:SLOT`, dann `tools/probe_rein.py /tmp/neu60/...json` (Warteschlange über Drive). probe_rein.py merkt alte Postiz-Posts nur, wenn die Postiz-Liste als Datei vorliegt: Pfad dort anpassen (postsListTool mit _save_result_to_file). Danach `tools/lager.py ohne TAG KANAL HH:MM` für alte Reserve-Videos.
 6. Nur Termine ändern, deren Video noch NICHT bei YouTube liegt (Warteschlange «wartet» oder noch in Postiz). Was «oben» ist, läuft aus.

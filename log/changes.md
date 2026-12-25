@@ -264,4 +264,4 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 - Eingeplant nur 25.12. abends (Bounce 21:00, Kingdom 21:30, Track 21:50 UTC), 26. und 27.12. Alte Videos ab 28.12. bleiben als Rückfall.
 - Track The Ball (25.–27.12.) und Marble (26.12.): alte Videos liegen schon bei YouTube. Neue erst in die Warteschlange, wenn der Nutzer die alten gelöscht hat.
 
-- 21:20 Auftrag: Claude prüft und ändert selbständig bis alle Kanäle 60 % haben. Ablauf und Stand: log/ziel60.md. Tägliche Aufgabe 19:11, Studio-Werte 11:47.
+- 21:20 Auftrag: Claude prüft und ändert selbständig bis alle Kanäle 60 % haben. Ablauf und Stand: log/ziel60.md. Tägliche Aufgabe 19:11. Gemessen nur über Aufrufe, Browser auf dem PC wird dafür nicht benutzt (Nutzer 21:22).
