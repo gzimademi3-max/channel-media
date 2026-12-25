@@ -252,3 +252,5 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 ## 25.12.2026 14:49 Which Is More und Two Paths: fast keine Aufrufe seit 18./19.12. (Nutzer: «machen» zum Vorschlag von Claude)
 - Bis und mit 30.12. unverändert laufen lassen. Der Nutzer meldet es YouTube selbst (Studio, «Feedback senden»), Text hat er von Claude.
 - 30.12. prüfen: immer noch bei null → dort aufhören und die beiden Formate auf neuen Kanälen starten (Kanäle legt der Nutzer an). Alte Kanäle nicht löschen.
+
+- 2026-12-25 19:30 Alte Postiz-Posts gelöscht (Auftrag Nutzer 24.12.), Ersatz ist auf YouTube: pixelcut 25.12. 20:00 UTC (C-Y82Wp9iGk) und 26.12. 08:00 UTC (W0sD1QCUgqg), country 25.12. 21:20 UTC (1BZshzy7s_k) und 26.12. 08:20 UTC (wCya2d6UpAE). Noch 35 in data/alte_postiz_ersetzen.json.
