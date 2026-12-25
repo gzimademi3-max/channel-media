@@ -254,3 +254,8 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 - 30.12. prüfen: immer noch bei null → dort aufhören und die beiden Formate auf neuen Kanälen starten (Kanäle legt der Nutzer an). Alte Kanäle nicht löschen.
 
 - 2026-12-25 19:30 Alte Postiz-Posts gelöscht (Auftrag Nutzer 24.12.), Ersatz ist auf YouTube: pixelcut 25.12. 20:00 UTC (C-Y82Wp9iGk) und 26.12. 08:00 UTC (W0sD1QCUgqg), country 25.12. 21:20 UTC (1BZshzy7s_k) und 26.12. 08:20 UTC (wCya2d6UpAE). Noch 35 in data/alte_postiz_ersetzen.json.
+
+## 25.12.2026 20:15 ZIEL 60 % (Nutzer: «setzt es genau so um, wir ändern alles, solang bis wir bei 60% oder mehr sind, nur Spot It wird nicht angefasst, und das ab heute»)
+- Änderungspause AUFGEHOBEN für alle Kanäle ausser Spot It Fast. Messwert: «Bis zum Ende angesehen» aus dem Studio-Export, Ziel 60 %.
+- Ein Format unter 60 % wird durch eine neue Idee ersetzt, keine Feinschliff-Varianten. Spot It bleibt unverändert.
+- Der Nutzer löscht schon hochgeladene, unveröffentlichte Videos selbst, wenn Claude ihm eine Liste gibt.
