@@ -3563,7 +3563,7 @@
  {
   "channel": "trackball",
   "file": "media/trackball_glow_0025.mp4",
-  "date": "2026-12-27T17:30:00Z",
+  "date": "REPLACED-2026-12-27T17:30:00Z",
   "title": "Stay Focused: 3 Rounds Of Cups 👀 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/20/5e9d6db45f7103a9fe1fbc10a5fee364f1.mp4",
   "rr": "2026-12-20 neue Farben",
@@ -3607,7 +3607,7 @@
  {
   "channel": "trackball",
   "file": "media/trackball_glow_0026.mp4",
-  "date": "2026-12-27T08:50:00Z",
+  "date": "REPLACED-2026-12-27T08:50:00Z",
   "title": "Which Level Beats You? Cup Game 👀 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/20/63ba48b52c2af62764eb4ac5a9b1cdb4.mp4",
   "rr": "2026-12-20 neue Farben",
@@ -3677,7 +3677,7 @@
  {
   "channel": "trackball",
   "file": "media/trackball_glow_0027.mp4",
-  "date": "2026-12-27T12:00:00Z",
+  "date": "REPLACED-2026-12-27T12:00:00Z",
   "title": "Follow One Ball Through The Chaos 👀 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/20/becfd25bfe9dfdbb567daae91a4b4403.mp4",
   "rr": "2026-12-20 neue Farben",
@@ -4219,7 +4219,7 @@
  {
   "channel": "trackball",
   "file": "media/trackball_glow_0033.mp4",
-  "date": "2026-12-27T21:50:00Z",
+  "date": "REPLACED-2026-12-27T21:50:00Z",
   "title": "Swap After Swap – Is The Ball Still There? 👀 #shorts",
   "path": "lager",
   "youtube_id": "12CUm9TSJnc",
@@ -7279,6 +7279,38 @@
   "file": "media/pixelcut_viel_0022.mp4",
   "date": "2026-12-27T20:00:00Z",
   "title": "Guess It Before The Knife Speeds Up 🔪 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "trackball",
+  "file": "media/kugel_folgen_0007.mp4",
+  "date": "2026-12-27T17:30:00Z",
+  "title": "Your Eyes Will Lose It – Prove Me Wrong 👀 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "trackball",
+  "file": "media/kugel_folgen_0006.mp4",
+  "date": "2026-12-27T12:00:00Z",
+  "title": "Level 3 Is Insane – Follow The Ball ⚡ #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "trackball",
+  "file": "media/kugel_folgen_0005.mp4",
+  "date": "2026-12-27T08:50:00Z",
+  "title": "Can You Track 1 Ball Out Of 8? 🔴 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "trackball",
+  "file": "media/kugel_folgen_0008.mp4",
+  "date": "2026-12-27T21:50:00Z",
+  "title": "One Ball Turns White… Where Is It? ⚪ #shorts",
   "path": null,
   "via": "warteschlange"
  }
