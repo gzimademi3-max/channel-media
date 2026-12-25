@@ -263,3 +263,5 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 - Neue Formate (alle ehrliche Simulation, 3 davon nach dem Bounce-Prinzip «verdoppelt sich»): Country `country_doppel` (4 Flaggen, 1 raus = 2 zurück), Marble `marble_mal` (x2-/x3-Tore), Track The Ball `kugel_folgen` (rote Kugel verfolgen, 3 Level), Kingdom `kingdom_karte` (echte Karte, Südamerika/USA). Bounce nur noch Verdoppeln, Pixel Cut 2 von 4 mit 126 Schnitten.
 - Eingeplant nur 25.12. abends (Bounce 21:00, Kingdom 21:30, Track 21:50 UTC), 26. und 27.12. Alte Videos ab 28.12. bleiben als Rückfall.
 - Track The Ball (25.–27.12.) und Marble (26.12.): alte Videos liegen schon bei YouTube. Neue erst in die Warteschlange, wenn der Nutzer die alten gelöscht hat.
+
+- 21:20 Auftrag: Claude prüft und ändert selbständig bis alle Kanäle 60 % haben. Ablauf und Stand: log/ziel60.md. Tägliche Aufgabe 19:11, Studio-Werte 11:47.
