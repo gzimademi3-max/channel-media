@@ -106,9 +106,17 @@ PROBE = {"pixelcut": (pixelcut_viel, "pixelcut_viel", "2026-12-25", ("slot3", "s
 def probe_fuer(ch, day, slot):
     v = PROBE.get(ch); return v[:2] if v and day >= v[2] and v[3][dt.date.fromisoformat(day).toordinal() % len(v[3])] == slot else None
 
+# 25.12.2026 20:15 (Nutzer: «wir ändern alles, solang bis wir bei 60 % oder mehr sind, nur Spot It nicht, ab heute»): neue Ideen, ab Tag. PROBE läuft daneben weiter.
+import country_doppel, marble_mal, kugel_folgen, kingdom_karte
+ZIEL60 = {"country": (country_doppel, "country_doppel", "2026-12-26"), "marble": (marble_mal, "marble_mal", "2026-12-26"), "trackball": (kugel_folgen, "kugel_folgen", "2026-12-25"), "kingdom": (kingdom_karte, "kingdom_karte", "2026-12-25"), "bounce": (bounce_mehr, "bounce_mehr", "2026-12-27")}
+def ziel60(ch, day, slot):
+    if ch == "pixelcut" and day >= "2026-12-27" and probe_fuer(ch, day, {"main": "slot2", "slot2": "main", "slot3": "slot4", "slot4": "slot3"}[slot]): return PROBE[ch][:2]      # Pixel Cut: 2 von 4 mit 126 Schnitten
+    v = ZIEL60.get(ch); return v[:2] if v and day >= v[2] else None
+
 def style_for(ch, day, slot):
     """(Modul, Schlüssel) im neuen Standard; bei mehreren Abläufen (Bounce) wechseln sie je Tag und Slot. AB_TEST belegt 1 Slot pro Tag."""
     if probe_fuer(ch, day, slot): return probe_fuer(ch, day, slot)
+    if ziel60(ch, day, slot): return ziel60(ch, day, slot)
     if neu_fuer(ch, day): return neu_fuer(ch, day)
     if ch not in STYLE or day < STYLE_FROM: return None
     if ch in AB_TEST and day >= AB_TEST[ch][2] and dt.date.fromisoformat(day).toordinal() % AB_TEST[ch][3] == ["main", "slot2", "slot3", "slot4"].index(slot): return AB_TEST[ch][:2]

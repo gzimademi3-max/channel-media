@@ -27,9 +27,13 @@
  "plinko": 54,
  "wim_menge": 56,
  "piece": 51,
- "bounce_mehr": 14,
+ "bounce_mehr": 16,
  "bounce_wachs": 14,
- "pixelcut_viel": 22,
+ "pixelcut_viel": 23,
  "country_acht": 13,
- "plinko_sofort": 68
+ "plinko_sofort": 68,
+ "kingdom_karte": 5,
+ "kugel_folgen": 9,
+ "country_doppel": 6,
+ "marble_mal": 7
 }

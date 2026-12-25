@@ -1,4 +1,5 @@
 # REGELN – einzige gültige Regeldatei (Stand 20.12.2026 abends)
+- VORRANG AB 25.12.2026 20:15, ZIEL 60 % (Nutzer: «wir ändern alles, solang bis wir bei 60 % oder mehr sind, nur Spot It wird nicht angefasst»; «ich schaue nach einigen Stunden, wenn es nicht klappt ändern wir wieder»; «nicht zu viele Shorts für den Test produzieren»): Die Änderungspause gilt nicht mehr. Neue Formate stehen in produce.py ZIEL60. Für alle Kanäle ausser Spot It KEINEN Vorrat auf 8 Tage bauen, höchstens 2 Tage voraus und nur, wenn für den Tag noch gar nichts eingeplant ist (28.12.–01.01. sind mit alten Videos belegt, das bleibt als Rückfall). Spot It läuft normal weiter (heute+8). Alles, was aus Postiz wegfällt, kommt über die Drive-Warteschlange. Die Fehlmeldungen von produce.py --plan für diese Kanäle sind bis zum Entscheid KEIN Fehler.
 
 Gilt vor allen älteren Angaben in log/stats.md, vor «jeden Abend»-Texten und vor den Aufgaben-Texten. Neue Entscheide des Nutzers HIER eintragen (mit Datum) und Überholtes hier ersetzen, nicht anhängen. log/stats.md ist das Zahlen-Protokoll, log/changes.md das Änderungs-Protokoll.
 
