@@ -2973,7 +2973,7 @@
  {
   "channel": "pixelcut",
   "file": "media/pixelcut_glow_0036.mp4",
-  "date": "2026-12-26T20:00:00Z",
+  "date": "REPLACED-2026-12-26T20:00:00Z",
   "title": "Guess The Picture Before The Last Cut 🔪 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/20/926be705b8c40e60f9f780266bbc0363.mp4",
   "rr": "2026-12-20 harter Schnitt"
@@ -3427,7 +3427,7 @@
  {
   "channel": "bounce",
   "file": "media/bounce_glow2_0014.mp4",
-  "date": "2026-12-26T21:00:00Z",
+  "date": "REPLACED-2026-12-26T21:00:00Z",
   "title": "The Bigger It Gets, The Faster It Goes 🔊 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/20/5119d8ecc3c1a510cdd246f797b35ddf5.mp4",
   "rr": "2026-12-20 schneller Start"
@@ -3435,7 +3435,7 @@
  {
   "channel": "pixelcut",
   "file": "media/pixelcut_glow_0050.mp4",
-  "date": "2026-12-26T21:10:00Z",
+  "date": "REPLACED-2026-12-26T21:10:00Z",
   "title": "It Was There All Along – Did You See It? 👀 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/20/68c5f1fc8aa1f1080e374dd1c97746cbe.mp4",
   "rr": "2026-12-20 harter Schnitt"
@@ -5270,7 +5270,7 @@
  {
   "channel": "brainweather",
   "file": "media/missing_0005.mp4",
-  "date": "2026-12-26T22:30:00Z",
+  "date": "REPLACED-2026-12-26T22:30:00Z",
   "title": "Brain Check: What Was There? 🧠 #shorts",
   "path": "google",
   "youtube_id": "4EotW5QeSHk",
@@ -5480,7 +5480,7 @@
  {
   "channel": "brainweather",
   "file": "media/missing_0026.mp4",
-  "date": "2026-12-26T18:00:00Z",
+  "date": "REPLACED-2026-12-26T18:00:00Z",
   "title": "What's Missing? Test Your Memory 🧠 | Score Yourself /3 #shorts",
   "path": "google",
   "youtube_id": "NM9RVbah09I",
@@ -5687,7 +5687,7 @@
  {
   "channel": "marble",
   "file": "media/plinko_0028.mp4",
-  "date": "2026-12-26T18:30:00Z",
+  "date": "REPLACED-2026-12-26T18:30:00Z",
   "title": "Guess The Bin – 3 Rounds 🔮 #shorts",
   "path": "lager",
   "via": "direkt",
@@ -5744,7 +5744,7 @@
  {
   "channel": "marble",
   "file": "media/plinko_0029.mp4",
-  "date": "2026-12-26T21:40:00Z",
+  "date": "REPLACED-2026-12-26T21:40:00Z",
   "title": "Which Bin Gets The Marble? 🔮 #shorts",
   "path": "lager",
   "via": "direkt",
@@ -7170,7 +7170,7 @@
  {
   "channel": "country",
   "file": "media/country_doppel_0001.mp4",
-  "date": "2026-12-26T19:00:00Z",
+  "date": "REPLACED-2026-12-26T19:00:00Z",
   "title": "Italy, Brazil, France Or Germany? Most Balls Wins 🇮🇹🇧🇷🇫🇷🇩🇪 #shorts",
   "path": null,
   "via": "warteschlange",
@@ -7188,7 +7188,7 @@
  {
   "channel": "country",
   "file": "media/country_doppel_0002.mp4",
-  "date": "2026-12-26T21:20:00Z",
+  "date": "REPLACED-2026-12-26T21:20:00Z",
   "title": "Every Escape Doubles The Flag 🇬🇷🇧🇷🇨🇴🇵🇱 #shorts",
   "path": null,
   "via": "warteschlange"
@@ -7328,7 +7328,7 @@
  {
   "channel": "trackball",
   "file": "media/kugel_folgen_0003.mp4",
-  "date": "2026-12-26T17:30:00Z",
+  "date": "REPLACED-2026-12-26T17:30:00Z",
   "title": "Keep Your Eye On One Ball 👁️ #shorts",
   "path": null,
   "via": "warteschlange"
@@ -7352,7 +7352,7 @@
  {
   "channel": "trackball",
   "file": "media/kugel_folgen_0004.mp4",
-  "date": "2026-12-26T21:50:00Z",
+  "date": "REPLACED-2026-12-26T21:50:00Z",
   "title": "They All Look The Same Now… Which One? 🤔 #shorts",
   "path": null,
   "via": "warteschlange"
@@ -7422,6 +7422,110 @@
   "file": "media/marble_faecher_0000.mp4",
   "date": "2026-12-28T08:30:00Z",
   "title": "Which Bin Fills Up First? Green, Pink Or Orange 🎯 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "bounce",
+  "file": "media/team_bounce_0017.mp4",
+  "date": "2026-12-26T21:00:00Z",
+  "title": "Red vs Blue: Who Do You Trust, Nico Or Otto? 🏀 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "brainweather",
+  "file": "media/team_brainweather_0035.mp4",
+  "date": "2026-12-26T18:00:00Z",
+  "title": "Nico Forgot It… Did You? 🧠 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "brainweather",
+  "file": "media/team_brainweather_0034.mp4",
+  "date": "2026-12-26T22:30:00Z",
+  "title": "Can You Remember All 12? Nico Can't 😅 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "country",
+  "file": "media/team_country_0009.mp4",
+  "date": "2026-12-26T19:00:00Z",
+  "title": "Norway vs Argentina vs Sweden vs Brazil: Nico Bets Against Otto 🇳🇴🇦🇷🇸🇪🇧🇷 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "country",
+  "file": "media/team_country_0010.mp4",
+  "date": "2026-12-26T21:20:00Z",
+  "title": "Nico vs Otto: Spain, Sweden, Peru Or France? 🇪🇸🇸🇪🇵🇪🇫🇷 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "kingdom",
+  "file": "media/team_kingdom_0020.mp4",
+  "date": "2026-12-26T17:00:00Z",
+  "title": "Nico vs Otto: Which Country Takes The Map? 🌎 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "kingdom",
+  "file": "media/team_kingdom_0021.mp4",
+  "date": "2026-12-26T21:30:00Z",
+  "title": "Nico Picks A Country… Will It Survive? 🗺️ #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "marble",
+  "file": "media/team_marble_0013.mp4",
+  "date": "2026-12-26T18:30:00Z",
+  "title": "Pick Red, Blue Or Yellow Before Nico Does ⏱️ #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "marble",
+  "file": "media/team_marble_0014.mp4",
+  "date": "2026-12-26T21:40:00Z",
+  "title": "Otto Is Sure. Nico Too. Who's Right? 🔥 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "pixelcut",
+  "file": "media/team_pixelcut_0024.mp4",
+  "date": "2026-12-26T20:00:00Z",
+  "title": "Guess It Before Nico Does 👀 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "pixelcut",
+  "file": "media/team_pixelcut_0025.mp4",
+  "date": "2026-12-26T21:10:00Z",
+  "title": "Nico Guesses Wrong 3 Times – Can You Do Better? 🔪 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "trackball",
+  "file": "media/team_trackball_0015.mp4",
+  "date": "2026-12-26T17:30:00Z",
+  "title": "Nico Lost The Ball In Level 2 – Did You? 👀 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "trackball",
+  "file": "media/team_trackball_0016.mp4",
+  "date": "2026-12-26T21:50:00Z",
+  "title": "Can You Beat Nico? Follow The Red Ball 🔴 #shorts",
   "path": null,
   "via": "warteschlange"
  }
