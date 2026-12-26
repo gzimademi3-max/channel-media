@@ -5865,7 +5865,7 @@
  {
   "channel": "marble",
   "file": "media/plinko_0034.mp4",
-  "date": "2026-12-28T18:30:00Z",
+  "date": "REPLACED-2026-12-28T18:30:00Z",
   "title": "Marble Drop: Which Bin Wins? 🎯 | Comment Your Picks #shorts",
   "path": "lager",
   "via": "direkt",
@@ -5883,7 +5883,7 @@
  {
   "channel": "marble",
   "file": "media/plinko_0035.mp4",
-  "date": "2026-12-28T12:40:00Z",
+  "date": "REPLACED-2026-12-28T12:40:00Z",
   "title": "Peg Board Challenge: Pick A Bin 🎯 #shorts",
   "path": "lager",
   "via": "direkt",
@@ -5910,7 +5910,7 @@
  {
   "channel": "marble",
   "file": "media/plinko_0036.mp4",
-  "date": "2026-12-28T08:30:00Z",
+  "date": "REPLACED-2026-12-28T08:30:00Z",
   "title": "It Bounces Until The Last Second 🎯 | Score Yourself /3 #shorts",
   "path": "lager",
   "via": "direkt",
@@ -7400,5 +7400,29 @@
   "date": "2027-01-02T22:00:00Z",
   "title": "Can You Spot The Odd One In 5 Seconds? 👀 #shorts",
   "path": null
+ },
+ {
+  "channel": "marble",
+  "file": "media/marble_faecher_0002.mp4",
+  "date": "2026-12-28T18:30:00Z",
+  "title": "First Bin To 100 Marbles Wins 🏁 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "marble",
+  "file": "media/marble_faecher_0001.mp4",
+  "date": "2026-12-28T12:40:00Z",
+  "title": "3 Bins, 1 Winner – Pick One ⏱️ #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "marble",
+  "file": "media/marble_faecher_0000.mp4",
+  "date": "2026-12-28T08:30:00Z",
+  "title": "Which Bin Fills Up First? Green, Pink Or Orange 🎯 #shorts",
+  "path": null,
+  "via": "warteschlange"
  }
 ]

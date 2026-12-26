@@ -15,18 +15,18 @@ Auftrag Nutzer: siehe log/regeln.md, oberste Punkte. Ziel pro Kanal: 60 % «Bis 
 | Kanal | Format (Modul) | Seit | Shorts | Ergebnis | Entscheid |
 |---|---|---|---|---|---|
 | Pick A Country | country_doppel (3 von 4), country_acht (1 von 4, seit 25.12.) | 26.12. | 0 | offen | 27.12. abends |
-| Pick A Marble | marble_mal (26.: 2, ab 27.: 3 von 4), plinko_sofort (1 von 4 ab 27.) | 26.12. | 0 | offen | 28.12. |
+| Pick A Marble | plinko: GEWECHSELT 26.12. (546, 895, 850, 838). Jetzt marble_mal (2 am 26., 3 am 27.), plinko_sofort (27. und 28., je 1), marble_faecher «Welches Fach ist zuerst voll?» (3 am 28.) | 26.12. | 1 (zu jung) | offen | marble_mal 27.12. 10:05 |
 | Track The Ball | kugel_folgen | 25.12. 21:50 UTC | 0 | offen | 27.12. abends |
 | Pick A Kingdom | kingdom_karte (2 pro Tag) | 25.12. 21:30 UTC | 0 | offen | 27.12. abends |
 | The Bounce Lab | bounce_mehr | 25.12. 21:00 UTC | 0 | bisher 56–66 % | 28.12. |
 | Pixel Cut | pixelcut_viel (1 bis 2 von 4), pixelcut_glow 56 % | 25.12. 20:00 UTC | 0 | offen | 28.12. |
-| Brain Weather | missing «What's Missing» | 24./25.12. | 3 | 2 über 1'000 | sobald 2 Shorts 12 h alt sind |
+| Brain Weather | missing «What's Missing» | 25.12. | 4 | 1'029, 1'094, 1'077, 624 | 4 WEITERE (die vom 26.12., schon eingeplant), Entscheid 27.12. 10:05 oder 23:05 |
 | Which Is More, Two Paths | laufen bis 30.12. | | | 0–9 Aufrufe, YouTube spielt nicht aus | 30.12., siehe changes.md |
 
 ## Nächste Ideen (Reihenfolge, nur Bausteine die bei uns wirken: Aufgabe in 1 Sekunde klar, Timer, Verdoppeln, Zähler)
 - ZUERST NEHMEN (Nischensuche 26.12., Projekt-Dokument claude/nischen/nischensuche-2026-12-26.md): Marble und Kingdom mit GEBURTSMONATEN (12 Murmeln bzw. 12 Gebiete mit JAN bis DEC, «Find your birth month»), Country mit GEOGRAFIE-VERGLEICHEN (echte Karten und Zahlen, «How many … fit into …?», jede Zahl aus geprüfter Quelle, Quelle klein im Bild). Eigene Gestaltung, keine Vorlage nachbauen.
 - Country: (1) Turnier-Serie zurück («Can Italy Defend The Title?» 23.12. hatte 3'068 Aufrufe), (2) «Which flag is wrong?» Raster mit einer falschen Flagge, 3 Runden, (3) Flagge aus Pixeln erraten.
-- Marble: (1) Hunderte Kugeln ab Bild 1, welches Fach wird am vollsten, (2) «Which path reaches the cup?» 3 Bahnen, 3 Runden, (3) eine andersfarbige Murmel im Gewimmel finden.
+- Marble: (1) gebaut am 26.12. als marble_faecher, (2) «Which path reaches the cup?» 3 Bahnen, 3 Runden, (3) eine andersfarbige Murmel im Gewimmel finden.
 - Track The Ball: (1) 2 Kugeln gleichzeitig verfolgen, (2) Zahl kurz sehen, dann verdeckt: wo war die 7?, (3) welche Kugel ist schneller?
 - Kingdom: (1) nur USA oder nur Südamerika, je nachdem was besser läuft, (2) «Which state is missing?» Karte mit Lücke, 3 Runden, (3) Karte füllt sich nach Farbe, wer hat mehr Fläche?
 - Bounce: (1) «1 bis 10'000 in 10 Sekunden» mit grossem Zähler, (2) mehr «zwei Farben», falls diese Fassung vorne liegt.
@@ -34,20 +34,21 @@ Auftrag Nutzer: siehe log/regeln.md, oberste Punkte. Ziel pro Kanal: 60 % «Bis 
 - Brain Weather: (1) Räume statt Emojis, (2) Wendung am Schluss.
 Verboten: fremde Vorbilder kopieren, geschützte Figuren, Politik, laufende Kriege.
 
-## Alle Tests und wer sie auswertet (Stand 26.12.2026, 10:30)
+## Alle Tests und wer sie auswertet (Aufrufe Stand 26.12.2026, 10:10)
 Zeiten UTC. «2. Short 12 h» = ab dann darf nach der 12-Stunden-Regel entschieden werden (2 Shorts beide unter 1'000 = wechseln).
 | Test | Kanal | Shorts bisher (Aufrufe) | 2. Short 12 h | Wertet aus |
 |---|---|---|---|---|
-| bounce_mehr (verdoppelt) | Bounce | 25.12. 21:00: 605 | 26.12. 20:40 | Ziel 60 % |
-| pixelcut_viel (126 Schnitte) | Pixel Cut | 25.12. 20:00: 989 | 26.12. 20:00 | Ziel 60 % |
-| country_acht (8 Flaggen) | Country | 25.12. 21:20: 975 | 26.12. 20:20 | Ziel 60 % |
+| bounce_mehr (verdoppelt) | Bounce | 25.12. 21:00: 620; 26.12. 08:40: zu jung | 26.12. 20:40 | Ziel 60 % |
+| pixelcut_viel (126 Schnitte) | Pixel Cut | 25.12. 20:00: 989; 26.12. 08:00: 30 (zu jung) | 26.12. 20:00 | Ziel 60 % |
+| country_acht (8 Flaggen) | Country | 25.12. 21:20: 976; 26.12. 08:20: zu jung | 26.12. 20:20 | Ziel 60 % |
 | country_doppel | Country | ab 26.12. 13:00 | 27.12. 07:00 | Ziel 60 % |
-| kingdom_karte | Kingdom | 25.12. 21:30: 834 | 26.12. 20:10 | Ziel 60 % |
-| kugel_folgen | Track The Ball | 25.12. 21:50: 676 | 26.12. 20:50 | Ziel 60 % |
+| kingdom_karte | Kingdom | 25.12. 21:30: 834; 26.12. 08:10: zu jung | 26.12. 20:10 | Ziel 60 % |
+| kugel_folgen | Track The Ball | 25.12. 21:50: 680; 26.12. 08:50: zu jung | 26.12. 20:50 | Ziel 60 % |
 | marble_mal | Marble | ab 26.12. 08:30 | 27.12. 00:40 | Ziel 60 % |
 | plinko_sofort | Marble | ab 27.12. 12:40 | 29.12. 09:40 | Ziel 60 % |
-| plinko (Where Will It Land?) | Marble | 25.12.: 567, 895, 850 | reif | Ziel 60 % (läuft aus, marble_mal übernimmt) |
-| missing (What's Missing) | Brain Weather | 25.12.: 1'029, 1'094, 1'077 | reif: über 1'000, keiner über 2'000 = 4 weitere | Ziel 60 % |
+| plinko (Where Will It Land?) | Marble | 25.12.: 546, 895, 850, 838 | reif: GEWECHSELT am 26.12. | erledigt. 26.12. 18:30 und 21:40 laufen aus; 29.12. liegen noch 3 alte (08:30, 12:40, 21:40, «wartet»), am 27.12. mit dem besten Marble-Format ersetzen |
+| marble_faecher (welches Fach zuerst 100) | Marble | ab 28.12. 08:30 | 29.12. 00:40 | Ziel 60 % |
+| missing (What's Missing) | Brain Weather | 25.12.: 1'029, 1'094, 1'077, 624 | reif: über 1'000, keiner über 2'000 = 4 weitere (26.12.), dann neu entscheiden | Ziel 60 % |
 | wim_menge, piece | Which Is More, Two Paths | 0 Aufrufe (YouTube spielt nicht aus) | – | Ziel 60 % am 30.12. (changes.md 25.12. 14:49) |
 | HELL (alt, fertig eingeplant) | Marble, Bounce, Kingdom, Country | – | – | nur Zahlen im Bericht 27.12./30.12. |
 | Kingdom 2 pro Tag | Kingdom | – | – | Bericht 03.01. (nur Zahlen) |
