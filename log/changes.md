@@ -299,3 +299,4 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 - 15:43 Aufgabe «Nico und Otto: Kanäle prüfen und nachbauen» auf Wunsch von Gzim GELÖSCHT. Ab jetzt Kanal für Kanal im Chat, Beginn mit Bounce. Letzte eingeplante Shorts mit Nico und Otto: 27.12. abends, 28.12. ist noch leer.
 - 17:20 DAILYMOTION BEENDET (Nutzer: «Dailymotion kannst du löschen, bringt nix»): Zeitplan entfernt, Hochladen gesperrt, Suche geloescht, keine Auswertung am 24.01. Videos auf dem Profil Quickadoo noch da, Loeschen erst nach Bestaetigung.
 - 17:19 DAILYMOTION: 19 Videos, zusammen 0 Aufrufe, 0 Likes, 0 Follower. Gzim loescht das Konto selbst. Workflows, Programme und Liste aus dem Repo entfernt. Nicht wieder vorschlagen.
+- 18:24 QUICKADOO: 29 Besuche seit 24.12. (26.12. bis 18:22: 10), 1 Start, nur 3 Besuche sicher von YouTube, am 24.12. viele vermutlich automatische Zugriffe aus den USA. Entscheid: neue Spiele erst nach stabilem Format, Regel in log/regeln.md.
