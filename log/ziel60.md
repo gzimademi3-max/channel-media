@@ -5,7 +5,7 @@ Auftrag Nutzer: siehe log/regeln.md, oberste Punkte. Ziel pro Kanal: 60 % «Bis 
 ## Ablauf pro Tag
 1. Alter und Aufrufe aller Test-Shorts holen (log/scheduled.json, youtube_id oder `tools/warteschlange.py zeigen`; Aufrufe live mit TubeAlfred youtube_videos_batch, Listen von TubeAlfred zeigen oft falsche 0).
 2. Nie den Browser auf dem PC benutzen. Schickt Gzim Studio-Zahlen von sich aus, gehen sie den Aufrufen vor. Die Google-Abfrage (engagedViews/views) liegt bis 15 Punkte zu tief und kommt 1 bis 2 Tage später: nur als Vergleich zwischen Formaten desselben Kanals.
-3. Pro Format nach der ENTSCHEIDREGEL in log/regeln.md entscheiden. Erst ab 4 Shorts, jeder mindestens 24 Stunden alt (Nutzer 26.12.: nicht verkürzen).
+3. Pro Format nach der ENTSCHEIDREGEL in log/regeln.md entscheiden. Erst ab 4 Shorts, jeder mindestens 12 Stunden alt. Unter 1'000 nach 12 h wird nicht mehr besser (Nutzer 26.12.).
 4. Behalten: weiter so. Unklar: 4 weitere. Wechseln: nächste Idee aus der Liste unten als neues Modul bauen (Kontaktblatt prüfen: erstes Bild sofort klar, untere 20 % frei, nichts abgeschnitten), in produce.py ZIEL60 eintragen, state.json, videodb.py Variante.
 5. Bauen höchstens 2 Tage voraus: `tools/bauen60.py NUMMER:KANAL:TAG:SLOT`, dann `tools/probe_rein.py /tmp/neu60/...json` (Warteschlange über Drive). probe_rein.py merkt alte Postiz-Posts nur, wenn die Postiz-Liste als Datei vorliegt: Pfad dort anpassen (postsListTool mit _save_result_to_file). Danach `tools/lager.py ohne TAG KANAL HH:MM` für alte Reserve-Videos.
 6. Nur Termine ändern, deren Video noch NICHT bei YouTube liegt (Warteschlange «wartet» oder noch in Postiz). Was «oben» ist, läuft aus.
@@ -20,7 +20,7 @@ Auftrag Nutzer: siehe log/regeln.md, oberste Punkte. Ziel pro Kanal: 60 % «Bis 
 | Pick A Kingdom | kingdom_karte (2 pro Tag) | 25.12. 21:30 UTC | 0 | offen | 27.12. abends |
 | The Bounce Lab | bounce_mehr | 25.12. 21:00 UTC | 0 | bisher 56–66 % | 28.12. |
 | Pixel Cut | pixelcut_viel (1 bis 2 von 4), pixelcut_glow 56 % | 25.12. 20:00 UTC | 0 | offen | 28.12. |
-| Brain Weather | missing «What's Missing» | 24./25.12. | 3 | 2 über 1'000 | sobald 4 Shorts 24 h alt sind |
+| Brain Weather | missing «What's Missing» | 24./25.12. | 3 | 2 über 1'000 | sobald 4 Shorts 12 h alt sind |
 | Which Is More, Two Paths | laufen bis 30.12. | | | 0–9 Aufrufe, YouTube spielt nicht aus | 30.12., siehe changes.md |
 
 ## Nächste Ideen (Reihenfolge, nur Bausteine die bei uns wirken: Aufgabe in 1 Sekunde klar, Timer, Verdoppeln, Zähler)
