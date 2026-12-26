@@ -2,6 +2,8 @@
 
 Auftrag Nutzer: siehe log/regeln.md, oberste Punkte. Ziel pro Kanal: 60 % «Bis zum Ende angesehen». Gemessen wird NUR über die Aufrufe, OHNE Browser und ohne YouTube Studio (Nutzer 25.12.2026, 21:22: «anhand der Views ohne Browser, so wie du es berechnet hast»). Umrechnung aus den eigenen Zahlen: 60 % entspricht rund 3'000 Aufrufen im Median, unter 60 % bleiben Shorts bei 1'000 bis 1'200. Kanal gilt als geschafft, wenn der Median der letzten 8 Shorts (jeder mind. 24 h alt) ab 2'500 liegt; Gzim bestätigt den Prozentwert dann einmal selbst im Studio. Spot It Fast ist fertig und wird nie angefasst.
 
+**Seit 26.12.2026, 15:41: Kanal für Kanal mit Gzim im Chat, keine automatischen Läufe mehr. Der Ablauf unten gilt nur noch als Anleitung, wenn Gzim einen Kanal bespricht. «Entscheid frühestens» = Zeitpunkt, ab dem genug Zahlen da sind.**
+
 ## Ablauf pro Tag
 1. Alter und Aufrufe aller Test-Shorts holen (log/scheduled.json, youtube_id oder `tools/warteschlange.py zeigen`; Aufrufe live mit TubeAlfred youtube_videos_batch, Listen von TubeAlfred zeigen oft falsche 0).
 2. Nie den Browser auf dem PC benutzen. Schickt Gzim Studio-Zahlen von sich aus, gehen sie den Aufrufen vor. Die Google-Abfrage (engagedViews/views) liegt bis 15 Punkte zu tief und kommt 1 bis 2 Tage später: nur als Vergleich zwischen Formaten desselben Kanals.
