@@ -291,3 +291,4 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 - 11:44 Gzim hat alle alten geplanten Videos bei YouTube gelöscht (ausser Spot It). Track und Country auf 27.12. verschoben (Tagesgrenze 4 Uploads schon erreicht). Kingdom 11:40 und Marble 12:40 UTC am 27.12. ergänzt.
 - 11:59 Nutzer: «mach den Bounce nur für heute um 12»: Bounce 18 einmalig auf den frühestmöglichen Termin nach dem Lauf 11:54 UTC. Brain Weather bleibt wie geplant.
 - 12:01 Gzim hat Bounce 17 «Red vs Blue» (PPysm6DZyUc, geplant 22:00) selbst sofort veröffentlicht: erster Short mit Nico und Otto, 12 h alt um 00:01 Zürich. Bounce 18 darum auf 21:05 UTC (22:05 Zürich).
+- 12:04 Alter Bounce-Post in Postiz (26.12. 13:20 UTC, «Escape = 2 New Balls») auf Wunsch von Gzim gelöscht, ohne Ersatz im gleichen Termin.
