@@ -9,7 +9,9 @@ import glowkit as K
 from glowkit import W, H, FPS
 A = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/team/")
 MODUL = dict(pixelcut="pixelcut_viel", trackball="kugel_folgen", country="country_doppel", kingdom="kingdom_karte", bounce="bounce_mehr", marble="marble_faecher", brainweather="missing")
-basis = lambda ch, n: 2 * n if ch == "kingdom" else n                      # Kingdom: nur die Karte mit echten Laendern (gerade Nummern)
+DUELL = {25}                                                                 # Kingdom als Duell mit 2 Laendern, Test 27.12.2026 (nur 1 Short, nicht ausweiten ohne Ja)
+modul = lambda ch, n: "kingdom_duell" if ch == "kingdom" and n in DUELL else MODUL[ch]
+basis = lambda ch, n: 2 * n if ch == "kingdom" and n not in DUELL else n                      # Kingdom: nur die Karte mit echten Laendern (gerade Nummern)
 ORT = dict(nico=(270, 1092), otto=(790, 1152)); KOPF = dict(nico=1360, otto=1315); RAND = dict(nico=(255, 191, 26), otto=(96, 72, 176))
 
 # ---------------- Stimme (Kokoro, gratis). Fertige Saetze liegen in assets/team/stimme, das Modell wird nur fuer neue Saetze geholt
@@ -108,9 +110,24 @@ def d_country(v, rg):
 
 def d_kingdom(v, rg):
     import kingdom_karte as M
+    if hasattr(v, "win") and hasattr(v, "own0"): return duell(v, rg)
     q = lambda t: v.z[int(np.searchsorted(v.ts, t + 1e-6))]; big = [i for i in range(len(v.N)) if v.N[i] not in ("GUYANA", "SURINAME")]
     def raus(i): k = np.nonzero(v.z[:, i] == 0)[0]; return float(v.ts[k[0] - 1]) + .3 if len(k) else None
     E = wette(rg, [x.title() for x in v.N], v.win, lambda t: erst(q(t)), M.END, raus); return E
+
+
+def duell(v, rg):
+    """2 Laender: Nico nimmt eins, Otto das andere, Saetze haengen am echten Prozentstand. Nicos Zahl steht links ueber Nico"""
+    import kingdom_duell as D
+    a = rg.randrange(2); v.links = a; N = [x.title() for x in v.N]; s = v.z[:, a] / v.z[0].sum(); E = [(0.0, "nico", N[a] + "!", "rat", 1.5), (1.0, "otto", N[1 - a] + ".", "stolz", 1.6)]; letzt = 1.6; gut = ["Yes, yes!", "Go go go!", "Come on!"]; ach = ["My country!", "Oh no!", "Hey!"]; ob = ["Of course.", "Too easy."]; st = 0
+    for i in range(75, int((D.END - 1.6) * 30)):
+        q = i / 30
+        if q - letzt < 2.2: continue
+        if s[i] > .62 and st != 1 and gut: E.append((q, "nico", gut.pop(), "jubel", 1.6)); E.append((q + .5, "otto", None, "skeptisch", 1.4)); st = 1; letzt = q
+        elif s[i] < .38 and st != -1 and ach: E.append((q, "nico", ach.pop(), "schock", 1.6)); E.append((q + 1.1, "otto", ob.pop() if ob else None, "stolz", 1.5)); st = -1; letzt = q + 1.1
+        elif abs(s[i] - .5) < .03 and st and abs(s[i] - s[i - 30]) > .03: E.append((q, "nico", "Wait, what?!" if st > 0 else "Yes!", "schock" if st > 0 else "jubel", 1.4)); st = 0; letzt = q
+    if a == v.win: return E + [(D.END + .02, "nico", "I won!", "jubel", 9), (D.END + .75, "otto", "Lucky.", "skeptisch", 9)]
+    return E + [(D.END + .02, "otto", "Told you.", "stolz", 9), (D.END + .02, "nico", None, "traurig", 9), (D.END + .85, "nico", "Again!", "rat", 9)]
 
 
 def d_marble(v, rg): return wette(rg, [x[0].title() for x in v.fb], v.win, lambda t: erst(v.z[min(int(t * 30), v.fe)]), v.end)
@@ -130,7 +147,7 @@ def d_bounce(v, rg):
 class Video:
     def __init__(self, ch, n):
         import importlib, inspect
-        M = importlib.import_module(MODUL[ch]); b = basis(ch, n); self.v = M.Video(b, dict(n=b)) if len(inspect.signature(M.Video.__init__).parameters) > 2 else M.Video(b); self.dur = self.v.dur; rg = random.Random(f"{ch}{n}"); E = sorted(globals()["d_" + ch](self.v, rg), key=lambda e: e[0])
+        M = importlib.import_module(modul(ch, n)); b = basis(ch, n); self.v = M.Video(b, dict(n=b)) if len(inspect.signature(M.Video.__init__).parameters) > 2 else M.Video(b); self.dur = self.v.dur; rg = random.Random(f"{ch}{n}"); E = sorted(globals()["d_" + ch](self.v, rg), key=lambda e: e[0])
         self.s = .74 if ch == "bounce" else .775; self.oy = 20; self.ch = ch; self.L = []; self.M = dict(nico=[], otto=[]); frei = 0.0
         for t, w, text, mood, hold in E:
             if text:
@@ -194,7 +211,7 @@ TITEL = dict(pixelcut=["Nico Guesses Wrong 3 Times – Can You Do Better? 🔪",
 
 def make(ch, ep, out, preview=None):
     import importlib
-    M = importlib.import_module(MODUL[ch]); n = ep["n"]; b = basis(ch, n); m = M.make(dict(ep, n=b), out, True); d = {}
+    n = ep["n"]; M = importlib.import_module(modul(ch, n)); b = basis(ch, n); m = M.make(dict(ep, n=b), out, True); d = {}
     if ch == "country": import country as CO; f = [x[0] for x in M.wahl(b)]; d = dict(zip("ABCD", [x.title() for x in f]), e="".join(CO.emoji(x) for x in f))
     if ch == "marble": d = dict(zip("ABC", [M.MM.FARB[i][0].title() for i in M.MM.TRIO[(b * 3 + 1) % len(M.MM.TRIO)]]))
     T = TITEL[ch]

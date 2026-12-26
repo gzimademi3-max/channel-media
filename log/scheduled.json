@@ -7622,7 +7622,7 @@
  {
   "channel": "kingdom",
   "file": "media/team_kingdom_0023.mp4",
-  "date": "2026-12-27T17:00:00Z",
+  "date": "REPLACED-2026-12-27T17:00:00Z",
   "title": "Nico And Otto Bet On South America 🌎 #shorts",
   "path": null,
   "via": "warteschlange"
@@ -7710,5 +7710,13 @@
   "date": "2027-01-03T22:00:00Z",
   "title": "How Fast Can You Find It? Round 3 Is Tiny 🔍 #shorts",
   "path": null
+ },
+ {
+  "channel": "kingdom",
+  "file": "media/team_kingdom_0025.mp4",
+  "date": "2026-12-27T17:00:00Z",
+  "title": "Brazil vs Argentina: Who Takes The Map? 🇧🇷🇦🇷 | Nico vs Otto #shorts",
+  "path": null,
+  "via": "warteschlange"
  }
 ]
