@@ -9,6 +9,7 @@ DUO = [(("RED", (255, 66, 78)), ("BLUE", (58, 150, 255))), (("GREEN", (62, 222, 
 ART = ("klassisch", "duo", "klassisch", "drei"); ART2 = ("duo", "duo", "duo", "klassisch")      # ab 22: Studio 26.12. 15:30: zwei Farben 58,4 % angesehen, «3 zurück» 45,3 %
 art = lambda n: (ART2 if n >= 22 else ART)[n % 4]; paar = lambda n: DUO[((n + n // 4) if n >= 22 else n // 4) % 4]; kern = lambda n: 2 * (14 + n // 2) + 1          # klassisch: ungerade Nummern ab 29, bisher bis 25 gebraucht
 
+GROSS = {22}                    # Test 27.12.2026 (Ja vom Nutzer, nur 1 Short): die zwei Baelle starten gross und beschriftet und schrumpfen in ihre Bahn; Vergleich 58,4 % angesehen
 _l = None
 def lib():
     global _l
@@ -27,16 +28,16 @@ class Video(G.Video):
     def multi(self):
         if self.a == "klassisch": return super().multi()
         L = lib(); fr = 19 * 30; rnd = random.Random(self.nr * 23 + 7); best = None; duo = self.a == "duo"; kb, ns = (2, 2) if duo else (3, 1); r = 17 if duo else 15; self.r = r; I = ctypes.c_int
-        for q in range(900):
+        for q in range(9000 if self.nr in GROSS else 900):
             om = rnd.choice([-1, 1]) * rnd.uniform(.8, 1.3); gap = math.radians(rnd.uniform(58, 78) if duo else rnd.uniform(44, 60)); a0 = rnd.uniform(0, math.tau); out = np.zeros(fr * MB * 2); fam = np.zeros(MB, np.int32); ev = np.zeros(6 * 40000); voll = I(0)
             m = L.multi2(MB, kb, ns, K.D(r), K.D(RG - TH / 2), K.D(om), K.D(a0), K.D(gap), ctypes.c_uint(rnd.randrange(1 << 30)), fr, 8, K.D(260), K.D(16.5), K.ptr(out), fam.ctypes.data_as(ctypes.POINTER(I)), K.ptr(ev), 40000, ctypes.byref(voll))
             if voll.value: continue
             E = ev[:6 * m].reshape(-1, 6).copy(); X = E[E[:, 1] == 1]
-            if len(X) < 5 or X[0, 0] > 2.4: continue
+            if len(X) < 5 or X[0, 0] > 2.4 or (self.nr in GROSS and X[0, 0] < 1.22): continue
             z = np.ones((fr, ns), int); f = np.minimum((X[:, 0] * 30).astype(int) + 1, fr - 1)
             for a, b in zip(f, X[:, 5].astype(int)): z[a:, b] += kb - 1
-            ende = z[int(16.5 * 30) + 1]; tot = ende.sum(); sc = abs(X[0, 0] - 1.3) + np.diff(X[:6, 0]).max() * .5
-            if not (90 if duo else 130) < tot < 330: continue
+            ende = z[int(16.5 * 30) + 1]; tot = ende.sum(); sc = abs(X[0, 0] - (1.6 if self.nr in GROSS else 1.3)) + np.diff(X[:6, 0]).max() * .5
+            if not (60 if self.nr in GROSS else 90 if duo else 130) < tot < 330: continue
             if duo:
                 d = z[:, 0] - z[:, 1]; s = [int(v) for v in np.sign(d[:496]) if v]; w = [i for i in range(1, len(s)) if s[i] != s[i - 1]]; ab = abs(ende[0] - ende[1]) / tot
                 if ende[0] == ende[1] or not .02 < ab < .16 or not w or max(X[X[:, 5] == k][0, 0] if (X[:, 5] == k).any() else 99 for k in (0, 1)) > 5: continue
@@ -53,10 +54,12 @@ class Video(G.Video):
         if self.a == "klassisch": return super().frame(t)
         duo = self.a == "duo"; f = self.bg.copy(); F = 16; g = np.zeros((H // 4, W // 4, 3), np.uint8); P = lambda x, y: (int((CX + x) * F), int((CY + y) * F)); Q = lambda x, y: (int((CX + x) / 4), int((CY + y) / 4)); won = t >= self.end
         X = self.X; fi = min(int(t * 30), int(self.end * 30), len(X) - 1); zi = min(int(t * 30), int(self.end * 30) + 1); z = self.z[zi]; col = (235, 240, 255) if duo else G.hue(self.h0 + t * .05, .6); a = self.a0 + self.om * t; r = self.r
+        gr = C.clamp((t - .8) / .4) if self.nr in GROSS else 1; gr = gr * gr * (3 - 2 * gr); big = []
         an = np.linspace(a + self.gap, a + math.tau, 240) if not won else np.linspace(0, math.tau, 240)
         for i in np.nonzero(X[fi, :, 0] < 1e8)[0]:
             q = X[fi, i]
             if abs(q[0]) > 620: continue
+            if gr < 1 and i < 2: big.append((self.fam[i], q)); continue
             p0 = X[max(0, fi - 4), i]; c = self.fc[self.fam[i]] if duo else self.hc[i]
             if p0[0] < 1e8: cv2.line(g, Q(*p0), Q(*q), K.ints(v * .4 for v in c), 5, cv2.LINE_AA)
             cv2.circle(f, P(*q), r * F, c, -1, cv2.LINE_AA, 4)
@@ -71,6 +74,10 @@ class Video(G.Video):
         cv2.polylines(f, [pl(rr)], False, K.ints(K.mix(col, (0, 0, 0), .35)), TH + 6, cv2.LINE_AA, 4); cv2.polylines(f, [pl(rr)], False, K.ints(K.mix(col, Wt, .5 * kick)), TH - 2, cv2.LINE_AA, 4); cv2.polylines(f, [pl(rr + 3)], False, K.ints(K.mix(col, Wt, .75)), 4, cv2.LINE_AA, 4)
         if not won:
             for e in (an[0], an[-1]): cv2.circle(f, P(rr * math.cos(e), rr * math.sin(e)), 16 * F, (255, 70, 80) if not duo else Y, -1, cv2.LINE_AA, 4)
+        for k, q in big:
+            x = CX + (-178 + 356 * k) * (1 - gr) + q[0] * gr; y = CY + q[1] * gr; b = 150 + (r - 150) * gr; b *= 1 + .04 * math.sin(t * 9) * (1 - gr); c = self.fc[k]; z4 = lambda v: int(v * F)
+            cv2.circle(f, (z4(x), z4(y)), z4(b), c, -1, cv2.LINE_AA, 4); cv2.circle(f, (z4(x), z4(y)), z4(b), K.ints(v * .55 for v in c), 3 + int(5 * (1 - gr)), cv2.LINE_AA, 4); cv2.circle(f, (z4(x - b * .34), z4(y - b * .42)), z4(b * .2), Wt, -1, cv2.LINE_AA, 4)
+            if gr < .5: K.put(f, self.paar[k][0], 82, Wt, y + 14, 8, 1 - 2 * gr, 1, x, 270)
         d = t - self.end; e = C.ease_out(min(1, max(0, d) / .35))
         if duo:
             for k, cx in ((0, 330), (1, 750)): K.put(f, str(int(z[k])), 150, self.fc[k], 1530, 9, 1, 1 + (.12 * kick if le and not won else 0), cx, 360)

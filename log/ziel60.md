@@ -23,6 +23,7 @@ Alle Shorts dieser Kanäle kommen aus tools/teamfiguren.py. Die alten Formate oh
 | Pixel Cut | team_pixelcut | pixelcut_viel | 26.12. 20:00, 21:10 | 27.12. 23:05 |
 | The Bounce Lab | team_bounce | bounce_mehr | 26.12. 21:00, 27.12. 08:40 | 27.12. 23:05 |
 Studio-Werte 26.12. 15:30 (Bounce): zwei Farben 58,4 % angesehen, 3 zurück 45,3 % (gestrichen). Nächste Idee, um zwei Farben über 60 % zu bringen: die zwei Bälle in den ersten 1,5 Sekunden gross und beschriftet zeigen.
+Laeuft als Test nur in bounce 22 (27.12. 14:20, GROSS in bounce_mehr.py); nicht ausweiten ohne Ja von Gzim.
 Vergleich: gleiche Spiele ohne Figuren nach 12 h: Pixel Cut 989, Country 975, Kingdom 834, Track 676, Bounce 600, Brain Weather 1'029 bis 1'094.
 Gzim hat am 26.12. um 11:44 alle alten geplanten Videos im Studio gelöscht (ausser Spot It): data/pause_2026-12-26_bei_youtube.json gilt nicht mehr, alle Termine sind frei. Track und Country hatten am 26.12. schon 4 Uploads (Tagesgrenze, zurückgesetzt um 09:00 Zürich), darum starten sie am 27.12.
 
