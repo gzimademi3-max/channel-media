@@ -7533,10 +7533,11 @@
  {
   "channel": "bounce",
   "file": "media/team_bounce_0019.mp4",
-  "date": "2026-12-27T08:40:00Z",
+  "date": "2026-12-26T12:10:00Z",
   "title": "Guess Better Than Nico 🌀 #shorts",
   "path": null,
-  "via": "warteschlange"
+  "via": "warteschlange",
+  "youtube_id": "Qe9-nzKf4qI"
  },
  {
   "channel": "brainweather",
@@ -7671,6 +7672,14 @@
   "file": "media/team_trackball_0017.mp4",
   "date": "2026-12-27T21:50:00Z",
   "title": "Nico Got Dizzy In Level 3 😵 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "bounce",
+  "file": "media/team_bounce_0022.mp4",
+  "date": "2026-12-27T13:20:00Z",
+  "title": "Orange Or Cyan? Every Escape Doubles It 😮 | Nico & Otto #shorts",
   "path": null,
   "via": "warteschlange"
  }

@@ -198,7 +198,7 @@ def make(ch, ep, out, preview=None):
     if ch == "country": import country as CO; f = [x[0] for x in M.wahl(b)]; d = dict(zip("ABCD", [x.title() for x in f]), e="".join(CO.emoji(x) for x in f))
     if ch == "marble": d = dict(zip("ABC", [M.MM.FARB[i][0].title() for i in M.MM.TRIO[(b * 3 + 1) % len(M.MM.TRIO)]]))
     T = TITEL[ch]
-    if ch == "bounce" and M.art(b) == "duo": p = M.DUO[(b // 4) % 4]; d = dict(A=p[0][0].title(), B=p[1][0].title()); T = ["Nico vs Otto: {A} Or {B}? 🎨", "Pick {A} Or {B} – Nico Or Otto? 👀", "{A} vs {B}: Who Do You Trust? 🏀", "Nico Bets On A Color… You? 🎨", "{A} Or {B}? Otto Is Sure 😎"]
+    if ch == "bounce" and M.art(b) == "duo": p = M.paar(b); d = dict(A=p[0][0].title(), B=p[1][0].title()); T = ["Nico vs Otto: {A} Or {B}? 🎨", "Pick {A} Or {B} – Nico Or Otto? 👀", "{A} vs {B}: Who Do You Trust? 🏀", "Nico Bets On A Color… You? 🎨", "{A} Or {B}? Otto Is Sure 😎"]
     k = (n + ep.get("tshift", 0)) % 15                                         # 5 Figuren-Titel, dann 10 Spiel-Titel mit Zusatz: das Google-Programm haelt gleiche Titel innert 3 Tagen fuer «schon da»
     t = (T[k].format(**d) if k < 5 else m["title"].replace(" #shorts", "")[:78].rstrip() + (" | Nico & Otto", " | Nico vs Otto", " | With Nico & Otto")[n // 6 % 3]) + " #shorts"
     if preview is None: K.render(Video(ch, n), out)

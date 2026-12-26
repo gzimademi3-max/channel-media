@@ -6,7 +6,8 @@ import glowkit as K, bounce_glow2 as G
 from glowkit import W, H, FPS, C
 CX, CY, RG, TH = G.CX, G.CY, G.RG, G.TH; MB = 1100; Wt = (255, 255, 255); Y = (255, 225, 80)
 DUO = [(("RED", (255, 66, 78)), ("BLUE", (58, 150, 255))), (("GREEN", (62, 222, 110)), ("PINK", (255, 96, 190))), (("YELLOW", (255, 214, 50)), ("PURPLE", (176, 98, 255))), (("ORANGE", (255, 146, 40)), ("CYAN", (52, 220, 232)))]
-ART = ("klassisch", "duo", "klassisch", "drei"); art = lambda n: ART[n % 4]; kern = lambda n: 2 * (14 + n // 2) + 1          # klassisch: ungerade Nummern ab 29, bisher bis 25 gebraucht
+ART = ("klassisch", "duo", "klassisch", "drei"); ART2 = ("duo", "duo", "duo", "klassisch")      # ab 22: Studio 26.12. 15:30: zwei Farben 58,4 % angesehen, «3 zurück» 45,3 %
+art = lambda n: (ART2 if n >= 22 else ART)[n % 4]; paar = lambda n: DUO[((n + n // 4) if n >= 22 else n // 4) % 4]; kern = lambda n: 2 * (14 + n // 2) + 1          # klassisch: ungerade Nummern ab 29, bisher bis 25 gebraucht
 
 _l = None
 def lib():
@@ -21,7 +22,7 @@ def lib():
 class Video(G.Video):
     def __init__(self, n):
         self.nr = n; self.a = art(n); super().__init__(kern(n) if self.a == "klassisch" else 100001 + 2 * n)
-        if self.a == "duo": self.paar = DUO[(n // 4) % 4]; self.fc = [c for _, c in self.paar]; self.parts = [p[:5] + (random.Random(i).choice([self.fc[self.sieger], Wt]),) + p[6:] for i, p in enumerate(self.parts)]
+        if self.a == "duo": self.paar = paar(n); self.fc = [c for _, c in self.paar]; self.parts = [p[:5] + (random.Random(i).choice([self.fc[self.sieger], Wt]),) + p[6:] for i, p in enumerate(self.parts)]
 
     def multi(self):
         if self.a == "klassisch": return super().multi()
@@ -98,8 +99,8 @@ D = {"klassisch": "One ball, one gap – and every ball that escapes comes back 
 def make(ep, out, preview=None):
     K.merke(ep); n = ep["n"]; a = art(n)
     if preview is None: K.render(Video(n), out)
-    p = T[a]; i = (n // 2 if a == "klassisch" else n // 4) + ep.get("tshift", 0); t = p[i % len(p)]
-    if a == "duo": A, B = (x[0].title() for x in DUO[(n // 4) % 4]); t = t.format(A=A, B=B)
+    p = T[a]; i = (n // 2 if a == "klassisch" else n if n >= 22 else n // 4) + ep.get("tshift", 0); t = p[i % len(p)]
+    if a == "duo": A, B = (x[0].title() for x in paar(n)); t = t.format(A=A, B=B)
     return {"title": t + " #shorts", "description": D[a] + "\n\nComputer physics simulation made by The Bounce Lab.\n\n#shorts #satisfying #oddlysatisfying #physics #simulation #bouncelab", "tags": ["satisfying", "oddly satisfying", "physics simulation", "bouncing ball", "simulation"], "kids": "no"}
 
 
