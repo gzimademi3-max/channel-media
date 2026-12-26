@@ -1,10 +1,10 @@
-"""Einmalig 25.12.2026: gebaute Testfolgen einreihen, alten Eintrag im Log als REPLACED markieren, alte Postiz-Posts fuer die Loesch-Aufgabe merken. python3 tools/probe_rein.py /tmp/probe_*.json"""
+"""Einmalig 25.12.2026: gebaute Testfolgen einreihen, alten Eintrag im Log als REPLACED markieren, alte Postiz-Posts fuer die Loesch-Aufgabe merken. POSTIZ_LISTE=<Datei von Pickasim_MCP postsListTool> python3 tools/probe_rein.py /tmp/neu60/*.json"""
 import glob, json, os, subprocess, sys; sys.path[:0] = [os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]; import produce as P
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); N = [json.load(open(f)) for f in sys.argv[1:]]
 json.dump(N, open("/tmp/probe_neu.json", "w"), ensure_ascii=False); r = subprocess.run([sys.executable, "tools/warteschlange.py", "rein", "/tmp/probe_neu.json"]).returncode
 if r: sys.exit("FEHLER, Log unveraendert")
 L = json.load(open("log/scheduled.json")); A = json.load(open("data/alte_postiz_ersetzen.json")); I = {c: v[0] for c, v in P.CH.items()}
-Q = json.load(open(sorted(glob.glob("/tmp/claude-tool-results/*/toolu_016KGHgYPoqWKvEsW17KNTGB*"))[0]))["output"]["posts"]
+Q = json.load(open(os.environ["POSTIZ_LISTE"]))["output"]["posts"]
 for e in N:
     for x in L:
         if x["channel"] == e["channel"] and x["date"] == e["date"] and x["file"] != e["file"]: x["date"] = "REPLACED-" + x["date"]

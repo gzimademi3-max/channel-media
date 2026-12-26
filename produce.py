@@ -107,10 +107,11 @@ def probe_fuer(ch, day, slot):
     v = PROBE.get(ch); return v[:2] if v and day >= v[2] and v[3][dt.date.fromisoformat(day).toordinal() % len(v[3])] == slot else None
 
 # 25.12.2026 20:15 (Nutzer: «wir ändern alles, solang bis wir bei 60 % oder mehr sind, nur Spot It nicht, ab heute»): neue Ideen, ab Tag. PROBE läuft daneben weiter.
-import country_doppel, marble_mal, kugel_folgen, kingdom_karte
+import country_doppel, marble_mal, kugel_folgen, kingdom_karte, marble_faecher
 ZIEL60 = {"country": (country_doppel, "country_doppel", "2026-12-26"), "marble": (marble_mal, "marble_mal", "2026-12-26"), "trackball": (kugel_folgen, "kugel_folgen", "2026-12-25"), "kingdom": (kingdom_karte, "kingdom_karte", "2026-12-25"), "bounce": (bounce_mehr, "bounce_mehr", "2026-12-27")}
 def ziel60(ch, day, slot):
     if ch == "pixelcut" and day >= "2026-12-27" and probe_fuer(ch, day, {"main": "slot2", "slot2": "main", "slot3": "slot4", "slot4": "slot3"}[slot]): return PROBE[ch][:2]      # Pixel Cut: 2 von 4 mit 126 Schnitten
+    if ch == "marble" and day >= "2026-12-28": return marble_faecher, "marble_faecher"      # 26.12.: plinko 4 Shorts unter 1'000 -> naechste Idee (Test neben marble_mal)
     v = ZIEL60.get(ch); return v[:2] if v and day >= v[2] else None
 
 def style_for(ch, day, slot):
