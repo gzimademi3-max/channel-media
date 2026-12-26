@@ -200,7 +200,7 @@ def make(ch, ep, out, preview=None):
     T = TITEL[ch]
     if ch == "bounce" and M.art(b) == "duo": p = M.DUO[(b // 4) % 4]; d = dict(A=p[0][0].title(), B=p[1][0].title()); T = ["Nico vs Otto: {A} Or {B}? 🎨", "Pick {A} Or {B} – Nico Or Otto? 👀", "{A} vs {B}: Who Do You Trust? 🏀", "Nico Bets On A Color… You? 🎨", "{A} Or {B}? Otto Is Sure 😎"]
     k = (n + ep.get("tshift", 0)) % 15                                         # 5 Figuren-Titel, dann 10 Spiel-Titel mit Zusatz: das Google-Programm haelt gleiche Titel innert 3 Tagen fuer «schon da»
-    t = (T[k].format(**d) if k < 5 else m["title"].replace(" #shorts", "")[:78].rstrip() + (" | Nico & Otto", " | Nico vs Otto", " | With Nico & Otto", " | Beat Nico!")[n // 3 % 4]) + " #shorts"
+    t = (T[k].format(**d) if k < 5 else m["title"].replace(" #shorts", "")[:78].rstrip() + (" | Nico & Otto", " | Nico vs Otto", " | With Nico & Otto")[n // 6 % 3]) + " #shorts"
     if preview is None: K.render(Video(ch, n), out)
     k, _, r = m["description"].partition("\n\n"); return dict(m, title=t[:100], description=f"{k}\n\nWith Nico and Otto, our two 3D cartoon characters.\n\n{r}")
 
