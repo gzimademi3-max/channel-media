@@ -24,6 +24,7 @@ Auftrag Nutzer: siehe log/regeln.md, oberste Punkte. Ziel pro Kanal: 60 % «Bis 
 | Which Is More, Two Paths | laufen bis 30.12. | | | 0–9 Aufrufe, YouTube spielt nicht aus | 30.12., siehe changes.md |
 
 ## Nächste Ideen (Reihenfolge, nur Bausteine die bei uns wirken: Aufgabe in 1 Sekunde klar, Timer, Verdoppeln, Zähler)
+- ZUERST NEHMEN (Nischensuche 26.12., Projekt-Dokument claude/nischen/nischensuche-2026-12-26.md): Marble und Kingdom mit GEBURTSMONATEN (12 Murmeln bzw. 12 Gebiete mit JAN bis DEC, «Find your birth month»), Country mit GEOGRAFIE-VERGLEICHEN (echte Karten und Zahlen, «How many … fit into …?», jede Zahl aus geprüfter Quelle, Quelle klein im Bild). Eigene Gestaltung, keine Vorlage nachbauen.
 - Country: (1) Turnier-Serie zurück («Can Italy Defend The Title?» 23.12. hatte 3'068 Aufrufe), (2) «Which flag is wrong?» Raster mit einer falschen Flagge, 3 Runden, (3) Flagge aus Pixeln erraten.
 - Marble: (1) Hunderte Kugeln ab Bild 1, welches Fach wird am vollsten, (2) «Which path reaches the cup?» 3 Bahnen, 3 Runden, (3) eine andersfarbige Murmel im Gewimmel finden.
 - Track The Ball: (1) 2 Kugeln gleichzeitig verfolgen, (2) Zahl kurz sehen, dann verdeckt: wo war die 7?, (3) welche Kugel ist schneller?
