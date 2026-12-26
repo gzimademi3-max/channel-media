@@ -1,7 +1,6 @@
 name: Dailymotion
-# Test Quickadoo auf Dailymotion: beste Spot-It-Shorts. Vom 25. bis 27.12.2026 je 5 pro Tag, 28./29.12. nur falls etwas fehlt (Ja des Nutzers 24.12., 17:51).
+# BEENDET 26.12.2026 (Nutzer: «Dailymotion kannst du löschen, bringt nix»). Kein Zeitplan mehr, Hochladen gesperrt (freigegeben=false).
 on:
-  schedule: [{cron: "10 14 25-29 12 *"}]
   workflow_dispatch:
     inputs:
       modus: {description: "pruefen oder hochladen", type: choice, options: [pruefen, hochladen, zahlen, titel], default: pruefen}

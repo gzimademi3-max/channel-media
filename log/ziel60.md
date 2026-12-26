@@ -71,7 +71,6 @@ Zeiten UTC. «2. Short 12 h» = ab dann darf nach der 12-Stunden-Regel entschied
 | HELL (alt, fertig eingeplant) | Marble, Bounce, Kingdom, Country | – | – | nur Zahlen im Bericht 27.12./30.12. |
 | Kingdom 2 pro Tag | Kingdom | – | – | Bericht 03.01. (nur Zahlen) |
 | Instagram neuer Stil | Instagram | – | – | Bericht 06.01. |
-| Dailymotion Spot It | Dailymotion | – | – | eigene Aufgabe 24.01. |
 ÜBERHOLT durch Ziel 60 %: Bounce-Auswertung «verdoppelt/wächst» 03.01. und PROBE-Entscheid 07.01. (viel, acht, sofort) – das entscheidet jetzt die 12-Stunden-Regel. Track The Ball «hell» ab 07.01. (produce.py AB_TEST) nicht mehr starten, solange kugel_folgen oder eine Nachfolge-Idee läuft.
 
 ## Läufe (eingerichtet 26.12.2026)
