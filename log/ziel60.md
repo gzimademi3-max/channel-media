@@ -32,3 +32,29 @@ Auftrag Nutzer: siehe log/regeln.md, oberste Punkte. Ziel pro Kanal: 60 % «Bis 
 - Pixel Cut: (1) nur Tiere und Essen, weil am besten, (2) Aufdecken durch Radieren, (3) 2 Bilder: welches ist es?
 - Brain Weather: (1) Räume statt Emojis, (2) Wendung am Schluss.
 Verboten: fremde Vorbilder kopieren, geschützte Figuren, Politik, laufende Kriege.
+
+## Alle Tests und wer sie auswertet (Stand 26.12.2026, 10:30)
+Zeiten UTC. «2. Short 12 h» = ab dann darf nach der 12-Stunden-Regel entschieden werden (2 Shorts beide unter 1'000 = wechseln).
+| Test | Kanal | Shorts bisher (Aufrufe) | 2. Short 12 h | Wertet aus |
+|---|---|---|---|---|
+| bounce_mehr (verdoppelt) | Bounce | 25.12. 21:00: 605 | 26.12. 20:40 | Ziel 60 % |
+| pixelcut_viel (126 Schnitte) | Pixel Cut | 25.12. 20:00: 989 | 26.12. 20:00 | Ziel 60 % |
+| country_acht (8 Flaggen) | Country | 25.12. 21:20: 975 | 26.12. 20:20 | Ziel 60 % |
+| country_doppel | Country | ab 26.12. 13:00 | 27.12. 07:00 | Ziel 60 % |
+| kingdom_karte | Kingdom | 25.12. 21:30: 834 | 26.12. 20:10 | Ziel 60 % |
+| kugel_folgen | Track The Ball | 25.12. 21:50: 676 | 26.12. 20:50 | Ziel 60 % |
+| marble_mal | Marble | ab 26.12. 08:30 | 27.12. 00:40 | Ziel 60 % |
+| plinko_sofort | Marble | ab 27.12. 12:40 | 29.12. 09:40 | Ziel 60 % |
+| plinko (Where Will It Land?) | Marble | 25.12.: 567, 895, 850 | reif | Ziel 60 % (läuft aus, marble_mal übernimmt) |
+| missing (What's Missing) | Brain Weather | 25.12.: 1'029, 1'094, 1'077 | reif: über 1'000, keiner über 2'000 = 4 weitere | Ziel 60 % |
+| wim_menge, piece | Which Is More, Two Paths | 0 Aufrufe (YouTube spielt nicht aus) | – | Ziel 60 % am 30.12. (changes.md 25.12. 14:49) |
+| HELL (alt, fertig eingeplant) | Marble, Bounce, Kingdom, Country | – | – | nur Zahlen im Bericht 27.12./30.12. |
+| Kingdom 2 pro Tag | Kingdom | – | – | Bericht 03.01. (nur Zahlen) |
+| Instagram neuer Stil | Instagram | – | – | Bericht 06.01. |
+| Dailymotion Spot It | Dailymotion | – | – | eigene Aufgabe 24.01. |
+ÜBERHOLT durch Ziel 60 %: Bounce-Auswertung «verdoppelt/wächst» 03.01. und PROBE-Entscheid 07.01. (viel, acht, sofort) – das entscheidet jetzt die 12-Stunden-Regel. Track The Ball «hell» ab 07.01. (produce.py AB_TEST) nicht mehr starten, solange kugel_folgen oder eine Nachfolge-Idee läuft.
+
+## Läufe (eingerichtet 26.12.2026)
+- «Ziel 60 %»: täglich 10:05 und 23:05 Zürich (bis 25.12. 19:11). 23:05 erfasst die Shorts von Morgen und Mittag, 10:05 die vom Abend. Nach dem 21:37-Lauf, damit dessen Sperre (lock) weg ist.
+- 21:37-Lauf: prüft, produziert Spot It, Berichte. Baut KEINE Tests (Sonntag Punkt G4 entfällt, Tests macht nur «Ziel 60 %»).
+- Wechsel wirken erst auf Termine, die noch «wartet» sind (Warteschlange lädt rund 36 h vorher zu YouTube).
