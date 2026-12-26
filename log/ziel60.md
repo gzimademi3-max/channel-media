@@ -16,14 +16,14 @@ Alle Shorts dieser Kanäle kommen aus tools/teamfiguren.py. Die alten Formate oh
 | Kanal | Schlüssel | Spiel darunter | Erste Shorts (UTC) | Entscheid frühestens |
 |---|---|---|---|---|
 | Pick A Kingdom | team_kingdom | kingdom_karte, nur Südamerika | 26.12. 17:00, 21:30 | 27.12. 10:05 Zürich |
-| Track The Ball | team_trackball | kugel_folgen | 26.12. 17:30, 21:50 | wenn oben, 27.12. 10:05 |
+| Track The Ball | team_trackball | kugel_folgen | 27.12. 12:00, 17:30 | 28.12. 10:05 |
 | Brain Weather | team_brainweather | missing | 26.12. 18:00, 22:30 | 27.12. 23:05 |
 | Pick A Marble | team_marble | marble_faecher | 26.12. 18:30, 21:40 | wenn oben, 27.12. 23:05 |
-| Pick A Country | team_country | country_doppel | 26.12. 19:00, 21:20 | wenn oben, 27.12. 23:05 |
+| Pick A Country | team_country | country_doppel | 27.12. 13:00, 19:00 | 28.12. 10:05 |
 | Pixel Cut | team_pixelcut | pixelcut_viel | 26.12. 20:00, 21:10 | 27.12. 23:05 |
 | The Bounce Lab | team_bounce | bounce_mehr | 26.12. 21:00, 27.12. 08:40 | 27.12. 23:05 |
 Vergleich: gleiche Spiele ohne Figuren nach 12 h: Pixel Cut 989, Country 975, Kingdom 834, Track 676, Bounce 600, Brain Weather 1'029 bis 1'094.
-Track, Marble und Country am 26.12. gehen erst hoch, wenn Gzim die alten geplanten Videos im Studio gelöscht hat (Fehler «Obergrenze 4» ist bis dahin normal).
+Gzim hat am 26.12. um 11:44 alle alten geplanten Videos im Studio gelöscht (ausser Spot It): data/pause_2026-12-26_bei_youtube.json gilt nicht mehr, alle Termine sind frei. Track und Country hatten am 26.12. schon 4 Uploads (Tagesgrenze, zurückgesetzt um 09:00 Zürich), darum starten sie am 27.12.
 
 ## Stand
 | Kanal | Format (Modul) | Seit | Shorts | Ergebnis | Entscheid |

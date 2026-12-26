@@ -288,3 +288,4 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 - Neu tools/teamfiguren.py (Drehbuch, Stimme Kokoro, Mimik, Sprechblasen), Figurenbilder assets/team, Quelle tools/team. Spiel auf 77,5 % verkleinert (Bounce 74 %), Figuren darunter.
 - 13 Shorts für heute über die Drive-Warteschlange: Kingdom, Track, Brain Weather, Marble, Country, Pixel Cut je 2, Bounce 1. Nichts in Postiz.
 - Which Is More und Two Paths bleiben ohne neue Shorts (0 Aufrufe).
+- 11:44 Gzim hat alle alten geplanten Videos bei YouTube gelöscht (ausser Spot It). Track und Country auf 27.12. verschoben (Tagesgrenze 4 Uploads schon erreicht). Kingdom 11:40 und Marble 12:40 UTC am 27.12. ergänzt.
