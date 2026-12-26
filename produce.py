@@ -79,6 +79,7 @@ NEU = {c: v for c, v in json.load(open(os.path.join(os.path.dirname(os.path.absp
 for _c, _v in NEU.items():
     if _v["frei"]: SLOT34_BIS.pop(_c, None)                      # neues Format: wieder 4 pro Tag
 STOPPED = {c for c in ("whichismore", "twopaths", "brainweather") if not NEU.get(c, {}).get("frei")}
+STOPPED |= {"kingdom", "marble", "country", "bounce", "pixelcut", "trackball", "whichismore", "twopaths", "brainweather"}  # 26.12.2026: Nutzer stoppt alle ausser Spot It
 def neu_fuer(ch, day):
     v = NEU.get(ch)
     return (importlib.import_module(v["modul"]), v["modul"]) if v and v["frei"] and v["ab"] and day >= v["ab"] else None

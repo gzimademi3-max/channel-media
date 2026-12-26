@@ -277,3 +277,9 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 
 - 2026-12-26 10:05-Lauf «Ziel 60 %»: PICK A MARBLE gewechselt: plinko «Where Will It Land?» 546, 895, 850, 838 Aufrufe nach 12 bis 25 h (alle unter 1'000). Neu `tools/marble_faecher.py` «Which Bin Fills First?»: Hunderte Murmeln ab Bild 1, 3 farbige Fächer mit Zähler, wer zuerst 100 hat, gewinnt (rund 13,5 s, echte Physik, Sieger-Fach wechselt durch Wahl des Startwerts). Geplant 28.12. 08:30, 12:40, 18:30 UTC über die Warteschlange, alte plinko-Videos aus Warteschlange und Lager genommen, alte Postiz-Posts waren schon gemerkt. produce.py: Marble ab 28.12. marble_faecher statt marble_mal (nach dem Entscheid zu marble_mal am 27.12. anpassen). probe_rein.py braucht jetzt POSTIZ_LISTE=<Datei>.
 - Brain Weather: 1'029, 1'094, 1'077, 624 = 4 weitere (26.12. schon eingeplant). Übrige Formate: erst 1 Short über 12 h alt, kein Entscheid. Which Is More und Two Paths weiter 0 bis 1 Aufrufe (Entscheid 30.12.). Postiz: gültige Liste kommt aus dem Connector Pickasim_MCP, «Postiz» ist leer.
+## 26.12.2026, 10:23: STOPP ALLER KANÄLE AUSSER SPOT IT (Nutzer)
+- Drive-Warteschlange: 177 von 189 Einträgen entfernt (bleiben 12 Spot It). Sicherung data/pause_2026-12-26_warteschlange.json.
+- GitHub-Lager 26.12.–01.01.: 92 Videos entfernt, alter Stand in den Zweigen pause-lager-<Tag> (tools/lager_nur.py).
+- Aufgaben «Ziel 60 %» und «Alte Postiz-Posts ersetzen» ausgeschaltet. produce.py STOPPED ergänzt.
+- Schon bei YouTube eingeplant: data/pause_2026-12-26_bei_youtube.json, kann nur der Nutzer im Studio löschen.
+- Postiz: alte Posts der gestoppten Kanäle noch zu löschen (Rückfrage an den Nutzer); «The Money Fork» = Spot It bleibt.
