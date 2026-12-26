@@ -79,7 +79,7 @@ NEU = {c: v for c, v in json.load(open(os.path.join(os.path.dirname(os.path.absp
 for _c, _v in NEU.items():
     if _v["frei"]: SLOT34_BIS.pop(_c, None)                      # neues Format: wieder 4 pro Tag
 STOPPED = {c for c in ("whichismore", "twopaths", "brainweather") if not NEU.get(c, {}).get("frei")}
-STOPPED |= {"kingdom", "marble", "country", "bounce", "pixelcut", "trackball", "whichismore", "twopaths", "brainweather"}  # 26.12.2026: Nutzer stoppt alle ausser Spot It
+STOPPED |= {"whichismore", "twopaths"}  # 26.12.2026 11:09 (Nutzer): Nico und Otto in alle Spiele, ab heute. Diese 2 spielt YouTube nicht aus (0 Aufrufe), Entscheid 30.12.
 def neu_fuer(ch, day):
     v = NEU.get(ch)
     return (importlib.import_module(v["modul"]), v["modul"]) if v and v["frei"] and v["ab"] and day >= v["ab"] else None
@@ -115,8 +115,13 @@ def ziel60(ch, day, slot):
     if ch == "marble" and day >= "2026-12-28": return marble_faecher, "marble_faecher"      # 26.12.: plinko 4 Shorts unter 1'000 -> naechste Idee (Test neben marble_mal)
     v = ZIEL60.get(ch); return v[:2] if v and day >= v[2] else None
 
+# 26.12.2026 11:09 (Nutzer: «sieht super aus, bau das überall ein, nur Spot It läuft so weiter, ab heute»): Nico und Otto spielen mit, nur echte Länder
+import teamfiguren
+TEAM = tuple(teamfiguren.MODUL)
+
 def style_for(ch, day, slot):
     """(Modul, Schlüssel) im neuen Standard; bei mehreren Abläufen (Bounce) wechseln sie je Tag und Slot. AB_TEST belegt 1 Slot pro Tag."""
+    if ch in TEAM and day >= "2026-12-26": return teamfiguren.fuer(ch), f"team_{ch}"
     if probe_fuer(ch, day, slot): return probe_fuer(ch, day, slot)
     if ziel60(ch, day, slot): return ziel60(ch, day, slot)
     if neu_fuer(ch, day): return neu_fuer(ch, day)

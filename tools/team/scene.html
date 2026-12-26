@@ -10,8 +10,8 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "../vendor/three.module.js",
-    "three/addons/geometries/RoundedBoxGeometry.js": "../vendor/RoundedBoxGeometry.js"
+    "three": "./vendor/three.module.js",
+    "three/addons/geometries/RoundedBoxGeometry.js": "./vendor/RoundedBoxGeometry.js"
   }
 }
 </script>
@@ -23,7 +23,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const W = 1080, H = 1920;
-const ff=new FontFace('Lilita','url(../vendor/lilita.woff2)');await ff.load();document.fonts.add(ff);
+const ff=new FontFace('Lilita','url(./vendor/lilita.woff2)');await ff.load();document.fonts.add(ff);
 const tl=[];
 
 // -----------------------------------------------------------------------------
@@ -390,6 +390,6 @@ const sampleKeys = (keys, t) => {
 const oc=document.createElement('canvas');oc.width=W;oc.height=H;const ox=oc.getContext('2d');renderer.setClearColor(0,0);nico.hat.visible=false;otto.hat.visible=false;
 window.pose=(who,p)=>{const me=who=='nico'?nico:otto,an=who=='nico'?otto:nico;an.root.visible=false;me.root.visible=true;me.root.position.set(0,0,0);me.root.rotation.y=p.ry||0;me.head.rotation.set(p.hx||0,p.hy||0,p.hz||0);
  me.arms[0].rotation.set(...(p.al||[0,0,-.1]));me.arms[1].rotation.set(...(p.ar||[0,0,.1]));otto.puffs.forEach(q=>q.mesh.visible=false);drawFace(me,p.f,1);
- const y=p.cy||1.35;cam.fov=30;cam.updateProjectionMatrix();cam.position.set(0,y+.1,5.2);cam.lookAt(0,y,0);renderer.render(scene,cam);ox.clearRect(0,0,W,H);ox.drawImage(renderer.domElement,0,0);return oc.toDataURL('image/png')};
+ const y=p.cy||1.35;cam.fov=30;cam.updateProjectionMatrix();cam.position.set(0,y+.1,6.24);cam.lookAt(0,y,0);renderer.render(scene,cam);ox.clearRect(0,0,W,H);ox.drawImage(renderer.domElement,0,0);return oc.toDataURL('image/png')};
 window.ready=true;
 </script></body></html>

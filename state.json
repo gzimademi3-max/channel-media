@@ -36,5 +36,12 @@
  "kugel_folgen": 9,
  "country_doppel": 6,
  "marble_mal": 7,
- "marble_faecher": 3
+ "marble_faecher": 3,
+ "team_pixelcut": 24,
+ "team_trackball": 15,
+ "team_country": 9,
+ "team_kingdom": 20,
+ "team_bounce": 17,
+ "team_marble": 14,
+ "team_brainweather": 34
 }
