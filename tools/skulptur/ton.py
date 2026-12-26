@@ -46,7 +46,7 @@ Format: Layer,Start,End,Style,Text
 hi={"eye","thread.","block.","something","pins.","hundred","thousand","face.","looks","wake"}
 for a,b,t in cap:
     w=t.split();c=sum(map(len,w));tt=a;gr=[w[i:i+3] for i in range(0,len(w),3)]
-    if len(gr)>1 and len(gr[-1])==1:gr[-2]+=gr.pop()
+    if len(gr)>1 and len(gr[-1])==1:q_=gr.pop();gr[-1]+=q_
     for g in gr:
         d=(b-a)*sum(map(len,g))/c;h+=f"Dialogue: 0,{fmt(tt)},{fmt(tt+d+(.12 if g is gr[-1] else 0))},A,{{\\fscx92\\fscy92\\t(0,70,\\fscx100\\fscy100)}}"+" ".join((r"{\c&H28B8FF&}"+q+r"{\c&HFFFFFF&}") if q in hi else q for q in g)+"\n";tt+=d
 open('cap.ass','w').write(h)
