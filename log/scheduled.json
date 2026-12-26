@@ -3644,7 +3644,7 @@
  {
   "channel": "bounce",
   "file": "media/bounce_glow2_0015.mp4",
-  "date": "2026-12-27T08:40:00Z",
+  "date": "REPLACED-2026-12-27T08:40:00Z",
   "title": "Is It More Than 100 Balls At The End? 🤔 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/20/48359a341bca465702545c4a9a105282c.mp4",
   "rr": "2026-12-20 harter Schnitt"
@@ -3652,7 +3652,7 @@
  {
   "channel": "pixelcut",
   "file": "media/pixelcut_glow_0051.mp4",
-  "date": "2026-12-27T08:00:00Z",
+  "date": "REPLACED-2026-12-27T08:00:00Z",
   "title": "Pause At Cut 6 And Guess 🔪 #shorts",
   "path": "https://postiz.pickasim.tech/uploads/2026/12/20/9aca1a3761979a9b4e4110c5ad988e8d.mp4",
   "rr": "2026-12-20 harter Schnitt"
@@ -5280,7 +5280,7 @@
  {
   "channel": "brainweather",
   "file": "media/missing_0006.mp4",
-  "date": "2026-12-27T12:20:00Z",
+  "date": "REPLACED-2026-12-27T12:20:00Z",
   "title": "Your Brain vs 3 Seconds 🧠 | Comment Your Score #shorts",
   "path": "google",
   "youtube_id": "i-UIp0vmkdo",
@@ -7526,6 +7526,30 @@
   "file": "media/team_trackball_0016.mp4",
   "date": "2026-12-26T21:50:00Z",
   "title": "Can You Beat Nico? Follow The Red Ball 🔴 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "bounce",
+  "file": "media/team_bounce_0019.mp4",
+  "date": "2026-12-27T08:40:00Z",
+  "title": "Guess Better Than Nico 🌀 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "brainweather",
+  "file": "media/team_brainweather_0036.mp4",
+  "date": "2026-12-27T12:20:00Z",
+  "title": "Better Memory Than Nico? 3 Rounds 🧠 #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "pixelcut",
+  "file": "media/team_pixelcut_0026.mp4",
+  "date": "2026-12-27T08:00:00Z",
+  "title": "What Is It? Beat Nico Before The Last Cut 🔪 #shorts",
   "path": null,
   "via": "warteschlange"
  }
