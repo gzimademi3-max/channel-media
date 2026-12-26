@@ -289,4 +289,4 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 - 13 Shorts für heute über die Drive-Warteschlange: Kingdom, Track, Brain Weather, Marble, Country, Pixel Cut je 2, Bounce 1. Nichts in Postiz.
 - Which Is More und Two Paths bleiben ohne neue Shorts (0 Aufrufe).
 - 11:44 Gzim hat alle alten geplanten Videos bei YouTube gelöscht (ausser Spot It). Track und Country auf 27.12. verschoben (Tagesgrenze 4 Uploads schon erreicht). Kingdom 11:40 und Marble 12:40 UTC am 27.12. ergänzt.
-- 12:00 Nutzer will schnell sehen, wie es ankommt: zusätzlich Brain Weather 12:45 UTC und Bounce 13:20 UTC am 26.12.
+- 11:59 Nutzer: «mach den Bounce nur für heute um 12»: Bounce 18 einmalig auf den frühestmöglichen Termin nach dem Lauf 11:54 UTC. Brain Weather bleibt wie geplant.
