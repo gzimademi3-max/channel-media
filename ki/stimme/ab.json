@@ -1,0 +1,21 @@
+{
+ "modelle": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts",
+  "gemini-3.1-flash-tts-preview"
+ ],
+ "aufgaben": [
+  {
+   "name": "nico_6",
+   "stimme": "Leda",
+   "kurz": "Say excited, bright and very clearly articulated, with two seconds of silence between lines:",
+   "saetze": [
+    "It's A!",
+    "It's B!",
+    "It's A!",
+    "It's B!"
+   ],
+   "text": "Say excited, bright and very clearly articulated, with two seconds of silence between lines:\nIt's A!\n\nIt's B!\n\nIt's A!\n\nIt's B!"
+  }
+ ]
+}

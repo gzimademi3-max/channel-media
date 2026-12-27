@@ -9,8 +9,8 @@ import glowkit as K
 from glowkit import W, H, FPS
 A = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/team/")
 MODUL = dict(pixelcut="pixelcut_viel", trackball="kugel_folgen", country="country_doppel", kingdom="kingdom_karte", bounce="bounce_mehr", marble="marble_faecher", brainweather="missing")
-DUELL = range(25, 10 ** 6); MARBLE2 = {18}; TEIL = {39}; LAND2 = {12}                                                                 # Kingdom ab 25 nur noch Duelle (Ja von Gzim 27.12. 13:48; Test 59,3 % angesehen). MARBLE2 und TEIL sind noch Tests: nicht ausweiten ohne Ja
-modul = lambda ch, n: "kingdom_duell" if ch == "kingdom" and n in DUELL else "marble_duell" if ch == "marble" and n in MARBLE2 else "teil_passt" if ch == "brainweather" and n in TEIL else "country_duell" if ch == "country" and n in LAND2 else MODUL[ch]
+DUELL = range(25, 10 ** 6); MARBLE2 = {18}; TEIL = {39}; LAND2 = range(12, 10 ** 6); BALL2 = {18}                                                                 # Kingdom ab 25 nur noch Duelle (Ja von Gzim 27.12. 13:48; Test 59,3 % angesehen). MARBLE2 und TEIL sind noch Tests: nicht ausweiten ohne Ja
+modul = lambda ch, n: "kingdom_duell" if ch == "kingdom" and n in DUELL else "marble_duell" if ch == "marble" and n in MARBLE2 else "teil_passt" if ch == "brainweather" and n in TEIL else "country_duell" if ch == "country" and n in LAND2 else "kugel_ab" if ch == "trackball" and n in BALL2 else MODUL[ch]
 basis = lambda ch, n: 2 * n if ch == "kingdom" and n not in DUELL else n                      # Kingdom: nur die Karte mit echten Laendern (gerade Nummern)
 ORT = dict(nico=(270, 1092), otto=(790, 1152)); KOPF = dict(nico=1360, otto=1315); RAND = dict(nico=(255, 191, 26), otto=(96, 72, 176))
 
@@ -93,7 +93,8 @@ def d_pixelcut(v, rg):
 
 def d_trackball(v, rg):
     r = v.R; z = [x["num"][x["z"]] for x in r]; f = rg.choice([k for k in range(1, r[1]["nb"] + 1) if k != z[1]])
-    return [(0.0, "otto", "Follow the red!", "stolz", 1.3), (r[0]["move"] + 1.0, "nico", "Easy!", "jubel", 1.4), (r[0]["ask"] + .2, "nico", "I know it!", "rat", 1.5), (r[0]["tr"] + .05, "nico", "Yes!", "jubel", 1.2), (r[1]["move"] + 1.2, "nico", "Whoa!", "schock", 1.8), (r[1]["ask"] + .1, "nico", f"Number {f}!", "rat", 1.6), (r[1]["ask"] + 1.0, "otto", "Sure?", "skeptisch", .9), (r[1]["tr"] + .05, "nico", "What?!", "schock", 1.2), (r[1]["tr"] + .05, "otto", None, "stolz", 1.2),
+    ab = hasattr(v, "ab"); fa = "It's " + "AB"[r[1]["num"][r[1]["z"]] - 1 == 0] + "!" if ab else f"Number {f}!"
+    return [(0.0, "otto", "Follow the red!", "stolz", 1.3), (r[0]["move"] + 1.0, "nico", "Easy!", "jubel", 1.4), (r[0]["ask"] + .2, "nico", "I know it!", "rat", 1.5), (r[0]["tr"] + .05, "nico", "Yes!", "jubel", 1.2), (r[1]["move"] + 1.2, "nico", "Whoa!", "schock", 1.8), (r[1]["ask"] + .1, "nico", fa, "rat", 1.6), (r[1]["ask"] + 1.0, "otto", "Sure?", "skeptisch", .9), (r[1]["tr"] + .05, "nico", "What?!", "schock", 1.2), (r[1]["tr"] + .05, "otto", None, "stolz", 1.2),
             (r[2]["move"] + 1.3, "nico", "I'm dizzy!", "schock", 2.2), (r[2]["ask"] + .1, "otto", "Which one?", "skeptisch", 1.6), (r[2]["ask"] + .5, "nico", None, "traurig", 1.4), (r[2]["tr"] + .1, "otto", "Did you see?", "stolz", 9), (r[2]["tr"] + .1, "nico", None, "schock", 9)]
 
 
