@@ -1,0 +1,47 @@
+{
+ "modelle": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts",
+  "gemini-3.1-flash-tts-preview"
+ ],
+ "aufgaben": [
+  {
+   "name": "nico_5",
+   "stimme": "Leda",
+   "kurz": "Say excited, bright and very clearly articulated, with two seconds of silence between lines:",
+   "saetze": [
+    "Easy!",
+    "Greece!",
+    "Ha ha!",
+    "I won!",
+    "Italy!",
+    "Peru!",
+    "Piece A!",
+    "Piece B!",
+    "What?!",
+    "Whoa!",
+    "Oh no!",
+    "Come on!"
+   ],
+   "text": "Say excited, bright and very clearly articulated, with two seconds of silence between lines:\nEasy!\n\nGreece!\n\nHa ha!\n\nI won!\n\nItaly!\n\nPeru!\n\nPiece A!\n\nPiece B!\n\nWhat?!\n\nWhoa!\n\nOh no!\n\nCome on!"
+  },
+  {
+   "name": "otto_3",
+   "stimme": "Fenrir",
+   "kurz": "Say confident, cheerful and motivated, like a big cartoon showman. Clearly articulated, every word fully pronounced, not rushed, with two seconds of silence between lines:",
+   "saetze": [
+    "Chile.",
+    "Paraguay.",
+    "Peru.",
+    "A.",
+    "B.",
+    "Too easy.",
+    "Greece.",
+    "Nope.",
+    "No.",
+    "Really?"
+   ],
+   "text": "Say confident, cheerful and motivated, like a big cartoon showman. Clearly articulated, every word fully pronounced, not rushed, with two seconds of silence between lines:\nChile!\n\nParaguay!\n\nPeru!\n\nA!\n\nB!\n\nToo easy!\n\nGreece!\n\nNope!\n\nNo!\n\nReally?"
+  }
+ ]
+}
