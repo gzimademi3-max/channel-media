@@ -1,0 +1,29 @@
+{
+ "id": "020_titel_spotit",
+ "modelle": [
+  "gemini-3.8-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite"
+ ],
+ "text": "Schreibe 100 neue englische Titel für YouTube Shorts zu diesem Format. Regeln:\n- Jeder Titel 25 bis 60 Zeichen, genau 1 passendes Emoji am Ende.\n- Beschreibt ehrlich, was im Video passiert. Nichts versprechen, was nicht vorkommt.\n- VERBOTEN sind unbelegte Behauptungen über Zuschauer: keine Prozentzahlen, kein 'Only 1%', 'Only Smart People', '99% Fail', 'Most People', 'Nobody Can', 'Impossible', 'Genius', IQ-Angaben.\n- Keine Gross-Schreibung ganzer Wörter, Titel in Title Case wie die Beispiele.\n- Abwechslungsreich: Fragen, Herausforderungen, kurze Befehle, Zahlen nur wenn sie stimmen (3 Runden, 3/3, A/B/C).\n- Keine zwei Titel dürfen sich nur in einem Wort oder im Emoji unterscheiden. Keiner darf einem der vorhandenen Titel ähneln.\n- Keine Hashtags.\nAntworte nur mit der Liste.",
+ "schema": {
+  "type": "OBJECT",
+  "properties": {
+   "titel": {
+    "type": "ARRAY",
+    "items": {
+     "type": "STRING"
+    }
+   }
+  },
+  "required": [
+   "titel"
+  ]
+ },
+ "aufgaben": [
+  {
+   "name": "spotit",
+   "text": "Format «Spot It Fast» (Odd One Out): Ein Raster voller gleicher Emojis, genau eines ist leicht anders. Der Zuschauer soll es finden, bevor ein Timer (4–5 Sekunden) abläuft. 3 Runden, jedes Raster grösser und schwerer (Runde 1 ca. 30, Runde 3 über 70 Emojis), nach jeder Runde wird das andere Emoji gezeigt. Am Ende 'How many? 1/3 2/3 3/3'. Keine Stimme, keine Figuren.\nKeine genauen Emoji-Anzahlen und keine Sekundenangaben unter 4 im Titel.\nVorhandene Titel (nicht wiederholen, nicht ähnlich):\nCan You Spot The Odd One In 5 Seconds? 👀\nFind The Different Emoji – 3 Rounds 🔍\nHow Fast Can You Find It? Round 3 Is Tiny 🔍\nOne Emoji Is Different – Can You Find It? 👀\n117 Emojis, 1 Is Different – Find It! 🔍\nSpot The Odd One Out Before Time Runs Out ⏱️\nFind The Odd Emoji – Can You Get 3/3? 👀\nEye Test: Which Emoji Is Different? 🔍\nCan You Find It In 4 Seconds? Odd One Out 👀\n3 Rounds, 3 Odd Emojis – How Many Can You Find? 🔍\nOnly Sharp Eyes Find All 3 – Odd One Out 👀\nRound 1 Easy, Round 3 Hard – Find The Odd Emoji ⏱️\nWhich Emoji Doesn't Belong? 3 Rounds 🔍\nFind The 1 Different Emoji Fast ⏱️\nOdd One Out: Can You Beat The Timer? ⏱️\nSpot The Different Emoji – Score Yourself /3 👀\nHidden In Plain Sight: Find The Odd Emoji 🔍\nCan Your Eyes Find It First? Odd One Out 👀\nEmoji Eye Test – 3 Rounds, Getting Harder 🔍\nFind It Before The Timer Hits Zero ⏱️\n1 Emoji Is Not Like The Others 👀\nQuick Eyes Test: Find The Odd Emoji 🔍\nSpot It Fast: 3 Grids, 3 Odd Emojis ⏱️\nLook Closely – Which Emoji Is Different? 👀\nWhere Is It? One Emoji Breaks The Pattern 🔍\nScan The Grid: Find The Stranger 👀\nDid You Find All 3 In Time? ⏱️\nThe Third Grid Is The Hard One 🔍\nAlmost The Same… Find The Difference 👀\nWho Finds It First – You Or Your Friend? ⏱️\nCan You See It Without Pausing? 👀\nOne Of These Emojis Is An Impostor 🔍\nYour Eyes Will Skip Right Over It 👀\nFind The Odd Emoji, No Pausing ⏱️\n3 Grids To Solve – Where Do You Get Stuck? 🔍\nTop Left? Bottom Right? Find It Fast 👀\nSmall Difference, Big Grid 🔍\nIs It Easier Than It Looks? Odd One Out 👀\nRace The Timer: 3 Emoji Grids ⏱️\nWhich One Is Wrong? Emoji Puzzle 🔍\nFind The Odd One In The Crowd 👀\nThe Answer Is Right In Front Of You 🔍\nBeat Round 3 If You Can ⏱️\nPuzzle Break: Find 3 Odd Emojis 🔍\nToo Easy? Wait For The Last Grid 👀\nSpot The Outsider In Every Grid 🔍\nOne Tile Is Lying To You 🔍\nScan Left To Right Or Just Stare? 👀\nGrid 3 Takes Longer Than You Think ⏱️\nYour First Look Is Probably Wrong 👀\nSame, Same, Same… Different 🔍\nWhich Row Is It In? Find The Odd One 🔍\nTap The Odd Emoji Before The Timer ⏱️\nHow Many Seconds Did Grid 3 Take You? ⏱️\nCorner, Edge Or Middle? Find It 👀\nEveryone Finds Round 1. Round 3? 🔍\nTwo Look Alike – One Grid, One Stranger 👀\nZoom With Your Eyes: Odd One Out 🔍"
+  }
+ ]
+}
