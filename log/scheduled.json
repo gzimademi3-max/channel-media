@@ -7558,7 +7558,7 @@
  {
   "channel": "kingdom",
   "file": "media/team_kingdom_0022.mp4",
-  "date": "2026-12-27T11:40:00Z",
+  "date": "REPLACED-2026-12-27T11:40:00Z",
   "title": "12 Countries, 1 Map – Who Are You Picking? 🌎 #shorts",
   "path": null,
   "via": "warteschlange"
@@ -7630,7 +7630,7 @@
  {
   "channel": "kingdom",
   "file": "media/team_kingdom_0024.mp4",
-  "date": "2026-12-27T21:30:00Z",
+  "date": "REPLACED-2026-12-27T21:30:00Z",
   "title": "Did Nico Pick The Wrong Country? 👀 #shorts",
   "path": null,
   "via": "warteschlange"
@@ -7767,5 +7767,45 @@
   "path": null,
   "via": "github",
   "youtube_id": "TcHOb5mQo3k"
+ },
+ {
+  "channel": "kingdom",
+  "file": "media/team_kingdom_0026.mp4",
+  "date": "2026-12-27T17:05:00Z",
+  "title": "Colombia Or Chile? Pick One Side 🇨🇴🇨🇱 | Nico vs Otto #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "kingdom",
+  "file": "media/team_kingdom_0027.mp4",
+  "date": "2026-12-27T21:35:00Z",
+  "title": "Half Peru, Half Uruguay – Who Wins It All? 🇵🇪🇺🇾 | Nico vs Otto #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "kingdom",
+  "file": "media/team_kingdom_0029.mp4",
+  "date": "2026-12-28T17:00:00Z",
+  "title": "Pick Colombia Or Brazil Before It Flips 🇨🇴🇧🇷 | Nico vs Otto #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "kingdom",
+  "file": "media/team_kingdom_0028.mp4",
+  "date": "2026-12-28T11:40:00Z",
+  "title": "Chile vs Argentina: The Line Keeps Moving 🇨🇱🇦🇷 | Nico vs Otto #shorts",
+  "path": null,
+  "via": "warteschlange"
+ },
+ {
+  "channel": "kingdom",
+  "file": "media/team_kingdom_0030.mp4",
+  "date": "2026-12-28T21:30:00Z",
+  "title": "Ecuador Against Peru: 1 Map, 1 Winner 🇪🇨🇵🇪 | With Nico & Otto #shorts",
+  "path": null,
+  "via": "warteschlange"
  }
 ]
