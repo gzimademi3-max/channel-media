@@ -1,0 +1,53 @@
+{
+ "id": "019_stimmen",
+ "modelle": [
+  "gemini-3.8-flash",
+  "gemini-3.6-flash"
+ ],
+ "fps": 1,
+ "text": "Höre NUR den Ton (das Bild ist schwarz). Es sind kurze englische Rufe einer Zeichentrickfigur, je mit rund 1 Sekunde Pause. Schreibe JEDEN Ruf der Reihe nach wörtlich auf, genau was du hörst, ohne zu raten. klar = 1 bis 5 (5 = sofort verständlich), energie = 1 bis 5 (1 = traurig/müde, 5 = sehr motiviert). Am Schluss gesamt: wie wirkt die Stimme in zwei Sätzen auf Deutsch, und was stört (Rauschen, Verzerrung, abgeschnittene Wörter)?",
+ "schema": {
+  "type": "OBJECT",
+  "properties": {
+   "rufe": {
+    "type": "ARRAY",
+    "items": {
+     "type": "OBJECT",
+     "properties": {
+      "text": {
+       "type": "STRING"
+      },
+      "klar": {
+       "type": "INTEGER"
+      },
+      "energie": {
+       "type": "INTEGER"
+      }
+     },
+     "required": [
+      "text",
+      "klar",
+      "energie"
+     ]
+    }
+   },
+   "gesamt": {
+    "type": "STRING"
+   }
+  },
+  "required": [
+   "rufe",
+   "gesamt"
+  ]
+ },
+ "aufgaben": [
+  {
+   "name": "st_nico",
+   "video": "st_nico.mp4"
+  },
+  {
+   "name": "st_otto",
+   "video": "st_otto.mp4"
+  }
+ ]
+}

@@ -17,7 +17,11 @@ ORT = dict(nico=(270, 1092), otto=(790, 1152)); KOPF = dict(nico=1360, otto=1315
 # ---------------- Stimme (Kokoro, gratis). Fertige Saetze liegen in assets/team/stimme, das Modell wird nur fuer neue Saetze geholt
 STIMME = dict(nico=("af_sky", 1.13, 1.12), otto=("am_onyx", .94, 1.0)); _k = None
 def stimme(w, text):
+    """Seit 27.12.2026 (Gzim: «klarer und motivierter, sie klingen so depri»): Gemini-Stimmen Leda (Nico) und Fenrir (Otto) in assets/team/stimme_neu. Neue Saetze: ki/stimme + Workflow «Gemini-Stimme»; Kokoro nur als Notbehelf"""
     import soundfile as sf
+    f = A + "stimme_neu/" + w + "_" + hashlib.md5(text.encode()).hexdigest()[:12] + ".ogg"
+    if os.path.exists(f): return sf.read(f)[0]
+    print("ACHTUNG alte Stimme:", w, text, file=sys.stderr)
     f = A + "stimme/" + w + "_" + hashlib.md5(text.encode()).hexdigest()[:12] + ".ogg"
     if not os.path.exists(f):
         global _k
