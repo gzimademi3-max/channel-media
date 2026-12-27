@@ -9,8 +9,8 @@ import glowkit as K
 from glowkit import W, H, FPS
 A = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/team/")
 MODUL = dict(pixelcut="pixelcut_viel", trackball="kugel_folgen", country="country_doppel", kingdom="kingdom_karte", bounce="bounce_mehr", marble="marble_faecher", brainweather="missing")
-DUELL = {25}; MARBLE2 = {18}; TEIL = {39}                                                                 # Kingdom als Duell mit 2 Laendern, Test 27.12.2026 (nur 1 Short, nicht ausweiten ohne Ja)
-modul = lambda ch, n: "kingdom_duell" if ch == "kingdom" and n in DUELL else "marble_duell" if ch == "marble" and n in MARBLE2 else "teil_passt" if ch == "brainweather" and n in TEIL else MODUL[ch]
+DUELL = range(25, 10 ** 6); MARBLE2 = {18}; TEIL = {39}; LAND2 = {12}                                                                 # Kingdom ab 25 nur noch Duelle (Ja von Gzim 27.12. 13:48; Test 59,3 % angesehen). MARBLE2 und TEIL sind noch Tests: nicht ausweiten ohne Ja
+modul = lambda ch, n: "kingdom_duell" if ch == "kingdom" and n in DUELL else "marble_duell" if ch == "marble" and n in MARBLE2 else "teil_passt" if ch == "brainweather" and n in TEIL else "country_duell" if ch == "country" and n in LAND2 else MODUL[ch]
 basis = lambda ch, n: 2 * n if ch == "kingdom" and n not in DUELL else n                      # Kingdom: nur die Karte mit echten Laendern (gerade Nummern)
 ORT = dict(nico=(270, 1092), otto=(790, 1152)); KOPF = dict(nico=1360, otto=1315); RAND = dict(nico=(255, 191, 26), otto=(96, 72, 176))
 
@@ -112,6 +112,7 @@ def erst(z):
 
 def d_country(v, rg):
     import country_doppel as M
+    if hasattr(v, "links"): return duell(v, rg)
     return wette(rg, [x[0].title() for x in v.f], v.win, lambda t: erst(v.z[int(t * 30)]), M.END)
 
 
@@ -125,8 +126,8 @@ def d_kingdom(v, rg):
 
 def duell(v, rg):
     """2 Laender: Nico nimmt eins, Otto das andere, Saetze haengen am echten Prozentstand. Nicos Zahl steht links ueber Nico"""
-    ende = v.end if hasattr(v, "end") else __import__("kingdom_duell").END; mar = hasattr(v, "fe"); hi, lo = (.56, .44) if mar else (.62, .38)
-    a = 0 if mar else rg.randrange(2); v.links = a; N = [x.title() for x in v.N]; s = v.z[:, a] / np.maximum(1, v.z.sum(1)); E = [(0.0, "nico", N[a] + "!", "rat", 1.5), (1.0, "otto", N[1 - a] + ".", "stolz", 1.6)]; letzt = 1.6; gut = ["Yes, yes!", "Go go go!", "Come on!"]; ach = ["My color!" if mar else "My country!", "Oh no!", "Hey!"]; ob = ["Of course.", "Too easy."]; st = 0
+    ende = v.end if hasattr(v, "end") else __import__("kingdom_duell").END; mar = hasattr(v, "fe"); ku = hasattr(v, "zahl"); hi, lo = (.56, .44) if mar else (.60, .40) if ku else (.62, .38)
+    a = 0 if ku else rg.randrange(2); v.links = a; N = [x.title() for x in v.N]; s = v.z[:, a] / np.maximum(1, v.z.sum(1)); E = [(0.0, "nico", N[a] + "!", "rat", 1.5), (1.0, "otto", N[1 - a] + ".", "stolz", 1.6)]; letzt = 1.6; gut = ["Yes, yes!", "Go go go!", "Come on!"]; ach = ["My color!" if mar else "My country!", "Oh no!", "Hey!"]; ob = ["Of course.", "Too easy."]; st = 0
     for i in range(75, int((ende - 1.6) * 30)):
         q = i / 30
         if q - letzt < 2.2: continue
@@ -221,7 +222,7 @@ TITEL = dict(pixelcut=["Nico Guesses Wrong 3 Times – Can You Do Better? 🔪",
 def make(ch, ep, out, preview=None):
     import importlib
     n = ep["n"]; M = importlib.import_module(modul(ch, n)); b = basis(ch, n); m = M.make(dict(ep, n=b), out, True); d = {}
-    if ch == "country": import country as CO; f = [x[0] for x in M.wahl(b)]; d = dict(zip("ABCD", [x.title() for x in f]), e="".join(CO.emoji(x) for x in f))
+    if ch == "country" and n not in LAND2: import country as CO; f = [x[0] for x in M.wahl(b)]; d = dict(zip("ABCD", [x.title() for x in f]), e="".join(CO.emoji(x) for x in f))
     if ch == "marble" and n not in MARBLE2: d = dict(zip("ABC", [M.MM.FARB[i][0].title() for i in M.MM.TRIO[(b * 3 + 1) % len(M.MM.TRIO)]]))
     T = TITEL[ch]
     if ch == "bounce" and M.art(b) == "duo": p = M.paar(b); d = dict(A=p[0][0].title(), B=p[1][0].title()); T = ["Nico vs Otto: {A} Or {B}? 🎨", "Pick {A} Or {B} – Nico Or Otto? 👀", "{A} vs {B}: Who Do You Trust? 🏀", "Nico Bets On A Color… You? 🎨", "{A} Or {B}? Otto Is Sure 😎"]

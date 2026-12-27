@@ -5,19 +5,25 @@ import cv2, numpy as np
 import glowkit as K, kingdom_karte as KK
 from glowkit import W, H, FPS, C
 Wt = (255, 255, 255); Y = (255, 225, 80); END = 15.0; NC = 240
-PAAR = [(("BRAZIL", (28, 190, 84), "🇧🇷"), ("ARGENTINA", (104, 190, 255), "🇦🇷"))]
+FA = dict(BRAZIL=(28, 190, 84), ARGENTINA=(104, 190, 255), COLOMBIA=(255, 208, 30), CHILE=(236, 52, 52), PERU=(236, 52, 60), URUGUAY=(96, 176, 255), ECUADOR=(255, 208, 30), PARAGUAY=(70, 110, 255), BOLIVIA=(40, 176, 84), VENEZUELA=(255, 208, 30))
+FE = dict(BRAZIL="🇧🇷", ARGENTINA="🇦🇷", COLOMBIA="🇨🇴", CHILE="🇨🇱", PERU="🇵🇪", URUGUAY="🇺🇾", ECUADOR="🇪🇨", PARAGUAY="🇵🇾", BOLIVIA="🇧🇴", VENEZUELA="🇻🇪")
+# (Seite 0, Seite 1, Richtung von Seite 0 auf der Karte); Nummer 25 = erster Test, Reihenfolge laeuft ab dort durch
+DU = [("BRAZIL", "ARGENTINA", (.55, -1)), ("COLOMBIA", "CHILE", (0, -1)), ("PERU", "URUGUAY", (-1, -.3)), ("CHILE", "ARGENTINA", (-1, 0)), ("COLOMBIA", "BRAZIL", (-1, -.4)), ("ECUADOR", "PERU", (0, -1)), ("BRAZIL", "URUGUAY", (0, -1)), ("BOLIVIA", "PARAGUAY", (-1, -.5)), ("VENEZUELA", "ARGENTINA", (0, -1)),
+      ("PERU", "BRAZIL", (-1, 0)), ("COLOMBIA", "PERU", (0, -1)), ("CHILE", "URUGUAY", (-1, 0)), ("ECUADOR", "PARAGUAY", (-1, -1)), ("VENEZUELA", "CHILE", (.4, -1)), ("PERU", "ARGENTINA", (0, -1)), ("COLOMBIA", "PARAGUAY", (0, -1))]
+PAL = [((12, 44, 74), (4, 12, 30)), ((52, 26, 96), (12, 6, 32)), ((10, 70, 78), (2, 18, 26)), ((78, 28, 52), (20, 6, 14))]
+paar = lambda n: DU[(n - 25) % len(DU)]
 
 
 class Video:
     def __init__(self, n, ep=None):
-        self.links = 0; self.n = n; self.p = PAAR[n % len(PAAR)]; self.N = [x[0] for x in self.p]; self.col = [x[1] for x in self.p]; self.bg = K.background((12, 44, 74), (4, 12, 30), .5); L = (KK.karte("sued")[1] > 0).astype(np.uint8); ys, xs = np.nonzero(L); L = L[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; s = 1000 / L.shape[0]; L = cv2.resize(L, None, fx=s, fy=s, interpolation=cv2.INTER_NEAREST); L = np.pad(L, 6); self.land = L > 0; self.h, self.w = L.shape; self.x0, self.y0 = (W - self.w) // 2, 545
+        self.links = 0; self.n = n; a, b, ri = paar(n); self.N = [a, b]; self.col = [FA[a], FA[b]]; self.bg = K.background(*PAL[(n - 25) % len(PAL)], .5); L = (KK.karte("sued")[1] > 0).astype(np.uint8); ys, xs = np.nonzero(L); L = L[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; s = 1000 / L.shape[0]; L = cv2.resize(L, None, fx=s, fy=s, interpolation=cv2.INTER_NEAREST); L = np.pad(L, 6); self.land = L > 0; self.h, self.w = L.shape; self.x0, self.y0 = (W - self.w) // 2, 545
         k, _, _, _ = None, 0, 0, 0; cc, lab, st, _ = cv2.connectedComponentsWithStats(L); self.land &= lab == 1 + int(st[1:, 4].argmax()); ys, xs = np.nonzero(self.land); rs = np.random.RandomState(n); P = np.stack([xs, ys], 1)[rs.choice(len(xs), NC, False)].astype(np.float32); Q = np.stack([xs, ys], 1)[::37].astype(np.float32)
         near = lambda q: np.concatenate([((q[a:a + 4000, None] - P[None]) ** 2).sum(2).argmin(1) for a in range(0, len(q), 4000)])
         for _ in range(12): c = near(Q); P = np.stack([Q[c == i].mean(0) if (c == i).any() else P[i] for i in range(NC)])
         self.L = np.zeros((self.h, self.w), np.uint8); self.L[ys, xs] = near(np.stack([xs, ys], 1).astype(np.float32)); self.P = P; nb = [set() for _ in range(NC)]
         for a, b, m in ((self.L[:, :-1], self.L[:, 1:], self.land[:, :-1] & self.land[:, 1:]), (self.L[:-1], self.L[1:], self.land[:-1] & self.land[1:])):
             for i, j in set(zip(a[m & (a != b)].tolist(), b[m & (a != b)].tolist())): nb[i].add(j); nb[j].add(i)
-        d = P[:, 1] * 1.0 - P[:, 0] * .55; o = np.argsort(d); s0 = np.ones(NC, int); s0[o[:NC // 2]] = 0; best = None              # Nordosten = Seite 0, Suedwesten = Seite 1, genau halb
+        d = -(P[:, 0] * ri[0] + P[:, 1] * ri[1]); o = np.argsort(d); s0 = np.ones(NC, int); s0[o[:NC // 2]] = 0; best = None              # Nordosten = Seite 0, Suedwesten = Seite 1, genau halb
         for sd in range(4000):
             r = random.Random(n * 7001 + sd); own = s0.tolist(); log = []; z = NC // 2; Z = [z]; m = 0.0
             while 0 < z < NC and len(log) < 1500:
@@ -46,8 +52,9 @@ class Video:
     def frame(self, t):
         i = min(len(self.q) - 1, int(round(t * FPS))); won = t >= END; f = self.bg.copy(); lut = self.O[i][self.L]; c = np.array(self.col, np.uint8)[lut]; gr = cv2.morphologyEx(lut, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)); gr[~self.land] = 0; gr = cv2.dilate(gr, np.ones((7, 7), np.uint8)); gr[~self.land] = 0; gl = cv2.GaussianBlur(gr.astype(np.float32), (0, 0), 14)[..., None]; ln = cv2.GaussianBlur(gr.astype(np.float32), (0, 0), 1.2)[..., None]
         o = c * (1 - np.clip(gl * .9, 0, .6)) + 255 * np.clip(gl * .9, 0, .6); o = o * (1 - ln) + 255 * ln; R = f[self.y0:self.y0 + self.h, self.x0:self.x0 + self.w]; m = self.land[..., None]; R[:] = np.clip(np.where(m, o, R * (1 - self.rand) + 255 * self.rand), 0, 255).astype(np.uint8); z = self.z[i]
+        A, B = self.T[i]; sch = max(0, 205 - (B[1] - A[1])) / 2 * min(1, max(0, 300 - abs(A[0] - B[0])) / 90) * min(1, min(A[2], B[2]) / .12)      # Flaggen nie uebereinander: Seite 0 nach oben, Seite 1 nach unten
         for k in (0, 1):
-            x, y, a = self.T[i, k]
+            x, y, a = self.T[i, k]; y += -sch if k == 0 else sch
             if a > .05: K.blit(f, self.bad[k], self.x0 + x, self.y0 + y, min(1, (a - .05) / .05), .32 + .68 * math.sqrt(a) * (1 + (.08 * math.exp(-(t - END) * 5) if won else 0)))
         if not won: K.put(f, "PICK A COUNTRY!", 126, Wt, 175, 8, 1, 1 + .02 * math.sin(t * 8)); K.put(f, "WHO TAKES THE MAP?", 84, Y, 290, 7)
         else: e = C.ease_out(min(1, (t - END) / .3)); K.put(f, self.N[self.win], 160, Wt, 175, 9, e, .7 + .3 * e, maxw=980); K.put(f, "TOOK IT ALL!", 104, Y, 300, 8, e)
@@ -68,10 +75,14 @@ class Video:
         S.thump(END, .6); S.fanfare(END); S.save(path)
 
 
+T = ["{A} vs {B}: Who Takes The Map?", "{A} Or {B}? Pick One Side", "Half {A}, Half {B} – Who Wins It All?", "{A} vs {B}: The Line Keeps Moving", "Pick {A} Or {B} Before It Flips", "{A} Against {B}: 1 Map, 1 Winner", "Can {A} Turn It Around Against {B}?", "{A} Or {B}? Watch The Border",
+     "{A} vs {B}: 50/50 Until It Isn't", "Who Do You Trust: {A} Or {B}?", "{A} vs {B}: Don't Switch Sides"]
+
+
 def make(ep, out, preview=None):
-    K.merke(ep) if "date" in ep else None; n = ep["n"]; (a, _, e), (b, _, g) = PAAR[n % len(PAAR)]
+    K.merke(ep) if "date" in ep else None; n = ep["n"]; a, b, _ = paar(n); e, g = FE[a], FE[b]
     if preview is None: K.render(Video(n, ep), out)
-    return {"title": f"{a.title()} vs {b.title()}: Who Takes The Map? {e}{g} #shorts", "description": f"{a.title()} or {b.title()}? Both start with half of the map. The line moves at random until one side has it all. Which one did you pick? 👇\n\nRandom computer simulation just for fun – no political meaning.\n\n#shorts #map #simulation #{a.lower()} #{b.lower()}", "tags": ["map simulation", "simulation", a.lower(), b.lower(), "south america"], "kids": "no"}
+    return {"title": T[(n - 25) % len(T)].format(A=a.title(), B=b.title()) + f" {e}{g} #shorts", "description": f"{a.title()} or {b.title()}? Both start with half of the map. The line moves at random until one side has it all. Which one did you pick? 👇\n\nRandom computer simulation just for fun – no political meaning.\n\n#shorts #map #simulation #{a.lower()} #{b.lower()}", "tags": ["map simulation", "simulation", a.lower(), b.lower(), "south america"], "kids": "no"}
 
 
 if __name__ == "__main__": K.cli(Video, lambda v: dict(sieger=v.N[v.win], schritte=len(v.log), letzter=round(v.last, 2), tief=round(float(v.tief), 2), dauer=v.dur))
