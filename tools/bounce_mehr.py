@@ -6,7 +6,7 @@ import glowkit as K, bounce_glow2 as G
 from glowkit import W, H, FPS, C
 CX, CY, RG, TH = G.CX, G.CY, G.RG, G.TH; MB = 1100; Wt = (255, 255, 255); Y = (255, 225, 80)
 DUO = [(("RED", (255, 66, 78)), ("BLUE", (58, 150, 255))), (("GREEN", (62, 222, 110)), ("PINK", (255, 96, 190))), (("YELLOW", (255, 214, 50)), ("PURPLE", (176, 98, 255))), (("ORANGE", (255, 146, 40)), ("CYAN", (52, 220, 232)))]
-ART = ("klassisch", "duo", "klassisch", "drei"); ART2 = ("duo", "duo", "duo", "klassisch")      # ab 22: Studio 26.12. 15:30: zwei Farben 58,4 % angesehen, «3 zurück» 45,3 %
+ART = ("klassisch", "duo", "klassisch", "drei"); ART2 = ("duo",) * 4      # ab 22 NUR zwei Farben (Gzim 27.12. 11:12): 58,4 % angesehen, Zahl schaetzen 45,3 und 42,0 %
 art = lambda n: (ART2 if n >= 22 else ART)[n % 4]; paar = lambda n: DUO[((n + n // 4) if n >= 22 else n // 4) % 4]; kern = lambda n: 2 * (14 + n // 2) + 1          # klassisch: ungerade Nummern ab 29, bisher bis 25 gebraucht
 
 GROSS = {22}                    # Test 27.12.2026 (Ja vom Nutzer, nur 1 Short): die zwei Baelle starten gross und beschriftet und schrumpfen in ihre Bahn; Vergleich 58,4 % angesehen
