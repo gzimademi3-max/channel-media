@@ -5,7 +5,7 @@ import cv2, numpy as np
 import glowkit as K, pixelcut_glow as G, rundenkit as RK
 from glowkit import W, H, FPS, C
 Wt = (255, 255, 255); Y = (255, 225, 80); P = 800; Q = 250; PX, PY = (W - P) // 2, 330; TY = 1345; TX = (290, 790); RATE = 3.1; AUF = 1.15; GR = (110, 255, 160)
-MOTIV = [[(23, 118, 88), (12, 84, 80), (17, 100, 88)]]                    # (Nummer in pixelcut_glow, Mitte des Lochs im 200er-Raster), je Folge 3
+MOTIV = [[(23, 118, 88), (12, 84, 80), (17, 100, 88)], [(10, 130, 118), (21, 62, 100), (22, 108, 104)], [(9, 138, 112), (6, 125, 118), (13, 64, 82)]]                    # (Nummer in pixelcut_glow, Mitte des Lochs im 200er-Raster), je Folge 3
 PAL = [((40, 70, 170), (8, 12, 46))]
 
 
@@ -53,7 +53,7 @@ class Video:
 def make(ep, out, preview=None):
     K.merke(ep) if "date" in ep else None
     if preview is None: K.render(Video(ep["n"], ep), out)
-    return {"title": "Which Piece Fits: A Or B? 🧩 #shorts", "description": "One picture, one gap, two pieces. Only one of them fits. A or B? 3 quick rounds – how many did you get right? 👇\n\n#shorts #puzzle #brainteaser #whichpiecefits #quiz", "tags": ["puzzle", "which piece fits", "brain teaser", "visual puzzle", "quiz"], "kids": "no"}
+    return {"title": ["Which Piece Fits: A Or B? 🧩", "A Or B? Find The Missing Piece 🧩", "Only 1 Piece Is Right: A Or B? 👀", "3 Puzzles, 2 Pieces: A Or B? 🧩"][(ep["n"] + ep.get("tshift", 0) - 39) % 4] + " #shorts", "description": "One picture, one gap, two pieces. Only one of them fits. A or B? 3 quick rounds – how many did you get right? 👇\n\n#shorts #puzzle #brainteaser #whichpiecefits #quiz", "tags": ["puzzle", "which piece fits", "brain teaser", "visual puzzle", "quiz"], "kids": "no"}
 
 
 if __name__ == "__main__": K.cli(Video, lambda v: dict(dauer=v.dur, loesung=["AB"[r["gut"]] for r in v.R]))
