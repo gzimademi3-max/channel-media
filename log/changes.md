@@ -308,3 +308,4 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 - 27.12. 11:12 JA von Gzim: Bounce ab sofort nur zwei Farben. Letzter Schaetz-Short zbwuUu50Qjo (heute 20:30) liegt schon bei YouTube, nur Gzim kann ihn loeschen.
 - 27.12. 11:14 Gzim hat den Schaetz-Short zbwuUu50Qjo (Bounce, 20:30) im Studio geloescht. Kein Ersatz, heute noch 14:20 und 22:00.
 - 27.12. 12:03 STUDIO-WERTE von Gzim, Pixel Cut mit Nico und Otto: 1kPRcDYxRBo (26.12. 22:10) 59,1 % angesehen, 0:17 bei 15 s Laenge, 476 engaged; NPdUU8XFvmM (27.12. 09:00) 60,9 %, 0:21 bei 15 s, 499 engaged nach 3 h. ZIEL 60 % praktisch erreicht mit 2 Shorts (Regel Spiele: jetzt etwa 1 Woche halten, frueheste Freigabe Quickadoo-Spiel um den 03.01.). Format NICHT aendern.
+- 27.12. 12:10 Pixel Cut fuer 28.12. eingeplant: 29 Kaktus, 30 Party-Hund, 31 Geist. Titel von 30 und 31 von Hand, weil doppelt.
