@@ -8,12 +8,12 @@ def ruf(u, b=None):
 a = json.load(open(sys.argv[1])); z = sys.argv[2]; os.makedirs(z, exist_ok=True)
 M = [m["name"].split("/")[1] for m in ruf("models?pageSize=200")["models"] if "tts" in m["name"]]; M.sort(key=lambda m: ("flash" not in m, "lite" in m)); M = a.get("modelle") or [m for m in M if "flash" in m][::-1] + [m for m in M if "flash" not in m]; print("Modelle:", M, flush=True); log = {"modelle": M}
 for x in a["aufgaben"]:
-    for m in M:
+    for m, alt in [(m, k) for m in M for k in (False, True)]:
         try:
-            r = ruf(f"models/{m}:generateContent", {"contents": [{"role": "user", "parts": [{"text": x["text"]}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": x["stimme"]}}}}})
+            r = ruf(f"models/{m}:generateContent", dict({"systemInstruction": {"parts": [{"text": x["stil"]}]}} if x.get("stil") and not alt else {}, **{"contents": [{"role": "user", "parts": [{"text": x["text"] if not alt else x["kurz"] + "\n" + x["text"]}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": x["stimme"]}}}}}))
             d = base64.b64decode(next(p for p in r["candidates"][0]["content"]["parts"] if "inlineData" in p)["inlineData"]["data"])
             with wave.open(f"{z}/{x['name']}.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(d)
-            log[x["name"]] = m; print(x["name"], m, len(d) / 48000, "s", flush=True); break
+            log[x["name"]] = [m, alt]; print(x["name"], m, len(d) / 48000, "s", flush=True); break
         except Exception as e:
             t = e.read().decode("utf8", "replace") if isinstance(e, urllib.error.HTTPError) else repr(e); print(x["name"], m, t.replace(K or "\0", "***")[:500], flush=True)
     time.sleep(22)
