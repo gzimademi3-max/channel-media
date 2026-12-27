@@ -1,0 +1,320 @@
+{
+ "modell": "gemini-3.8-flash",
+ "ende": "STOP",
+ "sekunden": 233,
+ "verbrauch": {
+  "promptTokenCount": 8668,
+  "candidatesTokenCount": 1789,
+  "totalTokenCount": 11120,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 132
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 8536
+   }
+  ],
+  "thoughtsTokenCount": 663,
+  "serviceTier": "standard"
+ },
+ "antwort": {
+  "rufe": [
+   {
+    "text": "Colombia",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Told ya",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Cyan",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Bolivia",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Too easy",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Sure",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Venezuela",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "B",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Brazil",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "France",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Impossible",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Look closely",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Lucky",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Mexico",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Greece",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Poland",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Paraguay",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Did you see?",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Really?",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Greece",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Yellow",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Watch closely",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Nope",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Not even close",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "And you?",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Germany",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Netherlands",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Blue",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Argentina",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Norway",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "I told you",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Switzerland",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Italy",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Tik Tok",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Red",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Chile",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Japan",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Try again",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Spain",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Which one?",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Sweden",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Denmark",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Ecuador",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Orange",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Follow the red",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "12 now",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "A",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Uruguay",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Belgium",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "White?",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Purple",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "No",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Pink",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Ireland",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Cheater",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Of course",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Peru",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Eight now",
+    "klar": 5,
+    "energie": 4
+   }
+  ],
+  "gesamt": "Die Stimme wirkt lebendig, frech und motiviert wie eine typische Figur aus einem interaktiven Quiz- oder Lernspiel. Vereinzelte kurze Geräuscheffekte überlagern manche Worte leicht, aber es gibt weder störendes Rauschen noch abgeschnittene Silben."
+ },
+ "fehler": [
+  "gemini-3.8-flash:  TimeoutError('The read operation timed out')"
+ ]
+}

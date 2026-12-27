@@ -1,0 +1,566 @@
+{
+ "modell": "gemini-3.8-flash",
+ "ende": "STOP",
+ "sekunden": 267,
+ "verbrauch": {
+  "promptTokenCount": 17042,
+  "candidatesTokenCount": 2305,
+  "totalTokenCount": 21959,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 132
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 16910
+   }
+  ],
+  "thoughtsTokenCount": 2612,
+  "serviceTier": "standard"
+ },
+ "antwort": {
+  "rufe": [
+   {
+    "text": "I'm dizzy.",
+    "klar": 5,
+    "energie": 2
+   },
+   {
+    "text": "I knew it.",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Bolivia.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A shoe?",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "My color.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Come on!",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Purple.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Chile.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Wait, wait.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Switzerland.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "An umbrella.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A train.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Ireland.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "I forgot.",
+    "klar": 5,
+    "energie": 2
+   },
+   {
+    "text": "Greece.",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Cheese?",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Norway.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Germany.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Easy!",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "A frog king.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A banana?",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A car.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Haha!",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "A sock?",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A guitar.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Yes, yes!",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Piece A.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Colombia.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Orange.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A mushroom.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Ice cream.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A dinosaur?",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A potato?",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "My country.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "I know it!",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "A cupcake.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "White.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Yes!",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "A ghost.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Number one.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Japan.",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Uruguay.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A sailboat.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A lighthouse.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Italy.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Go, go, go!",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Belgium.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Netherlands.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A sandwich?",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Argentina.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Spaghetti?",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "An alarm clock.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A sunflower.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Wait, what?",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Brazil.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Red.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A toilet?",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Coffee.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Woah.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A house.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Again!",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Number four.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A butterfly.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A hot air balloon.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Cyan.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A penguin?",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Hey!",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "Pizza.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Greece.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Oh no!",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Poland.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "An owl.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A cactus.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Blue.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A cool cat.",
+    "klar": 5,
+    "energie": 4
+   },
+   {
+    "text": "A rocket.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Venezuela.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Uh...",
+    "klar": 4,
+    "energie": 2
+   },
+   {
+    "text": "Ecuador.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Mexico.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Piece B.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Pink.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Spain.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A robot?",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Peru.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "France.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Saturn.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Sweden.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Yellow.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "That one.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A snowman.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A turtle.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "My teacher.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "An octopus.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Watermelon.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A bee.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "What?",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A donut.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Number two.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Paraguay.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "I won!",
+    "klar": 5,
+    "energie": 5
+   },
+   {
+    "text": "Number five.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Denmark.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A party dog.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "My grandma?",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "Number three.",
+    "klar": 5,
+    "energie": 3
+   },
+   {
+    "text": "A whale.",
+    "klar": 5,
+    "energie": 3
+   }
+  ],
+  "gesamt": "Die Stimme wirkt jugendlich, lebendig und freundlich wie bei einer Figur aus einer Zeichentrickserie oder einem Lernspiel für Kinder. Die Tonqualität ist durchgehend einwandfrei und sauber abgemischt, ohne hörbares Rauschen, Verzerrungen oder abgeschnittene Wortenden."
+ },
+ "fehler": [
+  "gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+  "gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+ ]
+}
