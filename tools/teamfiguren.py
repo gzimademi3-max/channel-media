@@ -93,7 +93,7 @@ def d_pixelcut(v, rg):
 
 def d_trackball(v, rg):
     r = v.R; z = [x["num"][x["z"]] for x in r]; f = rg.choice([k for k in range(1, r[1]["nb"] + 1) if k != z[1]])
-    ab = hasattr(v, "ab"); fa = "It's " + "AB"[r[1]["num"][r[1]["z"]] - 1 == 0] + "!" if ab else f"Number {f}!"
+    ab = hasattr(v, "ab"); fa = "It's " + "AB"[int(r[1]["num"][r[1]["z"]] == 1)] + "!" if ab else f"Number {f}!"
     return [(0.0, "otto", "Follow the red!", "stolz", 1.3), (r[0]["move"] + 1.0, "nico", "Easy!", "jubel", 1.4), (r[0]["ask"] + .2, "nico", "I know it!", "rat", 1.5), (r[0]["tr"] + .05, "nico", "Yes!", "jubel", 1.2), (r[1]["move"] + 1.2, "nico", "Whoa!", "schock", 1.8), (r[1]["ask"] + .1, "nico", fa, "rat", 1.6), (r[1]["ask"] + 1.0, "otto", "Sure?", "skeptisch", .9), (r[1]["tr"] + .05, "nico", "What?!", "schock", 1.2), (r[1]["tr"] + .05, "otto", None, "stolz", 1.2),
             (r[2]["move"] + 1.3, "nico", "I'm dizzy!", "schock", 2.2), (r[2]["ask"] + .1, "otto", "Which one?", "skeptisch", 1.6), (r[2]["ask"] + .5, "nico", None, "traurig", 1.4), (r[2]["tr"] + .1, "otto", "Did you see?", "stolz", 9), (r[2]["tr"] + .1, "nico", None, "schock", 9)]
 
