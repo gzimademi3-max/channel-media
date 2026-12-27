@@ -2,6 +2,14 @@
 
 **GÜLTIGE REGELN STEHEN SEIT 20.12.2026 ABENDS IN log/regeln.md.** Sie gehen allem in dieser Datei vor. Rhythmus: täglich 21:37 still prüfen und einen Tag produzieren, Bericht nur mittwochs und sonntags oder bei Fehlern.
 
+### 27.12.2026 Sonntag (Lauf 21:37, nur Spot It, Zahlen-Datei 17:46 UTC) – Tagesproduktion 04.01.
+- Spot It seit 23.12. (Bericht Mittwoch): 56'685 → 188'556 Aufrufe (+131'871), 54 → 148 Abos (+94).
+- Shorts 22.12. 18:00 – 26.12. 18:00 (n=16): Median nach 1 Tag 6'494, 14 von 16 über 1'500. Bester «Find The Odd Emoji – Can You Get 3/3?» (24.12. 20:30) 20'792, dann «Where Is It? One Emoji Breaks The Pattern» 15'248, «Look Closely – Which Emoji Is Different?» 14'771. Schwächster «Find The 1 Different Emoji Fast» (24.12. 14:00) 63 (Null-Start).
+- Slots (Median 1 Tag): abend 6'986, slot4 6'475, slot3 3'402, mittag 3'360.
+- auswertung.py neuer Stil n=19: Start 47 %, Halten 78 %, Gesehen 99 %, 0,87 Abos/1'000 → schwächste Stelle «Grund zum Abonnieren».
+- Erkenntnisse: (1) Abend-Slots (20:30 und 22:00 UTC) bringen rund doppelt so viel wie 09:00/14:00. (2) Fast jeder Short kommt über 1'500; ab und zu ein Null-Start (24.12. 14:00, 27.12. 14:00 nach 4 h erst 37).
+- Instagram: 28.–30.12. mit 6 Spot-It-Reels gefüllt (nur noch Spot It). Kommentare: 16 neue, keine Fragen (log/comments_2026-12-27.md).
+
 ### 23.12.2026 Mittwoch (Lauf 21:37, Zahlen-Datei 17:57 UTC) – Tagesproduktion 31.12.
 - Kanal-Totale: 306'426 Aufrufe (20.12. abends 187'489, +118'937), 163 Abos (+61). Spot It Fast +43'818 Aufrufe, +38 Abos: bester Kanal. Danach Bounce +14'633 (+7), Pixel Cut +12'998 (+4), Country +12'666 (0), Track The Ball +12'516 (+4), Marble +11'763 (+8), Kingdom +9'632 (0). Brain Weather +880, Two Paths +17, Which Is More +14.
 - Shorts 19.12. 18:00 – 22.12. 18:00 (mind. 1 Tag alt), Median: Spot It 3'074 (n=10, 9 von 10 über 1'500, «Find The Different Emoji» 13'899), Country 1'270, Pixel Cut 1'092, Bounce 1'063 (3 über 1'500, «1 Escapes, 2 Come Back» 1'827), Track The Ball 1'033 («Don't Blink» 1'687), Marble 1'022, Kingdom 942. Brain Weather 12, Two Paths 1, Which Is More 0.
