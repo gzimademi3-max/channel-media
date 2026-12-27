@@ -1,0 +1,22 @@
+name: Gemini-Stimme
+on:
+  workflow_dispatch:
+    inputs:
+      auftrag: {description: "Name aus ki/stimme (ohne .json)", required: true}
+permissions: {contents: read}
+jobs:
+  arbeit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, filter: "blob:none", sparse-checkout: "tools\nki", fetch-depth: 1}
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AUFTRAG: ${{ inputs.auftrag }}
+        run: |
+          case "$AUFTRAG" in ""|*[!A-Za-z0-9_-]*) exit 1;; esac
+          python3 tools/gemini_stimme.py "ki/stimme/$AUFTRAG.json" neu
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: stimme, path: neu, retention-days: 5}
