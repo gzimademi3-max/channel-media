@@ -1,0 +1,118 @@
+{
+ "modelle": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts",
+  "gemini-3.1-flash-tts-preview"
+ ],
+ "aufgaben": [
+  {
+   "name": "nico_4",
+   "stimme": "Leda",
+   "kurz": "Say excited, bright and clear, with two seconds of silence between lines:",
+   "saetze": [
+    "Red!",
+    "Saturn!",
+    "Spaghetti?!",
+    "Spain!",
+    "Sweden!",
+    "Switzerland!",
+    "That one!",
+    "Uhhh...",
+    "Uruguay!",
+    "Venezuela!",
+    "Wait, wait!",
+    "Wait, what?!",
+    "Watermelon!",
+    "What?!",
+    "White!",
+    "Whoa!",
+    "Yellow!",
+    "Yes!",
+    "Yes, yes!"
+   ],
+   "text": "Say excited, bright and clear, with two seconds of silence between lines:\nRed!\n\nSaturn!\n\nSpaghetti?!\n\nSpain!\n\nSweden!\n\nSwitzerland!\n\nThat one!\n\nUhhh...\n\nUruguay!\n\nVenezuela!\n\nWait, wait!\n\nWait, what?!\n\nWatermelon!\n\nWhat?!\n\nWhite!\n\nWhoa!\n\nYellow!\n\nYes!\n\nYes, yes!"
+  },
+  {
+   "name": "otto_0",
+   "stimme": "Fenrir",
+   "kurz": "Say confident, cheerful and motivated, like a big cartoon showman. Clearly articulated, every word fully pronounced, not rushed, with two seconds of silence between lines:",
+   "saetze": [
+    "A.",
+    "And you?",
+    "Argentina.",
+    "B.",
+    "Belgium.",
+    "Blue.",
+    "Bolivia.",
+    "Brazil.",
+    "Cheater.",
+    "Chile.",
+    "Colombia.",
+    "Cyan.",
+    "Denmark.",
+    "Did you see?",
+    "Ecuador.",
+    "Eight now.",
+    "Follow the red!",
+    "France.",
+    "Germany.",
+    "Greece.",
+    "Green.",
+    "I told you."
+   ],
+   "text": "Say confident, cheerful and motivated, like a big cartoon showman. Clearly articulated, every word fully pronounced, not rushed, with two seconds of silence between lines:\nA!\n\nAnd you?\n\nArgentina!\n\nB!\n\nBelgium!\n\nBlue!\n\nBolivia!\n\nBrazil!\n\nCheater!\n\nChile!\n\nColombia!\n\nCyan!\n\nDenmark!\n\nDid you see?\n\nEcuador!\n\nEight now!\n\nFollow the red!\n\nFrance!\n\nGermany!\n\nGreece!\n\nGreen!\n\nI told you!"
+  },
+  {
+   "name": "otto_1",
+   "stimme": "Fenrir",
+   "kurz": "Say confident, cheerful and motivated, like a big cartoon showman. Clearly articulated, every word fully pronounced, not rushed, with two seconds of silence between lines:",
+   "saetze": [
+    "Impossible.",
+    "Ireland.",
+    "Italy.",
+    "Japan.",
+    "Look closely!",
+    "Lucky.",
+    "Mexico.",
+    "Netherlands.",
+    "No.",
+    "Nope.",
+    "Norway.",
+    "Not even close.",
+    "Of course.",
+    "Orange.",
+    "Paraguay.",
+    "Peru.",
+    "Pink.",
+    "Poland.",
+    "Purple.",
+    "Really?",
+    "Red.",
+    "Spain."
+   ],
+   "text": "Say confident, cheerful and motivated, like a big cartoon showman. Clearly articulated, every word fully pronounced, not rushed, with two seconds of silence between lines:\nImpossible!\n\nIreland!\n\nItaly!\n\nJapan!\n\nLook closely!\n\nLucky!\n\nMexico!\n\nNetherlands!\n\nNo!\n\nNope!\n\nNorway!\n\nNot even close!\n\nOf course!\n\nOrange!\n\nParaguay!\n\nPeru!\n\nPink!\n\nPoland!\n\nPurple!\n\nReally?\n\nRed!\n\nSpain!"
+  },
+  {
+   "name": "otto_2",
+   "stimme": "Fenrir",
+   "kurz": "Say confident, cheerful and motivated, like a big cartoon showman. Clearly articulated, every word fully pronounced, not rushed, with two seconds of silence between lines:",
+   "saetze": [
+    "Sure?",
+    "Sweden.",
+    "Switzerland.",
+    "Tick tock.",
+    "Told you.",
+    "Too easy.",
+    "Try again.",
+    "Twelve now.",
+    "Uruguay.",
+    "Venezuela.",
+    "Watch closely.",
+    "Which one?",
+    "White.",
+    "Yellow."
+   ],
+   "text": "Say confident, cheerful and motivated, like a big cartoon showman. Clearly articulated, every word fully pronounced, not rushed, with two seconds of silence between lines:\nSure?\n\nSweden!\n\nSwitzerland!\n\nTick tock!\n\nTold you!\n\nToo easy!\n\nTry again!\n\nTwelve now!\n\nUruguay!\n\nVenezuela!\n\nWatch closely!\n\nWhich one?\n\nWhite!\n\nYellow!"
+  }
+ ]
+}
