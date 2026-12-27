@@ -20,5 +20,10 @@
    "stimme": "Sadachbia",
    "text": "Voice acting for a fun kids game show cartoon. The speaker is Otto, a big, confident, cheerful cartoon showman with a playful smirk, motivated and lively. Super clear pronunciation, full of energy, never sad or bored. Say each line separately with a full two second silence between lines. Say only the lines:\n\nWatch closely!\n\nArgentina!\n\nToo easy!\n\nNot even close!\n\nImpossible!\n\nTold you!"
   }
+ ],
+ "modelle": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts",
+  "gemini-3.1-flash-tts-preview"
  ]
 }

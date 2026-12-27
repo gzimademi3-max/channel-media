@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       auftrag: {description: "Name aus ki/stimme (ohne .json)", required: true}
-permissions: {contents: read}
+permissions: {contents: write}
 jobs:
   arbeit:
     runs-on: ubuntu-latest
@@ -17,6 +17,9 @@ jobs:
         run: |
           case "$AUFTRAG" in ""|*[!A-Za-z0-9_-]*) exit 1;; esac
           python3 tools/gemini_stimme.py "ki/stimme/$AUFTRAG.json" neu
-      - uses: actions/upload-artifact@v4
+      - name: Ergebnis ablegen
         if: always()
-        with: {name: stimme, path: neu, retention-days: 5}
+        run: |
+          [ -d neu ] || exit 0
+          cd neu; git init -q; git config user.name ki-bot; git config user.email bot@users.noreply.github.com; git add -A; git commit -qm "Stimmen ${{ inputs.auftrag }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/stimme-status
