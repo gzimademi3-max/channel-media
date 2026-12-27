@@ -9,8 +9,8 @@ import glowkit as K
 from glowkit import W, H, FPS
 A = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/team/")
 MODUL = dict(pixelcut="pixelcut_viel", trackball="kugel_folgen", country="country_doppel", kingdom="kingdom_karte", bounce="bounce_mehr", marble="marble_faecher", brainweather="missing")
-DUELL = {25}                                                                 # Kingdom als Duell mit 2 Laendern, Test 27.12.2026 (nur 1 Short, nicht ausweiten ohne Ja)
-modul = lambda ch, n: "kingdom_duell" if ch == "kingdom" and n in DUELL else MODUL[ch]
+DUELL = {25}; MARBLE2 = {18}; TEIL = {39}                                                                 # Kingdom als Duell mit 2 Laendern, Test 27.12.2026 (nur 1 Short, nicht ausweiten ohne Ja)
+modul = lambda ch, n: "kingdom_duell" if ch == "kingdom" and n in DUELL else "marble_duell" if ch == "marble" and n in MARBLE2 else "teil_passt" if ch == "brainweather" and n in TEIL else MODUL[ch]
 basis = lambda ch, n: 2 * n if ch == "kingdom" and n not in DUELL else n                      # Kingdom: nur die Karte mit echten Laendern (gerade Nummern)
 ORT = dict(nico=(270, 1092), otto=(790, 1152)); KOPF = dict(nico=1360, otto=1315); RAND = dict(nico=(255, 191, 26), otto=(96, 72, 176))
 
@@ -94,6 +94,13 @@ def d_trackball(v, rg):
 
 
 def d_brainweather(v, rg):
+    if hasattr(v, "R"):                                                         # Welches Teil passt: Nico und Otto waehlen verschieden, Nico hat 1 oder 2 von 3
+        g = [r["gut"] for r in v.R]; ok = rg.choice([o for o in ([True, False, True], [True, False, False], [False, True, True], [True, True, False]) if len({x if y else 1 - x for x, y in zip(g, o)}) > 1]); E = []; J = rg.sample(["Yes!", "Easy!", "I knew it!"], 3); S = ["What?!", "Oh no!"]
+        for i, r in enumerate(v.R):
+            a = r["gut"] if ok[i] else 1 - r["gut"]; E += [(r["start"] + (.0 if i == 0 else .12), "nico", f"Piece {'AB'[a]}!", "rat", 1.3), (r["start"] + 1.15, "otto", f"{'AB'[1 - a]}.", "stolz", 1.4)]
+            if ok[i]: E += [(r["tr"] + .25, "nico", J[i], "jubel", .85 if i < 2 else 9), (r["tr"] + .25, "otto", None, "skeptisch", .85 if i < 2 else 9)]
+            else: E += [(r["tr"] + .2, "nico", S.pop(), "schock", .9 if i < 2 else 9), (r["tr"] + .25, "otto", None, "stolz", .85 if i < 2 else 9)]
+        return E
     r = v.rounds; return [(0.0, "otto", "Look closely!", "stolz", 1.4), (r[0]["ask"] + .3, "nico", "Easy!", "jubel", 1.5), (r[0]["tr"] + .1, "nico", "I knew it!", "jubel", 1.1), (r[1]["start"] + .4, "otto", "Eight now.", "stolz", 1.4), (r[1]["ask"] + .3, "nico", "Uhhh...", "traurig", 1.8), (r[1]["ask"] + 1.8, "otto", "Tick tock.", "skeptisch", 1.6), (r[1]["tr"] + .1, "nico", "Oh no!", "schock", 1.1),
                               (r[2]["start"] + .4, "otto", "Twelve now.", "stolz", 1.4), (r[2]["ask"] + .3, "nico", "I forgot!", "schock", 1.8), (r[2]["ask"] + 2.0, "otto", "And you?", "skeptisch", 1.8), (r[2]["tr"] + .15, "nico", "That one!", "rat", 9), (r[2]["tr"] + .15, "otto", None, "stolz", 9)]
 
@@ -118,19 +125,21 @@ def d_kingdom(v, rg):
 
 def duell(v, rg):
     """2 Laender: Nico nimmt eins, Otto das andere, Saetze haengen am echten Prozentstand. Nicos Zahl steht links ueber Nico"""
-    import kingdom_duell as D
-    a = rg.randrange(2); v.links = a; N = [x.title() for x in v.N]; s = v.z[:, a] / v.z[0].sum(); E = [(0.0, "nico", N[a] + "!", "rat", 1.5), (1.0, "otto", N[1 - a] + ".", "stolz", 1.6)]; letzt = 1.6; gut = ["Yes, yes!", "Go go go!", "Come on!"]; ach = ["My country!", "Oh no!", "Hey!"]; ob = ["Of course.", "Too easy."]; st = 0
-    for i in range(75, int((D.END - 1.6) * 30)):
+    ende = v.end if hasattr(v, "end") else __import__("kingdom_duell").END; mar = hasattr(v, "fe"); hi, lo = (.56, .44) if mar else (.62, .38)
+    a = 0 if mar else rg.randrange(2); v.links = a; N = [x.title() for x in v.N]; s = v.z[:, a] / np.maximum(1, v.z.sum(1)); E = [(0.0, "nico", N[a] + "!", "rat", 1.5), (1.0, "otto", N[1 - a] + ".", "stolz", 1.6)]; letzt = 1.6; gut = ["Yes, yes!", "Go go go!", "Come on!"]; ach = ["My color!" if mar else "My country!", "Oh no!", "Hey!"]; ob = ["Of course.", "Too easy."]; st = 0
+    for i in range(75, int((ende - 1.6) * 30)):
         q = i / 30
         if q - letzt < 2.2: continue
-        if s[i] > .62 and st != 1 and gut: E.append((q, "nico", gut.pop(), "jubel", 1.6)); E.append((q + .5, "otto", None, "skeptisch", 1.4)); st = 1; letzt = q
-        elif s[i] < .38 and st != -1 and ach: E.append((q, "nico", ach.pop(), "schock", 1.6)); E.append((q + 1.1, "otto", ob.pop() if ob else None, "stolz", 1.5)); st = -1; letzt = q + 1.1
-        elif abs(s[i] - .5) < .03 and st and abs(s[i] - s[i - 30]) > .03: E.append((q, "nico", "Wait, what?!" if st > 0 else "Yes!", "schock" if st > 0 else "jubel", 1.4)); st = 0; letzt = q
-    if a == v.win: return E + [(D.END + .02, "nico", "I won!", "jubel", 9), (D.END + .75, "otto", "Lucky.", "skeptisch", 9)]
-    return E + [(D.END + .02, "otto", "Told you.", "stolz", 9), (D.END + .02, "nico", None, "traurig", 9), (D.END + .85, "nico", "Again!", "rat", 9)]
+        if s[i] > hi and st != 1 and gut: E.append((q, "nico", gut.pop(), "jubel", 1.6)); E.append((q + .5, "otto", None, "skeptisch", 1.4)); st = 1; letzt = q
+        elif s[i] < lo and st != -1 and ach: E.append((q, "nico", ach.pop(), "schock", 1.6)); E.append((q + 1.1, "otto", ob.pop() if ob else None, "stolz", 1.5)); st = -1; letzt = q + 1.1
+        elif abs(s[i] - .5) < .03 and st and abs(s[i] - s[i - 30]) > (.01 if mar else .03): E.append((q, "nico", "Wait, what?!" if st > 0 else "Yes!", "schock" if st > 0 else "jubel", 1.4)); st = 0; letzt = q
+    if a == v.win: return E + [(ende + .02, "nico", "I won!", "jubel", 9), (ende + .75, "otto", "Lucky.", "skeptisch", 9)]
+    return E + [(ende + .02, "otto", "Told you.", "stolz", 9), (ende + .02, "nico", None, "traurig", 9), (ende + .85, "nico", "Again!", "rat", 9)]
 
 
-def d_marble(v, rg): return wette(rg, [x[0].title() for x in v.fb], v.win, lambda t: erst(v.z[min(int(t * 30), v.fe)]), v.end)
+def d_marble(v, rg):
+    if hasattr(v, "links"): return duell(v, rg)
+    return wette(rg, [x[0].title() for x in v.fb], v.win, lambda t: erst(v.z[min(int(t * 30), v.fe)]), v.end)
 
 
 def d_bounce(v, rg):
@@ -213,11 +222,11 @@ def make(ch, ep, out, preview=None):
     import importlib
     n = ep["n"]; M = importlib.import_module(modul(ch, n)); b = basis(ch, n); m = M.make(dict(ep, n=b), out, True); d = {}
     if ch == "country": import country as CO; f = [x[0] for x in M.wahl(b)]; d = dict(zip("ABCD", [x.title() for x in f]), e="".join(CO.emoji(x) for x in f))
-    if ch == "marble": d = dict(zip("ABC", [M.MM.FARB[i][0].title() for i in M.MM.TRIO[(b * 3 + 1) % len(M.MM.TRIO)]]))
+    if ch == "marble" and n not in MARBLE2: d = dict(zip("ABC", [M.MM.FARB[i][0].title() for i in M.MM.TRIO[(b * 3 + 1) % len(M.MM.TRIO)]]))
     T = TITEL[ch]
     if ch == "bounce" and M.art(b) == "duo": p = M.paar(b); d = dict(A=p[0][0].title(), B=p[1][0].title()); T = ["Nico vs Otto: {A} Or {B}? 🎨", "Pick {A} Or {B} – Nico Or Otto? 👀", "{A} vs {B}: Who Do You Trust? 🏀", "Nico Bets On A Color… You? 🎨", "{A} Or {B}? Otto Is Sure 😎"]
     k = (n + ep.get("tshift", 0)) % 15                                         # 5 Figuren-Titel, dann 10 Spiel-Titel mit Zusatz: das Google-Programm haelt gleiche Titel innert 3 Tagen fuer «schon da»
-    t = (T[k].format(**d) if k < 5 else m["title"].replace(" #shorts", "")[:78].rstrip() + (" | Nico & Otto", " | Nico vs Otto", " | With Nico & Otto")[n // 6 % 3]) + " #shorts"
+    t = (T[k].format(**d) if k < 5 and modul(ch, n) == MODUL[ch] else m["title"].replace(" #shorts", "")[:78].rstrip() + (" | Nico & Otto", " | Nico vs Otto", " | With Nico & Otto")[n // 6 % 3]) + " #shorts"
     if preview is None: K.render(Video(ch, n), out)
     k, _, r = m["description"].partition("\n\n"); return dict(m, title=t[:100], description=f"{k}\n\nWith Nico and Otto, our two 3D cartoon characters.\n\n{r}")
 
