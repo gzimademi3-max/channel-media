@@ -5,7 +5,7 @@ import cv2, numpy as np
 import glowkit as K, pixelcut_glow as G, rundenkit as RK
 from glowkit import W, H, FPS, C
 Wt = (255, 255, 255); Y = (255, 225, 80); P = 800; Q = 250; PX, PY = (W - P) // 2, 330; TY = 1345; TX = (290, 790); RATE = 3.1; AUF = 1.15; GR = (110, 255, 160)
-MOTIV = [[(23, 118, 88), (12, 84, 80), (17, 100, 88)], [(10, 130, 118), (21, 62, 100), (22, 108, 104)], [(9, 138, 112), (6, 125, 118), (13, 64, 82)]]                    # (Nummer in pixelcut_glow, Mitte des Lochs im 200er-Raster), je Folge 3
+MOTIV = [[(23, 118, 88), (12, 84, 80), (17, 100, 88)], [(10, 130, 118), (21, 62, 100), (22, 108, 104)], [(9, 138, 112), (6, 125, 118), (13, 64, 82)], [(18, 72, 108), (28, 66, 108), (26, 140, 106)]]                    # (Nummer in pixelcut_glow, Mitte des Lochs im 200er-Raster), je Folge 3
 PAL = [((40, 70, 170), (8, 12, 46))]
 
 
@@ -19,6 +19,7 @@ def form():
 
 class Video:
     def __init__(self, n, ep=None):
+        RATE, AUF = (2.8, .85) if n >= 42 else (3.1, 1.15); self.rate = RATE      # ab 42 schnellerer Takt (Test 28.12.2026 abends, Antigravity 001)
         self.n = n; rg = random.Random(8800 + n); self.bg = K.background(*PAL[n % len(PAL)], .5); M = form(); s = M.shape[0]; h = s // 2; al = M[..., None] / 255; rand = cv2.dilate(M, np.ones((13, 13), np.uint8)); t = 0.0; self.R = []; seite = [0, 1, rg.randrange(2)]; rg.shuffle(seite)
         for i, (k, x, y) in enumerate(MOTIV[n % len(MOTIV)]):
             a = cv2.resize(G.Video(k).art.astype(np.uint8), (P, P), interpolation=cv2.INTER_AREA); cx, cy = int(x * P / 200), int(y * P / 200); gut = cv2.copyMakeBorder(a, h, h, h, h, cv2.BORDER_REFLECT)[cy:cy + s, cx:cx + s]; bad = gut[:, ::-1]; loch = a.copy(); y0, x0 = cy - h, cx - h; assert y0 >= 0 and x0 >= 0 and y0 + s <= P and x0 + s <= P
@@ -37,7 +38,7 @@ class Video:
             if not (fertig and k == r["gut"]): K.blit(f, r["T"][k], x, y, a, sc)
             c = GR if auf and k == r["gut"] else Wt; cv2.circle(f, (TX[k] - 145, TY), 58, (0, 0, 0), -1, cv2.LINE_AA); cv2.circle(f, (TX[k] - 145, TY), 58, c, 7, cv2.LINE_AA); K.put(f, "AB"[k], 92, c if not auf or k == r["gut"] else (120, 120, 130), TY + 2, 0, 1, 1, TX[k] - 145)
         if fertig: d = t - r["tr"] - .28; K.tint(f[PY:PY + P, PX:PX + P], max(0, .22 - d), Wt, .5) if d < .25 else None; self.cf.draw(f, t, cx=r["x"], cy=r["y"])
-        if not auf: K.put(f, "WHICH PIECE FITS?", 122, Wt, 165, 8, 1, 1 + .02 * math.sin(t * 8), maxw=990); p = 1 - u / RATE; cv2.line(f, (170, 268), (910, 268), (0, 0, 0), 34, cv2.LINE_AA); cv2.line(f, (170, 268), (170 + int(740 * p), 268), Y if p > .33 else (255, 80, 90), 22, cv2.LINE_AA)
+        if not auf: K.put(f, "WHICH PIECE FITS?", 122, Wt, 165, 8, 1, 1 + .02 * math.sin(t * 8), maxw=990); p = 1 - u / self.rate; cv2.line(f, (170, 268), (910, 268), (0, 0, 0), 34, cv2.LINE_AA); cv2.line(f, (170, 268), (170 + int(740 * p), 268), Y if p > .33 else (255, 80, 90), 22, cv2.LINE_AA)
         else: q = C.ease_out(min(1, (t - r["tr"]) / .25)); K.put(f, f"{'AB'[r['gut']]} FITS!", 160, GR, 195, 9, q, .7 + .3 * q)
         return f
 
