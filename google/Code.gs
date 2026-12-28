@@ -11,7 +11,7 @@ const MAX_KANAL = 4, MAX_TAG = 60, TEIL = 4 * 1024 * 1024;   // nie erhoehen (4 
 const FENSTER = 36 * 3600000, FRIST = 16 * 60000, LAUFZEIT = 270000;
 const KANAELE = {
   trackball: 'UCnASDc5J1RAtXm_bVn5JZrQ', spotit: 'UCF4UKpF4u1TDZCXja3vHraw', pixelcut: 'UCkRwXIqoZJzXLHqkUIxhw0w', bounce: 'UCf9U-91tHvuGcuOvBdMDkHg', kingdom: 'UCHBmPuuYY5K4daP9Dsnub3Q',
-  marble: 'UCWFNeaf9KJQKWXFCoTtKoUw', country: 'UC-P1e71G0tnRkaqv-8cliiQ', twopaths: 'UC_vKK5YxUjaxkOKzvqSsYPQ', whichismore: 'UCoDgQUHXeeBzixKeI-r_zNw', brainweather: 'UCRbxXM8ph4brORtp3FKD7XA'
+  marble: 'UCWFNeaf9KJQKWXFCoTtKoUw', country: 'UC-P1e71G0tnRkaqv-8cliiQ', twopaths: 'UC_vKK5YxUjaxkOKzvqSsYPQ', whichismore: 'UCoDgQUHXeeBzixKeI-r_zNw', brainweather: 'UCRbxXM8ph4brORtp3FKD7XA', boltisles: 'UCyIfqsEKVcSQCaNwwCTlyFA'
 };
 const P = () => PropertiesService.getScriptProperties();
 
