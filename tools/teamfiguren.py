@@ -9,7 +9,7 @@ import glowkit as K
 from glowkit import W, H, FPS
 A = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/team/")
 MODUL = dict(pixelcut="pixelcut_viel", trackball="kugel_folgen", country="country_doppel", kingdom="kingdom_karte", bounce="bounce_mehr", marble="marble_faecher", brainweather="missing")
-DUELL = range(25, 10 ** 6); MARBLE2 = {18}; TEIL = range(39, 10 ** 6); RENNEN = {19}; LAND2 = range(12, 10 ** 6); BALL2 = {18}                                                                 # Kingdom ab 25 nur noch Duelle (Ja von Gzim 27.12. 13:48; Test 59,3 % angesehen). MARBLE2 und TEIL sind noch Tests: nicht ausweiten ohne Ja
+DUELL = range(25, 10 ** 6); MARBLE2 = {18}; TEIL = range(39, 10 ** 6); RENNEN = {19}; LAND2 = range(12, 10 ** 6); BALL2 = range(18, 10 ** 6)                                                                 # Kingdom ab 25 nur noch Duelle (Ja von Gzim 27.12. 13:48; Test 59,3 % angesehen). MARBLE2 und TEIL sind noch Tests: nicht ausweiten ohne Ja
 modul = lambda ch, n: "kingdom_duell" if ch == "kingdom" and n in DUELL else "marble_rennen" if ch == "marble" and n in RENNEN else "marble_duell" if ch == "marble" and n in MARBLE2 else "teil_passt" if ch == "brainweather" and n in TEIL else "country_duell" if ch == "country" and n in LAND2 else "kugel_ab" if ch == "trackball" and n in BALL2 else MODUL[ch]
 basis = lambda ch, n: 2 * n if ch == "kingdom" and n not in DUELL else n                      # Kingdom: nur die Karte mit echten Laendern (gerade Nummern)
 ORT = dict(nico=(270, 1092), otto=(790, 1152)); KOPF = dict(nico=1360, otto=1315); RAND = dict(nico=(255, 191, 26), otto=(96, 72, 176))
