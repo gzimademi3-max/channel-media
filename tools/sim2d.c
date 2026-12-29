@@ -7,6 +7,9 @@ static int caps(double*x,double*y,double*vx,double*vy,double r,double x1,double 
   double qx=x1+u*dx,qy=y1+u*dy,nx=*x-qx,ny=*y-qy,d=sqrt(nx*nx+ny*ny); if(d>=r+h||d<1e-9) return 0;
   nx/=d;ny/=d; *x=qx+nx*(r+h); *y=qy+ny*(r+h); double wx=-om*(qy-cy),wy=om*(qx-cx),vn=(*vx-wx)*nx+(*vy-wy)*ny;
   if(vn<0){ double b=vn<-90?e:0; *vx-=(1+b)*vn*nx; *vy-=(1+b)*vn*ny; *imp=-vn; *px=qx+nx*h; *py=qy+ny*h; return 1;} return 0; }
+// Kipp-Weiche (marble_weiche.py): Balken um (cx,cy), kippt ab T in D Sekunden von Winkel w0 auf w1. Ohne weiche(...) bzw. mit l=0 aus, dann rechnet marble() wie immer
+static double WE[8]={0}; void weiche(const double*w){ for(int i=0;i<8;i++) WE[i]=w[i]; }
+static double wwinkel(double t){ double u=(t-WE[6])/WE[7]; u=u<0?0:u>1?1:u; return WE[4]+(WE[5]-WE[4])*u; }
 // ev: t, art (0 Wand/Rampe 1 Stift 2 Drehkreuz 3 Bumper 4 Murmel 5 AUS 6 Ziel), i, x, y, staerke
 int marble(int k,double r,int ns,const double*S,int np,const double*P,int nr,const double*R,double*p,double*v,int ng,const double*G,double fin,int frames,int sub,double g,double*out,double*ev,int maxe,int quick){   // quick=1: nur Suche, sofort -1, sobald marble_glow.Race den Lauf sicher verwirft (Sieger nicht zwischen 14 und 18.5 s, Zweiter spaeter als .75 s, zwei AUS naeher als 1.6 s)
   double tw=-1,lo=-1; int nf=0; double dt=1.0/(30.0*sub); int ne=0,alive[16],done[16]={0},gi=0; double last[16]; for(int i=0;i<k;i++){alive[i]=1;last[i]=-1;}
@@ -18,6 +21,7 @@ int marble(int k,double r,int ns,const double*S,int np,const double*P,int nr,con
         if(caps(x,y,a,b,r,c[0],c[1],c[2],c[3],c[4],c[5],0,0,0,&im,&hx,&hy)&&im>best){best=im;art=0;}}
       for(int s=0;s<np;s++){const double*c=P+5*s; double nx=*x-c[0],ny=*y-c[1],m=r+c[2]; if(ny>m||ny<-m||nx>m||nx<-m) continue; double d=sqrt(nx*nx+ny*ny); if(d>=m||d<1e-9) continue;
         nx/=d;ny/=d;*x=c[0]+nx*m;*y=c[1]+ny*m; double vn=*a*nx+*b*ny; if(vn<0){*a-=(1+c[3])*vn*nx;*b-=(1+c[3])*vn*ny; if(c[4]>0){*a+=c[4]*nx;*b+=c[4]*ny;} if(-vn>best||c[4]>0){best=-vn+c[4];art=c[4]>0?3:1;}}}
+      if(WE[2]>0&&fabs(*y-WE[1])<WE[2]+r+20){ double w=wwinkel(t),om=(t>=WE[6]&&t<WE[6]+WE[7])?(WE[5]-WE[4])/WE[7]:0,cw=WE[2]*cos(w),sw=WE[2]*sin(w); if(caps(x,y,a,b,r,WE[0]-cw,WE[1]-sw,WE[0]+cw,WE[1]+sw,WE[3],.3,om,WE[0],WE[1],&im,&hx,&hy)&&im>best){best=im;art=0;} }
       for(int s=0;s<nr;s++){const double*c=R+7*s; if(fabs(*y-c[1])>c[2]+r+20) continue; int na=(int)c[6]; for(int j=0;j<na;j++){double w=c[5]+c[4]*t+6.283185307*j/na;
         if(caps(x,y,a,b,r,c[0],c[1],c[0]+c[2]*cos(w),c[1]+c[2]*sin(w),c[3],.35,c[4],c[0],c[1],&im,&hx,&hy)&&im>best){best=im;art=2;}}}
       if(art>=0&&best>130&&t-last[i]>.07){last[i]=t;EV(t,art,i,*x,*y,best);}

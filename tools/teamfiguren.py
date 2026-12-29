@@ -9,8 +9,8 @@ import glowkit as K
 from glowkit import W, H, FPS
 A = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/team/")
 MODUL = dict(pixelcut="pixelcut_viel", trackball="kugel_folgen", country="country_doppel", kingdom="kingdom_karte", bounce="bounce_mehr", marble="marble_faecher", brainweather="missing")
-DUELL = range(25, 10 ** 6); MARBLE2 = {18}; TEIL = range(39, 10 ** 6); RENNEN = {19}; BILD = {20}; LAND2 = range(12, 10 ** 6); BALL2 = range(18, 10 ** 6)                                                                 # Kingdom ab 25 nur noch Duelle (Ja von Gzim 27.12. 13:48; Test 59,3 % angesehen). MARBLE2 und TEIL sind noch Tests: nicht ausweiten ohne Ja
-modul = lambda ch, n: "kingdom_duell" if ch == "kingdom" and n in DUELL else "marble_bild" if ch == "marble" and n in BILD else "marble_rennen" if ch == "marble" and n in RENNEN else "marble_duell" if ch == "marble" and n in MARBLE2 else "teil_passt" if ch == "brainweather" and n in TEIL else "country_duell" if ch == "country" and n in LAND2 else "kugel_ab" if ch == "trackball" and n in BALL2 else MODUL[ch]
+DUELL = range(25, 10 ** 6); MARBLE2 = {18}; TEIL = range(39, 10 ** 6); RENNEN = {19}; BILD = {20}; WEICHE = {21}; LAND2 = range(12, 10 ** 6); BALL2 = range(18, 10 ** 6)                                                                 # Kingdom ab 25 nur noch Duelle (Ja von Gzim 27.12. 13:48; Test 59,3 % angesehen). MARBLE2 und TEIL sind noch Tests: nicht ausweiten ohne Ja
+modul = lambda ch, n: "kingdom_duell" if ch == "kingdom" and n in DUELL else "marble_weiche" if ch == "marble" and n in WEICHE else "marble_bild" if ch == "marble" and n in BILD else "marble_rennen" if ch == "marble" and n in RENNEN else "marble_duell" if ch == "marble" and n in MARBLE2 else "teil_passt" if ch == "brainweather" and n in TEIL else "country_duell" if ch == "country" and n in LAND2 else "kugel_ab" if ch == "trackball" and n in BALL2 else MODUL[ch]
 basis = lambda ch, n: 2 * n if ch == "kingdom" and n not in DUELL else n                      # Kingdom: nur die Karte mit echten Laendern (gerade Nummern)
 ORT = dict(nico=(270, 1092), otto=(790, 1152)); KOPF = dict(nico=1360, otto=1315); RAND = dict(nico=(255, 191, 26), otto=(96, 72, 176))
 
@@ -228,7 +228,7 @@ def make(ch, ep, out, preview=None):
     import importlib
     n = ep["n"]; M = importlib.import_module(modul(ch, n)); b = basis(ch, n); m = M.make(dict(ep, n=b), out, True); d = {}
     if ch == "country" and n not in LAND2: import country as CO; f = [x[0] for x in M.wahl(b)]; d = dict(zip("ABCD", [x.title() for x in f]), e="".join(CO.emoji(x) for x in f))
-    if ch == "marble" and n not in MARBLE2 and n not in RENNEN and n not in BILD: d = dict(zip("ABC", [M.MM.FARB[i][0].title() for i in M.MM.TRIO[(b * 3 + 1) % len(M.MM.TRIO)]]))
+    if ch == "marble" and n not in MARBLE2 and n not in RENNEN and n not in BILD and n not in WEICHE: d = dict(zip("ABC", [M.MM.FARB[i][0].title() for i in M.MM.TRIO[(b * 3 + 1) % len(M.MM.TRIO)]]))
     T = TITEL[ch]
     if ch == "bounce" and M.art(b) == "duo": p = M.paar(b); d = dict(A=p[0][0].title(), B=p[1][0].title()); T = ["Nico vs Otto: {A} Or {B}? 🎨", "Pick {A} Or {B} – Nico Or Otto? 👀", "{A} vs {B}: Who Do You Trust? 🏀", "Nico Bets On A Color… You? 🎨", "{A} Or {B}? Otto Is Sure 😎"]
     k = (n + ep.get("tshift", 0)) % 15                                         # 5 Figuren-Titel, dann 10 Spiel-Titel mit Zusatz: das Google-Programm haelt gleiche Titel innert 3 Tagen fuer «schon da»
