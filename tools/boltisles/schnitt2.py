@@ -1,7 +1,7 @@
 import json,cv2,numpy as np,subprocess,sys,os
 F=sys.argv[1];A,B=dict(kisten=('werfer','faust'),wasser=('faust','propeller'),turm=('rollen','saug'),kaefer=('faust','hammer'),magnet=('antenne','magnet'))[F];AUS=dict(kisten='hit0',wasser='flug',turm='klett',kaefer='hit',magnet='lauf')[F]
 D=json.load(open((f'v_{F}' if os.path.exists(f'v_{F}/daten.json') else f'p_{F}')+'/daten.json'));L=D['log'];N=D['bilder'];I=lambda n:cv2.imread(f'e_{n}.png',-1)
-q,x,g,l,u,nw=map(I,('q_'+F,'x','g','l','u','n'));XA,XB=(230,850) if F=='turm' else (380,700);C={k:I(k) for k in(A+'an',A+'off',B,B+'an')}
+q,x,g,l,u,nw,kom=map(I,('q_'+F,'x','g','l','u','n','k'));XA,XB=(230,850) if F=='turm' else (380,700);C={k:I(k) for k in(A+'an',A+'off',B,B+'an')}
 def leg(im,b,cx,cy,s=1.,a=1.):
     if a<=.01 or s<=.02:return
     if abs(s-1)>.003:b=cv2.resize(b,None,fx=s,fy=s,interpolation=cv2.INTER_AREA if s<1 else cv2.INTER_LINEAR)
@@ -16,6 +16,7 @@ def bild(i):
     if t<te:leg(im,u,540,225,1,1-aus)
     leg(im,g,540,330,pop(t-te));leg(im,l,540,470,pop(t-te-.1))
     if F in('turm','kaefer'):leg(im,nw,540,585,pop(t-te-.2))
+    leg(im,kom,540,670 if F in('turm','kaefer') else 595,pop(t-te-.35))        # Community (Ja von Gzim 29.12. 22:54): ab 31.12. in jeder Folge
     return im
 if len(sys.argv)>2:
     for i in map(int,sys.argv[2:]):cv2.imwrite(f'k_{F}_{i}.jpg',cv2.resize(bild(i),(405,720)))
