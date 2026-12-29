@@ -5,7 +5,7 @@ import cv2, numpy as np
 import glowkit as K, pixelcut_glow as G, rundenkit as RK
 from glowkit import W, H, FPS, C
 Wt = (255, 255, 255); Y = (255, 225, 80); P = 800; Q = 250; PX, PY = (W - P) // 2, 330; TY = 1345; TX = (290, 790); RATE = 3.1; AUF = 1.15; GR = (110, 255, 160)
-MOTIV = [[(23, 118, 88), (12, 84, 80), (17, 100, 88)], [(10, 130, 118), (21, 62, 100), (22, 108, 104)], [(9, 138, 112), (6, 125, 118), (13, 64, 82)], [(18, 72, 108), (28, 66, 108), (26, 140, 106)]]                    # (Nummer in pixelcut_glow, Mitte des Lochs im 200er-Raster), je Folge 3
+MOTIV = [[(23, 118, 88), (12, 84, 80), (17, 100, 88)], [(10, 130, 118), (21, 62, 100), (22, 108, 104)], [(9, 138, 112), (6, 125, 118), (13, 64, 82)], [(18, 72, 108), (28, 66, 108), (26, 140, 106)], [(24, 66, 104), (8, 130, 78), (14, 66, 122)], [(2, 138, 104), (19, 64, 98), (25, 130, 78)]]; WAHL = {44: 2, 45: 4, 46: 5}                    # (Nummer in pixelcut_glow, Mitte des Lochs im 200er-Raster), je Folge 3
 PAL = [((40, 70, 170), (8, 12, 46))]
 
 
@@ -21,7 +21,7 @@ class Video:
     def __init__(self, n, ep=None):
         RATE, AUF = (2.8, .85) if n >= 42 else (3.1, 1.15); self.rate = RATE      # ab 42 schnellerer Takt (Test 28.12.2026 abends, Antigravity 001)
         self.n = n; rg = random.Random(8800 + n); self.bg = K.background(*PAL[n % len(PAL)], .5); M = form(); s = M.shape[0]; h = s // 2; al = M[..., None] / 255; rand = cv2.dilate(M, np.ones((13, 13), np.uint8)); t = 0.0; self.R = []; seite = [0, 1, rg.randrange(2)]; rg.shuffle(seite)
-        for i, (k, x, y) in enumerate(MOTIV[n % len(MOTIV)]):
+        for i, (k, x, y) in enumerate(MOTIV[WAHL.get(n, n % len(MOTIV))]):
             a = cv2.resize(G.Video(k).art.astype(np.uint8), (P, P), interpolation=cv2.INTER_AREA); cx, cy = int(x * P / 200), int(y * P / 200); gut = cv2.copyMakeBorder(a, h, h, h, h, cv2.BORDER_REFLECT)[cy:cy + s, cx:cx + s]; bad = gut[:, ::-1]; loch = a.copy(); y0, x0 = cy - h, cx - h; assert y0 >= 0 and x0 >= 0 and y0 + s <= P and x0 + s <= P
             q = loch[y0:y0 + s, x0:x0 + s].astype(np.float32); rl = (rand / 255)[..., None]; q = q * (1 - rl) + 255 * rl; q = q * (1 - al) + np.array((22, 26, 44)) * al; loch[y0:y0 + s, x0:x0 + s] = q.astype(np.uint8)
             T = [np.dstack([(z * al + 255 * (1 - al)).astype(np.uint8), rand]) for z in (gut, bad)]; self.R.append(dict(i=i, voll=a, loch=loch, T=T if seite[i] == 0 else T[::-1], gut=seite[i], x=PX + cx, y=PY + cy, start=t, tr=t + RATE, end=t + RATE + AUF)); t += RATE + AUF
