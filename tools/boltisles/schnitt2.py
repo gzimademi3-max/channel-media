@@ -1,7 +1,7 @@
 import json,cv2,numpy as np,subprocess,sys,os
-F=sys.argv[1];A,B=dict(kisten=('werfer','faust'),wasser=('faust','propeller'))[F];AUS=dict(kisten='hit0',wasser='flug')[F]
+F=sys.argv[1];A,B=dict(kisten=('werfer','faust'),wasser=('faust','propeller'),turm=('rollen','saug'),kaefer=('faust','hammer'),magnet=('antenne','magnet'))[F];AUS=dict(kisten='hit0',wasser='flug',turm='klett',kaefer='hit',magnet='lauf')[F]
 D=json.load(open((f'v_{F}' if os.path.exists(f'v_{F}/daten.json') else f'p_{F}')+'/daten.json'));L=D['log'];N=D['bilder'];I=lambda n:cv2.imread(f'e_{n}.png',-1)
-q,x,g,l,u=map(I,('q_'+F,'x','g','l','u'));C={k:I(k) for k in(A+'an',A+'off',B,B+'an')}
+q,x,g,l,u,nw=map(I,('q_'+F,'x','g','l','u','n'));XA,XB=(230,850) if F=='turm' else (380,700);C={k:I(k) for k in(A+'an',A+'off',B,B+'an')}
 def leg(im,b,cx,cy,s=1.,a=1.):
     if a<=.01 or s<=.02:return
     if abs(s-1)>.003:b=cv2.resize(b,None,fx=s,fy=s,interpolation=cv2.INTER_AREA if s<1 else cv2.INTER_LINEAR)
@@ -11,10 +11,12 @@ def leg(im,b,cx,cy,s=1.,a=1.):
 pop=lambda t,d=.22:0 if t<0 else 1+.28*np.sin(min(1,t/d)*np.pi) if t>.07 else t/.07
 def bild(i):
     im=cv2.imread(f'v_{F}/{i:04d}.jpg');t=(i+1)/30;aus=1-np.clip((t-L[AUS])/.25,0,1);tf=L['fail'];ts=L['swap'];te=L['ende']+.12
-    leg(im,q,540,225,1,aus);leg(im,C[A+('an' if t<tf else 'off')],380,470,1,aus);leg(im,C[B if t<ts else B+'an'],700,470,1+.18*np.sin(np.clip((t-ts)/.3,0,1)*np.pi),aus)
-    if t>=tf:leg(im,x,380,455,.8*pop(t-tf),aus)
+    leg(im,q,540,225,1,aus);leg(im,C[A+('an' if t<tf else 'off')],XA,470,1,aus);leg(im,C[B if t<ts else B+'an'],XB,470,1+.18*np.sin(np.clip((t-ts)/.3,0,1)*np.pi),aus)
+    if t>=tf:leg(im,x,XA,455,.8*pop(t-tf),aus)
     if t<te:leg(im,u,540,225,1,1-aus)
-    leg(im,g,540,330,pop(t-te));leg(im,l,540,470,pop(t-te-.1));return im
+    leg(im,g,540,330,pop(t-te));leg(im,l,540,470,pop(t-te-.1))
+    if F in('turm','kaefer'):leg(im,nw,540,585,pop(t-te-.2))
+    return im
 if len(sys.argv)>2:
     for i in map(int,sys.argv[2:]):cv2.imwrite(f'k_{F}_{i}.jpg',cv2.resize(bild(i),(405,720)))
 else:

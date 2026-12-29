@@ -8,5 +8,7 @@ r("const rausch=(d,v=.1,f=900,w=0)=>{if(!ac||!ton)return;","const rausch=(d,v=.1
 r("const tonAn=()=>{","const tonAn=()=>{return;")
 r("sun.target.position.set(p.x,p.y,p.z)","if(window.__cam)window.__cam(cam,p,T);pfeil.visible=false;sun.target.position.set(p.x,p.y,p.z)")
 r("window.__i={","window.__i={bild,baeumeA,laubA,cam,T,fig,leib,A:()=>A,funken,groesse,kisten,ren2:()=>zeichne(),bodenH,")
+r('const K2=false','const K2=true')
+r('window.__i={','window.__i={schr,PS,baeume2,laub2,')
 i=s.rindex("requestAnimationFrame(lauf);"); s=s[:i]+s[i+len("requestAnimationFrame(lauf);"):]
 open('../film.js','w').write(s)

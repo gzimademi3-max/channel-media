@@ -7,6 +7,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=A);p=b.new_page(viewport={'width':W,'height':Hh});p.on('pageerror',lambda e:print('ERR',e))
     p.goto('file:///home/claude/insel/short/film.html#direkt');p.wait_for_timeout(1200);p.evaluate(open(f'folge_{f}.js').read());p.evaluate(open('kern.js').read())
     p.evaluate("""()=>{const g=__i;window.__aus=z=>{g.ren.setRenderTarget(null);__schritt();__schritt();if(!z){const o=g.ren.render;g.ren.render=()=>{};g.bild(1/30);g.ren.render=o;return null;}g.bild(1/30);return document.querySelector('#c').toDataURL('image/jpeg',.96);}}""")
+    p.evaluate('()=>{const g=__i,o=g.ren.render;g.ren.render=()=>{};for(let i=0;i<120;i++)g.bild(1/30);g.ren.render=o;/*vorw*/__h.neu=1;}')
     t=time.time();n=0;ende=None
     for i in range(600):
         d=p.evaluate("z=>__aus(z)",i%st==0)
