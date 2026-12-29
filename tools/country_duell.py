@@ -5,6 +5,7 @@ import cv2, numpy as np
 import glowkit as K, bounce_mehr as BM, country as CO, country_glow as CG
 from glowkit import W, H, FPS, C
 CX, CY, RG, TH = 540, 1075, 470, 18; MB = 700; R = 40; NS = 2; END = 14.5; Wt = (255, 255, 255); Y = (255, 225, 80)
+SOFORT = {20}                                                                   # Test 30.12.2026 (Ja von Gzim 29.12. 21:10): kein grosser Anfang, Kugeln ab Bild 1; Bounce mit grossem Anfang nur 36,7 %. Nicht ausweiten ohne Ja
 
 
 DU = [("SPAIN", "SWEDEN"), ("ITALY", "BRAZIL"), ("JAPAN", "GERMANY"), ("FRANCE", "ARGENTINA"), ("SWITZERLAND", "GREECE"), ("BELGIUM", "NORWAY"), ("MEXICO", "POLAND"), ("NETHERLANDS", "SPAIN"), ("IRELAND", "DENMARK"), ("COLOMBIA", "PERU")]
@@ -48,7 +49,7 @@ class Video:
         rr = RG + 5 * kick; cv2.polylines(f, [pl(rr)], False, K.ints(K.mix(self.c1, (0, 0, 0), .35)), TH + 6, cv2.LINE_AA, 4); cv2.polylines(f, [pl(rr)], False, self.c1, TH - 2, cv2.LINE_AA, 4); cv2.polylines(f, [pl(rr + 3)], False, K.ints(K.mix(self.c1, Wt, .75)), 4, cv2.LINE_AA, 4)
         for i in np.nonzero(self.X[fi, :, 0] < 1e8)[0]:
             x, y = self.X[fi, i]
-            q = 1 - C.ease_io(min(1, max(0, t - .7) / .45)); s = 1 + 3.6 * q                          # Bild 1: Flaggen gross, dann auf Spielgroesse
+            q = 0 if self.n in SOFORT else 1 - C.ease_io(min(1, max(0, t - .7) / .45)); s = 1 + 3.6 * q                          # Bild 1: Flaggen gross, dann auf Spielgroesse
             if abs(x) < 620: K.blit(f, self.gr[self.fam[i]] if q > 0 else self.spr[self.fam[i]], CX + x * (1 - q) + (-215 + 430 * self.fam[i]) * q, CY + y * (1 - q), 1 if not won or self.fam[i] == self.win else max(.12, 1 - (t - END) * 4), s * 2 * R / 420 if q > 0 else 1)
         if not won:
             for e in (an[0], an[-1]): cv2.circle(f, P(rr * math.cos(e), rr * math.sin(e)), 15 * F, Y, -1, cv2.LINE_AA, 4)
@@ -59,7 +60,9 @@ class Video:
         for k, x in ((0, 150), (1, 930)):                                                # grosser Stand oben, Flagge aussen
             hot = z[k] > z[1 - k]; K.blit(f, self.gr[k], x, 430, 1, .40); K.put(f, str(int(z[k])), 170, Y if hot else Wt, 432, 10, 1, 1.05 if hot else .9, x + (212 if k == 0 else -212), 220)
         K.put(f, ":", 130, Wt, 422, 8)
-        if t < 1.2:
+        if t < 1.6 and self.n in SOFORT:                                                # Namen unter den Flaggen, Spiel laeuft schon
+            for k in (0, 1): K.put(f, self.N[k], 64, Wt, 535, 7, min(1, (1.6 - t) / .3), 1, 215 + 650 * k, 330)
+        elif t < 1.2:
             for k in (0, 1): K.put(f, self.N[k], 92, Wt, CY + 235, 8, min(1, (1.2 - t) / .3), 1, CX - 215 + 430 * k, 400)
         if won:
             d = t - END; e = C.ease_out(min(1, d / .3)); K.blit(f, self.gr[self.win], CX, CY, e, .5 + .5 * e)
