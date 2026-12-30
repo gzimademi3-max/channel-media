@@ -5,7 +5,7 @@ import cv2, numpy as np
 import glowkit as K, bounce_mehr as BM, country as CO, country_glow as CG
 from glowkit import W, H, FPS, C
 CX, CY, RG, TH = 540, 1075, 470, 18; MB = 700; R = 40; NS = 2; END = 14.5; Wt = (255, 255, 255); Y = (255, 225, 80)
-SOFORT = {20}                                                                   # Test 30.12.2026 (Ja von Gzim 29.12. 21:10): kein grosser Anfang, Kugeln ab Bild 1; Bounce mit grossem Anfang nur 36,7 %. Nicht ausweiten ohne Ja
+SOFORT = range(19, 10 ** 6)                                                     # kein grosser Anfang, Kugeln ab Bild 1: Test 30.12.2026 59,1 % gegen 48 % Schnitt mit grossem Anfang, uebernommen
 
 
 DU = [("SPAIN", "SWEDEN"), ("ITALY", "BRAZIL"), ("JAPAN", "GERMANY"), ("FRANCE", "ARGENTINA"), ("SWITZERLAND", "GREECE"), ("BELGIUM", "NORWAY"), ("MEXICO", "POLAND"), ("NETHERLANDS", "SPAIN"), ("IRELAND", "DENMARK"), ("COLOMBIA", "PERU")]

@@ -1,6 +1,6 @@
 // Gemeinsamer Kern: __F = Folge ({teile,arm,start,blick,baum,steuer,cam})
 window.__ton=[];window.__t=0;
-(()=>{const g=__i,P=g.p,F=window.__F;g.G.intro=1;for(const t of ['propeller','faust','werfer','saug','federn','rollen','duesen','hammer','magnet','antenne'])g.G.teile[t]=(window.__F.stufe||{})[t]||1;g.G.q.kaefer=0;try{g.zu()}catch(e){}g.pause=false;g.G.hp=9;
+(()=>{const g=__i,P=g.p,F=window.__F;g.G.intro=1;for(const t of ['propeller','faust','werfer','saug','federn','rollen','duesen','hammer','magnet','antenne','haken','solar','radar'])g.G.teile[t]=(window.__F.stufe||{})[t]||1;g.G.q.kaefer=0;try{g.zu()}catch(e){}g.pause=false;g.G.hp=9;
 for(const e of g.GE){e.tot=1e9;e.g.visible=false;}
 const st=document.createElement('style');st.textContent='#hud,#zi,#sag,#st,.k,#tl,#em,#tp,#bb,#ru,#fo,#bl,#bi,#dl,#ti{visibility:hidden!important}';document.head.append(st);
 if(F.farbe!=null)g.bau.farbe=F.farbe;for(const x of F.extra||[])g.anbauen(x);g.anbauen(F.bein);g.anbauen(F.erst);Object.assign(P,{x:F.start[0],z:F.start[1],vx:0,vy:0,vz:0,dir:Math.atan2(F.ziel[0]-F.start[0],F.ziel[1]-F.start[1])});P.y=g.H(P.x,P.z);P.sx=P.x;P.sz=P.z;P.sy=P.y;
