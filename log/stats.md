@@ -2,6 +2,14 @@
 
 **GÜLTIGE REGELN STEHEN SEIT 20.12.2026 ABENDS IN log/regeln.md.** Sie gehen allem in dieser Datei vor. Rhythmus: täglich 21:37 still prüfen und einen Tag produzieren, Bericht nur mittwochs und sonntags oder bei Fehlern.
 
+### 30.12.2026 Mittwoch (Lauf 21:37, nur Spot It, Zahlen-Datei 17:56 UTC) – Tagesproduktion 07.01.
+- Spot It seit 27.12.: 188'556 → 289'612 Aufrufe (+101'056), 148 → 207 Abos (+59).
+- Shorts 26.12. 18:00 – 29.12. 18:00 (n=12, Stand heute): Median 7'345, 11 von 12 über 1'500. Bester «Top Left? Bottom Right? Find It Fast» (28.12. 20:30) 12'647, dann «Find The Odd One In The Crowd» (29.12. 09:00) 11'682. Schwächster «Did You Find All 3 In Time?» (27.12. 14:00) 84.
+- auswertung.py neuer Stil n=30: Start 47 %, Halten 78 %, Gesehen 100 %, 0,78 Abos/1'000 → schwächste Stelle «Grund zum Abonnieren».
+- Erkenntnisse: (1) Erstmals auch ein 09:00-Short über 10'000, der Abend bleibt aber stärker. (2) Ausfälle kommen nur noch vereinzelt (1 von 12).
+- FEHLER: Postiz veröffentlicht seit 29.12. 22:00 UTC nichts mehr (29.12. 22:00, 30.12. 09:00/14:00/20:30 «QUEUE», auf YouTube fehlen sie). Ab 31.12. läuft Spot It über Drive, alle 4 vom 31.12. sind «oben».
+- Kommentare: 8 neue, keine Fragen (log/comments_2026-12-30.md).
+
 ### 27.12.2026 Sonntag (Lauf 21:37, nur Spot It, Zahlen-Datei 17:46 UTC) – Tagesproduktion 04.01.
 - Spot It seit 23.12. (Bericht Mittwoch): 56'685 → 188'556 Aufrufe (+131'871), 54 → 148 Abos (+94).
 - Shorts 22.12. 18:00 – 26.12. 18:00 (n=16): Median nach 1 Tag 6'494, 14 von 16 über 1'500. Bester «Find The Odd Emoji – Can You Get 3/3?» (24.12. 20:30) 20'792, dann «Where Is It? One Emoji Breaks The Pattern» 15'248, «Look Closely – Which Emoji Is Different?» 14'771. Schwächster «Find The 1 Different Emoji Fast» (24.12. 14:00) 63 (Null-Start).
