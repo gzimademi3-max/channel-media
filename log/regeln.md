@@ -61,6 +61,7 @@ Anlass: Am 23.12. wurden 46 Shorts im Voraus auf einmal über Google geladen. Ma
 4. Verbindungen: integrationList zeigt alle 10 Kanäle; Nimply list_channels tokenStatus HEALTHY und kein FAILED-Post der letzten 24 h.
 5. Vorrat: `python3 produce.py --plan <heute+8>` nach der Produktion leer (Ausnahmen Abschnitt 4).
 6. Speicher: `gh api repos/gzimademi3-max/channel-media --jq .size` (in KB). Nur mittwochs und sonntags, über 5'000'000 im Bericht nennen.
+SPOT IT NACH DER LÜCKE (Gzim 31.12.2026: «Ja wir ändern nix einfach»): An Spot It nichts ändern, 4 pro Tag laufen lassen, nichts löschen. Jeden Abend nur prüfen: Spot-It-Shorts, die 24 h alt sind und unter 300 Aufrufen liegen, auch an Tagen ohne Bericht melden (einmal, dann log/fehler.json). Anlass: 31.12. 09:00/14:00/20:30 nur 2/1/1 Aufrufe nach der Postiz-Lücke 29.–30.12.
 MELDEN, wenn: ein Video nicht erschienen ist, eine Verbindung getrennt ist, ein Upload-Limit oder eine Sperre gemeldet wird, Postiz nicht erreichbar ist, GitHub-Läufe auch nach einem Neustart fehlschlagen, der Vorrat unter 6 Tage fällt oder die Produktion abbricht. Was sich selbst beheben lässt, zuerst beheben und dann in einem Satz mitmelden, was war. Kein Fehler: KEINE Meldung. Einzelne Shorts mit wenig Aufrufen sind kein Fehler. Derselbe ungelöste Fehler wird nicht jeden Abend neu gemeldet, sondern erst wieder am Mittwoch oder Sonntag (log/fehler.json: {"<kurzer Schlüssel>": "<gemeldet am>"}; behobene löschen).
 
 ## 2. Feste Regeln des Nutzers
