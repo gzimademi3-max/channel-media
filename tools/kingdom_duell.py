@@ -9,7 +9,8 @@ FA = dict(BRAZIL=(28, 190, 84), ARGENTINA=(104, 190, 255), COLOMBIA=(255, 208, 3
 FE = dict(BRAZIL="🇧🇷", ARGENTINA="🇦🇷", COLOMBIA="🇨🇴", CHILE="🇨🇱", PERU="🇵🇪", URUGUAY="🇺🇾", ECUADOR="🇪🇨", PARAGUAY="🇵🇾", BOLIVIA="🇧🇴", VENEZUELA="🇻🇪")
 # (Seite 0, Seite 1, Richtung von Seite 0 auf der Karte); Nummer 25 = erster Test, Reihenfolge laeuft ab dort durch
 DU = [("BRAZIL", "ARGENTINA", (.55, -1)), ("COLOMBIA", "CHILE", (0, -1)), ("PERU", "URUGUAY", (-1, -.3)), ("CHILE", "ARGENTINA", (-1, 0)), ("COLOMBIA", "BRAZIL", (-1, -.4)), ("ECUADOR", "PERU", (0, -1)), ("BRAZIL", "URUGUAY", (0, -1)), ("BOLIVIA", "PARAGUAY", (-1, -.5)), ("VENEZUELA", "ARGENTINA", (0, -1)),
-      ("PERU", "BRAZIL", (-1, 0)), ("COLOMBIA", "PERU", (0, -1)), ("CHILE", "URUGUAY", (-1, 0)), ("ECUADOR", "PARAGUAY", (-1, -1)), ("VENEZUELA", "CHILE", (.4, -1)), ("PERU", "ARGENTINA", (0, -1)), ("COLOMBIA", "PARAGUAY", (0, -1))]
+      ("PERU", "BRAZIL", (-1, 0)), ("COLOMBIA", "PERU", (0, -1)), ("CHILE", "URUGUAY", (-1, 0)), ("ECUADOR", "PARAGUAY", (-1, -1)), ("VENEZUELA", "CHILE", (.4, -1)), ("PERU", "ARGENTINA", (0, -1)), ("COLOMBIA", "PARAGUAY", (0, -1)),
+      ("BOLIVIA", "CHILE", (1, -.5)), ("VENEZUELA", "BRAZIL", (-.4, -1)), ("BOLIVIA", "ARGENTINA", (0, -1)), ("BRAZIL", "PARAGUAY", (1, -.3)), ("PERU", "BOLIVIA", (-1, -.6))]   # ab 41 neue Nachbarpaare (31.12.2026), nur klar verschiedene Farben
 PAL = [((12, 44, 74), (4, 12, 30)), ((52, 26, 96), (12, 6, 32)), ((10, 70, 78), (2, 18, 26)), ((78, 28, 52), (20, 6, 14))]
 paar = lambda n: DU[(n - 25) % len(DU)]
 

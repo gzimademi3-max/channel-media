@@ -5,7 +5,7 @@ Vorschau: python3 tools/teamfiguren.py KANAL NUMMER ORDNER [t1,t2,...]"""
 import functools, glob, hashlib, math, os, random, sys, types
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
-import glowkit as K
+import glowkit as K, startbild as SB
 from glowkit import W, H, FPS
 A = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/team/")
 MODUL = dict(pixelcut="pixelcut_viel", trackball="kugel_folgen", country="country_doppel", kingdom="kingdom_karte", bounce="bounce_mehr", marble="marble_faecher", brainweather="missing")
@@ -162,7 +162,9 @@ def d_bounce(v, rg):
 class Video:
     def __init__(self, ch, n):
         import importlib, inspect
-        M = importlib.import_module(modul(ch, n)); b = basis(ch, n); self.v = M.Video(b, dict(n=b)) if len(inspect.signature(M.Video.__init__).parameters) > 2 else M.Video(b); self.dur = self.v.dur; rg = random.Random(f"{ch}{n}"); E = sorted(globals()["d_" + ch](self.v, rg), key=lambda e: e[0])
+        self.look = SB.look(ch, n); self.ort = dict(ORT); M = importlib.import_module(modul(ch, n)); b = basis(ch, n)
+        if self.look and ch == "brainweather": M.anordnung(self.look.get("oben"))
+        self.v = M.Video(b, dict(n=b)) if len(inspect.signature(M.Video.__init__).parameters) > 2 else M.Video(b); self.dur = self.v.dur; rg = random.Random(f"{ch}{n}"); E = sorted(globals()["d_" + ch](self.v, rg), key=lambda e: e[0])
         self.s = .74 if ch == "bounce" else .775; self.oy = 20; self.ch = ch; self.L = []; self.M = dict(nico=[], otto=[]); frei = 0.0
         for t, w, text, mood, hold in E:
             if text:
@@ -173,7 +175,8 @@ class Video:
             self.M[w].append((t, mood, t + hold))
         self.bl = {w: sorted(rg.uniform(.9, self.dur) for _ in range(int(self.dur / 2.6))) for w in ORT}; w, h = int(W * self.s), int(H * self.s); self.w, self.h = w, h; self.x = (W - w) // 2
         a = np.ones((h, w), np.float32); r = np.clip(np.minimum(np.arange(w), np.arange(w)[::-1]) / 46, 0, 1); a *= r[None]; a[-70:] *= np.linspace(1, 0, 70)[:, None]; self.al = np.repeat(a[..., None], 3, 2); self.fest = ch not in ("pixelcut", "brainweather")
-        if self.fest: self.grund = self.breit(self.leer())
+        if self.look: SB.anwenden(self, self.look)
+        elif self.fest: self.grund = self.breit(self.leer())
 
     def leer(self):
         """Hintergrund ohne Spielfeld: Farbverlauf aus den Ecken des echten Hintergrunds"""
@@ -193,11 +196,13 @@ class Video:
         if not env and any(x <= t < x + .11 for x in self.bl[w]) and t - t0 > .2 and t > .5: o = 3
         ai = int(t * (7 if m == "jubel" else 4)) % 2; i = bild(w, m, ai, o); i = bild(w, m, 0, o) if i is None else i; u = t - t0; pop = math.exp(-u * 9) * math.cos(u * 26) if u < .8 and t0 > 0 else 0; ph = 0 if w == "nico" else 1.7
         hop = abs(math.sin(t * 9)) * 26 if m == "jubel" else 0; zit = math.sin(t * 70) * 2.2 if m == "schock" and u < .7 else 0; an = math.radians(1.3 * math.sin(t * 2.3 + ph) + (1.6 * env * math.sin(t * 13))); sy = 1 + .05 * pop + .008 * math.sin(t * 4 + ph) + .02 * env; sx = 1 - .04 * pop
-        hh, ww = i.shape[:2]; cx, y = ORT[w]; c, s = math.cos(an), math.sin(an); px, py = ww / 2, hh * .98; M = np.float32([[c * sx, -s * sy, px + zit - c * sx * px + s * sy * py], [s * sx, c * sy, py - hop - s * sx * px - c * sy * py]]); i = cv2.warpAffine(i, M, (ww, hh)); x0 = cx - ww // 2; h2 = min(hh, H - y); a0, a1 = max(0, -x0), min(ww, W - x0); R = f[y:y + h2, x0 + a0:x0 + a1]; q = i[:h2, a0:a1]; R[:] = np.clip(R * (1 - q[..., 3:] / 255) + q[..., :3], 0, 255).astype(np.uint8)
+        hh, ww = i.shape[:2]; cx, y = self.ort[w]; c, s = math.cos(an), math.sin(an); px, py = ww / 2, hh * .98; M = np.float32([[c * sx, -s * sy, px + zit - c * sx * px + s * sy * py], [s * sx, c * sy, py - hop - s * sx * px - c * sy * py]]); i = cv2.warpAffine(i, M, (ww, hh)); x0 = cx - ww // 2; h2 = min(hh, H - y); a0, a1 = max(0, -x0), min(ww, W - x0); R = f[y:y + h2, x0 + a0:x0 + a1]; q = i[:h2, a0:a1]; R[:] = np.clip(R * (1 - q[..., 3:] / 255) + q[..., :3], 0, 255).astype(np.uint8)
 
     def frame(self, t):
         put = K.put
-        def ohne(f, s, size, col, cy, *a, **k): return None if cy > 1580 else put(f, s, size, col, cy, *a, **k)      # Schlusszeilen ganz unten wuerden hinter den Figuren liegen
+        tx = (self.look or {}).get("text", {})
+        def ohne(f, s, size, col, cy, *a, **k):
+            s, col = tx.get(s, (s, col)); return None if cy > 1580 else put(f, s, size, col, cy, *a, **k)      # Schlusszeilen ganz unten wuerden hinter den Figuren liegen
         K.put = ohne
         try: g = self.v.frame(t)
         finally: K.put = put
@@ -208,7 +213,7 @@ class Video:
         for w in ("nico", "otto"): self.figur(f, w, t)
         for l in self.L:
             if l["a"] <= t + 1e-6 < l["b"] + .45 and not any(o["w"] == l["w"] and l["a"] < o["a"] <= t for o in self.L):
-                b = blase(l["w"], l["text"]); u = t - l["a"]; z = min(1, .55 + u * 5.5) if t > .1 else 1; z *= 1 + .06 * math.exp(-u * 8); bw = b.shape[1] / 2; K.blit(f, b, min(W - bw - 12, max(bw + 12, ORT[l["w"]][0])), KOPF[l["w"]] - 52, min(1, (l["b"] + .45 - t) / .12), z)
+                b = blase(l["w"], l["text"]); u = t - l["a"]; z = min(1, .55 + u * 5.5) if t > .1 else 1; z *= 1 + .06 * math.exp(-u * 8); bw = b.shape[1] / 2; K.blit(f, b, min(W - bw - 12, max(bw + 12, self.ort[l["w"]][0])), KOPF[l["w"]] - 52, min(1, (l["b"] + .45 - t) / .12), z)
         return f
 
     def audio(self, path):

@@ -53,7 +53,7 @@ class Video(G.Video):
     def frame(self, t):
         if self.a == "klassisch": return super().frame(t)
         duo = self.a == "duo"; f = self.bg.copy(); F = 16; g = np.zeros((H // 4, W // 4, 3), np.uint8); P = lambda x, y: (int((CX + x) * F), int((CY + y) * F)); Q = lambda x, y: (int((CX + x) / 4), int((CY + y) / 4)); won = t >= self.end
-        X = self.X; fi = min(int(t * 30), int(self.end * 30), len(X) - 1); zi = min(int(t * 30), int(self.end * 30) + 1); z = self.z[zi]; col = (235, 240, 255) if duo else G.hue(self.h0 + t * .05, .6); a = self.a0 + self.om * t; r = self.r
+        X = self.X; fi = min(int(t * 30), int(self.end * 30), len(X) - 1); zi = min(int(t * 30), int(self.end * 30) + 1); z = self.z[zi]; col = getattr(self, "ring", (235, 240, 255)) if duo else G.hue(self.h0 + t * .05, .6); a = self.a0 + self.om * t; r = self.r
         gr = C.clamp((t - .8) / .4) if self.nr in GROSS else 1; gr = gr * gr * (3 - 2 * gr); big = []
         an = np.linspace(a + self.gap, a + math.tau, 240) if not won else np.linspace(0, math.tau, 240)
         for i in np.nonzero(X[fi, :, 0] < 1e8)[0]:
