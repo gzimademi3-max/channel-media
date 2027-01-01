@@ -24,7 +24,7 @@ except OSError as e: print(e)
 jetzt = dt.datetime.now(dt.timezone.utc); tag = (jetzt + dt.timedelta(hours=1)).date().isoformat(); C = {}
 for c in Y.call(Y.API + "channels?part=snippet,statistics,contentDetails&maxResults=50&id=" + ",".join(K.values()), head=H)["items"]:
     k = next(a for a, b in K.items() if b == c["id"]); s = c["statistics"]; x = []
-    try: x = Y.letzte(H, c["contentDetails"]["relatedPlaylists"]["uploads"], 30)
+    try: x = Y.letzte(H, c["contentDetails"]["relatedPlaylists"]["uploads"], 50)
     except Y.Fehler as e: print(k, e)
     x = [v for v in x if v["status"]["privacyStatus"] == "public" and v["contentDetails"].get("duration", "P0D") != "P0D"]
     C[k] = dict(name=c["snippet"]["title"], alias=c["snippet"].get("customUrl", ""), bild=c["snippet"]["thumbnails"]["default"]["url"], abos=int(s.get("subscriberCount", 0)), aufrufe=int(s["viewCount"]),
