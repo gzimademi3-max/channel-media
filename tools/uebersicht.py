@@ -39,4 +39,20 @@ for c in Y.call(Y.API + "channels?part=snippet,statistics,contentDetails&maxResu
                 videos=[dict(id=v["id"], titel=v["snippet"]["title"], sek=sek(v["contentDetails"]["duration"]), am=v["snippet"]["publishedAt"], aufrufe=int(v["statistics"].get("viewCount", 0)), likes=int(v["statistics"].get("likeCount", 0)), kommentare=int(v["statistics"].get("commentCount", 0)), **(dict(an=AN[v["id"]][0], anam=AN[v["id"]][1][:10]) if v["id"] in AN else {}), **(dict(wg=WG[v["id"]]) if v["id"] in WG else {})) for v in x])
     V.setdefault(k, {})[tag] = [C[k]["aufrufe"], C[k]["abos"]]
 for k in V: V[k] = dict(sorted(V[k].items())[-60:])
-json.dump(dict(stand=jetzt.isoformat()[:16] + "Z", kanaele=C, verlauf=V), open(neu, "w"), ensure_ascii=False, separators=(",", ":")); print({k: (c["abos"], c["aufrufe"], len(c["videos"])) for k, c in C.items()}, os.path.getsize(neu))
+NAME = dict(spotit="Spot It Fast", trackball="Track The Ball", pixelcut="Pixel Cut", country="Pick A Country", kingdom="Pick A Kingdom", bounce="The Bounce Lab", marble="Pick A Marble", brainweather="What's Missing", boltisles="Bolt Isles", neverfull="Never Full Cubes", onewontfit="One Won't Fit", numberknows="It Knows Your Number")
+ALT = dict(marble=45.5, boltisles=32.2)                                                            # Wert des abgeloesten Formats, solange der Test keinen hat
+RUN = json.load(open(os.path.join(Y.ROOT, "data/runden.json"))); PLAN = json.load(open(os.path.join(Y.ROOT, "lager/warteschlange.json"))); iso = jetzt.isoformat()[:19] + "Z"
+def runde(k, r):
+    m = [r["muster"]] if isinstance(r.get("muster"), str) else r.get("muster"); ok = lambda t: not m or any(x in t for x in m)
+    vs = sorted((v for v in C[k]["videos"] if v["am"] >= r["seit"] and ok(v["titel"])), key=lambda v: v["am"]); da = {v["titel"] for v in vs}
+    pl = sorted(j["date"] for j in PLAN if j["channel"] == k and j["date"] >= r["seit"] and ok(j["title"]) and j["title"] not in da and j["date"] > iso); w = [v["an"] for v in vs if v.get("an") and v["aufrufe"] >= 300]
+    return dict(vs=vs, pl=pl, m=round(sum(w) / len(w), 1) if w else None)
+HA, SC = [], []                                                                                    # kleine Datei fuer das Handy-Widget und die Screenshot-Erinnerung
+for k in C:
+    rs = RUN.get(k) or []
+    if not rs: continue
+    r = rs[-1]; x = runde(k, r); vor = next((y["m"] for y in (runde(k, q) for q in reversed(rs[:-1])) if y["m"]), ALT.get(k)); t = sorted([v["am"] for v in x["vs"]] + x["pl"])
+    HA.append(dict(k=k, name=NAME[k], was=r["was"], p=x["m"] or vor, neu=bool(x["m"]), n=len(x["vs"]), pl=len(x["pl"]), steht=bool(r.get("ergebnis")), vierter=t[3] if len(t) > 3 else None, url="https://studio.youtube.com/channel/" + K[k] + "/videos/short"))
+    if not r.get("ergebnis"): SC += [dict(k=k, name=NAME[k], id=v["id"], titel=v["titel"], am=v["am"], aufrufe=v["aufrufe"]) for v in x["vs"][:4] if not v.get("an")]
+json.dump(dict(stand=iso, kanaele=HA, screenshots=sorted(SC, key=lambda s: s["am"])), open("handy.json", "w"), ensure_ascii=False, separators=(",", ":"))
+json.dump(dict(runden=RUN, stand=jetzt.isoformat()[:16] + "Z", kanaele=C, verlauf=V), open(neu, "w"), ensure_ascii=False, separators=(",", ":")); print({k: (c["abos"], c["aufrufe"], len(c["videos"])) for k, c in C.items()}, os.path.getsize(neu))

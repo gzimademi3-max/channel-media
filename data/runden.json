@@ -1,0 +1,102 @@
+{
+ "spotit": [
+  {
+   "was": "Mehr verschiedene Emoji-Paare, seither unverändert",
+   "seit": "2026-12-20T15:30:00Z",
+   "ergebnis": "Steht, nichts ändern"
+  }
+ ],
+ "trackball": [
+  {
+   "was": "Am Schluss nur noch A oder B",
+   "seit": "2026-12-28T12:00:00Z",
+   "ergebnis": "Übernommen"
+  },
+  {
+   "was": "Test: kürzer, 21 statt 25 Sekunden",
+   "seit": "2027-01-01T21:50:00Z",
+   "muster": [
+    "Which Ball Was Red: A Or B?",
+    "A Or B? Follow The Red Ball 🔴 | With",
+    "Ball A Or Ball B? Don't Look Away 👀 | With",
+    "Only 2 Balls Left – Which One Was Red? 🔴 | With"
+   ]
+  }
+ ],
+ "country": [
+  {
+   "was": "Duell ohne grossen Anfang",
+   "seit": "2026-12-30T13:00:00Z",
+   "ergebnis": "Format steht"
+  }
+ ],
+ "pixelcut": [
+  {
+   "was": "Nico und Otto raten mit",
+   "seit": "2026-12-26T20:00:00Z",
+   "ergebnis": "Steht, Spiel bleibt"
+  }
+ ],
+ "kingdom": [
+  {
+   "was": "Nur noch Duelle mit zwei Ländern",
+   "seit": "2026-12-27T10:00:00Z",
+   "ergebnis": "Steht, Spiel bleibt"
+  },
+  {
+   "was": "Test: eigenes Startbild",
+   "seit": "2027-01-01T11:40:00Z"
+  }
+ ],
+ "bounce": [
+  {
+   "was": "Nur noch zwei Farben",
+   "seit": "2026-12-27T13:20:00Z"
+  },
+  {
+   "was": "Test: eigenes Startbild",
+   "seit": "2027-01-01T19:30:00Z"
+  }
+ ],
+ "brainweather": [
+  {
+   "was": "Schnellerer Takt",
+   "seit": "2026-12-28T20:00:00Z"
+  },
+  {
+   "was": "Test: eigenes Startbild",
+   "seit": "2027-01-02T12:20:00Z"
+  }
+ ],
+ "marble": [
+  {
+   "was": "Neues Spiel «Farben erobern»",
+   "seit": "2027-01-01T18:30:00Z"
+  }
+ ],
+ "boltisles": [
+  {
+   "was": "Neuer Stil: nah dran, sofort Action",
+   "seit": "2027-01-02T14:00:00Z",
+   "muster": "Nope"
+  }
+ ],
+ "neverfull": [
+  {
+   "was": "Neue Idee: Endlos-Würfel",
+   "seit": "2027-01-01T19:00:00Z"
+  }
+ ],
+ "onewontfit": [
+  {
+   "was": "Neue Idee: eine Form passt nicht",
+   "seit": "2027-01-01T19:00:00Z"
+  }
+ ],
+ "numberknows": [
+  {
+   "was": "Neue Idee: Zahlentrick",
+   "seit": "2027-01-01T19:00:00Z"
+  }
+ ]
+}
