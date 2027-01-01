@@ -11,7 +11,10 @@ SOFORT = range(19, 10 ** 6)                                                     
 DU = [("SPAIN", "SWEDEN"), ("ITALY", "BRAZIL"), ("JAPAN", "GERMANY"), ("FRANCE", "ARGENTINA"), ("SWITZERLAND", "GREECE"), ("BELGIUM", "NORWAY"), ("MEXICO", "POLAND"), ("NETHERLANDS", "SPAIN"), ("IRELAND", "DENMARK"), ("COLOMBIA", "PERU")]
 
 
-def wahl(n): by = {f[0]: f for f in CO.FLAGS}; return [by[x] for x in DU[(n - 12) % len(DU)]]
+NEU = {27: ("FRANCE", "BRAZIL"), 28: ("JAPAN", "SWEDEN"), 29: ("GERMANY", "GREECE"), 30: ("MEXICO", "ARGENTINA"), 31: ("COLOMBIA", "IRELAND"), 32: ("NETHERLANDS", "BRAZIL"), 33: ("BELGIUM", "GREECE"), 34: ("NORWAY", "IRELAND"), 35: ("CHILE", "BRAZIL"), 36: ("PERU", "GREECE")}   # fest pro Folge (Antigravity 005, Ja von Gzim 01.01.2027); DU nicht verlaengern, sonst verschiebt sich die Reihenfolge
+
+
+def wahl(n): by = {f[0]: f for f in CO.FLAGS}; return [by[x] for x in NEU.get(n) or DU[(n - 12) % len(DU)]]
 
 
 class Video:
