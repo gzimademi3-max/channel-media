@@ -2,7 +2,7 @@ name: Uebersicht fuer die App
 on:
   schedule: [{cron: "25 */2 * * *"}]
   workflow_dispatch: {}
-  push: {branches: [main], paths: [tools/uebersicht.py, .github/workflows/uebersicht.yml]}
+  push: {branches: [main], paths: [tools/uebersicht.py, tools/uebersicht_bilder.py, .github/workflows/uebersicht.yml]}
 permissions: {contents: write}
 concurrency: {group: uebersicht, cancel-in-progress: false}
 jobs:
@@ -22,10 +22,11 @@ jobs:
           YT_TOKEN_KINGDOM: ${{ secrets.YT_TOKEN_KINGDOM }}
         run: |
           mkdir -p z
-          if git fetch -q --depth 1 origin uebersicht; then git show FETCH_HEAD:uebersicht.json > alt.json || rm -f alt.json; fi
+          if git fetch -q --depth 1 origin uebersicht; then git show FETCH_HEAD:uebersicht.json > alt.json || rm -f alt.json; git show FETCH_HEAD:bilder.json > altb.json 2>/dev/null || rm -f altb.json; fi
           if [ ! -s alt.json ]; then rm -f alt.json; git fetch -q --depth 1 origin yt-status; for f in $(git ls-tree --name-only FETCH_HEAD zahlen/); do git show FETCH_HEAD:$f > z/$(basename $f); done; fi
           python3 tools/uebersicht.py alt.json neu.json z
+          pip install -q pillow && python3 tools/uebersicht_bilder.py neu.json altb.json neub.json || cp altb.json neub.json || echo "{}" > neub.json
       - name: Ablegen
         run: |
           git config user.name upload-bot; git config user.email bot@users.noreply.github.com
-          cp neu.json /tmp/u.json; git worktree add -q --detach st; cd st; git checkout -q --orphan uebersicht; git rm -rfq . ; cp /tmp/u.json uebersicht.json; git add uebersicht.json; git commit -qm "Stand $(date -u +%FT%H:%M)"; git push -qf origin HEAD:refs/heads/uebersicht
+          cp neu.json /tmp/u.json; cp neub.json /tmp/b.json; git worktree add -q --detach st; cd st; git checkout -q --orphan uebersicht; git rm -rfq . ; cp /tmp/u.json uebersicht.json; cp /tmp/b.json bilder.json; git add uebersicht.json bilder.json; git commit -qm "Stand $(date -u +%FT%H:%M)"; git push -qf origin HEAD:refs/heads/uebersicht
