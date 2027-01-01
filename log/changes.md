@@ -386,4 +386,4 @@ Nichts installiert, nur Ideen übernommen und eigenen Code geschrieben.
 - tools/vorbild.py: Bekannte Schnitte in 5 künstlichen Videos alle richtig, an 49 echten Videos kein Schnitt von PySceneDetect verpasst, dazu Rundenwechsel gefunden, die PySceneDetect übersieht.
 - tools/testurteil.py: Streuung innerhalb einer Runde 5,1 Punkte (7 Runden, 70 Shorts). Nachgerechnet: Bei Kingdom (14 Shorts) treffen zufällige vier nur in 48 % der Fälle dasselbe Urteil wie alle 14, bei Pixel Cut 60 %, bei Spot It 100 %.
 - tools/endkontrolle.py: 49 von 49 fertigen Videos bestehen, 13 absichtliche Fehler alle erkannt. Läuft in probe_rein.py. Spot It unverändert.
-- tools/knopftest/: Bolt Isles 24 von 24. Quickadoo 24 von 25: «Today's puzzle» in der Fusszeile tut während der Übung nichts. Korrektur liegt im Zweig quickadoo-korrektur, noch nicht live.
+- tools/knopftest/: Bolt Isles 24 von 24. Quickadoo 24 von 25: «Today's puzzle» in der Fusszeile tut während der Übung nichts. Korrektur live seit 23:08 (Ja von Gzim), Quelle und Rückweg: Zweig quickadoo-zaehler, LIESMICH.md.
