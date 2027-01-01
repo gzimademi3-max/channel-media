@@ -1,4 +1,5 @@
 # Ziel 60 %: Ablauf und Stand (seit 25.12.2026)
+**ÜBERHOLT seit 01.01.2027: Es gilt die 4-SHORTS-REGEL in log/regeln.md, Stand in data/runden.json. Diese Datei nur noch zum Nachschlagen.**
 
 Auftrag Nutzer: siehe log/regeln.md, oberste Punkte. Ziel pro Kanal: 60 % «Bis zum Ende angesehen». Gemessen wird NUR über die Aufrufe, OHNE Browser und ohne YouTube Studio (Nutzer 25.12.2026, 21:22: «anhand der Views ohne Browser, so wie du es berechnet hast»). Umrechnung aus den eigenen Zahlen: 60 % entspricht rund 3'000 Aufrufen im Median, unter 60 % bleiben Shorts bei 1'000 bis 1'200. Kanal gilt als geschafft, wenn der Median der letzten 8 Shorts (jeder mind. 24 h alt) ab 2'500 liegt; Gzim bestätigt den Prozentwert dann einmal selbst im Studio. Spot It Fast ist fertig und wird nie angefasst.
 
