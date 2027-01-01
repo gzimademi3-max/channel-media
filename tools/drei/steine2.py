@@ -1,9 +1,11 @@
 """Endlos-Wuerfel mit Augen: das Loch wird dauernd mit kleineren Wuerfeln gefuellt, die Kamera faehrt ohne Pause hinein. Einer schlaeft. Schlaufe = 3 Ringe.
 Fassung 2 (01.01.2027, Gzim «Start anpassen»): grosses Loch ab Bild 1, Kamera bleibt rund 1,4 s stehen und taucht erst dann ein; am Schluss beschleunigt sie ins Loch, damit die Schlaufe nahtlos bleibt"""
-import sys,math,random; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+import sys,os,math,random; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import bpy,bmesh; from kit import *
-P=2.2; N=3; FPS=30; F=int(round(P*N*FPS)); FALL=.36; SCHLAF=(1,8); NAH=2.5; REIN=1.5; RAUS=.9
-FARB=[(255,140,45),(60,205,120),(255,90,155),(255,222,80),(60,140,255)]
+P=2.2; N=3; FPS=30; F=int(round(P*N*FPS)); FALL=.36; NAH=2.5; REIN=1.5; RAUS=.9
+# Neue Folge = neuer Eintrag: 5 Farben, wer schlaeft (Ring, Feld), Frage am Anfang
+FOLGEN={2:dict(farben=[(255,140,45),(60,205,120),(255,90,155),(255,222,80),(60,140,255)],schlaf=(1,8),schrift="WILL IT FILL?")}
+FOLGE=FOLGEN[int(os.environ.get('FOLGE','2'))]; FARB=FOLGE['farben']; SCHLAF=FOLGE['schlaf']; SCHRIFT=FOLGE['schrift']
 MU=[[0,1,0,1],[2,3,2,3],[4,0,4,0]]           # Farben je Ring
 def nah(t):
     w=lambda x:.5-.5*math.cos(math.pi*max(0,min(1,x)))
