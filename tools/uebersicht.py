@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Kleine Uebersicht aller Kanaele fuer Gzims App «Überblick»: nur oeffentliche Zahlen (Abos, Aufrufe, neueste Shorts) plus Tagesverlauf.
-Aufruf: uebersicht.py ALT.json NEU.json [ORDNER_MIT_ZAHLEN]   Laeuft alle 2 Stunden in GitHub Actions (uebersicht.yml), Ergebnis im Zweig «uebersicht»."""
+Aufruf: uebersicht.py ALT.json NEU.json [ORDNER_MIT_ZAHLEN]   Laeuft jede Stunde in GitHub Actions (uebersicht.yml), Ergebnis im Zweig «uebersicht»."""
 import csv, datetime as dt, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ytapi as Y
 K = dict(spotit="UCF4UKpF4u1TDZCXja3vHraw", trackball="UCnASDc5J1RAtXm_bVn5JZrQ", pixelcut="UCkRwXIqoZJzXLHqkUIxhw0w", country="UC-P1e71G0tnRkaqv-8cliiQ", kingdom="UCHBmPuuYY5K4daP9Dsnub3Q", bounce="UCf9U-91tHvuGcuOvBdMDkHg",

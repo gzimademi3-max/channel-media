@@ -1,6 +1,6 @@
 name: Uebersicht fuer die App
 on:
-  schedule: [{cron: "25 */2 * * *"}]
+  schedule: [{cron: "25 * * * *"}]
   workflow_dispatch: {}
   push: {branches: [main], paths: [tools/uebersicht.py, tools/uebersicht_bilder.py, data/studio_werte.csv, data/runden.json, .github/workflows/uebersicht.yml]}
 permissions: {contents: write}
