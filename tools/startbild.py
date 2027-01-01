@@ -14,6 +14,8 @@ LOOK = {
     ("brainweather", 54): dict(bg=((74, 160, 66), (16, 70, 34), (120, 194, 84)), m="karo", tausch=1, oben=1, rahmen=(255, 146, 40), text={PW: ("WHAT'S MISSING?", Y)}),
     ("bounce", 43): dict(bg=((255, 190, 60), (232, 112, 20), (255, 214, 110)), m="strahlen", tausch=1, scheibe=(30, 18, 52), ring=(255, 246, 214), text={C1: ("GREEN OR PINK?", Wt), C2: ("MOST BALLS WINS", (150, 255, 214))}),
     ("bounce", 47): dict(bg=((40, 168, 220), (8, 70, 140), (96, 204, 244)), m="punkte", scheibe=(8, 22, 44), ring=(255, 120, 90), text={C1: ("YELLOW OR PURPLE?", Wt), C2: ("PICK ONE NOW", Y)}),
+    ("bounce", 48): dict(bg=((150, 92, 232), (62, 24, 130), (178, 128, 246)), m="streifen", tausch=1, scheibe=(20, 12, 44), ring=(255, 225, 80), text={C1: ("RED OR BLUE?", Wt), C2: ("WHO FILLS IT?", Y)}),
+    ("bounce", 49): dict(bg=((250, 112, 96), (160, 32, 52), (255, 150, 126)), m="wellen", scheibe=(38, 10, 24), ring=(190, 255, 236), text={C1: ("GREEN OR PINK?", Y), C2: ("YOUR CALL!", Wt)}),
     ("kingdom", 40): dict(bg=((38, 176, 160), (6, 84, 92), (84, 206, 186)), m="wellen", tausch=1, text={L1: ("COLOMBIA OR PARAGUAY?", Wt), L2: ("PICK ONE!", Y)}),
     ("kingdom", 41): dict(bg=((120, 84, 226), (46, 22, 116), (146, 116, 244)), m="karo", text={L1: ("WHO WINS THE MAP?", Y), L2: ("BOLIVIA OR CHILE", Wt)}),
     ("kingdom", 42): dict(bg=((236, 84, 120), (134, 20, 66), (250, 124, 150)), m="strahlen", tausch=1, text={L1: ("VENEZUELA OR BRAZIL?", Wt), L2: ("CHOOSE YOUR SIDE", Y)}),

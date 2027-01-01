@@ -7,7 +7,7 @@ from kugel_folgen import NB, SHOW, MOVE, GUESS, SP, RAD, REV, X0, X1, Y0, Y1, Wt
 from glowkit import W, H, FPS, C
 
 
-KURZ = {29}                                                                         # Test 01.01.2027 (Ja von Gzim 13:37): rund 21 statt 25 s. Bewegung (MOVE) und Tempo unveraendert, nur Wartezeiten kuerzer. Nicht ausweiten ohne Ja
+KURZ = {29, 30, 31, 32}                                                                         # Test 01.01.2027 (Ja von Gzim 13:37): rund 21 statt 25 s. Bewegung (MOVE) und Tempo unveraendert, nur Wartezeiten kuerzer. Ja von Gzim 01.01. 21:15: auf vier Shorts ausgeweitet (4-Shorts-Regel)
 def zeiten(n): return ((.7, .55, .55), (1.2, 1.2, 1.4), (.65, .65, 1.0), 1.0) if n in KURZ else (SHOW, GUESS, REV, RK.END)
 
 
