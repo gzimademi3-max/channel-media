@@ -84,13 +84,19 @@
  "neverfull": [
   {
    "was": "Neue Idee: Endlos-Würfel",
-   "seit": "2027-01-01T19:00:00Z"
+   "seit": "2027-01-01T19:00:00Z",
+   "ergebnis": "Anfang wird geändert (53,3 %, 1 Short)"
+  },
+  {
+   "was": "Neuer Anfang: grosses Loch ab Bild 1, Frage «WILL IT FILL?»",
+   "seit": "2027-01-02T19:00:00Z"
   }
  ],
  "onewontfit": [
   {
    "was": "Neue Idee: eine Form passt nicht",
-   "seit": "2027-01-01T19:00:00Z"
+   "seit": "2027-01-01T19:00:00Z",
+   "ergebnis": "Bleibt (Gzim 01.01., 65,4 % nach Short 1)"
   }
  ],
  "numberknows": [
