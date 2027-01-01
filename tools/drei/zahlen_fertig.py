@@ -1,7 +1,7 @@
 """Text und Ton auf die Bilder aus zahlen.py"""
 import sys,math,os,subprocess,wave; import numpy as np
 from PIL import Image,ImageDraw,ImageFont
-FPS=30;D=17.0;F=510;T1,T2,T3,T4=2.9,9.4,11.3,13.7; B='/usr/share/fonts/opentype/inter/Inter-Black.otf'
+FPS=30;D=17.0;F=510;T1,T2,T3,T4=2.9,9.4,11.3,13.7; import glob; B=glob.glob('/usr/share/fonts/**/Inter-Black.[ot]tf',recursive=True)[0]
 G=(255,214,64);W=(255,255,255)
 TX=[(0,T1,[[('Pick a ',W),('number',G)]],0),(T1,T2,[[('Move that many ',W),('steps',G)]],1),(T2,T3,[[("You're not on ",W),('these',G)]],0),(T3,T4,[[('Now move ',W),('1 step',G)]],1),(T4,D-.05,[[("You're on ",W),('5!',G)]],2)]
 def ease(u): u=min(1,max(0,u)); return 1-(1-u)**3*math.cos(u*6)

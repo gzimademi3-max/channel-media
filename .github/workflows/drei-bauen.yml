@@ -1,35 +1,38 @@
 name: 3D-Shorts bauen
-# Viele Rechner gleichzeitig (gratis, weil das Projekt oeffentlich ist). Start: gh workflow run drei-bauen.yml -f folgen="formen:2 formen:3 steine2:2"
-# Ergebnis: Zweig drei-fertig (nur der letzte Lauf), Datei SZENE_FOLGE.mp4. Ladet nichts zu YouTube hoch.
+run-name: "3D ${{ inputs.kennung }}"
+# Bis zu 18 Rechner gleichzeitig (gratis, weil das Projekt oeffentlich ist). Jeder holt sich laufend das naechste Paket Bilder (tools/drei/arbeiter.py).
+# Starten und abholen: python3 tools/cloud.py drei formen:5 steine2:3 zahlen:2      Laedt nichts zu YouTube hoch.
 on:
   workflow_dispatch:
     inputs:
-      folgen: {description: "SZENE:FOLGE, mit Leerzeichen getrennt (formen, steine2)", required: true}
-      teile: {description: "Rechner pro Video (hoechstens 18 zusammen)", default: "6"}
+      folgen: {description: "SZENE:FOLGE, mit Leerzeichen getrennt (formen, steine2, zahlen)", required: true}
+      kennung: {description: "frei", default: "von Hand"}
+      rechner: {description: "Anzahl Rechner, hoechstens 18", default: "18"}
       groesse: {description: "Bildgroesse beim Rechnen", default: "720x1280"}
       samples: {description: "Samples", default: "10"}
 permissions: {contents: write}
 concurrency: {group: drei-bauen, cancel-in-progress: false}
+env: {FOLGEN: "${{ inputs.folgen }}", LAUF: "${{ github.run_id }}-${{ github.run_attempt }}", GR: "${{ inputs.groesse }}", SA: "${{ inputs.samples }}"}
 jobs:
   plan:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs: {m: "${{ steps.p.outputs.m }}"}
     steps:
       - id: p
-        env: {FOLGEN: "${{ inputs.folgen }}", TEILE: "${{ inputs.teile }}", GR: "${{ inputs.groesse }}", SA: "${{ inputs.samples }}"}
+        env: {N: "${{ inputs.rechner }}"}
         run: |
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json,os,re,sys
-          f=os.environ["FOLGEN"].split(); t=int(os.environ["TEILE"])
-          ok=f and all(re.fullmatch(r"(formen|steine2):\d{1,4}",x) for x in f) and 1<=t and t*len(f)<=18 and re.fullmatch(r"\d{3,4}x\d{3,4}",os.environ["GR"]) and re.fullmatch(r"\d{1,3}",os.environ["SA"])
+          e=os.environ; f=e["FOLGEN"].split()
+          ok=f and len(set(f))==len(f) and all(re.fullmatch(r"(formen|steine2|zahlen):\d{1,4}",x) for x in f) and re.fullmatch(r"\d{1,2}",e["N"]) and 1<=int(e["N"])<=18 and re.fullmatch(r"\d{3,4}x\d{3,4}",e["GR"]) and re.fullmatch(r"\d{1,3}",e["SA"])
           if not ok: sys.exit("Eingabe ungueltig")
-          print("m="+json.dumps({"include":[dict(szene=x.split(":")[0],folge=x.split(":")[1],teil=i) for x in f for i in range(t)]}))
+          print("m="+json.dumps(list(range(int(e["N"])))))
           P
   rechnen:
     needs: plan
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy: {fail-fast: false, matrix: "${{ fromJSON(needs.plan.outputs.m) }}"}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy: {fail-fast: false, matrix: {nr: "${{ fromJSON(needs.plan.outputs.m) }}"}}
     steps:
       - uses: actions/checkout@v4
         with: {filter: "blob:none", sparse-checkout: "tools/drei", fetch-depth: 1}
@@ -37,32 +40,34 @@ jobs:
         with: {python-version: "3.13"}
       - name: Blender
         run: |
-          sudo apt-get update -qq; sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libice6 libxkbcommon0 >/dev/null
+          sudo apt-get update -qq; sudo apt-get install -y -qq fonts-inter libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libice6 libxkbcommon0 >/dev/null
           pip install -q bpy==5.3.1 shapely
       - name: Bilder rechnen
-        env: {FOLGE: "${{ matrix.folge }}", SZENE: "${{ matrix.szene }}", TEIL: "${{ matrix.teil }}", TEILE: "${{ inputs.teile }}", GR: "${{ inputs.groesse }}", SA: "${{ inputs.samples }}"}
+        env: {NR: "${{ matrix.nr }}"}
         run: |
-          mkdir b; F=$(cd tools/drei && python3 -c "import $SZENE as m; print('F',m.F)" | sed -n 's/^F //p')
-          python3 "tools/drei/$SZENE.py" "$TEIL" "$F" "$TEILE" b "$SA" "$GR" | grep BILD
+          mkdir b; set -o pipefail; python3 tools/drei/arbeiter.py holen b | grep -E "BILD|FERTIG"
       - uses: actions/upload-artifact@v4
-        with: {name: "b-${{ matrix.szene }}-${{ matrix.folge }}-${{ matrix.teil }}", path: b, retention-days: 2, compression-level: 0}
+        with: {name: "b-${{ matrix.nr }}", path: b, retention-days: 2, compression-level: 0, if-no-files-found: ignore}
   fertig:
-    needs: rechnen
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    needs: [plan, rechnen]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with: {filter: "blob:none", sparse-checkout: "tools/drei", fetch-depth: 1}
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - uses: actions/download-artifact@v4
-        with: {path: teile}
+        with: {path: b, pattern: "b-*", merge-multiple: true}
       - name: Zusammensetzen
-        env: {FOLGEN: "${{ inputs.folgen }}"}
         run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg fonts-inter libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libice6 libxkbcommon0 >/dev/null
-          pip install -q bpy==5.3.1 shapely numpy pillow; mkdir aus
-          for x in $FOLGEN; do s=${x%:*}; n=${x#*:}; mkdir "d-$s-$n"; cp teile/b-$s-$n-*/*.jpg "d-$s-$n/"
-            FOLGE=$n python3 tools/drei/zusammen.py "$s" "d-$s-$n" "aus/${s}_$n.mp4"; done
-          cd aus; git init -q; git config user.name ki-bot; git config user.email bot@users.noreply.github.com; git add .; git commit -qm "3D-Shorts $FOLGEN"
+          pip install -q bpy==5.3.1 shapely numpy pillow; mkdir -p aus b; python3 tools/drei/arbeiter.py rest b | grep -E "BILD|FEHLTE" || true
+          for x in $FOLGEN; do s=${x%:*}; n=${x#*:}; FOLGE=$n python3 tools/drei/zusammen.py "$s" "b/$s-$n" "aus/${s}_$n.mp4"; done
+          cd aus; git init -q; git config user.name ki-bot; git config user.email bot@users.noreply.github.com; git add .; git commit -qm "Lauf $GITHUB_RUN_ID: $FOLGEN"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/drei-fertig
+      - name: Marken wegraeumen
+        if: always()
+        run: |
+          r=$(git ls-remote origin "refs/drei/$LAUF/*" | cut -f2); [ -z "$r" ] || git push -q origin --delete $r

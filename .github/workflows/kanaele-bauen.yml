@@ -1,0 +1,59 @@
+name: Kanaele bauen
+run-name: "Kanaele ${{ inputs.kennung }}"
+# Jedes Video auf einem eigenen Rechner (gratis, weil das Projekt oeffentlich ist). Gleiche Programme wie tools/bauen60.py, am Spiel aendert sich nichts.
+# Starten und abholen: python3 tools/cloud.py kanal 47:pixelcut:2027-01-03:slot3 46:kingdom:2027-01-03:main      Spot It laeuft NICHT hier. Laedt nichts hoch, plant nichts ein.
+on:
+  workflow_dispatch:
+    inputs:
+      auftraege: {description: "NUMMER:KANAL:TAG:SLOT, mit Leerzeichen getrennt", required: true}
+      kennung: {description: "frei", default: "von Hand"}
+permissions: {contents: write}
+concurrency: {group: kanaele-bauen, cancel-in-progress: false}
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: {m: "${{ steps.p.outputs.m }}"}
+    steps:
+      - id: p
+        env: {A: "${{ inputs.auftraege }}"}
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json,os,re,sys
+          a=os.environ["A"].split()
+          if not a or len(a)>60 or len(set(a))!=len(a) or not all(re.fullmatch(r"\d{1,5}:(pixelcut|trackball|country|kingdom|bounce|marble|brainweather):\d{4}-\d\d-\d\d:(main|slot[234])",x) for x in a): sys.exit("Eingabe ungueltig")
+          print("m="+json.dumps(a))
+          P
+  bauen:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy: {fail-fast: false, max-parallel: 18, matrix: {auftrag: "${{ fromJSON(needs.plan.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {filter: "blob:none", sparse-checkout: "tools\ndata\nassets\nlog", fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Programme und Schriften
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg gcc libc6-dev fonts-inter fonts-noto-color-emoji libcairo2 libsndfile1 >/dev/null
+          sudo mkdir -p /usr/share/fonts/truetype/google-fonts; sudo cp assets/schriften/*.ttf /usr/share/fonts/truetype/google-fonts/
+          pip install -q numpy==2.5.3 opencv-python-headless==5.0.0.93 pillow==13.0.0 scipy==1.18.1 soundfile==0.14.0 cairocffi==1.7.1
+      - name: Video bauen
+        id: v
+        env: {A: "${{ matrix.auftrag }}"}
+        run: |
+          python3 tools/bauen60.py "$A" 2>&1 | tee bau.log; if grep -q "ACHTUNG alte Stimme" bau.log; then echo "Neuer Satz ohne neue Stimme, zuerst sprechen lassen"; exit 1; fi
+          mkdir -p aus/media aus/neu60; cp media/*.mp4 aus/media/; cp /tmp/neu60/*.json aus/neu60/; echo "n=${A//:/-}" >> "$GITHUB_OUTPUT"
+        shell: bash -eo pipefail {0}
+      - uses: actions/upload-artifact@v4
+        with: {name: "k-${{ steps.v.outputs.n }}", path: aus, retention-days: 2, compression-level: 0}
+  fertig:
+    needs: [plan, bauen]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: aus, pattern: "k-*", merge-multiple: true}
+      - run: |
+          cd aus; git init -q; git config user.name ki-bot; git config user.email bot@users.noreply.github.com; git add .; git commit -qm "Lauf $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/kanal-fertig

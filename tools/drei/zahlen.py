@@ -1,8 +1,10 @@
-"""Zahlenfeld: waehle 1-9, gehe so viele Schritte (hoch/runter/links/rechts) -> jeder steht auf 2,4,6,8. Ecken weg, 1 Schritt -> jeder steht auf 5."""
+"""Zahlenfeld: waehle 1-9, gehe so viele Schritte (hoch/runter/links/rechts) -> jeder steht auf 2,4,6,8. Ecken weg, 1 Schritt -> jeder steht auf 5.
+Neue Folge = neuer Eintrag in FOLGEN (Farben der 9 Wuerfel, Boden). Der Ablauf bleibt gleich, pruefen() beweist den Trick."""
 import sys,math,os,time,shutil; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import bpy; from kit import *; from steine import wuerfel,kugel
 FPS=30; D=17.0; F=int(D*FPS); T1,T2,T3,T4=2.9,9.4,11.3,13.7
-FA={1:(255,107,107),2:(90,160,255),3:(255,201,60),4:(155,110,255),5:(255,120,180),6:(78,205,196),7:(90,160,255),8:(255,150,70),9:(155,110,255)}
+FOLGEN={1:dict(farben=[(255,107,107),(90,160,255),(255,201,60),(155,110,255),(255,120,180),(78,205,196),(90,160,255),(255,150,70),(155,110,255)],boden=(40,44,110))}
+FOLGE=FOLGEN[int(os.environ.get('FOLGE','1'))]; FA=dict(zip(range(1,10),FOLGE['farben']))
 def pruefen():
     """Beweis: alle Wege von jeder Zahl"""
     def nb(c,er): x,y=c; return [(a,b) for a,b in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)) if (a,b) in er]
@@ -55,15 +57,21 @@ def bauen(smp,w,h):
             for k in (a,u): s.collection.objects.link(k); k.parent=e
             a.location=(.155*sx,.245,.965); au.append((a,u,.155*sx))
         W[n]=(e,au,x,y)
-    bo=bpy.data.meshes.new('b'); import bmesh; bm=bmesh.new(); bmesh.ops.create_grid(bm,size=16); bm.to_mesh(bo); bo.materials.append(mat('boden',(40,44,110),.9,0)); b=bpy.data.objects.new('b',bo); s.collection.objects.link(b)
+    bo=bpy.data.meshes.new('b'); import bmesh; bm=bmesh.new(); bmesh.ops.create_grid(bm,size=16); bm.to_mesh(bo); bo.materials.append(mat('boden',FOLGE['boden'],.9,0)); b=bpy.data.objects.new('b',bo); s.collection.objects.link(b)
     welt(s,(.82,.86,1),.55,(.02,.02,.08)); licht(s,(-3.4,2.8,6.4),(0,0,0),3.2,480,(1,.95,.88)); licht(s,(3.6,-3.2,4.8),(0,0,0),4,160,(.78,.84,1)); kamera(s,(0,-3.9,8.6),(0,.42,.3),86)
     def bild(p):
+        if isinstance(p,int): p=pose(p/FPS)
         for n,(e,au,x,y) in W.items():
             z,g,sq,gx,gy,li=p[n]; q=(2-sq)**.5; e.location=(x,y,z); e.scale=(max(g*q,.001),max(g*q,.001),max(g*sq,.001)); hid=g<.02
             for c in e.children: c.hide_render=hid
             for a,u,ax in au: a.scale=(1,li,.55); u.scale=(1,li,.6); u.location=(ax+gx,.245+gy*li,.965+.055)
     return s,bild
-FONT=sys.argv[1] if __name__=='__main__' else ''
+import glob
+FONT=sys.argv[1] if __name__=='__main__' else (glob.glob('/usr/share/fonts/**/Inter-Black.[ot]tf',recursive=True)+[''])[0]
+def gleiche():
+    """Bild -> erstes Bild mit genau gleicher Stellung; nur die ersten muessen gerechnet werden"""
+    e={}; return {f:e.setdefault(tuple(pose(f/FPS).items()),f) for f in range(F)}
+GLEICH=gleiche(); LISTE=sorted(set(GLEICH.values()))
 if __name__=='__main__':
     pruefen(); out=sys.argv[2]; w,h=map(int,sys.argv[3].split('x')); fr=[int(x) for x in sys.argv[4].split(',')] if len(sys.argv)>4 else range(F); P={f:tuple(pose(f/FPS).items()) for f in range(F)}; print('verschiedene Bilder',len(set(P.values())),'von',F,flush=True)
     s,bild=bauen(8,w,h); da={}
