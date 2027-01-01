@@ -380,3 +380,10 @@ Kernaussage: ein Hauptelement mit grosser Zahl, wenig Oberfläche, echte Namen s
 - 2027-01-01 21:55 RUNDEN DER 4-SHORTS-REGEL stehen neu in data/runden.json: bei jeder Änderung an einem Kanal dort eine Runde anhängen (was, seit, muster), nach Gzims Entscheid «ergebnis» setzen. Daraus kommen App, Android-Widget und die tägliche Screenshot-Erinnerung um 17:42.
 - 2027-01-01 22:02 (Ja von Gzim): Übersicht für App und Widget läuft neu jede Stunde (:25) statt alle 2 Stunden. Bei Quota-Fehlern der Uploads zuerst das wieder auf 2 Stunden stellen.
 - 2027-01-01 22:20 (Ja von Gzim 22:12): log/regeln.md aufgeräumt, von 43 auf 11 KB. Nur Überholtes entfernt, geltende Entscheide übernommen. Alte Fassung: log/archiv_regeln_bis_2027-01-01.md.
+
+## 01.01.2027, 22:36: vier Ideen aus dem Projekt ECC (Gzim: «nimm alles, aber zuerst testen»)
+Nichts installiert, nur Ideen übernommen und eigenen Code geschrieben.
+- tools/vorbild.py: Bekannte Schnitte in 5 künstlichen Videos alle richtig, an 49 echten Videos kein Schnitt von PySceneDetect verpasst, dazu Rundenwechsel gefunden, die PySceneDetect übersieht.
+- tools/testurteil.py: Streuung innerhalb einer Runde 5,1 Punkte (7 Runden, 70 Shorts). Nachgerechnet: Bei Kingdom (14 Shorts) treffen zufällige vier nur in 48 % der Fälle dasselbe Urteil wie alle 14, bei Pixel Cut 60 %, bei Spot It 100 %.
+- tools/endkontrolle.py: 49 von 49 fertigen Videos bestehen, 13 absichtliche Fehler alle erkannt. Läuft in probe_rein.py. Spot It unverändert.
+- tools/knopftest/: Bolt Isles 24 von 24. Quickadoo 24 von 25: «Today's puzzle» in der Fusszeile tut während der Übung nichts. Korrektur liegt im Zweig quickadoo-korrektur, noch nicht live.

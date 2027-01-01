@@ -3,6 +3,7 @@ Gilt vor Aufgaben-Texten, log/stats.md, log/ziel60.md und Kommentaren im Code. N
 
 ## 0. Vorrang
 - **4-SHORTS-REGEL (Gzim 01.01.2027), für jede Änderung und jede neue Idee:** vier Shorts, dann zählt der Schnitt «angesehen» aus dem Studio. Ab 60 % behalten, 56 bis unter 60 % weiter verbessern, unter 56 % wechseln. Shorts unter 300 Aufrufen zählen nicht mit, abgelesen wird frühestens 12 Stunden nach Erscheinen. Wechseln heisst: Gzim eine neue Idee vorschlagen, gebaut wird nach seinem Ja. Tests, die am 01.01. schon eingebaut waren, laufen zu Ende.
+- KLAR ODER KNAPP (Gzim 01.01.2027, 22:36): Ein Short schwankt auch ohne Änderung um rund 5 Punkte, der Schnitt aus vier um rund 2,6. Darum vor jedem Vorschlag `python3 tools/testurteil.py` (Anleitung in der Datei). Liegt der Schnitt aus vier näher als rund 3,3 Punkte an 56 oder 60, heisst das «knapp»: Gzim bis zu vier weitere Shorts derselben Art vorschlagen, ab 8 gilt die Regel oben wie bisher. Entscheiden tut Gzim. Pro Runde nur EINE Änderung, sonst weiss man nicht, was gewirkt hat.
 - Jede Änderung als Runde in data/runden.json eintragen (was, seit, muster; «ergebnis» erst nach Gzims Entscheid). Studio-Werte in data/studio_werte.csv anhängen. Daraus lesen App, Widget und die Screenshot-Erinnerung (Projekt-Doc claude/ueberblick-app.md).
 - KANAL FÜR KANAL MIT GZIM (26.12.): Kein Lauf ändert, baut oder plant von sich aus etwas, ausser Spot It durch die Aufgabe 21:37. Alles andere nur im Chat nach seinem Ja. Fehlende Shorts auf den anderen Kanälen sind kein Fehler.
 - SPOT IT WIRD NICHT ANGEFASST: keine Tests, keine Änderung an Format, Stil, Länge, Zeiten und Anzahl (4 pro Tag), ausser Gzim sagt dort ausdrücklich Ja.
@@ -53,12 +54,14 @@ MELDEN, wenn: ein Video nicht erschienen ist, ein Upload-Limit oder eine Sperre 
   - Bolt Isles: plant nur der Chat, der daran arbeitet, nach Ja von Gzim. Andere Läufe fassen Einträge mit channel «boltisles» nicht an.
 - STARTBILD-TEST (31.12.) auf Kingdom, Bounce und What's Missing: neue Folge = neuer Eintrag in LOOK in tools/startbild.py. Spiel, Takt und Länge bleiben gleich. Fällt «angesehen» um mehr als 5 Punkte, zurück zum alten Look.
 - QUALITÄT für alle Formate: räumlich und beleuchtet, grosse Schrift (Titelzeile ab 100 px), am Handy lesbar, untere 20 % frei, kein Vorspiel, harter Schnitt rund 1,3 s nach dem Ergebnis, Spannung bis kurz vor Schluss, eigener Klang. Benachbarte Shorts nie in der gleichen Farbwelt.
+- VORBILDER MESSEN (01.01.2027): `tools/vorbild.py` misst Bildwechsel, Bewegung, Helligkeit, Kontrast und Farbkraft. Nur eigene Videos oder Dateien von Gzim, nichts herunterladen. Ein «deutlicher» Unterschied ist eine Idee für einen Test, kein Beweis.
 - NEUE FORMATE: log/regie.md lesen, mit tools/pruefbogen.py prüfen. Eigene Motive, keine Marken, nichts kopieren.
 - SPOT-IT-TITEL (27.12.): Sind weniger als 60 Titel in den letzten 14 Tagen unbenutzt oder findet die Prüfung Doppel, holt der Lauf selbst neue bei Gemini: Auftrag nach ki/auftraege/020_titel_spotit.json (alle vorhandenen Titel mitgeben), Workflow gemini-team.yml, Ergebnis im Zweig ki-status. Jeden Titel prüfen (ehrlich, keine falschen Zahlen, nicht zu ähnlich), gute hinten an Liste T in tools/spotit.py hängen, in log/changes.md notieren, im nächsten Bericht nennen.
 - QUERVERWEISE bleiben aus (data/querverweise.json).
 - QUICKADOO: Ein Kanal bekommt sein Spiel auf quickadoo.com erst, wenn mindestens 2 Shorts rund 60 % erreichen und das Format danach etwa eine Woche hält, und nach Ja von Gzim. Erst dann Hinweis in den Shorts.
 
 ## 5. Hochladen
+- ENDKONTROLLE (01.01.2027): Vor jedem Einreihen ausser Spot It `python3 tools/endkontrolle.py <Liste>`; in probe_rein.py läuft sie von selbst. Nein heisst: nicht einreihen, Video verbessern, höchstens drei Versuche, dann Gzim fragen. Die Grenzen nie lockern, damit ein Video durchkommt. Neue Formate prüft zusätzlich jemand, der sie nicht gebaut hat (log/regie.md 4.6).
 - HAUPTWEG für alle Kanäle: Warteschlange in Google Drive, `python3 tools/warteschlange.py rein <Datei>` (weitere Befehle: zeigen, verschieben, titel, weg, fegen). Mindestens 90 Minuten Vorlauf, höchstens 11 Videos pro Aufruf, wiederholen bis «alles in der Warteschlange» kommt. Das Google-Programm lädt jede Stunde (rund :54) hoch.
 - Bauen: Spot It mit produce.py. Die anderen mit tools/bauen60.py (oder teamfiguren.make), dann `POSTIZ_LISTE=/tmp/leer.json python3 tools/probe_rein.py /tmp/neu60/*.json` (leer.json = {"output":{"posts":[]}}). Danach state.json-Zähler (team_<Kanal>) erhöhen, log/changes.md nachführen, pushen. mp4 nie nach main committen.
 - RESERVE: Fehlt ein Video 12 Stunden vor dem Termin auf YouTube, mit `python3 tools/lager.py put <Liste>` ins GitHub-Lager legen und yt-upload.yml für den Tag starten. Knapper Termin: tools/google_upload.py (liste → lager/google.json committen und pushen → senden). Alle Wege erkennen gleichen Titel + Termin als «schon da».
@@ -75,6 +78,7 @@ MELDEN, wenn: ein Video nicht erschienen ist, ein Upload-Limit oder eine Sperre 
 Bewirbt nur noch Bolt Isles (28.12.). Andere Läufe planen, ändern und löschen in Nimply nichts. Leere Termine sind kein Fehler.
 
 ## 9. Webseiten und Schlüssel
+- KNOPFTEST (01.01.2027): Vor jeder neuen Fassung von quickadoo.com oder boltisles.com `tools/knopftest/` in einer lokalen Kopie laufen lassen. Neuer Knopf = neue Zeile im Test.
 - pickasim.tech steht in der Google-App (Projekt pickasim-517509) als Startseite, Datenschutz und AGB und muss erreichbar bleiben (GitHub Pages, Quelle website/). Nicht löschen oder umleiten, nichts Neues darauf bauen. Sie läuft am 12.12.2027 ab, die Umstellung ist als Erinnerung für den 08.11.2027 geplant.
 - Nach dem 11.01.2027: den Satz über den eigenen Server aus website/privacy.html entfernen und Gzim bitten, den DNS-Eintrag «postiz» zu löschen.
 - quickadoo.com ist die Hauptdomain. Dort steht nur «Gzim A.», nie der volle Name.
