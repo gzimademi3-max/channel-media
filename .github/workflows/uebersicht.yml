@@ -2,7 +2,7 @@ name: Uebersicht fuer die App
 on:
   schedule: [{cron: "25 */2 * * *"}]
   workflow_dispatch: {}
-  push: {branches: [main], paths: [tools/uebersicht.py, tools/uebersicht_bilder.py, .github/workflows/uebersicht.yml]}
+  push: {branches: [main], paths: [tools/uebersicht.py, tools/uebersicht_bilder.py, data/studio_werte.csv, .github/workflows/uebersicht.yml]}
 permissions: {contents: write}
 concurrency: {group: uebersicht, cancel-in-progress: false}
 jobs:
@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with: {ref: main, filter: "blob:none", sparse-checkout: "tools\nlager", fetch-depth: 1}
+        with: {ref: main, filter: "blob:none", sparse-checkout: "tools\nlager\ndata", fetch-depth: 1}
       - name: Zahlen holen
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
