@@ -24,6 +24,7 @@ jobs:
           mkdir -p z
           if git fetch -q --depth 1 origin uebersicht; then git show FETCH_HEAD:uebersicht.json > alt.json || rm -f alt.json; git show FETCH_HEAD:bilder.json > altb.json 2>/dev/null || rm -f altb.json; fi
           if [ ! -s alt.json ]; then rm -f alt.json; git fetch -q --depth 1 origin yt-status; for f in $(git ls-tree --name-only FETCH_HEAD zahlen/); do git show FETCH_HEAD:$f > z/$(basename $f); done; fi
+          git fetch -q --depth 1 origin yt-status && git show "FETCH_HEAD:$(git ls-tree --name-only FETCH_HEAD zahlen/ | tail -1)" > zahlen_neu.json || rm -f zahlen_neu.json
           python3 tools/uebersicht.py alt.json neu.json z
           pip install -q pillow && python3 tools/uebersicht_bilder.py neu.json altb.json neub.json || cp altb.json neub.json || echo "{}" > neub.json
       - name: Ablegen

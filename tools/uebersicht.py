@@ -19,8 +19,16 @@ if not H: sys.exit("keine Anmeldung")
 AN = {}                                                                                            # «angesehen» aus dem Studio, neuester Wert je Short
 try:
     for z in csv.DictReader(open(os.path.join(Y.ROOT, "data/studio_werte.csv"))):
-        if z["angesehen"] and z["gelesen"] >= AN.get(z["id"], ["", ""])[1]: AN[z["id"]] = [float(z["angesehen"]), z["gelesen"]]
+        if z["angesehen"] and z["gelesen"] >= AN.get(z["id"], ["", ""])[1]: AN[z["id"]] = [float(z["angesehen"]), z["gelesen"], float(z.get("wiedergabe") or 0)]
 except OSError as e: print(e)
+WG = {}                                                                                            # Wiedergabe in %, automatisch von YouTube (rund 3 Tage Verzug)
+try:
+    for c in json.load(open("zahlen_neu.json"))["kanaele"].values():
+        for v in c.get("videos", []):
+            a = v.get("analyse") or {}
+            if a.get("engagedViews", 0) >= 50: WG[v["id"]] = round(a["averageViewPercentage"], 1)
+except (OSError, ValueError, KeyError) as e: print("Wiedergabe:", e)
+WG.update({i: a[2] for i, a in AN.items() if a[2]})
 jetzt = dt.datetime.now(dt.timezone.utc); tag = (jetzt + dt.timedelta(hours=1)).date().isoformat(); C = {}
 for c in Y.call(Y.API + "channels?part=snippet,statistics,contentDetails&maxResults=50&id=" + ",".join(K.values()), head=H)["items"]:
     k = next(a for a, b in K.items() if b == c["id"]); s = c["statistics"]; x = []
@@ -28,7 +36,7 @@ for c in Y.call(Y.API + "channels?part=snippet,statistics,contentDetails&maxResu
     except Y.Fehler as e: print(k, e)
     x = [v for v in x if v["status"]["privacyStatus"] == "public" and v["contentDetails"].get("duration", "P0D") != "P0D"]
     C[k] = dict(name=c["snippet"]["title"], alias=c["snippet"].get("customUrl", ""), bild=c["snippet"]["thumbnails"]["default"]["url"], abos=int(s.get("subscriberCount", 0)), aufrufe=int(s["viewCount"]),
-                videos=[dict(id=v["id"], titel=v["snippet"]["title"], sek=sek(v["contentDetails"]["duration"]), am=v["snippet"]["publishedAt"], aufrufe=int(v["statistics"].get("viewCount", 0)), likes=int(v["statistics"].get("likeCount", 0)), kommentare=int(v["statistics"].get("commentCount", 0)), **(dict(an=AN[v["id"]][0], anam=AN[v["id"]][1][:10]) if v["id"] in AN else {})) for v in x])
+                videos=[dict(id=v["id"], titel=v["snippet"]["title"], sek=sek(v["contentDetails"]["duration"]), am=v["snippet"]["publishedAt"], aufrufe=int(v["statistics"].get("viewCount", 0)), likes=int(v["statistics"].get("likeCount", 0)), kommentare=int(v["statistics"].get("commentCount", 0)), **(dict(an=AN[v["id"]][0], anam=AN[v["id"]][1][:10]) if v["id"] in AN else {}), **(dict(wg=WG[v["id"]]) if v["id"] in WG else {})) for v in x])
     V.setdefault(k, {})[tag] = [C[k]["aufrufe"], C[k]["abos"]]
 for k in V: V[k] = dict(sorted(V[k].items())[-60:])
 json.dump(dict(stand=jetzt.isoformat()[:16] + "Z", kanaele=C, verlauf=V), open(neu, "w"), ensure_ascii=False, separators=(",", ":")); print({k: (c["abos"], c["aufrufe"], len(c["videos"])) for k, c in C.items()}, os.path.getsize(neu))
