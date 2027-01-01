@@ -52,7 +52,7 @@ for k in C:
     rs = RUN.get(k) or []
     if not rs: continue
     r = rs[-1]; x = runde(k, r); vor = next((y["m"] for y in (runde(k, q) for q in reversed(rs[:-1])) if y["m"]), ALT.get(k)); t = sorted([v["am"] for v in x["vs"]] + x["pl"])
-    HA.append(dict(k=k, name=NAME[k], was=r["was"], p=x["m"] or vor, neu=bool(x["m"]), n=len(x["vs"]), pl=len(x["pl"]), steht=bool(r.get("ergebnis")), vierter=t[3] if len(t) > 3 else None, url="https://studio.youtube.com/channel/" + K[k] + "/videos/short"))
+    HA.append(dict(k=k, name=NAME[k], abos=C[k]["abos"], was=r["was"], p=x["m"] or vor, neu=bool(x["m"]), n=len(x["vs"]), pl=len(x["pl"]), steht=bool(r.get("ergebnis")), vierter=t[3] if len(t) > 3 else None, url="https://studio.youtube.com/channel/" + K[k] + "/videos/short"))
     if not r.get("ergebnis"): SC += [dict(k=k, name=NAME[k], id=v["id"], titel=v["titel"], am=v["am"], aufrufe=v["aufrufe"]) for v in x["vs"][:4] if not v.get("an")]
 json.dump(dict(stand=iso, kanaele=HA, screenshots=sorted(SC, key=lambda s: s["am"])), open("handy.json", "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(dict(runden=RUN, stand=jetzt.isoformat()[:16] + "Z", kanaele=C, verlauf=V), open(neu, "w"), ensure_ascii=False, separators=(",", ":")); print({k: (c["abos"], c["aufrufe"], len(c["videos"])) for k, c in C.items()}, os.path.getsize(neu))
