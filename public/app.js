@@ -112,6 +112,9 @@ let armed=0;$('wipe').onclick=()=>{const b=$('wipe');if(!armed){armed=1;b.textCo
 function route(){const v=['play','privacy'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
   stop();G=null;for(const x of ['home','play','privacy'])$(x).hidden=x!==v;document.body.style.setProperty('--v',v);
   scrollTo(0,0);wallet();if(v==='play')open();if(v==='home'){$('demoSay').textContent='Warm up: find the odd one';demo()}}
-addEventListener('hashchange',route);document.addEventListener('visibilitychange',()=>{if(!document.hidden){wallet();if(G&&!G.free&&G.n!==today()&&!G.s.start)open()}});
+addEventListener('hashchange',route);
+// a link to the page we are already on fires no hashchange (e.g. "Today's puzzle" during practice)
+document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(l&&l.hash===location.hash)route()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){wallet();if(G&&!G.free&&G.n!==today()&&!G.s.start)open()}});
 route();
 }
