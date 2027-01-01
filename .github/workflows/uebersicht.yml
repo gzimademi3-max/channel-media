@@ -1,0 +1,31 @@
+name: Uebersicht fuer die App
+on:
+  schedule: [{cron: "25 */2 * * *"}]
+  workflow_dispatch: {}
+  push: {branches: [main], paths: [tools/uebersicht.py, .github/workflows/uebersicht.yml]}
+permissions: {contents: write}
+concurrency: {group: uebersicht, cancel-in-progress: false}
+jobs:
+  zahlen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, filter: "blob:none", sparse-checkout: "tools\nlager", fetch-depth: 1}
+      - name: Zahlen holen
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKEN_SPOTIT: ${{ secrets.YT_TOKEN_SPOTIT }}
+          YT_TOKEN_TRACKBALL: ${{ secrets.YT_TOKEN_TRACKBALL }}
+          YT_TOKEN_PIXELCUT: ${{ secrets.YT_TOKEN_PIXELCUT }}
+          YT_TOKEN_KINGDOM: ${{ secrets.YT_TOKEN_KINGDOM }}
+        run: |
+          mkdir -p z
+          if git fetch -q --depth 1 origin uebersicht; then git show FETCH_HEAD:uebersicht.json > alt.json || rm -f alt.json; fi
+          if [ ! -s alt.json ]; then rm -f alt.json; git fetch -q --depth 1 origin yt-status; for f in $(git ls-tree --name-only FETCH_HEAD zahlen/); do git show FETCH_HEAD:$f > z/$(basename $f); done; fi
+          python3 tools/uebersicht.py alt.json neu.json z
+      - name: Ablegen
+        run: |
+          git config user.name upload-bot; git config user.email bot@users.noreply.github.com
+          cp neu.json /tmp/u.json; git worktree add -q --detach st; cd st; git checkout -q --orphan uebersicht; git rm -rfq . ; cp /tmp/u.json uebersicht.json; git add uebersicht.json; git commit -qm "Stand $(date -u +%FT%H:%M)"; git push -qf origin HEAD:refs/heads/uebersicht
