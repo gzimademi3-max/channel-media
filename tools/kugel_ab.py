@@ -7,8 +7,13 @@ from kugel_folgen import NB, SHOW, MOVE, GUESS, SP, RAD, REV, X0, X1, Y0, Y1, Wt
 from glowkit import W, H, FPS, C
 
 
+KURZ = {29}                                                                         # Test 01.01.2027 (Ja von Gzim 13:37): rund 21 statt 25 s. Bewegung (MOVE) und Tempo unveraendert, nur Wartezeiten kuerzer. Nicht ausweiten ohne Ja
+def zeiten(n): return ((.7, .55, .55), (1.2, 1.2, 1.4), (.65, .65, 1.0), 1.0) if n in KURZ else (SHOW, GUESS, REV, RK.END)
+
+
 class Video:
     def __init__(self, n, ep=None):
+        SHOW, GUESS, REV, END = zeiten(n); self.GUESS = GUESS; self.kurz = n in KURZ
         self.n = n; self.ab = True; rg = random.Random(7300 + n); top, bot, self.cc, _, self.ac = PAL[K.farbe(n, len(PAL))]; bg = K.background(top, bot, .5); cv2.rectangle(bg, (X0 - 12, Y0 - 12), (X1 + 12, Y1 + 12), K.ints(self.ac), 8, cv2.LINE_AA); K.panel(bg, X0 - 8, Y0 - 8, X1 + 8, Y1 + 8, 6, .45); self.bg = bg; t = 0.0; self.R = []
         self.nor = K.sphere(np.full((160, 160, 3), (205, 212, 235), np.uint8), 160); self.hot = K.sphere(np.full((160, 160, 3), (255, 50, 60), np.uint8), 160)
         for ri in range(3):
@@ -23,7 +28,7 @@ class Video:
             w = max((i for i in range(nb) if i != z), key=lambda i: int((np.diff((d[:, i] < 2.6 * r).astype(int)) == 1).sum()) + min(ruh[i], 400) / 200)      # die Kugel, mit der man das Ziel am ehesten verwechselt
             num = {i: 1 + (X[-1, i, 0] > X[-1, z + w - i, 0]) for i in (z, w)}
             s = t; m = s + SHOW[ri]; g = m + MOVE[ri]; tr = g + GUESS[ri]; en = tr + REV[ri]; self.R.append(dict(start=s, move=m, ask=g, tr=tr, end=en, X=X, z=z, num=num, hit=hit, r=r, nb=nb, w=w)); t = en
-        self.dur = round((t + RK.END) * FPS) / FPS; q = [r["X"][-1, r["z"]] for r in self.R]; self.cf = [RK.Confetti(n + i, [r["tr"] + .03], self.ac, *q[i]) for i, r in enumerate(self.R)]
+        self.dur = round((t + END) * FPS) / FPS; q = [r["X"][-1, r["z"]] for r in self.R]; self.cf = [RK.Confetti(n + i, [r["tr"] + .03], self.ac, *q[i]) for i, r in enumerate(self.R)]
 
     def frame(self, t):
         f = self.bg.copy(); ri = next((i for i, r in enumerate(self.R) if t < r["end"]), 2); r = self.R[ri]; u = t - r["start"]; k = min(len(r["X"]) - 1, max(0, int(round((t - r["move"]) * FPS)))); X = r["X"][k]; sc = r["r"] / 80; done = t >= r["tr"]; z = r["z"]; last = t >= self.R[-1]["end"]
@@ -39,7 +44,7 @@ class Video:
         self.cf[ri].draw(f, t); RK.dots(f, ri, self.ac)
         if last: RK.endcard(f, C.ease_out((t - self.R[-1]["end"]) / .3), self.ac)
         elif done: RK.answer(f, f"BALL {' AB'[r['num'][z]]}!", "Did you keep up?", C.ease_out((t - r["tr"]) / .22))
-        elif t >= r["ask"]: K.put(f, "A OR B?", 150, Wt, 228, 9, 1, 1 + .03 * math.sin(t * 11)); RK.timer(f, r["tr"] - t, GUESS[ri], self.ac)
+        elif t >= r["ask"]: K.put(f, "A OR B?", 150, Wt, 228, 9, 1, 1 + .03 * math.sin(t * 11)); RK.timer(f, r["tr"] - t, self.GUESS[ri], self.ac)
         else: K.put(f, "FOLLOW THIS BALL" if t < r["move"] + .5 else "DON'T LOSE IT!", 112, Wt, 228, 8); K.put(f, ["LEVEL 1", "LEVEL 2: FASTER", "LEVEL 3: INSANE"][ri], 86, [Y, Y, (255, 110, 110)][ri], 350, 7)
         return f
 
