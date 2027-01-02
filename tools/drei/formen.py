@@ -25,7 +25,23 @@ def knopf(k,r,m,d):
     q=unary_union([Point(0,0).buffer(m,quad_segs=12)]+[Point(d*math.sin(math.tau*i/k),d*math.cos(math.tau*i/k)).buffer(r,quad_segs=12) for i in range(k)]).buffer(-.03,quad_segs=8).buffer(.06,quad_segs=8).buffer(-.03,quad_segs=8).simplify(.002); return list(q.exterior.coords)[:-1]
 def kreuz(a,b): return [(b,a),(b,b),(a,b),(a,-b),(b,-b),(b,-a),(-b,-a),(-b,-b),(-a,-b),(-a,b),(-b,b),(-b,a)]
 def tropfen(r): return [(r*math.sin(a),-.07+r*math.cos(a)) for a in [math.radians(50+260*i/40) for i in range(41)]]+[(0,-.07+r*1.62)]
+def mehr():
+    """Themen-Figuren (02.01.2027), eigene einfache Umrisse: Himmel, Tiere, Essen, Maerchen"""
+    from shapely.geometry import Point,Polygon,box; from shapely.ops import unary_union as U; from shapely import affinity as A
+    K=lambda x,y,r: Point(x,y).buffer(r,quad_segs=14); E_=lambda x,y,a,b,w=0: A.rotate(A.scale(K(x,y,1),a,b),w,origin=(x,y)); V=lambda *q: Polygon(q)
+    def g(q,r=.05): q=q.buffer(-r,quad_segs=8).buffer(2*r,quad_segs=8).buffer(-r,quad_segs=8).simplify(.002); return list(q.exterior.coords)[:-1]
+    sp=lambda q: U([q,A.scale(q,-1,1,origin=(0,0))])                  # links und rechts gleich
+    return dict(
+     mond=g(K(0,0,.47).difference(K(.40,.20,.32)),.04), wolke=g(U([K(-.27,-.08,.19),K(-.05,.07,.28),K(.25,-.05,.22),box(-.27,-.27,.25,.0)]),.03), sonne=g(Polygon(poly(10,.51,0,.39)),.025), regen=g(U([K(0,-.10,.34),V((-.27,.10),(.27,.10),(0,.50))]),.04),
+     katze=g(U([E_(0,-.06,.44,.36),sp(V((.09,.22),(.40,.50),(.42,.0)))]),.035), fisch=g(U([E_(-.09,0,.38,.29),V((.14,0),(.50,.30),(.43,0),(.50,-.30))]),.035), falter=g(U([sp(U([K(.25,.17,.24),K(.20,-.21,.19)])),box(-.14,-.2,.14,.2)]),.03), frosch=g(U([E_(0,-.08,.46,.33),sp(K(.24,.20,.17))]),.03),
+     hase=g(U([K(0,-.15,.34),sp(E_(.16,.26,.105,.27,-8))]),.03), baer=g(U([K(0,-.05,.40),sp(K(.31,.29,.16))]),.03),
+     zitrone=g(U([E_(0,0,.42,.32),sp(K(.43,0,.09))]),.03), eis=g(U([K(0,.14,.34),V((-.31,.08),(.31,.08),(0,-.54))]),.04), karotte=g(U([V((-.33,.04),(.33,.04),(.06,-.54),(-.06,-.54)),E_(0,.05,.34,.17),E_(0,.36,.085,.17),sp(E_(.16,.31,.085,.17,-38))]),.02), keks=g(U([K(0,0,.38)]+[K(.37*math.sin(math.tau*i/9),.37*math.cos(math.tau*i/9),.10) for i in range(9)]),.02),
+     birne=g(U([K(0,-.16,.35),K(0,.20,.21),V((-.33,-.05),(.33,-.05),(.20,.25),(-.20,.25)),box(-.08,.3,.08,.52)]),.022), apfel=g(U([sp(U([K(.17,-.02,.30),K(.13,-.17,.28)])),box(-.075,.15,.075,.44),E_(.16,.41,.17,.095,28)]),.02),
+     haus=g(U([box(-.33,-.44,.33,.08),V((-.47,.05),(.47,.05),(0,.50)),box(.19,.15,.31,.42)]),.02), baum=g(U([V((-.45,-.26),(.45,-.26),(0,.24)),V((-.35,.02),(.35,.02),(0,.53)),box(-.10,-.48,.10,-.2)]),.03), rakete=g(U([E_(0,.04,.25,.48),sp(V((.15,-.05),(.42,-.44),(.10,-.34))),box(-.13,-.47,.13,-.2)]),.025), diamant=g(V((-.27,.36),(.27,.36),(.48,.10),(0,-.48),(-.48,.10)),.035),
+     krone=g(U([V((-.38,-.38),(.38,-.38),(.46,.22),(.38,.26),(.20,.10),(.06,.40),(-.06,.40),(-.20,.10),(-.38,.26),(-.46,.22)),K(0,.38,.10),sp(K(.42,.24,.095))]),.02))
 def formen():
+    return {**mehr(),**formen0()}
+def formen0():
     return dict(blume=knopf(6,.17,.30,.28),klee=knopf(4,.235,.2,.235),kreuz=rund(kreuz(.43,.20),.09),raute=rund([(0,.52),(.42,0),(0,-.52),(-.42,0)],.12),fuenf=rund(poly(5,.47),.11),acht=rund(poly(8,.45,math.pi/8),.07),tropfen=rund(tropfen(.35),.05),oval=[(.45*math.sin(math.tau*i/48),.33*math.cos(math.tau*i/48)) for i in range(48)],kreis=poly(48,.40),quadrat=rund(poly(4,.54,math.pi/4),.12),dreieck=rund([(x,y-.06) for x,y in poly(3,.56)],.16),stern=rund(poly(5,.52,0,.27),.07),herz=herz(.47),sechs=rund(poly(6,.45,math.pi/6),.10))
 def kurve(n,ss,tiefe,bev,m):
     c=bpy.data.curves.new(n,'CURVE'); c.dimensions='2D'; c.fill_mode='BOTH'; c.extrude=tiefe; c.bevel_depth=bev; c.bevel_resolution=4
@@ -37,9 +53,14 @@ R_,Y_,B_,P_,T_,V_,O_,G_=(255,107,107),(255,201,60),(90,160,255),(255,120,180),(7
 FOLGEN={1:dict(formen=[('kreis',R_),('stern',Y_),('quadrat',B_),('herz',P_),('dreieck',T_),('sechs',V_)],brett=(250,240,222),tisch=(112,92,214)),
  2:dict(formen=[('blume',P_),('raute',B_),('kreis',G_),('kreuz',V_),('fuenf',R_),('stern',Y_)],brett=(246,250,255),tisch=(20,150,150)),
  3:dict(formen=[('acht',B_),('klee',G_),('dreieck',O_),('tropfen',T_),('quadrat',V_),('herz',(255,70,110))],brett=(255,246,214),tisch=(250,150,60)),
- 4:dict(formen=[('stern',O_),('oval',P_),('sechs',T_),('blume',R_),('raute',V_),('klee',G_)],brett=(255,238,244),tisch=(50,110,225))}
+ 4:dict(formen=[('stern',O_),('oval',P_),('sechs',T_),('blume',R_),('raute',V_),('klee',G_)],brett=(255,238,244),tisch=(50,110,225)),
+ # ab 5 mit Thema. platz = Loch je Form (0 oben links, 1 oben rechts ... 5 unten rechts), damit die grosse nicht immer am gleichen Ort sitzt
+ 5:dict(formen=[('sonne',(255,178,40)),('wolke',(150,205,255)),('regen',B_),('stern',O_),('kreis',T_),('mond',(255,232,130))],brett=(232,238,255),tisch=(44,48,128),platz=(0,1,3,4,5,2)),
+ 6:dict(formen=[('katze',O_),('fisch',B_),('falter',V_),('frosch',G_),('hase',(255,160,200)),('baer',(188,122,78))],brett=(255,247,226),tisch=(60,165,100),platz=(4,5,2,3,0,1)),
+ 7:dict(formen=[('zitrone',Y_),('eis',P_),('karotte',O_),('keks',(205,150,95)),('birne',(165,210,70)),('apfel',(240,62,70))],brett=(240,255,246),tisch=(238,92,120),platz=(1,0,2,5,4,3)),
+ 8:dict(formen=[('haus',O_),('baum',G_),('herz',P_),('rakete',R_),('diamant',(80,200,240)),('krone',(255,196,40))],brett=(250,240,255),tisch=(120,64,190),platz=(5,2,3,0,1,4))}
 FOLGE=FOLGEN[int(os.environ.get('FOLGE','1'))]; ORD=[n for n,_ in FOLGE['formen']]; FA=dict(FOLGE['formen']); GROSS=ORD[5]
-OG=[(-.62,1.22),(.62,1.22),(-.62,0),(.62,0),(-.62,-1.22),(.62,-1.22)]
+OG=[(-.62,1.22),(.62,1.22),(-.62,0),(.62,0),(-.62,-1.22),(.62,-1.22)]; OG=[OG[i] for i in FOLGE.get('platz',range(6))]
 LAND=[.35,.95,1.55,2.15,2.75,3.45]; AUF=6.35
 def bauen(smp=8,w=540,h=960):
     s=neu(w,h,smp); s.render.fps=FPS; FO=formen(); W={}
@@ -54,9 +75,9 @@ def bauen(smp=8,w=540,h=960):
         me=bpy.data.meshes.new('k'); bm=bmesh.new(); bmesh.ops.create_cube(bm,size=1); bm.to_mesh(me); me.materials.append(dk); o=bpy.data.objects.new('k',me); s.collection.objects.link(o); o.scale=(1.2,3.62,.03); o.location=(sx*.6,0,-.262); KL.append(o)
     for n,(ox,oy) in zip(ORD,OG):
         g=1.24 if n==GROSS else 1.0; e=bpy.data.objects.new(n,None); s.collection.objects.link(e); k=kurve(n,[innen(FO[n],-.045)],.20,.045,mat(n,FA[n])); s.collection.objects.link(k); k.parent=e; au=[]
-        klein=n in('dreieck','stern','kreuz','tropfen','raute'); ey={'dreieck':-.04,'tropfen':-.06}.get(n,.02); ab=.125 if klein else .15; gr=.78 if klein else .95
+        klein=n in('dreieck','stern','kreuz','tropfen','raute','mond','regen','hase','karotte','birne','baum','rakete','haus','falter'); ey={'dreieck':-.04,'tropfen':-.06,'wolke':.0,'regen':-.09,'katze':-.05,'frosch':.02,'hase':-.12,'baer':-.02,'eis':.10,'karotte':.0,'birne':-.10,'apfel':-.02,'haus':-.10,'baum':-.10,'diamant':.10,'krone':-.14,'rakete':.08}.get(n,.02); ex={'mond':-.13,'fisch':-.12,'wolke':-.02}.get(n,0); ab=.125 if klein else .15; gr=.78 if klein else .95
         for sx in (-1,1):
-            q=bpy.data.objects.new('a',auge); s.collection.objects.link(q); q.parent=e; q.location=(sx*ab,ey,.235); q.scale=(gr,gr,.5*gr); u=bpy.data.objects.new('u',pup); s.collection.objects.link(u); u.parent=e; z=bpy.data.objects.new('g',gl); s.collection.objects.link(z); z.parent=e; u.scale=(gr,gr,.55*gr); au.append((q,u,z,sx*ab,ey,gr))
+            q=bpy.data.objects.new('a',auge); s.collection.objects.link(q); q.parent=e; q.location=(sx*ab+ex,ey,.235); q.scale=(gr,gr,.5*gr); u=bpy.data.objects.new('u',pup); s.collection.objects.link(u); u.parent=e; z=bpy.data.objects.new('g',gl); s.collection.objects.link(z); z.parent=e; u.scale=(gr,gr,.55*gr); au.append((q,u,z,sx*ab+ex,ey,gr))
         W[n]=(e,au,ox,oy,g)
     welt(s,(.82,.86,1),.55,(.006,.004,.02)); licht(s,(-3.4,2.8,6),(0,0,0),3.2,460,(1,.95,.88)); licht(s,(3.6,-3.2,4.5),(0,0,0),4,150,(.78,.84,1))
     cam=kamera(s,(0,-4.3,7.6),(0,.12,.12),86)
