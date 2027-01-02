@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zahlen aller freigegebenen Kanaele holen (nur lesen): Aufrufe, Dauer, neue Abos und Zuschauerbindung pro Video. Laeuft in GitHub Actions. Ausgabe: JSON in ORDNER."""
 import datetime as dt, json, os, sys, urllib.parse
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ytapi as Y
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ytapi as Y, voll
 out = sys.argv[1]; tage = int(sys.argv[2]) if len(sys.argv) > 2 else 14; heute = dt.datetime.now(dt.timezone.utc); D = dict(stand=heute.isoformat()[:16], kanaele={}); os.makedirs(out, exist_ok=True)
 def ana(H, **q): return Y.call("https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode(dict(ids="channel==MINE", startDate="2026-12-01", endDate=heute.date().isoformat(), **q)), head=H)
 for ch in Y.KAN:
@@ -24,4 +24,4 @@ for ch in Y.KAN:
             try: r = ana(H, **q); n = [h["name"] for h in r["columnHeaders"]]; K[nm] = [dict(zip(n, z)) for z in r.get("rows", [])]
             except Exception as x: K[nm + "_fehler"] = str(x)[:200]
     K["fehler"] = fehler; print(ch, "Abos", K["abos"], "| Videos", len(V), "| mit Analyse", len(A), "| mit Kurve", sum(bool(e.get("bindung")) for e in K["videos"]), "|", fehler or "ok")
-json.dump(D, open(os.path.join(out, heute.date().isoformat() + ".json"), "w"), ensure_ascii=False, separators=(",", ":"))
+voll.ablegen(D, out, heute.date().isoformat())                # oeffentlich nur, was jeder sieht; der Rest verschluesselt

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Regelkreis Shorts (Nutzer 20.12.2026: Shorts optimieren, mehr Aufrufe und Abos). Zahlen: git fetch -q origin yt-status; git show FETCH_HEAD:zahlen/<Tag>.json > /tmp/z.json; python3 tools/auswertung.py /tmp/z.json [ab-Zeit UTC]
+"""Regelkreis Shorts (Nutzer 20.12.2026: Shorts optimieren, mehr Aufrufe und Abos). Zahlen: ki-team anbinden, python3 tools/voll.py holen; python3 tools/auswertung.py /tmp/kanal-daten/zahlen_voll/<Tag>.json [ab-Zeit UTC]
 Ohne ab-Zeit: neuer Stil (ab 19.12. 14:30 UTC) gegen frueher. Gezaehlt werden Shorts mit >= 80 ausgewerteten Aufrufen.
   Start     engagedViews/views: wer nicht sofort weiterwischt   -> Ziel >= 45 %: sonst erstes Bild / erste Sekunde testen
   Halten    Anteil bei 9 s geteilt durch Anteil bei 4 s          -> Ziel >= 75 %: sonst Mitte straffen
   Gesehen   durchschnittlich gesehener Anteil                    -> Ziel >= 70 %: sonst kuerzen
   Abos/1000                                                      -> Ziel >= 1.0: sonst Serien-/Wiederkomm-Grund testen"""
 import json, re, statistics as S, sys
-d = json.load(open(sys.argv[1])); ab = sys.argv[2] if len(sys.argv) > 2 else "2026-12-19T14:30"
+d = json.load(open(sys.argv[1]))
+if not any("analyse" in v for c in d["kanaele"].values() for v in c["videos"]): sys.exit("In dieser Datei stehen nur die oeffentlichen Zahlen. Zuerst ki-team anbinden (add_repo), dann python3 tools/voll.py holen und /tmp/kanal-daten/zahlen_voll/<Tag>.json nehmen")
+ab = sys.argv[2] if len(sys.argv) > 2 else "2026-12-19T14:30"
 def sek(p): m = re.match(r"PT(?:(\d+)M)?(?:(\d+)S)?$", p or ""); return int(m[1] or 0) * 60 + int(m[2] or 0) if m else 0
 def bei(b, t, L): return min(b, key=lambda p: abs(p[0] * L - t))[1]
 def zeile(vs):

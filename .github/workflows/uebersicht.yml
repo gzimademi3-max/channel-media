@@ -30,4 +30,4 @@ jobs:
       - name: Ablegen
         run: |
           git config user.name upload-bot; git config user.email bot@users.noreply.github.com
-          cp neu.json /tmp/u.json; cp neub.json /tmp/b.json; cp handy.json /tmp/h.json; git worktree add -q --detach st; cd st; git checkout -q --orphan uebersicht; git rm -rfq . ; cp /tmp/u.json uebersicht.json; cp /tmp/b.json bilder.json; cp /tmp/h.json handy.json; git add uebersicht.json bilder.json handy.json; git commit -qm "Stand $(date -u +%FT%H:%M)"; git push -qf origin HEAD:refs/heads/uebersicht
+          cp neu.json /tmp/u.json; cp neub.json /tmp/b.json; cp handy.json /tmp/h.json; git worktree add -q --detach st; cd st; git checkout -q --orphan uebersicht; git read-tree --empty; git clean -fdqx; cp /tmp/u.json uebersicht.json; cp /tmp/b.json bilder.json; cp /tmp/h.json handy.json; git add uebersicht.json bilder.json handy.json; git commit -qm "Stand $(date -u +%FT%H:%M)"; git push -qf origin HEAD:refs/heads/uebersicht

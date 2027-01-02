@@ -30,9 +30,7 @@ jobs:
           YT_TOKEN_COUNTRY: ${{ secrets.YT_TOKEN_COUNTRY }}
           YT_TOKEN_MARBLE: ${{ secrets.YT_TOKEN_MARBLE }}
           YT_TOKEN_SPOTIT: ${{ secrets.YT_TOKEN_SPOTIT }}
-          YT_TOKEN_TWOPATHS: ${{ secrets.YT_TOKEN_TWOPATHS }}
           YT_TOKEN_BRAINWEATHER: ${{ secrets.YT_TOKEN_BRAINWEATHER }}
-          YT_TOKEN_WHICHISMORE: ${{ secrets.YT_TOKEN_WHICHISMORE }}
         run: |
           [ -n "$TAG" ] || { if [ $(date -u +%-H) -lt 12 ]; then TAG=$(date -u +%F); else TAG=$(date -u -d tomorrow +%F); fi; }
           echo "Tag $TAG"

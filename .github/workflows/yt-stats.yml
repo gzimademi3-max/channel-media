@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-        with: {ref: main, filter: "blob:none", sparse-checkout: "tools\nlager", fetch-depth: 1}
+        with: {ref: main, filter: "blob:none", sparse-checkout: "tools\nlager\ndata", fetch-depth: 1}
       - name: Zahlen holen
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -22,9 +22,7 @@ jobs:
           YT_TOKEN_COUNTRY: ${{ secrets.YT_TOKEN_COUNTRY }}
           YT_TOKEN_MARBLE: ${{ secrets.YT_TOKEN_MARBLE }}
           YT_TOKEN_SPOTIT: ${{ secrets.YT_TOKEN_SPOTIT }}
-          YT_TOKEN_TWOPATHS: ${{ secrets.YT_TOKEN_TWOPATHS }}
           YT_TOKEN_BRAINWEATHER: ${{ secrets.YT_TOKEN_BRAINWEATHER }}
-          YT_TOKEN_WHICHISMORE: ${{ secrets.YT_TOKEN_WHICHISMORE }}
         run: python3 tools/yt_stats.py neu/zahlen
       - name: Ergebnis ablegen
         if: always()

@@ -40,16 +40,18 @@ def features(e):
                 has_number=int(bool(re.search(r"\d", t))), is_question=int("?" in t),
                 emoji=int(bool(re.search(r"[\U0001F300-\U0001FAFF☀-➿]", t))))
 
+WEG = {"twopaths", "whichismore"}      # Kanaele geloescht 28.12.2026: Zahlen entfernt, Erkenntnisse im Projekt
+
 def load():
     rows = {}
     if os.path.exists(DB):
         for r in csv.DictReader(open(DB, encoding="utf-8")): rows[(r["date"], r["channel"])] = r
     seen = set()
     for e in json.load(open(os.path.join(R, "log/scheduled.json"))) + json.load(open(os.path.join(R, "log/long.json"))):  # inkl. lange Videos
-        if "REPLACED" in e["date"]: continue
+        if "REPLACED" in e["date"] or e["channel"] in WEG: continue
         k = (e["date"], e["channel"]); seen.add(k)
         rows[k] = rows.get(k, {c: "" for c in COLS}) | features(e)  # Titel/Variante auffrischen, Zahlen behalten
-    return {k: r for k, r in rows.items() if k in seen or r.get("views_last")}
+    return {k: r for k, r in rows.items() if k[1] not in WEG and (k in seen or r.get("views_last"))}
 
 def save(rows):
     with open(DB, "w", newline="", encoding="utf-8") as f:

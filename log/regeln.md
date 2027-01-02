@@ -13,7 +13,7 @@ Gilt vor Aufgaben-Texten, log/stats.md, log/ziel60.md und Kommentaren im Code. N
 ## 1. Täglicher Lauf 21:37 (nur Spot It)
 - Jeden Tag still prüfen (1a) und einen Tag produzieren (heute + 8), bei Rückstand höchstens zwei, frühester zuerst. Mittwoch und Sonntag zusätzlich Zahlen, Kommentare und Bericht. Er baut keine Tests.
 - Meldungen und Zusammenfassungen immer auf Deutsch, kurz und einfach. Englisch nur für YouTube-Texte und Antwortvorschläge.
-- Ohne Claude laufen bei GitHub: «YouTube-Zahlen» (17:20 UTC → Zweig yt-status, zahlen/<Tag>.json) und «Übersicht» (jede Stunde → Zweig uebersicht). GitHub startet oft verspätet.
+- Ohne Claude laufen bei GitHub: «YouTube-Zahlen» (17:20 UTC → Zweig yt-status: zahlen/<Tag>.json nur öffentliche Zahlen, voll/<Tag>.cms alles, verschlüsselt) und «Übersicht» (jede Stunde → Zweig uebersicht). GitHub startet oft verspätet.
 
 ### 1a. Tägliche Prüfung
 1. `python3 tools/warteschlange.py zeigen`: Fehler, «zu spaet» und «VIDEO FEHLT» beheben und melden, danach `fegen`. Einträge anderer Kanäle nicht verändern.
@@ -69,7 +69,10 @@ MELDEN, wenn: ein Video nicht erschienen ist, ein Upload-Limit oder eine Sperre 
 - POSTIZ ist beendet, dort nichts mehr planen. Der Server läuft am 11.01.2027 aus. google/Code.gs ändert und stellt nur Gzim bereit oder Claude in seinem Chrome mit seinem Ja.
 
 ## 6. Zahlen
-- `python3 tools/zahlen_db.py`, dann `python3 tools/videodb.py --report`. `python3 tools/auswertung.py <zahlen-Datei>` nennt die schwächste Stelle pro Kanal. Immer mit dem eigenen Kanal vergleichen, ab rund 5 Videos pro Gruppe.
+- DATENSCHUTZ (Gzim 02.01.2027, YouTube-API-Regeln): In dieses öffentliche Repo kommen nur Zahlen, die jeder auf YouTube sieht, dazu die Studio-Werte in data/studio_werte.csv. Wiedergabe, Zuschauerkurven, Herkunft und Abos pro Short sind privat: ki-team mit add_repo (push) anbinden, `python3 tools/voll.py holen`, dann liegen sie in /tmp/kanal-daten/zahlen_voll/<Tag>.json. Nie hier ablegen, auch nicht in log/. Das gilt auch, wenn eine Aufgabe noch `git show origin/yt-status:zahlen/...` für auswertung.py oder weggewischt.py nennt.
+- FREMDE DATEN: Rohdaten fremder Videos und Wortlaut von Kommentaren nie speichern, nur die Erkenntnis (Kommentare: log/kommentare.md, Hooks: Projekt-Doc hook-studie). log/comments_seen.json: Nummern älter als 30 Tage löschen.
+- Wird ein Kanal gelöscht, seine Zahlen und Schlüssel innert 30 Tagen entfernen, vorher die Erkenntnisse festhalten.
+- `python3 tools/zahlen_db.py`, dann `python3 tools/videodb.py --report`. `python3 tools/auswertung.py /tmp/kanal-daten/zahlen_voll/<Tag>.json` nennt die schwächste Stelle pro Kanal. Immer mit dem eigenen Kanal vergleichen, ab rund 5 Videos pro Gruppe.
 - Fast jeder Short bekommt eine Testrunde von rund 1'000 Aufrufen. Wichtig sind die, die darüber kommen. Unter 300 nach 24 Stunden heisst: YouTube spielt kaum aus, das sagt nichts über die Idee.
 
 ## 7. Entfällt seit 01.01.2027
