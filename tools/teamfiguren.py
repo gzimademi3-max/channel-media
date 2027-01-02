@@ -165,7 +165,7 @@ class Video:
     def __init__(self, ch, n):
         import importlib, inspect
         self.look = SB.look(ch, n); self.ort = dict(ORT); M = importlib.import_module(modul(ch, n)); b = basis(ch, n)
-        if self.look and ch == "brainweather": M.anordnung(self.look.get("oben"))
+        if hasattr(M, "anordnung"): M.anordnung((self.look or {}).get("oben"))      # immer setzen, sonst bleibt die Anordnung der vorigen Folge haengen
         self.v = M.Video(b, dict(n=b)) if len(inspect.signature(M.Video.__init__).parameters) > 2 else M.Video(b); self.dur = self.v.dur; rg = random.Random(f"{ch}{n}"); E = sorted(globals()["d_" + ch](self.v, rg), key=lambda e: e[0])
         self.s = .74 if ch == "bounce" else .775; self.oy = 20; self.ch = ch; self.L = []; self.M = dict(nico=[], otto=[]); frei = 0.0
         for t, w, text, mood, hold in E:

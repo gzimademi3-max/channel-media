@@ -38,7 +38,7 @@ def rein(p):
     for j in N:
         e = G.eintrag(j); e["id"] = hashlib.sha256((j["channel"] + "".join(e["teile"])).encode()).hexdigest()[:20]; E.append((e, G.pfad(j)))   # ohne Termin: verschieben braucht kein neues Hochladen
         assert Z(j["date"]) > jetzt() + dt.timedelta(minutes=90), f"Termin zu nah: {j['date']}"
-    neu = {key(e): e for e, _ in E}; assert len({e["id"] for e, _ in E}) == len(E), "gleiches Video zweimal"
+    neu = {key(e): e for e, _ in E}; assert len({e["id"] for e, _ in E}) == len(E), "gleiches Video zweimal"; assert len(neu) == len(E), "zwei Videos fuer den gleichen Kanal und Termin in der Eingabe"
     for j in L:
         if key(j) in neu and j["id"] != neu[key(j)]["id"] and st["videos"].get(j["id"], {}).get("stand") == "oben": sys.exit(f"{key(j)}: altes Video liegt schon bei YouTube")
         if key(j) not in neu and j["id"] in {e["id"] for e, _ in E}: sys.exit(f"{key(j)}: gleiches Video ist schon eingeplant")
@@ -76,5 +76,5 @@ if __name__ == "__main__":
     elif a[0] == "verschieben":
         assert Z(a[3]) > jetzt() + dt.timedelta(minutes=90), "Termin zu nah"; e = finden(L, a[1], a[2]); e["date"] = a[3]; schreiben(L, f"{a[1]} {a[2]} -> {a[3]}"); print("verschoben:", e["title"])
     elif a[0] == "titel": assert 0 < len(a[3]) <= 100, "Titel zu lang"; e = finden(L, a[1], a[2]); e["title"] = a[3]; schreiben(L, f"Titel {a[1]} {a[2]}"); print("neuer Titel:", a[3])
-    elif a[0] == "fegen": s = stand()["videos"]; M = [j for j in L if Z(j["date"]) > jetzt() - dt.timedelta(days=2)]; print(len(L) - len(M), "alte Eintraege weg"); schreiben(M, "gefegt")
+    elif a[0] == "fegen": s = stand()["videos"]; alt = lambda j: Z(j["date"]) <= jetzt() - dt.timedelta(days=2); oben = lambda j: s.get(j["id"], {}).get("stand") == "oben"; M = [j for j in L if not (alt(j) and oben(j))]; print(len(L) - len(M), "alte Eintraege weg"); [print("NICHT ERSCHIENEN, bleibt (entfernen mit «weg»):", j["channel"], j["date"][:16], j["title"]) for j in M if alt(j)]; schreiben(M, "gefegt")
     else: sys.exit(__doc__)

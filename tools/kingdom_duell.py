@@ -83,7 +83,7 @@ T = ["{A} vs {B}: Who Takes The Map?", "{A} Or {B}? Pick One Side", "Half {A}, H
 def make(ep, out, preview=None):
     K.merke(ep) if "date" in ep else None; n = ep["n"]; a, b, _ = paar(n); e, g = FE[a], FE[b]
     if preview is None: K.render(Video(n, ep), out)
-    return {"title": T[(n - 25) % len(T)].format(A=a.title(), B=b.title()) + f" {e}{g} #shorts", "description": f"{a.title()} or {b.title()}? Both start with half of the map. The line moves at random until one side has it all. Which one did you pick? 👇\n\nRandom computer simulation just for fun – no political meaning.\n\n#shorts #map #simulation #{a.lower()} #{b.lower()}", "tags": ["map simulation", "simulation", a.lower(), b.lower(), "south america"], "kids": "no"}
+    return {"title": T[(n - 25 + ep.get("tshift", 0)) % len(T)].format(A=a.title(), B=b.title()) + f" {e}{g} #shorts", "description": f"{a.title()} or {b.title()}? Both start with half of the map. The line moves at random until one side has it all. Which one did you pick? 👇\n\nRandom computer simulation just for fun – no political meaning.\n\n#shorts #map #simulation #{a.lower()} #{b.lower()}", "tags": ["map simulation", "simulation", a.lower(), b.lower(), "south america"], "kids": "no"}
 
 
 if __name__ == "__main__": K.cli(Video, lambda v: dict(sieger=v.N[v.win], schritte=len(v.log), letzter=round(v.last, 2), tief=round(float(v.tief), 2), dauer=v.dur))

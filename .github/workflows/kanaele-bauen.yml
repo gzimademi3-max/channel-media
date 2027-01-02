@@ -40,7 +40,7 @@ jobs:
           pip install -q numpy==2.5.3 opencv-python-headless==5.0.0.93 pillow==13.0.0 scipy==1.18.1 soundfile==0.14.0 cairocffi==1.7.1
       - name: Video bauen
         id: v
-        env: {A: "${{ matrix.auftrag }}"}
+        env: {A: "${{ matrix.auftrag }}", ALLE: "${{ inputs.auftraege }}"}
         run: |
           python3 tools/bauen60.py "$A" 2>&1 | tee bau.log; if grep -q "ACHTUNG alte Stimme" bau.log; then echo "Neuer Satz ohne neue Stimme, zuerst sprechen lassen"; exit 1; fi
           mkdir -p aus/media aus/neu60; cp media/*.mp4 aus/media/; cp /tmp/neu60/*.json aus/neu60/; echo "n=${A//:/-}" >> "$GITHUB_OUTPUT"
