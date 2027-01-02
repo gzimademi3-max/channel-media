@@ -80,7 +80,7 @@ Bewirbt nur noch Bolt Isles (28.12.). Andere Läufe planen, ändern und löschen
 
 ## 9. Webseiten und Schlüssel
 - KNOPFTEST (01.01.2027): Vor jeder neuen Fassung von quickadoo.com oder boltisles.com `tools/knopftest/` in einer lokalen Kopie laufen lassen. Neuer Knopf = neue Zeile im Test.
-- pickasim.tech steht in der Google-App (Projekt pickasim-517509) als Startseite, Datenschutz und AGB und muss erreichbar bleiben (GitHub Pages, Quelle website/). Nicht löschen oder umleiten, nichts Neues darauf bauen. Sie läuft am 12.12.2027 ab, die Umstellung ist als Erinnerung für den 08.11.2027 geplant.
-- Nach dem 11.01.2027: den Satz über den eigenen Server aus website/privacy.html entfernen und Gzim bitten, den DNS-Eintrag «postiz» zu löschen.
+- GOOGLE-APP (Projekt pickasim-517509, Name «Pick A Sim», seit 02.01.2027 umgestellt): Startseite https://quickadoo.com/studio/, Datenschutz /studio/privacy, Bedingungen /studio/terms, autorisierte Domain nur quickadoo.com. Diese drei Seiten müssen online bleiben (Quelle: Zweig quickadoo-zaehler, studio_bauen.py). Clients: «Kanal-Upload» (Google-Programm) und «Direkt-Upload» (GitHub), nie ändern oder löschen. Status «In Produktion» lassen. Der Client «Postiz» ist gelöscht (bis rund 01.02.2027 wiederherstellbar).
+- pickasim.tech wird nicht mehr gebraucht und läuft am 12.12.2027 ohne Verlängerung aus. Nirgends mehr eintragen.
 - quickadoo.com ist die Hauptdomain. Dort steht nur «Gzim A.», nie der volle Name.
 - Anmeldefehler (invalid_grant): betrifft es nur einen Weg (Google oder GitHub), den anderen nehmen und im Bericht nennen. Betrifft es beide, sofort melden.
